@@ -10,6 +10,7 @@ const blobToB64 = blob => new Promise((res, rej) => {
   r.onerror = () => rej(r.error);
   r.readAsDataURL(blob);
 });
+const GAME_KEY = /^(run|final|oh|game):/;
 const b64ToBlob = (b64, mime) => {
   const bin = atob(b64); const arr = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -23,6 +24,7 @@ export async function buildBackup({ withRecordings = true } = {}) {
     deviceId: await deviceId(),
     settings: (kvs.find(k => k.k === 'settings') || {}).v || {},
     sceneProgress: Object.fromEntries(kvs.filter(k => k.k.startsWith('scene:')).map(k => [k.k, k.v])),
+    gameState: Object.fromEntries(kvs.filter(k => GAME_KEY.test(k.k)).map(k => [k.k, k.v])),
     events,
     entities: { stuck: entities.filter(e => e.kind === 'stuck'), saved: entities.filter(e => e.kind === 'saved') },
     userPacks: packs,
@@ -117,12 +119,19 @@ export async function applyImport(obj, mode = 'merge', { snapshot = true } = {})
     const cur = sceneKeys.find(x => x.k === k);
     if (replace || !cur || (v && v.updatedAt > ((cur.v && cur.v.updatedAt) || 0))) kvWrites.push({ k, v });
   }
+  // game state (story runs, episode results, Overheard): keep the more recently updated version of each key
+  const gameKeys = kvs.filter(k => GAME_KEY.test(k.k));
+  for (const [k, v] of Object.entries(obj.gameState || {})) {
+    const cur = gameKeys.find(x => x.k === k);
+    if (replace || !cur || ((v && v.updatedAt) || 0) > ((cur.v && cur.v.updatedAt) || 0)) kvWrites.push({ k, v });
+  }
   if (replace && obj.settings && Object.keys(obj.settings).length) kvWrites.push({ k: 'settings', v: obj.settings });
   // 4. one atomic write
   await db.atomic(['events', 'entities', 'packs', 'kv', 'recordings'], st => {
     if (replace) {
       st.events.clear(); st.entities.clear(); st.packs.clear();
       for (const k of sceneKeys) st.kv.delete(k.k);
+      for (const k of gameKeys) st.kv.delete(k.k);
     }
     for (const e of ev.events) st.events.put(e);
     for (const e of en.entities) st.entities.put(e);

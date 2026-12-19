@@ -1,111 +1,129 @@
+// Unmute 2.0 logic tests: node tests/logic.test.mjs
 import fs from 'fs';
 import * as S from '../js/store.js';
-import { validatePack, resolvePacks } from '../js/schema.js';
+import { validatePack } from '../js/schema.js';
+import { checkBackup } from '../js/backupcheck.js';
+import * as E from '../js/game/engine.js';
+import * as P from '../js/game/progress.js';
 const ROOT = new URL('../', import.meta.url).pathname;
-const assert = (c, m) => { if (!c) { console.error('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
+let pass = 0, fail = 0;
+const assert = (c, m) => { if (c) { pass++; } else { fail++; console.error('FAIL', m); } };
 
-// content packs validate
+// ---------- content ----------
 const man = JSON.parse(fs.readFileSync(ROOT + 'content/manifest.json'));
-for (const f of man.packs) {
-  const p = JSON.parse(fs.readFileSync(ROOT + 'content/' + f));
-  const e = validatePack(p);
-  assert(e.length === 0, `pack ${f} valid ${e.join('; ')}`);
-  if (p.type === 'scene') {
-    // every node reachable, every ending reachable
-    const seen = new Set([p.start]); const q = [p.start];
-    while (q.length) { const n = p.nodes[q.shift()]; if (n.end) continue; for (const t of [...(n.branches||[]).map(b=>b.goto), n.else]) if (t && !seen.has(t)) { seen.add(t); q.push(t); } }
-    assert(seen.size === Object.keys(p.nodes).length, `scene ${p.id} all nodes reachable (${seen.size}/${Object.keys(p.nodes).length})`);
-    for (const n of Object.values(p.nodes)) for (const v of n.versions || []) {
-      if (n.end) continue;
-      // reference answers should satisfy at least one key of their own node
-      const hits = S.matchKeys(v.text, n.must);
-      assert(Object.values(hits).some(Boolean), `scene ${p.id} version hits keys: "${v.text.slice(0,40)}" ${JSON.stringify(hits)}`);
+const packs = man.packs.map(f => JSON.parse(fs.readFileSync(ROOT + 'content/' + f)));
+for (const p of packs) { const e = validatePack(p); assert(e.length === 0, `pack ${p.id} valid: ${e.join('; ')}`); }
+const phrases = Object.fromEntries(packs.filter(p => p.type === 'phrases').flatMap(p => p.items).map(i => [i.id, i]));
+const decks = packs.filter(p => p.type === 'deck');
+const eps = packs.filter(p => p.type === 'episode');
+assert(eps.filter(e => e.world === 'textme').length === 5, 'Text Me has 5 episodes');
+const overheard = packs.find(p => p.type === 'overheard');
+assert(overheard.items.length >= 30, '30+ Overheard lines');
+assert(Object.keys(phrases).length >= 50, '50+ phrases');
+
+// every referenced expression exists
+const refs = [];
+const collect = (nodes, where) => { for (const [id, n] of Object.entries(nodes)) {
+  for (const x of n.x || []) refs.push([x, where + '.' + id]);
+  if (n.slot) for (const x of [n.slot.def, ...(n.slot.any || [])]) refs.push([x, where + '.' + id + '.slot']);
+  for (const o of n.opts || []) { for (const x of o.x || []) refs.push([x, where + '.' + id]); if (o.slot) for (const x of [o.slot.def, ...(o.slot.any || [])]) refs.push([x, where + '.' + id + '.slot']); }
+} };
+for (const ep of eps) collect(ep.nodes, ep.id);
+for (const d of decks) for (const c of d.cards) collect(c.nodes, c.id);
+for (const it of overheard.items) for (const x of it.x || []) refs.push([x, it.id]);
+const missing = refs.filter(([x]) => !phrases[x]);
+assert(missing.length === 0, 'all expression ids exist: ' + JSON.stringify(missing.slice(0, 5)));
+for (const ep of eps) for (const n of Object.values(ep.nodes)) for (const o of n.opts || []) if (o.slot) assert(phrases[o.slot.def].fn === o.slot.fn || (o.slot.any || []).includes(o.slot.def), `slot default fits its function (${ep.id})`);
+
+// ---------- exhaustive play: every choice path ends, every ending is reachable ----------
+const PRESETS = [{}, { ethan_vibe: 'reserved', coffee: 'later' }, { coffee: 'yes', told_maya: 'all', maya_close: true, promise_visit: true, promised_call: true }, { coffee: 'handoff', told_maya: 'none' }];
+let resBad = 0, loops = 0;
+const rand = E.rng(42);
+function explore(ep) {
+  const reached = new Set(); let paths = 0, maxLen = 0;
+  for (const preset of PRESETS) {
+    for (let seed = 1; seed <= (ep.world === 'passport' ? 3000 : 1); seed++) {
+      const stack = [E.newRun(ep, { worldFlags: preset, seed })];
+      while (stack.length) {
+        const st = stack.pop();
+        let guard = 0;
+        while (guard++ < 500) {
+          const n = E.settle(ep, decks, st);
+          if (!n) throw new Error('dead end in ' + ep.id + ' at ' + st.node);
+          if (n.t === 'end') { reached.add(st.node); paths++; maxLen = Math.max(maxLen, st.log.length);
+            if (!(st.res.budget === undefined || st.res.budget >= 0)) resBad++;
+            if (!(st.res.energy === undefined || (st.res.energy >= 0 && st.res.energy <= 5))) resBad++;
+            break; }
+          if (n.t === 'choice') {
+            if (ep.world === 'passport') { E.choose(ep, decks, st, Math.floor(rand() * n.opts.length)); continue; } // too many paths: random walks
+            for (let i = 1; i < n.opts.length; i++) { const c = structuredClone(st); E.choose(ep, decks, c, i); stack.push(c); }
+            E.choose(ep, decks, st, 0); continue;
+          }
+          E.advance(ep, decks, st, n.t === 'read' ? { pick: 0 } : {});
+        }
+        if (guard >= 500) loops++;
+      }
     }
   }
+  return { reached, paths, maxLen };
 }
-// bad pack rejected
-assert(validatePack({ id: 'x', type: 'scene', version: 1, title: 't', start: 'a', nodes: { a: { line: 'hi', task_zh: 't', must: [{ key: 'k', label_zh: 'l', any: ['x'] }], choices: ['A','B'], else: 'zz' } } }).length >= 2, 'invalid scene rejected (choices + bad target)');
-assert(validatePack({ id: 'e', type: 'ear', version: 1, title: 't', items: [{ id: 'a', text: 'x', source: 'natural', readings: [{}] }] }).some(e => e.includes('audio')), 'natural audio requires file');
-assert(resolvePacks([{ id: 'a', version: 1, type: 'reflex' }], [{ id: 'a', version: 2, type: 'reflex' }])[0]._source === 'user', 'user pack overrides with higher version');
+for (const ep of eps) {
+  const ends = Object.entries(ep.nodes).filter(([, n]) => n.t === 'end').map(([id]) => id);
+  const { reached, paths, maxLen } = explore(ep);
+  const unreached = ends.filter(e => !reached.has(e));
+  console.log(`  ${ep.id}: ${paths} complete paths explored, ${reached.size}/${ends.length} endings reached`);
+  assert(unreached.length === 0, `${ep.id}: every ending reachable (${paths} paths, longest ${maxLen} lines) — missing ${unreached}`);
+}
 
-// branching
-const travel = JSON.parse(fs.readFileSync(ROOT + 'content/scene-travel-eu-demo.json'));
-const n2 = travel.nodes.n2;
-assert(S.chooseBranch(n2, S.matchKeys("I have the confirmation email. Is there any way you could help?", n2.must)) === 'n3a', 'strong answer → n3a');
-assert(S.chooseBranch(n2, S.matchKeys("oh okay", n2.must)) === 'n3b', 'weak answer → pushback n3b');
-const love = JSON.parse(fs.readFileSync(ROOT + 'content/scene-love-demo.json'));
-const n4 = love.nodes.n4;
-assert(S.chooseBranch(n4, S.matchKeys("I'd love that. How about Saturday?", n4.must)) === 'end1', 'clear yes + time → end1');
-assert(S.chooseBranch(n4, S.matchKeys("Let me check my schedule and text you", n4.must)) === 'end3', 'soft → end3');
-assert(S.chooseBranch(n4, S.matchKeys("cool", n4.must)) === 'end2', 'vague → end2');
+assert(resBad === 0, 'budget never negative, energy stays 0–5 on every path');
+assert(loops === 0, 'every run terminates');
 
-// merge keeps every independent record from two devices, dedupes
-const t = 1_700_000_000_000;
-const A = [{ id: 'a1', deviceId: 'A', ts: t, type: 'attempt', itemId: 'x', data: { rating: 'good', speakSec: 4 } },
-           { id: 'a2', deviceId: 'A', ts: t + 86400000 * 2, type: 'attempt', itemId: 'x', data: { rating: 'easy', speakSec: 3 } }];
-const B = [{ id: 'b1', deviceId: 'B', ts: t + 86400000, type: 'attempt', itemId: 'x', data: { rating: 'stuck', speakSec: 2 } }, A[0]];
-const m = S.mergeEvents(A, B);
-assert(m.events.length === 3 && m.added === 1 && m.duplicates === 1, 'merge: union of 3 records, 1 dup skipped');
-const m2 = S.mergeEvents(m.events, B);
-assert(m2.events.length === 3 && m2.added === 0, 'merge is idempotent');
-const st = S.deriveItemStates(m.events).x;
-assert(st.reps === 3 && st.history.join() === 'good,stuck,easy', 'review state replays all devices in time order');
-const stA = S.deriveItemStates(A).x;
-assert(stA.history.join() === 'good,easy', 'device-only state differs (proves merge matters)');
-// entities: later edit wins, nothing lost; tombstones kept
-const en = S.mergeEntities([{ id: 's1', text: 'a', updatedAt: 1 }, { id: 's2', text: 'b', updatedAt: 5 }], [{ id: 's1', text: 'a2', updatedAt: 3 }, { id: 's2', deleted: true, updatedAt: 2 }, { id: 's3', text: 'c', updatedAt: 1 }]);
-assert(en.entities.length === 3 && en.entities.find(e => e.id === 's1').text === 'a2' && !en.entities.find(e => e.id === 's2').deleted, 'entity merge: newer edit wins, none lost');
+// ---------- engine ----------
+assert(E.condTrue(['a', '!b', 'c=x', 'budget<40', 'energy>=1'], { a: true, c: 'x' }, { budget: 10, energy: 1 }), 'conditions');
+assert(!E.condTrue(['budget<40'], {}, { budget: 40 }), 'strict less-than');
+assert(E.condTrue(['coffee=yes'], { coffee: 'yes' }) && !E.condTrue(['coffee=yes'], { coffee: 'later' }), 'flag equality');
+const st0 = E.newRun({ id: 't', version: 1, start: 'a', nodes: {} });
+const filled = E.fillText(st0, 'k', { text: '{slot} — I want to wander.', slot: { fn: 'decline_soft', def: 'p.rain-check' } }, { phrases });
+assert(filled.text.startsWith('Can I take a rain check?') && filled.x.includes('p.rain-check'), 'slot fill + capitalised at sentence start');
+const again = E.fillText(st0, 'k', { text: '{slot} — I want to wander.', slot: { fn: 'decline_soft', def: 'p.ill-pass' } }, { phrases, pick: () => 'p.ill-pass' });
+assert(again.text === filled.text, 'slot choice is cached for resume');
+const opts = [{ text: 'fine. I\'ll negotiate. Thursday after 5?' }, { text: 'this week\'s crazy — can I just grab it Friday? quick handoff' }, { text: 'I\'m swamped this week, honestly' }];
+assert(E.rankOptions('could I just pick up the scarf friday', opts)[0].idx === 1, 'keyword assist ranks closest option first');
+assert(E.phrasesUsed('Sorry, can I take a rain check? I\'m swamped', Object.values(phrases)).includes('p.swamped'), 'detects phrases the player wrote');
 
-// scheduling
-const states = { old: { due: t - 1000 }, later: { due: t + 1e9 } };
-assert(S.pickItems(['later', 'new', 'old'], states, 3, t).join() === 'old,new,later', 'pick: overdue, new, then not-yet-due');
-assert(S.nextInterval(0, 'easy') === 3 && S.nextInterval(3, 'stuck') === 0, 'intervals');
-// stats cumulative
-const s = S.stats(m.events, t + 86400000 * 3);
-assert(s.attempts === 3 && s.activeDays === 3, 'stats count');
-// backup validation
-assert(S.validateBackup({ app: 'unmute', schemaVersion: 1, events: [] }).length === 0, 'valid backup');
-assert(S.validateBackup({ foo: 1 }).length > 0, 'invalid backup rejected');
-assert(S.validateBackup({ app: 'unmute', schemaVersion: 99, events: [] }).length > 0, 'future schema rejected');
-
-// ---------- v1.0.1 regression ----------
-import { checkBackup, isValidBase64 } from '../js/backupcheck.js';
-// keyword assist: negation is not counted and is flagged uncertain
-const must = [{ key: 'booking', label_zh: 'x', any: ['reservation', 'booked'] }];
-let d = S.detectKeys("I don't have a reservation", must);
-assert(d.hits.booking === false && d.uncertain.booking === true, 'negated keyword not ticked, flagged uncertain');
-d = S.detectKeys("I have a reservation", must);
-assert(d.hits.booking === true && d.uncertain.booking === false, 'plain keyword ticked');
-d = S.detectKeys("I never booked anything but I do have a reservation", must);
-assert(d.hits.booking === true, 'one positive mention still counts');
-assert(S.detectKeys("they're unbooked", must).hits.booking === false, 'whole-word matching (no substring hits)');
-assert(S.detectKeys("I didn’t get a confirmation", [{ key: 'f', label_zh: 'x', any: ['confirmation'] }]).uncertain.f === true, 'curly apostrophe negation handled');
-// measured vs estimated time
-const ev2 = [
-  { id: 'm1', ts: t, type: 'attempt', itemId: 'a', data: { rating: 'good', speakSec: 120 } },
-  { id: 'm2', ts: t, type: 'attempt', itemId: 'a', data: { rating: 'good', speakSec: 0, estSec: 300 } },
+// ---------- progress ----------
+const T = 1_800_000_000_000;
+const mk = (diff, id) => [
+  { id: id + '1', ts: T, type: 'choice', itemId: 'ep', data: { node: 'c1', opt: 0, diff } },
+  { id: id + '2', ts: T + 1, type: 'expr', itemId: null, data: { ids: ['p.spill'], level: 3 } },
+  { id: id + '3', ts: T + 2, type: 'ending', itemId: 'ep', data: { ending: 'end_a', diff } },
+  { id: id + '4', ts: T + 3, type: 'read', itemId: 'ep', data: { node: 'r1', pick: 0 } },
 ];
-const s2 = S.stats(ev2, t);
-assert(s2.speakMin === 2 && s2.estMin === 5, 'estimated time kept apart from measured speaking time');
-assert(typeof S.SCHEDULER_NAME === 'string' && S.SCHEDULER_NAME.includes('FSRS'), 'scheduler labelled as not full FSRS');
-// deep backup validation
-const okB = { app: 'unmute', schemaVersion: 1, events: [{ id: 'e1', ts: t, type: 'attempt', itemId: 'x', data: { rating: 'good', speakSec: 3 } }],
-  entities: { stuck: [{ id: 's1', kind: 'stuck', text: 'hi', updatedAt: t }], saved: [] }, userPacks: [],
-  recordings: [{ id: 'r1', mime: 'audio/mp4', createdAt: t, data: Buffer.from('abc').toString('base64') }] };
-const dec = b64 => Buffer.from(b64, 'base64').length;
-assert(checkBackup(okB, { decode: dec }).errors.length === 0, 'valid full backup passes');
-const bad = structuredClone(okB); bad.recordings[0].data = 'not base64!!';
-assert(checkBackup(bad, { decode: dec }).errors.some(e => e.includes('Base64')), 'corrupt Base64 recording rejected');
-const bad2 = structuredClone(okB); bad2.events[0].ts = 'yesterday';
-assert(checkBackup(bad2).errors.some(e => e.includes('ts')), 'wrong field type rejected');
-const bad3 = structuredClone(okB); bad3.events.push({ ...bad3.events[0] });
-assert(checkBackup(bad3).errors.some(e => e.includes('重复')), 'duplicate ids inside one file rejected');
-const bad4 = structuredClone(okB); bad4.userPacks = [{ id: 'p', type: 'scene', version: 1, title: 't', start: 'a', nodes: {} }];
-assert(checkBackup(bad4).errors.some(e => e.includes('userPacks')), 'invalid content pack inside backup rejected');
-const bad5 = structuredClone(okB); bad5.events[0].data.rating = 'great';
-assert(checkBackup(bad5).errors.some(e => e.includes('rating')), 'invalid rating rejected');
-const bad6 = structuredClone(okB); bad6.recordings[0].mime = 'text/html';
-assert(checkBackup(bad6).errors.some(e => e.includes('mime')), 'non-audio recording rejected');
-const noRec = structuredClone(okB); noRec.recordings = [];
-assert(checkBackup(noRec).warnings.some(w => w.includes('不会删除')), 'backup without recordings warns that local recordings are kept');
-assert(!isValidBase64('abc') && isValidBase64('YWJj'), 'base64 shape check');
+assert(P.deriveXP(mk('easy', 'a')) === P.deriveXP(mk('challenge', 'b')) && P.deriveXP(mk('easy', 'a')) > 0, 'XP is identical across difficulties');
+const pb = P.derivePhrasebook([
+  { id: 'x1', ts: T, type: 'expr', data: { ids: ['p.spill'], level: 1, where: 'Ep1' } },
+  { id: 'x2', ts: T + 5, type: 'expr', data: { ids: ['p.spill'], level: 3 } },
+  { id: 'x3', ts: T + 9, type: 'expr', data: { ids: ['p.spill'], level: 2 } },
+]);
+assert(pb['p.spill'].level === 3 && pb['p.spill'].firstWhere === 'Ep1', 'phrase level is the highest reached; first place remembered');
+const slotPick = P.pickSlotPhrase({ fn: 'decline_soft', def: 'p.rain-check' }, { 'p.rain-check': { level: 4, lastTs: 1 }, 'p.cant-make-it': { level: 1, lastTs: 2 } }, phrases);
+assert(slotPick === 'p.cant-make-it', 'slots prefer phrases met but not yet mastered');
+assert(P.pickSlotPhrase({ fn: 'decline_soft', def: 'p.rain-check' }, {}, phrases) !== undefined, 'slot works with no history');
+assert(P.levelFor(0).level === 1 && P.levelFor(160).level === 3, 'levels');
+
+// ---------- data compatibility ----------
+const v1 = { app: 'unmute', schemaVersion: 1, events: [{ id: 'e1', ts: T, type: 'attempt', itemId: 'r.work.01', data: { rating: 'good', speakSec: 2 } }],
+  entities: { stuck: [{ id: 's1', kind: 'stuck', text: 'hi', updatedAt: T }], saved: [] }, userPacks: [{ id: 'old', type: 'reflex', version: 1, title: 'old', items: [{ id: 'q', kind: 'express', intent_zh: 'x', answers: [{ tone: 't', text: 'y' }] }] }],
+  recordings: [{ id: 'r1', mime: 'audio/mp4', createdAt: T, data: Buffer.from('abc').toString('base64') }] };
+assert(checkBackup(v1, { decode: b => Buffer.from(b, 'base64').length }).errors.length === 0, 'v1 backup (legacy events, packs, recordings) still imports');
+const v2 = { app: 'unmute', schemaVersion: 2, events: [{ id: 'c1', ts: T, type: 'choice', itemId: 'ep', data: { node: 'c1', opt: 0 } }],
+  gameState: { 'run:textme-s1-e1': { node: 'c2', updatedAt: T }, 'game:overheard': { start: 1, updatedAt: T } } };
+assert(checkBackup(v2).errors.length === 0, 'v2 backup with game state valid');
+assert(checkBackup({ ...v2, gameState: { 'evil:key': {} } }).errors.length > 0, 'unknown game-state key rejected');
+assert(checkBackup({ ...v2, schemaVersion: 3 }).errors.length > 0, 'future schema rejected');
+const m = S.mergeEvents(v1.events, v2.events.concat(v1.events));
+assert(m.events.length === 2 && m.duplicates === 1, 'merge keeps v1 and v2 records, dedupes');
+assert(S.migrateBackup(structuredClone(v1)).gameState && S.SCHEMA_VERSION === 2, 'v1 → v2 migration adds gameState');
+
+console.log(`${pass} passed, ${fail} failed`);
+if (fail) process.exitCode = 1;

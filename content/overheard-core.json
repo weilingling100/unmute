@@ -1,0 +1,638 @@
+{
+ "id": "overheard-core",
+ "type": "overheard",
+ "version": 1,
+ "title": "Overheard · core",
+ "items": [
+  {
+   "id": "oh.001",
+   "line": "…and that's when I realized he was ghosting me.",
+   "ctx": "Two friends at a café.",
+   "q": "What happened to the speaker?",
+   "opts": [
+    "Someone stopped replying to her without explanation",
+    "Her date turned out to be scared of ghosts",
+    "Her friend played a prank on her"
+   ],
+   "answer": 0,
+   "clues": [
+    "She waited days for a reply.",
+    "\"Ghost\" = disappear."
+   ],
+   "explain": "To ghost someone is to suddenly stop all contact without explanation — common in dating.",
+   "zh": "突然不再联系、人间蒸发",
+   "x": [
+    "p.ghosting"
+   ]
+  },
+  {
+   "id": "oh.002",
+   "line": "Free this weekend? hmu.",
+   "ctx": "A text from a friend.",
+   "q": "What does the friend want?",
+   "opts": [
+    "For you to contact them if you're free",
+    "For you to hum a song",
+    "For you to help them move"
+   ],
+   "answer": 0,
+   "clues": [
+    "hmu is an abbreviation.",
+    "h = hit, m = me, u = up."
+   ],
+   "explain": "\"hmu\" = hit me up = contact me.",
+   "zh": "有空联系我",
+   "x": [
+    "p.hmu"
+   ]
+  },
+  {
+   "id": "oh.003",
+   "line": "Great point. Let's circle back on that.",
+   "ctx": "A manager, in a meeting.",
+   "q": "What's the manager really doing?",
+   "opts": [
+    "Postponing the topic — maybe forever",
+    "Agreeing to do it right now",
+    "Asking everyone to walk in a circle"
+   ],
+   "answer": 0,
+   "clues": [
+    "Nobody writes anything down.",
+    "The meeting moves to the next topic immediately."
+   ],
+   "explain": "\"Let's circle back\" means \"later\" — and in many offices, later can mean never.",
+   "zh": "以后再说（有时等于不了了之）",
+   "x": [
+    "p.circle-back"
+   ]
+  },
+  {
+   "id": "oh.004",
+   "line": "Must be nice to have a whole week off.",
+   "ctx": "A coworker, without smiling.",
+   "q": "What's the coworker feeling?",
+   "opts": [
+    "A bit jealous or annoyed",
+    "Genuinely happy for you",
+    "Confused about the schedule"
+   ],
+   "answer": 0,
+   "clues": [
+    "No smile.",
+    "Flat tone, no follow-up question."
+   ],
+   "explain": "\"Must be nice\" is often passive-aggressive: envy or resentment wrapped in politeness.",
+   "zh": "酸溜溜的话",
+   "x": [
+    "p.must-be-nice"
+   ]
+  },
+  {
+   "id": "oh.005",
+   "line": "I'm swamped, can it wait till Monday?",
+   "ctx": "A colleague, eyes on her screen.",
+   "q": "What's she saying?",
+   "opts": [
+    "She has too much work right now",
+    "She's flooded with water",
+    "She wants to go swimming Monday"
+   ],
+   "answer": 0,
+   "clues": [
+    "Her inbox has 214 unread emails.",
+    "Swamp = too much of something."
+   ],
+   "explain": "\"Swamped\" = overwhelmed with work.",
+   "zh": "忙到不行",
+   "x": [
+    "p.swamped"
+   ]
+  },
+  {
+   "id": "oh.006",
+   "line": "No worries — I'll take a rain check.",
+   "ctx": "Someone who can't come to dinner.",
+   "q": "What are they saying about dinner?",
+   "opts": [
+    "Not this time, but maybe another time",
+    "They'll come only if it rains",
+    "They're worried about the weather"
+   ],
+   "answer": 0,
+   "clues": [
+    "It's sunny.",
+    "They're declining — politely."
+   ],
+   "explain": "\"Rain check\" = let's postpone; a friendly no for now.",
+   "zh": "改天吧",
+   "x": [
+    "p.rain-check"
+   ]
+  },
+  {
+   "id": "oh.007",
+   "line": "Okay, spill. What happened on the date?",
+   "ctx": "Two roommates in a kitchen.",
+   "q": "What does she want?",
+   "opts": [
+    "All the details",
+    "Her to clean up the coffee",
+    "Her to stop talking"
+   ],
+   "answer": 0,
+   "clues": [
+    "She sits down eagerly.",
+    "Spill = let it all out."
+   ],
+   "explain": "\"Spill\" (short for spill the tea) = tell me everything.",
+   "zh": "快说说",
+   "x": [
+    "p.spill"
+   ]
+  },
+  {
+   "id": "oh.008",
+   "line": "Ngl, that movie was kind of mid.",
+   "ctx": "Someone leaving a cinema.",
+   "q": "What did they think of the movie?",
+   "opts": [
+    "It was average, not great",
+    "It was in the middle of a series",
+    "They loved it"
+   ],
+   "answer": 0,
+   "clues": [
+    "They shrug.",
+    "ngl = not gonna lie. mid = medium."
+   ],
+   "explain": "\"Mid\" (slang) = mediocre. \"ngl\" = honestly.",
+   "zh": "说实话，一般般",
+   "x": [
+    "p.ngl"
+   ]
+  },
+  {
+   "id": "oh.009",
+   "line": "Sorry to bail last minute — my kid's sick.",
+   "ctx": "A text, 20 minutes before a party.",
+   "q": "What is the person doing?",
+   "opts": [
+    "Canceling their plans",
+    "Bringing a bucket",
+    "Asking for money"
+   ],
+   "answer": 0,
+   "clues": [
+    "They won't be at the party.",
+    "Bail = leave or cancel suddenly."
+   ],
+   "explain": "To bail (on someone/something) = cancel, often last minute.",
+   "zh": "临时放鸽子",
+   "x": [
+    "p.bail"
+   ]
+  },
+  {
+   "id": "oh.010",
+   "line": "Just a heads-up: the meeting moved to 3.",
+   "ctx": "A message from a coworker.",
+   "q": "What is this message?",
+   "opts": [
+    "A quick advance warning",
+    "A request to look up",
+    "A joke about heads"
+   ],
+   "answer": 0,
+   "clues": [
+    "It's short and informative.",
+    "Heads-up = early notice."
+   ],
+   "explain": "\"A heads-up\" = advance notice so you can prepare.",
+   "zh": "提前打个招呼",
+   "x": [
+    "p.heads-up"
+   ]
+  },
+  {
+   "id": "oh.011",
+   "line": "Text me when you get home, okay?",
+   "ctx": "A friend saying goodbye at night.",
+   "q": "Why does she say this?",
+   "opts": [
+    "She wants to know you got home safely",
+    "She wants to keep chatting all night",
+    "She needs your address"
+   ],
+   "answer": 0,
+   "clues": [
+    "It's late and dark.",
+    "It's about safety."
+   ],
+   "explain": "A caring American habit: confirm you got home safe.",
+   "zh": "到家说一声",
+   "x": [
+    "p.text-me-when"
+   ]
+  },
+  {
+   "id": "oh.012",
+   "line": "That tracks.",
+   "ctx": "Someone hearing that their friend quit coffee and is now grumpy.",
+   "q": "What do they mean?",
+   "opts": [
+    "That makes sense",
+    "They're following someone",
+    "They're running on a track"
+   ],
+   "answer": 0,
+   "clues": [
+    "They nod.",
+    "Track = follow logically."
+   ],
+   "explain": "\"That tracks\" = that makes sense, given what I know.",
+   "zh": "说得通",
+   "x": [
+    "p.that-tracks"
+   ]
+  },
+  {
+   "id": "oh.013",
+   "line": "Oh, I'm fine.",
+   "ctx": "Your friend, arms crossed, not looking at you.",
+   "q": "How is your friend probably feeling?",
+   "opts": [
+    "Not fine — upset about something",
+    "Completely fine",
+    "Fine, but tired"
+   ],
+   "answer": 0,
+   "clues": [
+    "Arms crossed.",
+    "No eye contact."
+   ],
+   "explain": "Body language and tone can turn \"I'm fine\" into its opposite.",
+   "zh": "嘴上说没事",
+   "x": [
+    "p.im-fine"
+   ]
+  },
+  {
+   "id": "oh.014",
+   "line": "Wow. Smooth.",
+   "ctx": "Someone just spilled coffee on their own shirt.",
+   "q": "What does \"smooth\" mean here?",
+   "opts": [
+    "The opposite — that was clumsy (said jokingly)",
+    "The coffee was smooth",
+    "The shirt is soft"
+   ],
+   "answer": 0,
+   "clues": [
+    "It's a coffee disaster.",
+    "It's sarcasm."
+   ],
+   "explain": "Sarcastic \"smooth\" = that was clumsy.",
+   "zh": "反话：真“优雅”",
+   "x": [
+    "p.smooth"
+   ]
+  },
+  {
+   "id": "oh.015",
+   "line": "Okay, you're on. Loser buys pizza.",
+   "ctx": "Two friends before a board game.",
+   "q": "What just happened?",
+   "opts": [
+    "They accepted a challenge",
+    "Someone turned on the TV",
+    "They agreed to order pizza now"
+   ],
+   "answer": 0,
+   "clues": [
+    "There's a bet.",
+    "You're on = challenge accepted."
+   ],
+   "explain": "\"You're on\" = I accept your challenge.",
+   "zh": "一言为定",
+   "x": [
+    "p.youre-on"
+   ]
+  },
+  {
+   "id": "oh.016",
+   "line": "I've got a lot on my plate right now.",
+   "ctx": "A friend asked to organize a party.",
+   "q": "What is she saying?",
+   "opts": [
+    "She's too busy to take on more",
+    "She's still eating",
+    "She wants more food"
+   ],
+   "answer": 0,
+   "clues": [
+    "She looks tired.",
+    "Plate = responsibilities."
+   ],
+   "explain": "\"A lot on my plate\" = many responsibilities.",
+   "zh": "手头事情很多",
+   "x": [
+    "p.on-my-plate"
+   ]
+  },
+  {
+   "id": "oh.017",
+   "line": "That's a rip-off. It's like, five bucks at the store.",
+   "ctx": "A tourist at an airport kiosk.",
+   "q": "What does he think about the price?",
+   "opts": [
+    "It's way too expensive",
+    "The bottle is ripped",
+    "It's a good deal"
+   ],
+   "answer": 0,
+   "clues": [
+    "The water costs €6.",
+    "Rip off = cheat."
+   ],
+   "explain": "\"Rip-off\" = unfairly overpriced.",
+   "zh": "宰人",
+   "x": [
+    "p.rip-off"
+   ]
+  },
+  {
+   "id": "oh.018",
+   "line": "Put your wallet away. My treat.",
+   "ctx": "A friend at the end of dinner.",
+   "q": "Who's paying?",
+   "opts": [
+    "The friend is paying for both",
+    "Everyone pays for themselves",
+    "Nobody — it was free"
+   ],
+   "answer": 0,
+   "clues": [
+    "Only one card goes on the table.",
+    "Treat = pay for someone."
+   ],
+   "explain": "\"My treat\" = I'll pay.",
+   "zh": "我请客",
+   "x": [
+    "p.my-treat"
+   ]
+  },
+  {
+   "id": "oh.019",
+   "line": "Can we touch base tomorrow?",
+   "ctx": "Your manager, end of day.",
+   "q": "What does she want tomorrow?",
+   "opts": [
+    "A short check-in conversation",
+    "To play baseball",
+    "To touch your desk"
+   ],
+   "answer": 0,
+   "clues": [
+    "It's work.",
+    "Base = a starting point to talk from."
+   ],
+   "explain": "\"Touch base\" = briefly check in.",
+   "zh": "简单沟通一下",
+   "x": [
+    "p.touch-base"
+   ]
+  },
+  {
+   "id": "oh.020",
+   "line": "No pressure, but we're all going to the lake Saturday.",
+   "ctx": "A new friend's invite.",
+   "q": "How should you feel about it?",
+   "opts": [
+    "Free to say yes or no",
+    "Obligated to go",
+    "That something is wrong with the lake"
+   ],
+   "answer": 0,
+   "clues": [
+    "They say it lightly.",
+    "No pressure = your choice."
+   ],
+   "explain": "\"No pressure\" makes an invite optional and low-stakes.",
+   "zh": "别有压力",
+   "x": [
+    "p.no-pressure"
+   ]
+  },
+  {
+   "id": "oh.021",
+   "line": "Can we talk?",
+   "ctx": "Your partner, a quiet text at 10 PM.",
+   "q": "What might this mean?",
+   "opts": [
+    "They want a serious conversation",
+    "They're asking if your phone works",
+    "They're bored"
+   ],
+   "answer": 0,
+   "clues": [
+    "Short, no emoji.",
+    "It's late."
+   ],
+   "explain": "\"Can we talk?\" usually signals something important — not necessarily bad, but serious.",
+   "zh": "我们聊聊？（通常是正事）",
+   "x": [
+    "p.can-we-talk"
+   ]
+  },
+  {
+   "id": "oh.022",
+   "line": "Fair.",
+   "ctx": "Someone who just lost an argument about pineapple pizza.",
+   "q": "What are they saying?",
+   "opts": [
+    "You have a point; I accept it",
+    "The game was fair",
+    "They're talking about the weather"
+   ],
+   "answer": 0,
+   "clues": [
+    "They shrug and smile.",
+    "One word concession."
+   ],
+   "explain": "\"Fair\" = that's a fair point.",
+   "zh": "有道理",
+   "x": [
+    "p.fair"
+   ]
+  },
+  {
+   "id": "oh.023",
+   "line": "I hear you. I just see it differently.",
+   "ctx": "A colleague in a disagreement.",
+   "q": "What's the colleague doing?",
+   "opts": [
+    "Acknowledging your view while disagreeing",
+    "Saying the room is noisy",
+    "Agreeing completely"
+   ],
+   "answer": 0,
+   "clues": [
+    "They nod, but don't change their mind.",
+    "Hear = understand, not just listen."
+   ],
+   "explain": "\"I hear you\" = I understand your feelings/point (agreement not included).",
+   "zh": "我理解你的意思（但不一定同意）",
+   "x": [
+    "p.i-hear-you"
+   ]
+  },
+  {
+   "id": "oh.024",
+   "line": "Wait, that came out wrong.",
+   "ctx": "Someone right after saying, \"You look tired.\"",
+   "q": "What's happening?",
+   "opts": [
+    "They're fixing something that sounded rude",
+    "They dropped something",
+    "They want to start over a game"
+   ],
+   "answer": 0,
+   "clues": [
+    "The other person frowns.",
+    "Came out = was said."
+   ],
+   "explain": "\"That came out wrong\" = I didn't mean it how it sounded.",
+   "zh": "我不是那个意思",
+   "x": [
+    "p.that-came-out-wrong"
+   ]
+  },
+  {
+   "id": "oh.025",
+   "line": "Hang on, hang on — this is our stop!",
+   "ctx": "Two people on a tram.",
+   "q": "What should happen?",
+   "opts": [
+    "They should get off now",
+    "They should hold on tight",
+    "They should wait for the next stop"
+   ],
+   "answer": 0,
+   "clues": [
+    "Doors are opening.",
+    "Hang on = wait a second (urgent)."
+   ],
+   "explain": "\"Hang on\" = wait a moment.",
+   "zh": "等一下",
+   "x": [
+    "p.hang-on"
+   ]
+  },
+  {
+   "id": "oh.026",
+   "line": "Long story. Remind me to tell you over drinks.",
+   "ctx": "Someone asked why they have a cast on their arm.",
+   "q": "What does this mean?",
+   "opts": [
+    "It's complicated; they'll explain later",
+    "The story is literally very long",
+    "They don't drink"
+   ],
+   "answer": 0,
+   "clues": [
+    "They smile awkwardly.",
+    "Later, not now."
+   ],
+   "explain": "\"Long story\" = it's complicated, not now.",
+   "zh": "说来话长",
+   "x": [
+    "p.long-story"
+   ]
+  },
+  {
+   "id": "oh.027",
+   "line": "Honestly, it was totally worth it.",
+   "ctx": "Someone describing a 5 AM sunrise hike.",
+   "q": "How do they feel?",
+   "opts": [
+    "It was hard but good",
+    "It was a waste of time",
+    "It cost a lot of money"
+   ],
+   "answer": 0,
+   "clues": [
+    "They show you 40 photos.",
+    "Worth it = the effort paid off."
+   ],
+   "explain": "\"Worth it\" = the cost or effort was justified.",
+   "zh": "值了",
+   "x": [
+    "p.worth-it"
+   ]
+  },
+  {
+   "id": "oh.028",
+   "line": "I'm lowkey obsessed with this song.",
+   "ctx": "A friend in the car.",
+   "q": "How much does she like the song?",
+   "opts": [
+    "A lot — more than she wants to admit",
+    "Not at all",
+    "She hates it"
+   ],
+   "answer": 0,
+   "clues": [
+    "She turns it up.",
+    "Lowkey = secretly / quietly."
+   ],
+   "explain": "\"Lowkey\" softens a strong statement.",
+   "zh": "有点上头（不好意思承认）",
+   "x": [
+    "p.lowkey"
+   ]
+  },
+  {
+   "id": "oh.029",
+   "line": "I'm dead. 💀",
+   "ctx": "A reply to a funny video.",
+   "q": "What does it mean?",
+   "opts": [
+    "That's hilarious",
+    "Something terrible happened",
+    "Their phone battery died"
+   ],
+   "answer": 0,
+   "clues": [
+    "There's a skull emoji.",
+    "It's a reaction."
+   ],
+   "explain": "\"I'm dead\" = I'm laughing so hard.",
+   "zh": "笑死",
+   "x": [
+    "p.im-dead"
+   ]
+  },
+  {
+   "id": "oh.030",
+   "line": "Just checking in — how'd the interview go?",
+   "ctx": "A text from your aunt.",
+   "q": "Why is she texting?",
+   "opts": [
+    "She's caring and curious",
+    "She's checking you into a hotel",
+    "She needs something from you"
+   ],
+   "answer": 0,
+   "clues": [
+    "She remembered the date.",
+    "Check in = ask how you are."
+   ],
+   "explain": "\"Just checking in\" = a light, caring follow-up.",
+   "zh": "就想问问你怎么样",
+   "x": [
+    "p.check-in"
+   ]
+  }
+ ]
+}

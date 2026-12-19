@@ -1,6 +1,5 @@
 // Unmute · lifecycle: one place that stops everything that might still be running
-// (recording, speech recognition, timers, TTS, audio playback) when you leave a page,
-// switch exercises, or the app goes to the background.
+// (story timers, pending prompts) when you leave a page.
 const disposers = new Set();
 const audios = new Set();
 let gen = 0;
@@ -30,8 +29,4 @@ export function stopAll(reason = 'leave') {
 
 export const activeCount = () => disposers.size;
 
-// App goes to the background (iPhone home button, tab switch, screen lock)
-if (typeof document !== 'undefined') {
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') stopAll('background'); });
-  window.addEventListener('pagehide', () => stopAll('background'));
-}
+// v2: nothing records audio any more, so going to the background no longer stops the story.

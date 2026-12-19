@@ -3,12 +3,10 @@ import { db } from './db.js';
 import { uid, deriveItemStates } from './store.js';
 
 export const DEFAULT_SETTINGS = {
-  capability: 'basic',      // basic | speech | ai
-  voiceA: '', voiceB: '',
-  rate: 1.0,
-  subtitle: 'auto',         // auto | full | keywords | audio
-  reflexWindow: 3,
-  aiEndpoint: '', aiModel: '', // reserved for phase 3 (AI mode)
+  difficulty: 'normal',     // easy | normal | challenge — all three play the full story and earn the same XP
+  mode: 'binge',            // binge (skip waits) | realtime (messages arrive on real time)
+  speed: 'normal',          // relaxed | normal | fast | instant
+  chips: true,              // show expression chips under messages
 };
 
 let cache = { events: null, states: null, settings: null, deviceId: null };

@@ -1,10 +1,14 @@
 {
-  "note": "Built-in content packs. Add a file name here, or import packs from the app's Data page — no code changes needed.",
-  "packs": [
-    "reflex-core.json",
-    "intent-core.json",
-    "ear-core.json",
-    "scene-travel-eu-demo.json",
-    "scene-love-demo.json"
-  ]
+ "note": "Built-in content packs. Add a file name here, or import packs from Settings → Data & content. No code changes needed.",
+ "packs": [
+  "phrases-core.json",
+  "textme-s1-e1.json",
+  "textme-s1-e2.json",
+  "textme-s1-e3.json",
+  "textme-s1-e4.json",
+  "textme-s1-e5.json",
+  "passport-run1.json",
+  "eu-events.json",
+  "overheard-core.json"
+ ]
 }

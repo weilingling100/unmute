@@ -1,0 +1,500 @@
+{
+ "id": "textme-s1-e5",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "season": 1,
+ "order": 5,
+ "title": "So… what are we?",
+ "tagline": "Ethan says the thing.",
+ "when": "Tuesday, 10:05 PM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Best friend since a summer program in Beijing. Lives in Chicago. Just did something impulsive.",
+   "color": "#E07A5F"
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland. Remote software engineer, in Iași until March. Strong opinions about cheese.",
+   "color": "#3D7EA6"
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "+40 742 •• •• 18",
+   "after": {
+    "flag": "ethan_saved",
+    "title": "Ethan"
+   }
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "text": "ok I've been thinking",
+   "next": "start.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.2": {
+   "t": "msg",
+   "text": "and maybe this is too much for a text",
+   "next": "start.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.3": {
+   "t": "msg",
+   "text": "but I'm terrible at saying things in person, as proven by the sugar incident",
+   "next": "start.4",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.4": {
+   "t": "msg",
+   "text": "I really like spending time with you. like, a lot",
+   "next": "start.5",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.5": {
+   "t": "msg",
+   "text": "I'm here till March, and after that I honestly don't know. which is part of why I'm saying it now",
+   "next": "r1",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r1": {
+   "t": "read",
+   "q": "What is Ethan actually asking?",
+   "opts": [
+    {
+     "text": "He wants to be exclusive, right now.",
+     "fit": "possible",
+     "why": "Maybe — but he didn't ask that directly."
+    },
+    {
+     "text": "He's telling you how he feels and the uncertainty, and wants to know where you stand.",
+     "fit": "likely",
+     "why": "He names both his feelings and March. That's an honest check-in."
+    },
+    {
+     "text": "He's saying goodbye.",
+     "fit": "unlikely",
+     "why": "People don't say goodbye with \"I really like spending time with you.\""
+    }
+   ],
+   "next": "c1",
+   "th": "ethan"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I really like you too. I'd like to see where this goes",
+     "next": "yes",
+     "tone": "open-hearted",
+     "set": {
+      "rel": "yes"
+     }
+    },
+    {
+     "text": "I like you too — but March makes me nervous. can we take it slow and see?",
+     "next": "slow",
+     "tone": "careful",
+     "x": [
+      "p.take-it-slow"
+     ],
+     "set": {
+      "rel": "slow"
+     }
+    },
+    {
+     "text": "I like hanging out with you, but I'm not looking for anything serious right now",
+     "next": "friends",
+     "tone": "clear",
+     "set": {
+      "rel": "friends"
+     }
+    },
+    {
+     "text": "can I think about it? I don't want to give you a half answer",
+     "next": "think",
+     "tone": "thoughtful",
+     "set": {
+      "rel": "think"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you actually want?",
+   "th": "ethan"
+  },
+  "think": {
+   "t": "msg",
+   "text": "of course. take your time",
+   "next": "think.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "think.2": {
+   "t": "msg",
+   "text": "{slot}. I mean it",
+   "next": "w1",
+   "from": "ethan",
+   "th": "ethan",
+   "slot": {
+    "any": [
+     "p.no-pressure",
+     "p.no-worries"
+    ],
+    "def": "p.no-pressure"
+   }
+  },
+  "w1": {
+   "t": "wait",
+   "label": "The next morning",
+   "hours": 10,
+   "next": "c1b",
+   "th": "ethan"
+  },
+  "c1b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "ok. I thought about it. I really like you too. let's see where this goes",
+     "next": "yes",
+     "tone": "open-hearted",
+     "set": {
+      "rel": "yes"
+     }
+    },
+    {
+     "text": "I like you — and I'd like to take it slow",
+     "next": "slow",
+     "tone": "careful",
+     "x": [
+      "p.take-it-slow"
+     ],
+     "set": {
+      "rel": "slow"
+     }
+    },
+    {
+     "text": "I thought about it, and I think I'd rather stay friends",
+     "next": "friends",
+     "tone": "clear",
+     "set": {
+      "rel": "friends"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Good morning. Your answer:",
+   "th": "ethan"
+  },
+  "yes": {
+   "t": "msg",
+   "text": "ok wow. I was fully prepared to throw my phone in the river",
+   "next": "yes.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "yes.2": {
+   "t": "msg",
+   "text": "I'd like that a lot",
+   "next": "yes.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "yes.3": {
+   "t": "msg",
+   "text": "one more thing, and you can absolutely say no",
+   "next": "yes.4",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "yes.4": {
+   "t": "msg",
+   "text": "I'm video calling my parents for Christmas and my mom keeps asking about \"the teacher\"",
+   "next": "yes.5",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "yes.5": {
+   "t": "msg",
+   "text": "would you want to say hi?",
+   "next": "c2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "haha sure, I'd love to say hi!",
+     "next": "parents_yes",
+     "tone": "game",
+     "set": {
+      "parents": "yes"
+     }
+    },
+    {
+     "text": "that feels a bit soon for me. I'm not saying no — just not yet",
+     "next": "parents_later",
+     "tone": "boundary",
+     "x": [
+      "p.not-ready"
+     ],
+     "set": {
+      "parents": "later"
+     }
+    },
+    {
+     "text": "\"the teacher\"?? what exactly have you been telling her",
+     "next": "parents_tease",
+     "tone": "teasing"
+    }
+   ],
+   "free": true,
+   "prompt": "Meet his parents (on video)?",
+   "th": "ethan"
+  },
+  "parents_tease": {
+   "t": "msg",
+   "text": "only good things. mostly about the scarf",
+   "next": "parents_tease.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "parents_tease.2": {
+   "t": "msg",
+   "text": "so is that a yes or a \"let me hide from your mother\" 😅",
+   "next": "c3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "fine. yes. I'll charm your mother",
+     "next": "parents_yes",
+     "tone": "game",
+     "set": {
+      "parents": "yes"
+     }
+    },
+    {
+     "text": "hiding from your mother. for now",
+     "next": "parents_later",
+     "tone": "boundary",
+     "set": {
+      "parents": "later"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Well?",
+   "th": "ethan"
+  },
+  "parents_yes": {
+   "t": "msg",
+   "text": "she's going to ask you 40 questions about China. I apologize in advance",
+   "next": "realgate",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "parents_later": {
+   "t": "msg",
+   "text": "totally. that's completely fair",
+   "next": "parents_later.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "parents_later.2": {
+   "t": "msg",
+   "text": "thanks for telling me instead of just going quiet",
+   "next": "parents_later.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "parents_later.3": {
+   "t": "msg",
+   "text": "I'll tell my mom \"the teacher\" is busy being mysterious",
+   "next": "realgate",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "realgate": {
+   "t": "gate",
+   "if": [
+    "maya_close",
+    "told_maya=all"
+   ],
+   "then": "maya_vet",
+   "else": "end_real"
+  },
+  "maya_vet": {
+   "t": "msg",
+   "text": "ok I can FEEL that something happened",
+   "next": "maya_vet.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya_vet.2": {
+   "t": "msg",
+   "text": "did he say the thing",
+   "next": "maya_vet.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya_vet.3": {
+   "t": "msg",
+   "text": "I'm making a group chat. I need to vet him. this is non-negotiable",
+   "next": "c4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "absolutely not",
+     "next": "end_group",
+     "tone": "mortified"
+    },
+    {
+     "text": "…fine. be nice",
+     "next": "end_group",
+     "tone": "resigned"
+    }
+   ],
+   "free": false,
+   "prompt": "Maya wants to make a group chat",
+   "th": "maya"
+  },
+  "slow": {
+   "t": "msg",
+   "text": "slow is good. slow is great",
+   "next": "slow.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "slow.2": {
+   "t": "msg",
+   "text": "honestly that takes some pressure off me too",
+   "next": "slow.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "slow.3": {
+   "t": "msg",
+   "text": "same café next week? I'll bring my own sugar",
+   "next": "end_slow",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "friends": {
+   "t": "msg",
+   "text": "ah. ok",
+   "next": "friends.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "friends.2": {
+   "t": "msg",
+   "text": "honestly, thank you for being straight with me",
+   "next": "friends.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "friends.3": {
+   "t": "msg",
+   "text": "I'd still really like to be friends. if that's not weird",
+   "next": "c5",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "not weird at all. I'd like that",
+     "next": "friends_yes",
+     "tone": "warm"
+    },
+    {
+     "text": "I'd like that — but I think I need a little space first, if that's ok",
+     "next": "friends_space",
+     "tone": "boundary",
+     "x": [
+      "p.i-need-space"
+     ]
+    }
+   ],
+   "free": true,
+   "prompt": "Reply",
+   "th": "ethan"
+  },
+  "friends_yes": {
+   "t": "msg",
+   "text": "deal. I'll still send you cheese opinions",
+   "next": "friends_yes.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "friends_yes.2": {
+   "t": "msg",
+   "text": "unsolicited. daily",
+   "next": "end_friends",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "friends_space": {
+   "t": "msg",
+   "text": "of course. take all the time you need",
+   "next": "friends_space.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "friends_space.2": {
+   "t": "msg",
+   "text": "the scarf and I will be fine",
+   "next": "end_space",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "end_real": {
+   "t": "end",
+   "title": "Something real",
+   "text": "It's new, it's a little scary, and March is a question for later. Tonight, it's simple: you both said yes."
+  },
+  "end_group": {
+   "t": "end",
+   "title": "The group chat",
+   "text": "\"Maya added you and Ethan to 'VETTING COMMITTEE 🔍'.\" Ethan's first message: \"hi Maya. I come in peace. and with references.\"",
+   "hidden": true
+  },
+  "end_slow": {
+   "t": "end",
+   "title": "Taking it slow",
+   "text": "No labels yet, no rush — just another coffee next week. Sometimes slow is exactly the right speed."
+  },
+  "end_friends": {
+   "t": "end",
+   "title": "Friends who send memes",
+   "text": "You were honest, he was kind about it, and now you get unsolicited cheese opinions every day. Not a bad deal."
+  },
+  "end_space": {
+   "t": "end",
+   "title": "A little space",
+   "text": "You set a boundary and he respected it. Whatever happens next, it starts from there."
+  }
+ }
+}

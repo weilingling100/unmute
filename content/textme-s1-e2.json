@@ -1,0 +1,559 @@
+{
+ "id": "textme-s1-e2",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "season": 1,
+ "order": 2,
+ "title": "Hostage negotiations",
+ "tagline": "Coffee, or not coffee?",
+ "when": "Tuesday, 7:48 AM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Best friend since a summer program in Beijing. Lives in Chicago. Just did something impulsive.",
+   "color": "#E07A5F"
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland. Remote software engineer, in Iași until March. Strong opinions about cheese.",
+   "color": "#3D7EA6"
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "+40 742 •• •• 18",
+   "after": {
+    "flag": "ethan_saved",
+    "title": "Ethan"
+   }
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "gate",
+   "if": [
+    "ethan_vibe=reserved"
+   ],
+   "then": "morning_polite",
+   "else": "morning"
+  },
+  "morning": {
+   "t": "msg",
+   "text": "ok in the cold light of morning I realize \"hostage\" was a strong word for 11pm",
+   "next": "morning.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "morning.2": {
+   "t": "msg",
+   "text": "the scarf is fine. it's watching Netflix",
+   "next": "c1",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "morning_polite": {
+   "t": "msg",
+   "text": "morning! scarf still safe and sound",
+   "next": "morning_polite.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "morning_polite.2": {
+   "t": "msg",
+   "text": "no rush on the coffee thing, by the way",
+   "next": "c1",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "fine. I'll negotiate. Thursday after 5?",
+     "next": "thu",
+     "tone": "direct",
+     "set": {
+      "coffee": "yes"
+     }
+    },
+    {
+     "text": "you're on. but I'm choosing the café",
+     "next": "pick",
+     "tone": "teasing",
+     "x": [
+      "p.youre-on"
+     ],
+     "set": {
+      "coffee": "yes"
+     }
+    },
+    {
+     "text": "this week's crazy — can I just grab it Friday at the café? quick handoff",
+     "next": "handoff",
+     "tone": "careful",
+     "set": {
+      "coffee": "handoff"
+     }
+    },
+    {
+     "text": "I'm swamped this week, honestly. {slot}",
+     "next": "later",
+     "tone": "honest",
+     "x": [
+      "p.swamped"
+     ],
+     "slot": {
+      "fn": "decline_soft",
+      "def": "p.rain-check"
+     },
+     "set": {
+      "coffee": "later"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What about coffee?",
+   "th": "ethan"
+  },
+  "thu": {
+   "t": "msg",
+   "text": "Thursday after 5 works",
+   "next": "thu.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "thu.2": {
+   "t": "msg",
+   "text": "I'll bring the scarf. and an open mind about pastries",
+   "next": "maya",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "pick": {
+   "t": "msg",
+   "text": "a woman who negotiates. respect.",
+   "next": "pick.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "pick.2": {
+   "t": "msg",
+   "text": "where are we going?",
+   "next": "c1b",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Café Acuarela. the scene of the crime",
+     "next": "date",
+     "tone": "playful"
+    },
+    {
+     "text": "there's a tiny place near Copou Park. best hot chocolate in the city",
+     "next": "date",
+     "tone": "warm",
+     "set": {
+      "place": "copou"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Pick a place",
+   "th": "ethan"
+  },
+  "date": {
+   "t": "msg",
+   "text": "perfect. Thursday 5:30?",
+   "next": "date.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "date.2": {
+   "t": "msg",
+   "text": "it's a date",
+   "next": "date.3",
+   "from": "ethan",
+   "th": "ethan",
+   "x": [
+    "p.its-a-date"
+   ]
+  },
+  "date.3": {
+   "t": "msg",
+   "text": "I mean— it's a plan. a scarf exchange plan",
+   "next": "r1",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r1": {
+   "t": "read",
+   "q": "Ethan wrote \"it's a date\" — then corrected himself. What's going on?",
+   "opts": [
+    {
+     "text": "He's interested and said a bit more than he meant to.",
+     "fit": "likely",
+     "why": "The instant correction is the tell."
+    },
+    {
+     "text": "It's just an expression for \"it's settled.\"",
+     "fit": "possible",
+     "why": "True — but then why correct it so fast?"
+    },
+    {
+     "text": "He regrets asking you.",
+     "fit": "unlikely",
+     "why": "He's still confirming the time."
+    }
+   ],
+   "next": "maya",
+   "th": "ethan",
+   "zh": "“It's a date”既可以是“说定了”，也可以是“这是约会”。他立刻改口，说明他意识到了第二层意思。"
+  },
+  "handoff": {
+   "t": "msg",
+   "text": "totally. no pressure",
+   "next": "handoff.2",
+   "from": "ethan",
+   "th": "ethan",
+   "x": [
+    "p.no-pressure"
+   ]
+  },
+  "handoff.2": {
+   "t": "msg",
+   "text": "Friday handoff it is. I'll be the guy clutching a green scarf like it owes him money",
+   "next": "maya",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "later": {
+   "t": "msg",
+   "text": "no worries at all!",
+   "next": "later.2",
+   "from": "ethan",
+   "th": "ethan",
+   "x": [
+    "p.no-worries"
+   ]
+  },
+  "later.2": {
+   "t": "msg",
+   "text": "rain check accepted. the scarf will wait patiently",
+   "next": "later.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "later.3": {
+   "t": "msg",
+   "text": "…might start charging rent though",
+   "next": "maya",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "maya": {
+   "t": "wait",
+   "label": "Later that evening",
+   "hours": 9,
+   "next": "m1",
+   "th": "maya"
+  },
+  "m1": {
+   "t": "msg",
+   "text": "update: I ate the pizza",
+   "next": "m1.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1.2": {
+   "t": "msg",
+   "text": "also I applied to 0 jobs and watched 4 hours of a show where people renovate barns",
+   "next": "m1.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1.3": {
+   "t": "msg",
+   "text": "WAIT",
+   "next": "m1.4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1.4": {
+   "t": "msg",
+   "text": "you've been weirdly quiet today. something happened. spill",
+   "next": "c2",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.spill"
+   ]
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "a guy from the language exchange has my scarf. that's it. that's the story",
+     "next": "deflect",
+     "tone": "low-key",
+     "set": {
+      "told_maya": "some"
+     }
+    },
+    {
+     "text": "ok so. there's a guy. he's holding my scarf hostage. we might get coffee",
+     "next": "tell",
+     "tone": "open",
+     "set": {
+      "told_maya": "all"
+     }
+    },
+    {
+     "text": "nothing!! tell me about the barns",
+     "next": "dodge",
+     "tone": "private",
+     "set": {
+      "told_maya": "none"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you tell Maya?",
+   "th": "maya"
+  },
+  "deflect": {
+   "t": "msg",
+   "text": "\"that's it\" she says",
+   "next": "deflect.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "deflect.2": {
+   "t": "msg",
+   "text": "nar. NAR.",
+   "next": "deflect.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "deflect.3": {
+   "t": "msg",
+   "text": "I'm going to need his last name, his star sign and a photo",
+   "next": "real",
+   "from": "maya",
+   "th": "maya"
+  },
+  "tell": {
+   "t": "msg",
+   "text": "I'M SCREAMING",
+   "next": "tell.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "tell.2": {
+   "t": "msg",
+   "text": "a SCARF HOSTAGE?? this is a rom-com",
+   "next": "tell.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "tell.3": {
+   "t": "msg",
+   "text": "ok what's he like",
+   "next": "c3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "tall, funny, terrible at Romanian",
+     "next": "tell2",
+     "tone": "warm"
+    },
+    {
+     "text": "too early to tell, honestly",
+     "next": "tell2",
+     "tone": "careful"
+    },
+    {
+     "text": "he's an engineer. so: confident about everything",
+     "next": "tell2",
+     "tone": "teasing"
+    }
+   ],
+   "free": true,
+   "prompt": "Describe him",
+   "th": "maya"
+  },
+  "tell2": {
+   "t": "msg",
+   "text": "noted. filed. I'm invested",
+   "next": "tell2.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "tell2.2": {
+   "t": "msg",
+   "text": "keep me posted or I riot",
+   "next": "real",
+   "from": "maya",
+   "th": "maya"
+  },
+  "dodge": {
+   "t": "msg",
+   "text": "nice try",
+   "next": "dodge.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "dodge.2": {
+   "t": "msg",
+   "text": "the barn show is incredible btw. but nice try",
+   "next": "dodge.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "dodge.3": {
+   "t": "msg",
+   "text": "I'll get it out of you eventually",
+   "next": "real",
+   "from": "maya",
+   "th": "maya"
+  },
+  "real": {
+   "t": "msg",
+   "text": "anyway. real talk for a sec",
+   "next": "real.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "real.2": {
+   "t": "msg",
+   "text": "my mom called. she thinks I'm having a breakdown",
+   "next": "real.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "real.3": {
+   "t": "msg",
+   "text": "am I having a breakdown? 😅",
+   "next": "c4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "you're having a pivot. it's different. it just looks the same from the outside",
+     "next": "pivot",
+     "tone": "reframing"
+    },
+    {
+     "text": "maybe a small one. which is allowed. want to make a list of next steps together?",
+     "next": "pivot_list",
+     "tone": "practical-kind"
+    },
+    {
+     "text": "your mom's not totally wrong to worry… but you'll figure it out",
+     "next": "honest",
+     "tone": "honest",
+     "x": [
+      "p.figure-it-out"
+     ]
+    }
+   ],
+   "free": true,
+   "prompt": "Answer honestly — your way",
+   "th": "maya"
+  },
+  "pivot": {
+   "t": "msg",
+   "text": "\"a pivot.\" ok I'm stealing that",
+   "next": "pivot.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "pivot.2": {
+   "t": "msg",
+   "text": "thank you. seriously",
+   "next": "endgate",
+   "from": "maya",
+   "th": "maya"
+  },
+  "pivot_list": {
+   "t": "msg",
+   "text": "a LIST. you're so you",
+   "next": "pivot_list.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "pivot_list.2": {
+   "t": "msg",
+   "text": "yes. tomorrow. thank you",
+   "next": "endgate",
+   "from": "maya",
+   "th": "maya"
+  },
+  "honest": {
+   "t": "msg",
+   "text": "ugh. I know.",
+   "next": "honest.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "honest.2": {
+   "t": "msg",
+   "text": "it's just weird hearing it",
+   "next": "honest.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "honest.3": {
+   "t": "msg",
+   "text": "ok. pivot season. we'll figure it out",
+   "next": "endgate",
+   "from": "maya",
+   "th": "maya"
+  },
+  "endgate": {
+   "t": "gate",
+   "if": [
+    "coffee=yes"
+   ],
+   "then": "end_date",
+   "else": "endgate2"
+  },
+  "endgate2": {
+   "t": "gate",
+   "if": [
+    "coffee=handoff"
+   ],
+   "then": "end_handoff",
+   "else": "end_later"
+  },
+  "end_date": {
+   "t": "end",
+   "title": "Thursday, 5:30",
+   "text": "There's a coffee on your calendar and a scarf on its way home. Maya has filed a formal request for updates."
+  },
+  "end_handoff": {
+   "t": "end",
+   "title": "Quick handoff",
+   "text": "Friday at the café. Short and simple — or so you think."
+  },
+  "end_later": {
+   "t": "end",
+   "title": "Rain check",
+   "text": "You kept your week for yourself. The scarf waits patiently; Ethan says it's started charging rent."
+  }
+ }
+}

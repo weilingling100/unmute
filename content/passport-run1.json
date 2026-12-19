@@ -1,0 +1,631 @@
+{
+ "id": "passport-run1",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "order": 1,
+ "replayable": true,
+ "title": "One Backpack",
+ "tagline": "Three cities, €320, zero plan.",
+ "when": "Spring break",
+ "cast": {
+  "jake": {
+   "name": "Jake",
+   "bio": "From Columbus, Ohio. Backpacking Europe on a gap year. Talks a lot. Means well.",
+   "color": "#C9822B"
+  },
+  "priya": {
+   "name": "Priya",
+   "bio": "Travel writer from Austin. Always on deadline, always in a café.",
+   "color": "#7A5BA6"
+  },
+  "clerk": {
+   "name": "Ticket clerk",
+   "bio": "",
+   "color": "#6B7280"
+  },
+  "host": {
+   "name": "Hostel desk",
+   "bio": "",
+   "color": "#6B7280"
+  },
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280"
+  }
+ },
+ "start": "start",
+ "resources": {
+  "budget": 320,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "krakow",
+   "name": "Kraków"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna"
+  },
+  {
+   "id": "ljubljana",
+   "name": "Ljubljana"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "text": "Friday, 10:40 PM. Iași train station.",
+   "next": "start.2",
+   "stop": "krakow"
+  },
+  "start.2": {
+   "t": "scene",
+   "text": "You have one backpack, €320, a week off, and absolutely no plan beyond the first ticket.",
+   "next": "start.3"
+  },
+  "start.3": {
+   "t": "scene",
+   "text": "The night train to Kraków hisses on platform 2.",
+   "next": "jake1"
+  },
+  "jake1": {
+   "t": "msg",
+   "text": "Hey! Mind if I take the top bunk?",
+   "next": "jake1.2",
+   "from": "jake",
+   "x": [
+    "p.mind-if"
+   ]
+  },
+  "jake1.2": {
+   "t": "msg",
+   "text": "I'm Jake. Ohio. I talk a lot — sorry in advance.",
+   "next": "c1",
+   "from": "jake"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Go for it! I'm Narak.",
+     "next": "jake_friendly",
+     "tone": "friendly",
+     "set": {
+      "jake": "friend"
+     }
+    },
+    {
+     "text": "Sure. Fair warning: I'm planning to sleep the whole way.",
+     "next": "jake_polite",
+     "tone": "polite boundary",
+     "set": {
+      "jake": "polite"
+     }
+    },
+    {
+     "text": "Only if you promise not to snore.",
+     "next": "jake_tease",
+     "tone": "teasing",
+     "set": {
+      "jake": "friend"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your new roommate"
+  },
+  "jake_friendly": {
+   "t": "msg",
+   "text": "Narak! Cool name. Where are you headed after Kraków?",
+   "next": "jake_friendly.2",
+   "from": "jake",
+   "x": [
+    "p.where-headed"
+   ]
+  },
+  "jake_friendly.2": {
+   "t": "say",
+   "text": "Honestly? No idea yet.",
+   "next": "jake_friendly.3"
+  },
+  "jake_friendly.3": {
+   "t": "msg",
+   "text": "No way. Same. We're basically the same person.",
+   "next": "arrive",
+   "from": "jake",
+   "x": [
+    "p.no-way"
+   ]
+  },
+  "jake_polite": {
+   "t": "msg",
+   "text": "Totally. I'll be quiet as a mouse.",
+   "next": "jake_polite.2",
+   "from": "jake"
+  },
+  "jake_polite.2": {
+   "t": "msg",
+   "text": "…a mouse who has a lot of thoughts about Polish dumplings. But a quiet one.",
+   "next": "arrive",
+   "from": "jake"
+  },
+  "jake_tease": {
+   "t": "msg",
+   "text": "I can't promise that. Nobody has ever told me the truth about my snoring.",
+   "next": "jake_tease.2",
+   "from": "jake"
+  },
+  "jake_tease.2": {
+   "t": "msg",
+   "text": "You'll be the first. I trust you.",
+   "next": "arrive",
+   "from": "jake"
+  },
+  "arrive": {
+   "t": "scene",
+   "text": "Saturday, 7:15 AM. Kraków. The old town smells like coffee and fresh pretzels.",
+   "next": "ev1"
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "tour"
+  },
+  "tour": {
+   "t": "msg",
+   "text": "Hey! A bunch of us are doing the free walking tour at ten.",
+   "next": "tour.2",
+   "from": "jake"
+  },
+  "tour.2": {
+   "t": "msg",
+   "text": "You down?",
+   "next": "c2",
+   "from": "jake",
+   "x": [
+    "p.im-down"
+   ]
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm down! Let's go.",
+     "next": "tour_yes",
+     "tone": "social",
+     "fx": {
+      "energy": -1,
+      "budget": -10
+     },
+     "set": {
+      "jake": "friend"
+     },
+     "note": "−1 energy · €10 tip for the guide"
+    },
+    {
+     "text": "{slot} — I want to wander on my own.",
+     "next": "tour_solo",
+     "tone": "independent",
+     "slot": {
+      "fn": "decline_soft",
+      "def": "p.ill-pass"
+     },
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "Can I take a rain check? I need a nap first.",
+     "next": "tour_nap",
+     "tone": "self-care",
+     "x": [
+      "p.rain-check"
+     ],
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Walking tour?"
+  },
+  "tour_yes": {
+   "t": "scene",
+   "text": "The guide is hilarious, Jake asks eleven questions, and you learn that the trumpet call from St. Mary's tower stops mid-note on purpose.",
+   "next": "train"
+  },
+  "tour_solo": {
+   "t": "scene",
+   "text": "You get lost in Kazimierz, find a bookshop with a cat asleep on the poetry shelf, and don't regret it at all.",
+   "next": "train"
+  },
+  "tour_nap": {
+   "t": "scene",
+   "text": "You sleep for two glorious hours. Later, Jake sends you a blurry photo of a dragon statue: 'you missed this. it breathes FIRE.'",
+   "next": "train"
+  },
+  "train": {
+   "t": "msg",
+   "text": "Vienna? There's the 9:20 for 79 euros.",
+   "next": "train.2",
+   "from": "clerk"
+  },
+  "train.2": {
+   "t": "msg",
+   "text": "Or the 6:05 tomorrow morning for 49.",
+   "next": "c3",
+   "from": "clerk"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "The 6:05, please. I can sleep on the train.",
+     "next": "vienna",
+     "tone": "budget",
+     "fx": {
+      "budget": -49,
+      "energy": -1
+     },
+     "note": "−€49 · −1 energy"
+    },
+    {
+     "text": "The 9:20, please.",
+     "next": "vienna",
+     "tone": "comfort",
+     "fx": {
+      "budget": -79
+     },
+     "note": "−€79"
+    },
+    {
+     "text": "Is there any way you could check for anything cheaper?",
+     "next": "train_ask",
+     "tone": "negotiating",
+     "x": [
+      "p.is-there-any-way"
+     ]
+    }
+   ],
+   "free": true,
+   "prompt": "Ticket to Vienna"
+  },
+  "train_ask": {
+   "t": "msg",
+   "text": "…There's a saver fare on the 7:40. 55 euros. Last seat.",
+   "next": "train_ask.2",
+   "from": "clerk"
+  },
+  "train_ask.2": {
+   "t": "say",
+   "text": "I'll take it. Thank you so much!",
+   "next": "vienna_saver"
+  },
+  "vienna_saver": {
+   "t": "scene",
+   "text": "You got a good deal just by asking nicely. Noted.",
+   "next": "vienna",
+   "fx": {
+    "budget": -55
+   }
+  },
+  "vienna": {
+   "t": "scene",
+   "text": "Vienna. Grand buildings, serious coffee, and every café table taken by someone writing a novel.",
+   "next": "ev2",
+   "stop": "vienna"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "priya1"
+  },
+  "priya1": {
+   "t": "msg",
+   "text": "Sorry — is this seat taken? Every café in this city is full of people writing novels.",
+   "next": "priya1.2",
+   "from": "priya"
+  },
+  "priya1.2": {
+   "t": "msg",
+   "text": "I'm one of them, technically. I'm Priya. Travel writer, permanently on deadline.",
+   "next": "c4",
+   "from": "priya"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Please, sit! I'm Narak. What are you writing about?",
+     "next": "priya_chat",
+     "tone": "curious",
+     "set": {
+      "priya": "friend"
+     }
+    },
+    {
+     "text": "Go ahead. I'm just here for the cake, honestly.",
+     "next": "priya_chat",
+     "tone": "easygoing",
+     "set": {
+      "priya": "friend"
+     }
+    },
+    {
+     "text": "Sure — I'm about to head out anyway.",
+     "next": "priya_short",
+     "tone": "brief"
+    }
+   ],
+   "free": true,
+   "prompt": "A stranger at your table"
+  },
+  "priya_chat": {
+   "t": "msg",
+   "text": "Ten ways to do Vienna on a budget. Which is funny, because this cake was eleven euros.",
+   "next": "priya_chat.2",
+   "from": "priya"
+  },
+  "priya_chat.2": {
+   "t": "msg",
+   "text": "Hey — random, but I have an extra standing-room ticket for the opera tonight. Five euros. You in?",
+   "next": "c5",
+   "from": "priya"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "No way. Yes! Absolutely.",
+     "next": "opera",
+     "tone": "spontaneous",
+     "x": [
+      "p.no-way"
+     ],
+     "fx": {
+      "budget": -5,
+      "energy": -1
+     },
+     "set": {
+      "opera": true
+     },
+     "note": "−€5 · −1 energy"
+    },
+    {
+     "text": "That sounds amazing, but I'm exhausted. {slot}",
+     "next": "no_opera",
+     "tone": "honest",
+     "slot": {
+      "fn": "decline_soft",
+      "def": "p.rain-check"
+     },
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Opera tonight?"
+  },
+  "opera": {
+   "t": "scene",
+   "text": "Three hours standing in the back row of the Vienna State Opera.",
+   "next": "opera.2",
+   "x": [
+    "p.worth-it"
+   ]
+  },
+  "opera.2": {
+   "t": "scene",
+   "text": "Your feet hurt. You almost cry at the end. Priya definitely cries.",
+   "next": "opera.3"
+  },
+  "opera.3": {
+   "t": "scene",
+   "text": "\"Totally worth it,\" she says on the way out. You agree.",
+   "next": "to_lj"
+  },
+  "no_opera": {
+   "t": "scene",
+   "text": "You sleep like a stone. Priya sends a photo of the chandelier with no caption — just a single crying emoji.",
+   "next": "to_lj"
+  },
+  "priya_short": {
+   "t": "scene",
+   "text": "You leave her the table and a nod. Somewhere, a novel gets written.",
+   "next": "to_lj"
+  },
+  "to_lj": {
+   "t": "scene",
+   "text": "Ljubljana. A green river, dragons on the bridges, and the calmest city you've ever seen.",
+   "next": "ev3",
+   "stop": "ljubljana"
+  },
+  "ev3": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "dinner_gate"
+  },
+  "dinner_gate": {
+   "t": "gate",
+   "if": [
+    "jake=friend",
+    "priya=friend"
+   ],
+   "then": "dinner_both",
+   "else": "dinner_gate2"
+  },
+  "dinner_gate2": {
+   "t": "gate",
+   "if": [
+    "jake=friend"
+   ],
+   "then": "dinner_jake",
+   "else": "solo_end"
+  },
+  "dinner_both": {
+   "t": "msg",
+   "text": "Okay this is wild. Priya, you know Narak?",
+   "next": "dinner_both.2",
+   "from": "jake"
+  },
+  "dinner_both.2": {
+   "t": "msg",
+   "text": "Vienna opera crew! Small continent.",
+   "next": "dinner_both.3",
+   "from": "priya"
+  },
+  "dinner_both.3": {
+   "t": "msg",
+   "text": "We're doing dinner by the river. No arguments.",
+   "next": "bill",
+   "from": "jake"
+  },
+  "dinner_jake": {
+   "t": "msg",
+   "text": "NARAK. You're in Ljubljana too?? Dinner. By the river. I insist.",
+   "next": "bill",
+   "from": "jake"
+  },
+  "bill": {
+   "t": "msg",
+   "text": "Here's the bill — 72 euros together.",
+   "next": "bill.2",
+   "from": "local"
+  },
+  "bill.2": {
+   "t": "msg",
+   "text": "So how do we wanna do this?",
+   "next": "c6",
+   "from": "jake"
+  },
+  "c6": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Should we just split it?",
+     "next": "bill_split",
+     "tone": "fair",
+     "x": [
+      "p.split"
+     ],
+     "fx": {
+      "budget": -24
+     },
+     "note": "−€24"
+    },
+    {
+     "text": "Put your wallets away — my treat.",
+     "next": "bill_treat",
+     "tone": "generous",
+     "x": [
+      "p.my-treat"
+     ],
+     "fx": {
+      "budget": -72
+     },
+     "set": {
+      "treated": true
+     },
+     "note": "−€72"
+    },
+    {
+     "text": "I only had soup — mind if I just pay for mine?",
+     "next": "bill_mine",
+     "tone": "practical",
+     "x": [
+      "p.mind-if"
+     ],
+     "fx": {
+      "budget": -11
+     },
+     "note": "−€11"
+    }
+   ],
+   "free": true,
+   "prompt": "The bill"
+  },
+  "bill_split": {
+   "t": "msg",
+   "text": "Perfect. Easy math. My favorite kind of math.",
+   "next": "final",
+   "from": "jake"
+  },
+  "bill_treat": {
+   "t": "msg",
+   "text": "Wait, seriously?? You're a legend.",
+   "next": "bill_treat.2",
+   "from": "jake"
+  },
+  "bill_treat.2": {
+   "t": "msg",
+   "text": "Next one's on us. That's a promise.",
+   "next": "final",
+   "from": "priya"
+  },
+  "bill_mine": {
+   "t": "msg",
+   "text": "Totally fair. I ordered three things, that's on me.",
+   "next": "final",
+   "from": "jake"
+  },
+  "solo_end": {
+   "t": "scene",
+   "text": "You eat a bowl of soup by the river, alone and perfectly happy, watching the light go gold on the water.",
+   "next": "final"
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "opera",
+    "jake=friend",
+    "priya=friend"
+   ],
+   "then": "end_crew",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<100"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_crew": {
+   "t": "end",
+   "title": "The standing-room crew",
+   "text": "A Jake, a Priya, an opera, and a river dinner. You came with one backpack and you're leaving with a group chat.",
+   "hidden": true
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Broke but happy",
+   "text": "Your wallet is crying. You are not. Long story — and you'll tell it for years."
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Sleep for a week",
+   "text": "You saw everything and slept almost nothing. Your bed back in Iași has never looked better."
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Smooth traveler",
+   "text": "Three cities, zero disasters, money left over. Who are you?"
+  }
+ }
+}

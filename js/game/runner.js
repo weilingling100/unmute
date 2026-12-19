@@ -1,0 +1,261 @@
+// Unmute 2.0 · episode runner: pacing, saving, choices, free text, subtext reads, waits and endings.
+import { h, icon, mount, modal, toast } from '../ui.js';
+import { db } from '../db.js';
+import * as data from '../data.js';
+import { decks as getDecks, phrases as getPhrases, episodes } from '../content.js';
+import { settle, advance, choose, finish, newRun, fillText, rankOptions, phrasesUsed } from './engine.js';
+import { derivePhrasebook, pickSlotPhrase } from './progress.js';
+import { generation, isCurrent, track } from '../lifecycle.js';
+import { chatRenderer } from './chat.js';
+import { journeyRenderer } from './journey.js';
+import { phraseSheet } from './phrasebook.js';
+import { saveSnapshot } from '../backup.js';
+
+const SPEED = { relaxed: 1.4, normal: 1, fast: 0.45, instant: 0 };
+let rerender = null;
+const DIFFS = { easy: 'Easy', normal: 'Normal', challenge: 'Challenge' };
+
+/** World flags = final flags of the other completed episodes in this world, in story order. */
+export async function worldFlags(pack) {
+  const out = {};
+  for (const ep of episodes(pack.world)) {
+    if (ep.id === pack.id) continue;
+    const f = await db.getKV('final:' + ep.id);
+    if (f && f.flags) Object.assign(out, f.flags);
+  }
+  return out;
+}
+
+export async function loadRun(pack) {
+  const saved = await db.getKV('run:' + pack.id);
+  if (saved && !saved.done && saved.v === pack.version) return saved;
+  return null;
+}
+
+export async function runEpisode(el, { pack, fresh = false, onExit }) {
+  const gen = generation();
+  const settings = await data.getSettings();
+  const decks = getDecks();
+  const phrases = getPhrases();
+  let pstates = derivePhrasebook(await data.events());
+  let st = fresh ? null : await loadRun(pack);
+  const resumed = !!st;
+  if (!st) {
+    st = newRun(pack, { worldFlags: await worldFlags(pack) });
+    await data.log('episode-start', pack.id, { diff: settings.difficulty });
+  }
+  const pick = slot => pickSlotPhrase(slot, pstates, phrases);
+  const R = pack.world === 'passport' ? journeyRenderer(el, pack) : chatRenderer(el, pack);
+  let fast = false;
+
+  R.onBack(() => { onExit && onExit(); });
+  R.onTapAhead(() => { fast = true; });
+  R.setDiff(settings.difficulty, async d => {
+    settings.difficulty = d;
+    if (rerender) rerender();   // the reply panel on screen switches immediately
+    await data.saveSettings({ difficulty: d });
+    toast(DIFFS[d] + ' — same story, same rewards');
+  });
+  R.onPhrase(id => phraseSheet(phrases[id], pstates[id]));
+  R.setChips(settings.chips !== false, id => (phrases[id] ? phrases[id].text : id));
+
+  // replay the log instantly
+  for (const entry of st.log) R.add(entry, { animate: false, st });
+  let shown = st.log.length;
+  const flush = () => { while (shown < st.log.length) R.add(st.log[shown++], { animate: true, st }); };
+  R.update(st);
+
+  const save = async () => { st.updatedAt = Date.now(); await db.setKV('run:' + pack.id, st); };
+  const sleep = ms => new Promise(res => {
+    if (fast || ms <= 0) return res();
+    const t = setTimeout(res, ms);
+    const un = track(() => { clearTimeout(t); res(); });
+    setTimeout(un, ms + 5);
+  });
+  const where = () => `${pack.title}`;
+  const logExpr = async (ids, level) => { if (ids && ids.length) await data.log('expr', null, { ids, level, ep: pack.id, where: where() }); };
+
+  if (resumed && st.log.length) R.note('Picking up where you left off.');
+
+  while (isCurrent(gen)) {
+    const n = settle(pack, decks, st);
+    if (!n) break;
+    flush();            // event cards drawn while settling
+    R.update(st);
+
+    if (n.t === 'msg' || n.t === 'say' || n.t === 'scene') {
+      const { text, x } = fillText(st, st.node, n, { pick, phrases });
+      if (n.t === 'msg') {
+        const stopTyping = R.typing(n.from, n.th);
+        await sleep(Math.min(1700, 450 + text.length * 20) * SPEED[settings.speed || 'normal']);
+        stopTyping();
+      } else {
+        await sleep((n.t === 'scene' ? 900 : 350) * SPEED[settings.speed || 'normal']);
+      }
+      if (!isCurrent(gen)) return;
+      advance(pack, decks, st, { text, x });
+      flush();
+      await logExpr(x, 1);
+      await save();
+      continue;
+    }
+
+    fast = false;
+
+    if (n.t === 'choice') {
+      const opts = n.opts.map((o, i) => ({ ...o, ...fillText(st, st.node + '#' + i, o, { pick, phrases }) }));
+      const res = await composeChoice(R, n, opts, settings, gen);
+      if (!res || !isCurrent(gen)) return;
+      const nodeId = st.node;
+      const o = choose(pack, decks, st, res.idx, { own: res.own, text: opts[res.idx].text, x: opts[res.idx].x });
+      flush();
+      await data.log('choice', pack.id, { node: nodeId, opt: res.idx, own: !!res.own, diff: settings.difficulty, tone: o.tone || null });
+      await logExpr(opts[res.idx].x, 3);
+      if (res.own) await logExpr(phrasesUsed(res.own, Object.values(phrases)), 4);
+      pstates = derivePhrasebook(await data.events());
+      await save();
+      continue;
+    }
+
+    if (n.t === 'read') {
+      const pickIdx = await composeRead(R, n, gen);
+      if (pickIdx === null || !isCurrent(gen)) return;
+      const nodeId = st.node;
+      // the lines you just interpreted count as "understood"
+      const recent = st.log.slice(-6).flatMap(e => e.x || []);
+      advance(pack, decks, st, { pick: pickIdx });
+      flush();
+      await data.log('read', pack.id, { node: nodeId, pick: pickIdx, fit: n.opts[pickIdx].fit });
+      await logExpr([...new Set(recent)], 2);
+      await save();
+      continue;
+    }
+
+    if (n.t === 'wait') {
+      if (settings.mode === 'realtime') {
+        if (!st.waitUntil) { st.waitUntil = Date.now() + n.hours * 3600e3; await save(); }
+        if (Date.now() < st.waitUntil) {
+          const go = await composeWait(R, n, st, settings, gen);
+          if (!go || !isCurrent(gen)) return;
+        }
+      } else {
+        await sleep(500);
+      }
+      advance(pack, decks, st);
+      flush();
+      await save();
+      continue;
+    }
+
+    if (n.t === 'end') {
+      finish(st, n);
+      await save();
+      await db.setKV('final:' + pack.id, { flags: st.flags, ending: st.node, updatedAt: Date.now() });
+      await data.log('ending', pack.id, { ending: st.node, title: n.title, hidden: !!n.hidden, diff: settings.difficulty });
+      R.update(st);
+      R.ending(n, endActions(pack, onExit));
+      saveSnapshot('一集结束后自动快照').catch(() => {});
+      return;
+    }
+  }
+
+  function endActions(p, exit) {
+    const list = episodes(p.world);
+    const i = list.findIndex(e => e.id === p.id);
+    const nextEp = p.world === 'textme' ? list[i + 1] : null;
+    return [
+      nextEp ? { label: `Next: ${nextEp.title}`, primary: true, go: '#/play/' + nextEp.id } : null,
+      { label: p.world === 'passport' ? 'New trip (new events)' : 'Replay — try another path', go: '#/play/' + p.id + '/fresh', primary: !nextEp },
+      { label: 'Back', go: p.world === 'passport' ? '#/passport' : '#/textme' },
+    ].filter(Boolean);
+  }
+}
+
+// ---------- composer: choices ----------
+function composeChoice(R, n, opts, settings, gen) {
+  return new Promise(resolve => {
+    const canWrite = n.free !== false;
+    const untrack = track(() => { rerender = null; resolve(null); });
+    const done = v => { rerender = null; untrack(); resolve(v); };
+    let diff = settings.difficulty || 'normal';
+
+    const optList = () => h('div', { class: 'opts' }, opts.map((o, i) => h('button', { class: 'opt', onclick: () => done({ idx: i }) },
+      diff === 'easy' && o.tone ? h('span', { class: 'opt-tone' }, o.tone) : null,
+      h('span', { class: 'opt-text' }, o.text),
+      o.note ? h('span', { class: 'opt-note' }, o.note) : null,
+      diff === 'easy' && o.zh ? h('span', { class: 'opt-zh' }, o.zh) : null)));
+
+    const writeBox = () => {
+      const ta = h('textarea', { class: 'reply-input', rows: 2, placeholder: 'Reply in your own words… (keyboard dictation works too)', autocapitalize: 'sentences', enterkeyhint: 'send' });
+      const send = h('button', { class: 'send', 'aria-label': 'Send', onclick: () => submit() }, icon('send'));
+      const submit = () => {
+        const text = ta.value.trim();
+        if (!text) return ta.focus();
+        const ranked = rankOptions(text, opts);
+        R.composer(h('div', { class: 'match' },
+          h('div', { class: 'your-line' }, h('span', { class: 'lbl' }, 'You wrote'), h('p', {}, text)),
+          h('div', { class: 'lbl' }, 'Which reply is closest to what you meant?'),
+          h('div', { class: 'muted sm' }, ranked[0].score > 0 ? 'Keyword match only — it suggests, you decide. The story reacts to the one you pick.' : 'No keyword overlap found — you decide which reply fits best. The story reacts to the one you pick.'),
+          h('div', { class: 'opts' }, ranked.map((r, k) => h('button', { class: 'opt' + (k === 0 && r.score > 0 ? ' suggest' : ''), onclick: () => done({ idx: r.idx, own: text }) },
+            k === 0 && r.score > 0 ? h('span', { class: 'opt-tone' }, 'closest match') : null,
+            h('span', { class: 'opt-text' }, opts[r.idx].text)))),
+          h('button', { class: 'link', onclick: () => render(true) }, 'Edit my reply')));
+      };
+      ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } });
+      setTimeout(() => ta.focus({ preventScroll: true }), 50);
+      return h('div', { class: 'write' }, ta, send);
+    };
+
+    const render = (writing) => {
+      if (!isCurrent(gen)) return;
+      diff = settings.difficulty || 'normal';
+      if (writing === undefined) writing = diff === 'challenge' && canWrite;
+      R.composer(h('div', { class: 'choice' },
+        h('div', { class: 'prompt' }, n.prompt || 'Your reply'),
+        writing ? writeBox() : optList(),
+        canWrite ? h('button', { class: 'link', onclick: () => render(!writing) }, writing ? 'Show reply options' : 'Write my own reply') : null));
+    };
+    rerender = () => render();
+    render();
+  });
+}
+
+// ---------- composer: subtext reads (several reasonable answers) ----------
+function composeRead(R, n, gen) {
+  return new Promise(resolve => {
+    const untrack = track(() => resolve(null));
+    const FIT = { likely: 'Most likely', possible: 'Possible', unlikely: 'Less likely' };
+    R.composer(h('div', { class: 'read' },
+      h('div', { class: 'read-q' }, h('span', { class: 'think' }, 'Read between the lines'), h('p', {}, n.q)),
+      h('div', { class: 'opts' }, n.opts.map((o, i) => h('button', { class: 'opt', onclick: () => reveal(i) }, h('span', { class: 'opt-text' }, o.text))))));
+    function reveal(pickIdx) {
+      if (!isCurrent(gen)) return;
+      R.composer(h('div', { class: 'read' },
+        h('div', { class: 'read-q' }, h('span', { class: 'think' }, 'There\'s rarely just one answer'), h('p', {}, n.q)),
+        h('ul', { class: 'readings' }, n.opts.map((o, i) => h('li', { class: 'fit-' + o.fit + (i === pickIdx ? ' mine' : '') },
+          h('div', { class: 'reading-top' }, h('span', { class: 'fit' }, FIT[o.fit]), i === pickIdx ? h('span', { class: 'mine-tag' }, 'your read') : null),
+          h('b', {}, o.text), h('span', {}, o.why)))),
+        n.zh ? h('details', { class: 'zh' }, h('summary', {}, '中文提示'), h('p', {}, n.zh)) : null,
+        h('button', { class: 'btn primary', onclick: () => { untrack(); resolve(pickIdx); } }, 'Continue')));
+    }
+  });
+}
+
+// ---------- composer: real-time waits ----------
+function composeWait(R, n, st, settings, gen) {
+  return new Promise(resolve => {
+    const untrack = track(() => resolve(false));
+    const left = () => Math.max(0, st.waitUntil - Date.now());
+    const fmt = ms => ms > 3600e3 ? `${Math.round(ms / 3600e3)} h` : `${Math.max(1, Math.round(ms / 60e3))} min`;
+    const lbl = h('p', {}, `${n.label}. Real-Time Mode: the next message arrives in about ${fmt(left())}.`);
+    const timer = setInterval(() => {
+      if (!isCurrent(gen)) return clearInterval(timer);
+      if (left() <= 0) { clearInterval(timer); untrack(); resolve(true); } else lbl.textContent = `${n.label}. Real-Time Mode: the next message arrives in about ${fmt(left())}.`;
+    }, 15000);
+    track(() => clearInterval(timer));
+    R.composer(h('div', { class: 'waiting' }, lbl,
+      h('div', { class: 'row gap wrap' },
+        h('button', { class: 'btn primary', onclick: async () => { clearInterval(timer); await data.saveSettings({ mode: 'binge' }); settings.mode = 'binge'; untrack(); resolve(true); } }, 'Switch to Binge Mode & continue'),
+        h('button', { class: 'btn ghost', 'data-go': '#/home' }, 'Come back later'))));
+  });
+}

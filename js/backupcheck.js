@@ -3,7 +3,8 @@
 import { SCHEMA_VERSION } from './store.js';
 import { validatePack } from './schema.js';
 
-const EVENT_TYPES = new Set(['attempt', 'scene-turn', 'scene-complete', 'diary', 'session']);
+// v1 legacy types + v2 game types
+const EVENT_TYPES = new Set(['attempt', 'scene-turn', 'scene-complete', 'diary', 'session', 'choice', 'read', 'expr', 'ending', 'overheard', 'episode-start']);
 const RATINGS = new Set(['easy', 'good', 'off', 'stuck']);
 const B64 = /^[A-Za-z0-9+/]*={0,2}$/;
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -86,6 +87,14 @@ export function checkBackup(obj, { decode } = {}) {
 
   if (obj.settings !== undefined && !isObj(obj.settings)) err('settings 必须是对象');
   if (obj.sceneProgress !== undefined && !isObj(obj.sceneProgress)) err('sceneProgress 必须是对象');
-  if (!obj.recordings || !obj.recordings.length) warnings.push('这份备份不含录音。导入不会删除这台设备上已有的录音。');
+  if (obj.gameState !== undefined) {
+    if (!isObj(obj.gameState)) err('gameState 必须是对象');
+    else for (const [k, v] of Object.entries(obj.gameState)) {
+      if (!/^(run|final|oh|game):/.test(k)) err(`gameState 键名无效：${k}`);
+      if (!isObj(v)) err(`gameState.${k} 必须是对象`);
+      else if (v.updatedAt !== undefined && !isNum(v.updatedAt)) err(`gameState.${k}.updatedAt 必须是数字`);
+    }
+  }
+  if (obj.recordings && obj.recordings.length) warnings.push(`这份备份含 ${obj.recordings.length} 段 v1 旧版录音。2.0 不再使用录音，它们会原样保存，可在“数据与内容”里删除。`);
   return { errors, warnings };
 }

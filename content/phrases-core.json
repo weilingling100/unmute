@@ -1,0 +1,568 @@
+{
+ "id": "phrases-core",
+ "type": "phrases",
+ "version": 2,
+ "title": "Phrasebook · core",
+ "items": [
+  {
+   "id": "p.i-have-news",
+   "text": "ok I have news",
+   "en": "I'm about to tell you something big.",
+   "zh": "我有大消息要说",
+   "fn": "announce",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "ok I have news. are you sitting down?"
+  },
+  {
+   "id": "p.spill",
+   "text": "spill",
+   "en": "Tell me everything (usually gossip).",
+   "zh": "快说，全都告诉我",
+   "fn": "ask_details",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "You went quiet. Something happened. Spill."
+  },
+  {
+   "id": "p.lowkey",
+   "text": "lowkey",
+   "en": "A little / secretly / without making a big deal.",
+   "zh": "有点儿；暗暗地",
+   "fn": "soften",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "I'm lowkey panicking."
+  },
+  {
+   "id": "p.ngl",
+   "text": "ngl",
+   "en": "Not gonna lie — honestly.",
+   "zh": "说实话",
+   "fn": "soften",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "ngl that was kind of amazing."
+  },
+  {
+   "id": "p.that-tracks",
+   "text": "that tracks",
+   "en": "That makes sense, given what I know.",
+   "zh": "这倒说得通",
+   "fn": "agree",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Three months of savings and zero plan? That tracks."
+  },
+  {
+   "id": "p.im-dead",
+   "text": "I'm dead",
+   "en": "That's so funny I can't handle it.",
+   "zh": "笑死我了",
+   "fn": "react_funny",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "He tripped over the sugar AGAIN?? I'm dead."
+  },
+  {
+   "id": "p.the-audacity",
+   "text": "the audacity",
+   "en": "I can't believe they dared to do that (often admiring or outraged).",
+   "zh": "也太敢了吧（夸张的赞叹或愤慨）",
+   "fn": "react_shock",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "You quit in the middle of a meeting? The audacity. Iconic."
+  },
+  {
+   "id": "p.its-whatever",
+   "text": "it's whatever",
+   "en": "I'm pretending this doesn't bother me.",
+   "zh": "无所谓啦（常常其实有所谓）",
+   "fn": "downplay",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Anyway, it's whatever."
+  },
+  {
+   "id": "p.im-fine",
+   "text": "I'm fine",
+   "en": "Can mean exactly that — or the opposite. Watch the context.",
+   "zh": "我没事（可能是反话）",
+   "fn": "downplay",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "I'm fine. Totally fine."
+  },
+  {
+   "id": "p.not-a-big-deal",
+   "text": "it's not a big deal",
+   "en": "Often said when something actually matters.",
+   "zh": "没什么大不了（常常其实很在意）",
+   "fn": "downplay",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "It's not a big deal. Anyway, gotta go."
+  },
+  {
+   "id": "p.im-down",
+   "text": "I'm down",
+   "en": "Yes, I'd like to do that.",
+   "zh": "我去 / 算我一个",
+   "fn": "accept",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Brunch Saturday? I'm down."
+  },
+  {
+   "id": "p.youre-on",
+   "text": "you're on",
+   "en": "Challenge accepted — let's do it.",
+   "zh": "一言为定 / 接受挑战",
+   "fn": "accept",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Loser buys coffee? You're on."
+  },
+  {
+   "id": "p.its-a-date",
+   "text": "it's a date",
+   "en": "It's settled (and sometimes: it's literally a date).",
+   "zh": "就这么定了（也可能真的是约会）",
+   "fn": "accept",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Thursday at 5:30? It's a date."
+  },
+  {
+   "id": "p.rain-check",
+   "text": "can I take a rain check?",
+   "en": "Can we do this another time? (a friendly no for now)",
+   "zh": "改天行吗？（友好地推迟）",
+   "fn": "decline_soft",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "I'm wiped tonight — can I take a rain check?"
+  },
+  {
+   "id": "p.cant-make-it",
+   "text": "I can't make it",
+   "en": "I'm not able to come.",
+   "zh": "我去不了",
+   "fn": "decline_soft",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "Ah, I can't make it this time."
+  },
+  {
+   "id": "p.ill-pass",
+   "text": "I think I'll pass this time",
+   "en": "A gentle no, thanks.",
+   "zh": "这次就不去了",
+   "fn": "decline_soft",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "That sounds fun, but I think I'll pass this time."
+  },
+  {
+   "id": "p.no-pressure",
+   "text": "no pressure",
+   "en": "You don't have to — only if you want.",
+   "zh": "别有压力，随你",
+   "fn": "reassure",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Come if you want — no pressure."
+  },
+  {
+   "id": "p.no-worries",
+   "text": "no worries",
+   "en": "It's fine, don't worry about it.",
+   "zh": "没关系",
+   "fn": "reassure",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "No worries at all!"
+  },
+  {
+   "id": "p.hold-hostage",
+   "text": "hold (something) hostage",
+   "en": "Playfully keep something until the other person does what you want.",
+   "zh": "（开玩笑地）扣着不还",
+   "fn": "tease",
+   "reg": "playful",
+   "world": "textme",
+   "ex": "Should I hold your scarf hostage over coffee?"
+  },
+  {
+   "id": "p.smooth",
+   "text": "smooth",
+   "en": "(Teasing) That was a slick move — or it wasn't.",
+   "zh": "（调侃）真够“潇洒”的",
+   "fn": "tease",
+   "reg": "playful",
+   "world": "textme",
+   "ex": "Knocking over the sugar? Very smooth."
+  },
+  {
+   "id": "p.sorry-late",
+   "text": "sorry, just saw this!",
+   "en": "Apologizing for a late reply, lightly.",
+   "zh": "抱歉，刚看到！",
+   "fn": "apologize_light",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "sorry, just saw this! yes I'm in."
+  },
+  {
+   "id": "p.my-bad",
+   "text": "my bad",
+   "en": "My mistake, sorry (casual).",
+   "zh": "我的错",
+   "fn": "apologize_light",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "My bad — I totally forgot to call."
+  },
+  {
+   "id": "p.must-be-nice",
+   "text": "must be nice",
+   "en": "Often passive-aggressive: I'm a bit jealous or hurt.",
+   "zh": "（酸溜溜）你可真好啊",
+   "fn": "passive_aggressive",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "A whole weekend in the mountains? Must be nice."
+  },
+  {
+   "id": "p.can-we-talk",
+   "text": "can we talk?",
+   "en": "I want to have a real conversation about something.",
+   "zh": "我们能聊聊吗？",
+   "fn": "open_talk",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "Hey. Can we talk?"
+  },
+  {
+   "id": "p.i-hear-you",
+   "text": "I hear you",
+   "en": "I understand how you feel (even if I see it differently).",
+   "zh": "我明白你的感受",
+   "fn": "acknowledge",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "I hear you. And I need you to tell me when something matters."
+  },
+  {
+   "id": "p.fair",
+   "text": "fair",
+   "en": "That's a fair point; I accept that.",
+   "zh": "有道理 / 说得对",
+   "fn": "agree",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Fair. I'm bad at saying what I need."
+  },
+  {
+   "id": "p.that-came-out-wrong",
+   "text": "that came out wrong",
+   "en": "I didn't mean it the way it sounded.",
+   "zh": "我不是那个意思",
+   "fn": "repair",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "Wait, that came out wrong."
+  },
+  {
+   "id": "p.i-need-space",
+   "text": "I need a little space",
+   "en": "I need some time alone — it's not an attack.",
+   "zh": "我需要一点空间",
+   "fn": "boundary",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "I think I need a little space first, if that's ok."
+  },
+  {
+   "id": "p.not-ready",
+   "text": "I'm not ready for that yet",
+   "en": "Not now — maybe later. A clear, kind boundary.",
+   "zh": "我还没准备好",
+   "fn": "boundary",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "That feels a bit soon. I'm not ready for that yet."
+  },
+  {
+   "id": "p.take-it-slow",
+   "text": "can we take it slow?",
+   "en": "Let's not rush this relationship.",
+   "zh": "我们慢慢来好吗？",
+   "fn": "boundary",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "I like you — can we take it slow?"
+  },
+  {
+   "id": "p.into-you",
+   "text": "I'm really into you",
+   "en": "I like you (romantically) a lot.",
+   "zh": "我真的很喜欢你",
+   "fn": "affection",
+   "reg": "intimate",
+   "world": "textme",
+   "ex": "Ok, I'll just say it: I'm really into you."
+  },
+  {
+   "id": "p.figure-it-out",
+   "text": "we'll figure it out",
+   "en": "We'll find a solution together.",
+   "zh": "我们会想到办法的",
+   "fn": "reassure",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "No plan yet? We'll figure it out."
+  },
+  {
+   "id": "p.check-in",
+   "text": "just checking in",
+   "en": "I'm asking how you are (no big reason).",
+   "zh": "就想问问你怎么样",
+   "fn": "care",
+   "reg": "neutral",
+   "world": "textme",
+   "ex": "Hey, just checking in. How did the interview go?"
+  },
+  {
+   "id": "p.text-me-when",
+   "text": "text me when you get home",
+   "en": "I care that you're safe.",
+   "zh": "到家了给我发个消息",
+   "fn": "care",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Have fun! Text me when you get home."
+  },
+  {
+   "id": "p.bail",
+   "text": "bail (on someone)",
+   "en": "Cancel plans, often at the last minute.",
+   "zh": "临时放鸽子",
+   "fn": "cancel",
+   "reg": "casual",
+   "world": "textme",
+   "ex": "Sorry to bail on you last minute."
+  },
+  {
+   "id": "p.ghosting",
+   "text": "ghosting",
+   "en": "Suddenly stopping all contact without explanation.",
+   "zh": "突然消失、不再回复",
+   "fn": "describe",
+   "reg": "casual",
+   "world": "overheard",
+   "ex": "That's when I realized he was ghosting me."
+  },
+  {
+   "id": "p.hmu",
+   "text": "hmu",
+   "en": "Hit me up — contact me.",
+   "zh": "有事找我 / 联系我",
+   "fn": "invite",
+   "reg": "casual",
+   "world": "overheard",
+   "ex": "Free this weekend? hmu."
+  },
+  {
+   "id": "p.swamped",
+   "text": "I'm swamped",
+   "en": "I have way too much to do.",
+   "zh": "忙疯了",
+   "fn": "busy",
+   "reg": "neutral",
+   "world": "work",
+   "ex": "I'm swamped this week — can it wait till Monday?"
+  },
+  {
+   "id": "p.on-my-plate",
+   "text": "a lot on my plate",
+   "en": "Many responsibilities right now.",
+   "zh": "手上事情很多",
+   "fn": "busy",
+   "reg": "neutral",
+   "world": "work",
+   "ex": "I've got a lot on my plate right now."
+  },
+  {
+   "id": "p.circle-back",
+   "text": "let's circle back",
+   "en": "Let's return to this later (sometimes: never).",
+   "zh": "回头再说",
+   "fn": "postpone",
+   "reg": "work",
+   "world": "work",
+   "ex": "Great point. Let's circle back on that."
+  },
+  {
+   "id": "p.touch-base",
+   "text": "touch base",
+   "en": "Briefly check in with each other.",
+   "zh": "碰个头、简单沟通一下",
+   "fn": "meet",
+   "reg": "work",
+   "world": "work",
+   "ex": "Can we touch base tomorrow morning?"
+  },
+  {
+   "id": "p.heads-up",
+   "text": "just a heads-up",
+   "en": "A quick early warning.",
+   "zh": "提前跟你说一声",
+   "fn": "warn",
+   "reg": "neutral",
+   "world": "work",
+   "ex": "Just a heads-up: the room changed."
+  },
+  {
+   "id": "p.got-a-sec",
+   "text": "got a sec?",
+   "en": "Do you have a moment?",
+   "zh": "有空吗？",
+   "fn": "ask_time",
+   "reg": "casual",
+   "world": "work",
+   "ex": "Hey, got a sec?"
+  },
+  {
+   "id": "p.mind-if",
+   "text": "mind if I…?",
+   "en": "Is it ok if I…? (polite)",
+   "zh": "我…可以吗？",
+   "fn": "ask_permission",
+   "reg": "polite",
+   "world": "travel",
+   "ex": "Mind if I take the top bunk?"
+  },
+  {
+   "id": "p.mix-up",
+   "text": "there must be a mix-up",
+   "en": "A polite way to say: you made a mistake.",
+   "zh": "一定是哪里弄错了",
+   "fn": "complain_soft",
+   "reg": "polite",
+   "world": "travel",
+   "ex": "I have a confirmation — there must be a mix-up."
+  },
+  {
+   "id": "p.is-there-any-way",
+   "text": "is there any way you could…?",
+   "en": "A soft but serious request.",
+   "zh": "有没有可能……？",
+   "fn": "request",
+   "reg": "polite",
+   "world": "travel",
+   "ex": "Is there any way you could check again?"
+  },
+  {
+   "id": "p.rip-off",
+   "text": "that's a rip-off",
+   "en": "That price is unfairly high.",
+   "zh": "这是宰人",
+   "fn": "complain",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "Forty euros for that ride? That's a rip-off."
+  },
+  {
+   "id": "p.what-do-i-owe",
+   "text": "what do I owe you?",
+   "en": "How much should I pay you?",
+   "zh": "我该给你多少钱？",
+   "fn": "pay",
+   "reg": "neutral",
+   "world": "travel",
+   "ex": "Thanks for grabbing my ticket — what do I owe you?"
+  },
+  {
+   "id": "p.split",
+   "text": "should we split it?",
+   "en": "Each person pays part of the bill.",
+   "zh": "我们平摊吧？",
+   "fn": "pay",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "Should we just split it three ways?"
+  },
+  {
+   "id": "p.my-treat",
+   "text": "my treat",
+   "en": "I'll pay for this.",
+   "zh": "我请客",
+   "fn": "pay",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "Put your wallet away — my treat."
+  },
+  {
+   "id": "p.keep-the-change",
+   "text": "keep the change",
+   "en": "You don't need to give me change back.",
+   "zh": "不用找了",
+   "fn": "pay",
+   "reg": "neutral",
+   "world": "travel",
+   "ex": "Here's twenty. Keep the change."
+  },
+  {
+   "id": "p.hang-on",
+   "text": "hang on",
+   "en": "Wait a moment.",
+   "zh": "等一下",
+   "fn": "wait",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "Hang on — is this the train to Vienna?"
+  },
+  {
+   "id": "p.where-headed",
+   "text": "where are you headed?",
+   "en": "Where are you going?",
+   "zh": "你要去哪儿？",
+   "fn": "small_talk",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "So where are you headed after this?"
+  },
+  {
+   "id": "p.worth-it",
+   "text": "totally worth it",
+   "en": "It was difficult or expensive, but good.",
+   "zh": "完全值得",
+   "fn": "evaluate",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "Five hours standing at the opera. Totally worth it."
+  },
+  {
+   "id": "p.no-way",
+   "text": "no way",
+   "en": "I can't believe it! (surprise) / absolutely not (refusal)",
+   "zh": "不会吧！/ 绝对不行",
+   "fn": "react_shock",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "No way — you're from Ohio too?"
+  },
+  {
+   "id": "p.long-story",
+   "text": "long story",
+   "en": "It's complicated; I'll explain later (or never).",
+   "zh": "说来话长",
+   "fn": "deflect",
+   "reg": "casual",
+   "world": "travel",
+   "ex": "Why is my hair wet? Long story."
+  }
+ ]
+}

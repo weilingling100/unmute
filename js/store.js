@@ -3,7 +3,7 @@
 // Review state is always recomputed from ALL events, so merging two devices
 // never loses practice done on either one.
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2; // 2 = Unmute 2.0 (adds gameState); v1 backups still import
 
 export const RATINGS = {
   easy:  { label: '脱口而出', hint: '1 秒内自然说出' },
@@ -172,6 +172,7 @@ export function migrateBackup(obj) {
   if (!obj.entities.saved) obj.entities.saved = [];
   if (!obj.recordings) obj.recordings = [];
   if (!obj.userPacks) obj.userPacks = [];
+  if (!obj.gameState) obj.gameState = {};
   obj.schemaVersion = SCHEMA_VERSION;
   return obj;
 }

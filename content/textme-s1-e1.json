@@ -1,0 +1,478 @@
+{
+ "id": "textme-s1-e1",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "season": 1,
+ "order": 1,
+ "title": "New phone, who dis?",
+ "tagline": "Maya has news. Someone has your scarf.",
+ "when": "Monday, 9:12 PM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Best friend since a summer program in Beijing. Lives in Chicago. Just did something impulsive.",
+   "color": "#E07A5F"
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland. Remote software engineer, in Iași until March. Strong opinions about cheese.",
+   "color": "#3D7EA6"
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "+40 742 •• •• 18",
+   "after": {
+    "flag": "ethan_saved",
+    "title": "Ethan"
+   }
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "text": "NAR.",
+   "next": "start.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.2": {
+   "t": "msg",
+   "text": "nar nar nar",
+   "next": "start.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.3": {
+   "t": "msg",
+   "text": "ok I have news",
+   "next": "start.4",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.i-have-news"
+   ]
+  },
+  "start.4": {
+   "t": "msg",
+   "text": "are you sitting down",
+   "next": "start.5",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.5": {
+   "t": "msg",
+   "text": "actually don't sit down. lie down. it's that kind of news",
+   "next": "c1",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "omg what. spill ☕",
+     "next": "news",
+     "tone": "curious",
+     "x": [
+      "p.spill"
+     ]
+    },
+    {
+     "text": "lying down. emotionally prepared. go",
+     "next": "news",
+     "tone": "deadpan"
+    },
+    {
+     "text": "is this a good news or a bad news situation",
+     "next": "news_unsure",
+     "tone": "cautious"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Maya",
+   "th": "maya"
+  },
+  "news": {
+   "t": "msg",
+   "text": "I QUIT MY JOB",
+   "next": "news.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "news.2": {
+   "t": "msg",
+   "text": "like today. at 3pm. in a meeting.",
+   "next": "news.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "news.3": {
+   "t": "msg",
+   "text": "I said, and I quote, \"I think I'm done here\" and walked out",
+   "next": "fine",
+   "from": "maya",
+   "th": "maya"
+  },
+  "news_unsure": {
+   "t": "msg",
+   "text": "honestly? unclear",
+   "next": "news_unsure.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "news_unsure.2": {
+   "t": "msg",
+   "text": "I quit my job. today. in the middle of a meeting.",
+   "next": "fine",
+   "from": "maya",
+   "th": "maya"
+  },
+  "fine": {
+   "t": "msg",
+   "text": "anyway it's whatever",
+   "next": "fine.2",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.its-whatever"
+   ]
+  },
+  "fine.2": {
+   "t": "msg",
+   "text": "I'm fine",
+   "next": "fine.3",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.im-fine"
+   ]
+  },
+  "fine.3": {
+   "t": "msg",
+   "text": "totally fine",
+   "next": "r1",
+   "from": "maya",
+   "th": "maya"
+  },
+  "r1": {
+   "t": "read",
+   "q": "Maya says she's \"totally fine.\" What do you hear?",
+   "opts": [
+    {
+     "text": "She's relieved. The job was making her miserable.",
+     "fit": "possible",
+     "why": "She did walk out on her own terms, so relief is real too."
+    },
+    {
+     "text": "She's scared and putting on a brave face.",
+     "fit": "likely",
+     "why": "\"It's whatever\" + \"I'm fine\" + \"totally fine\" — three reassurances in a row usually means it's not fine."
+    },
+    {
+     "text": "She wants you to tell her she made a mistake.",
+     "fit": "unlikely",
+     "why": "Nothing she wrote asks for a verdict."
+    }
+   ],
+   "next": "c2",
+   "th": "maya",
+   "zh": "连说三次“没事”，往往说明其实有事。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "wait. are you actually ok? like, really?",
+     "next": "caring",
+     "tone": "caring",
+     "set": {
+      "maya_style": "caring"
+     }
+    },
+    {
+     "text": "the AUDACITY. iconic. I'm so proud of you",
+     "next": "hype",
+     "tone": "hype",
+     "x": [
+      "p.the-audacity"
+     ],
+     "set": {
+      "maya_style": "hype"
+     }
+    },
+    {
+     "text": "ok but… do you have a plan? rent? health insurance?",
+     "next": "practical",
+     "tone": "practical",
+     "set": {
+      "maya_style": "practical"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you say?",
+   "th": "maya"
+  },
+  "caring": {
+   "t": "msg",
+   "text": "…ok no. I'm a little freaked out",
+   "next": "caring.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "caring.2": {
+   "t": "msg",
+   "text": "like 40% proud, 60% what have I done",
+   "next": "caring.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "caring.3": {
+   "t": "msg",
+   "text": "thanks for asking tho. for real",
+   "next": "pizza",
+   "from": "maya",
+   "th": "maya"
+  },
+  "hype": {
+   "t": "msg",
+   "text": "RIGHT??",
+   "next": "hype.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "hype.2": {
+   "t": "msg",
+   "text": "ok I needed that",
+   "next": "hype.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "hype.3": {
+   "t": "msg",
+   "text": "ngl I'm also lowkey panicking",
+   "next": "hype.4",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.ngl",
+    "p.lowkey"
+   ]
+  },
+  "hype.4": {
+   "t": "msg",
+   "text": "but mostly iconic",
+   "next": "pizza",
+   "from": "maya",
+   "th": "maya"
+  },
+  "practical": {
+   "t": "msg",
+   "text": "ugh. yes mom",
+   "next": "practical.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "practical.2": {
+   "t": "msg",
+   "text": "kidding. kind of.",
+   "next": "practical.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "practical.3": {
+   "t": "msg",
+   "text": "I have like 3 months of savings and zero plan. so. that tracks",
+   "next": "pizza",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.that-tracks"
+   ]
+  },
+  "pizza": {
+   "t": "msg",
+   "text": "ok I'm gonna go eat an entire pizza and stare at the ceiling",
+   "next": "pizza.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "pizza.2": {
+   "t": "msg",
+   "text": "call you this weekend?",
+   "next": "c3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "always. text me if you spiral 💛",
+     "next": "bye",
+     "tone": "warm"
+    },
+    {
+     "text": "I'm down. Saturday?",
+     "next": "bye",
+     "tone": "easy",
+     "x": [
+      "p.im-down"
+     ]
+    },
+    {
+     "text": "only if you send pics of the pizza",
+     "next": "bye",
+     "tone": "playful"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply",
+   "th": "maya"
+  },
+  "bye": {
+   "t": "msg",
+   "text": "😂 deal",
+   "next": "w1",
+   "from": "maya",
+   "th": "maya"
+  },
+  "w1": {
+   "t": "wait",
+   "label": "40 minutes later",
+   "hours": 0.66,
+   "next": "eth",
+   "th": "ethan"
+  },
+  "eth": {
+   "t": "msg",
+   "text": "hey! is this Narak?",
+   "next": "eth.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "eth.2": {
+   "t": "msg",
+   "text": "it's Ethan — from the language exchange night at Café Acuarela",
+   "next": "eth.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "eth.3": {
+   "t": "msg",
+   "text": "tall, bad Romanian, very strong opinions about cheese",
+   "next": "eth.4",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "eth.4": {
+   "t": "msg",
+   "text": "you left your scarf on the chair 😅",
+   "next": "c4",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "oh no, the green one?? thank you for rescuing it!",
+     "next": "scarf",
+     "tone": "warm",
+     "set": {
+      "ethan_saved": true
+     }
+    },
+    {
+     "text": "ah yes. Mr. Strong Opinions About Cheese. hi 😄",
+     "next": "scarf",
+     "tone": "teasing",
+     "set": {
+      "ethan_saved": true,
+      "ethan_vibe": "playful"
+     }
+    },
+    {
+     "text": "Hi Ethan. Thanks for letting me know.",
+     "next": "scarf_polite",
+     "tone": "reserved",
+     "set": {
+      "ethan_saved": true,
+      "ethan_vibe": "reserved"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to the unknown number",
+   "th": "ethan"
+  },
+  "scarf": {
+   "t": "msg",
+   "text": "the green one, yes. it's safe. it's had a long night",
+   "next": "scarf.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "scarf.2": {
+   "t": "msg",
+   "text": "so…",
+   "next": "scarf.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "scarf.3": {
+   "t": "msg",
+   "text": "want me to drop it off, or…",
+   "next": "scarf.4",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "scarf.4": {
+   "t": "msg",
+   "text": "should I hold it hostage over coffee?",
+   "next": "end_hostage",
+   "from": "ethan",
+   "th": "ethan",
+   "x": [
+    "p.hold-hostage"
+   ]
+  },
+  "scarf_polite": {
+   "t": "msg",
+   "text": "of course! it's in safe hands",
+   "next": "scarf_polite.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "scarf_polite.2": {
+   "t": "msg",
+   "text": "honestly I'd rather not hand it over in a sad plastic bag on a street corner",
+   "next": "scarf_polite.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "scarf_polite.3": {
+   "t": "msg",
+   "text": "coffee this week? you get your scarf back, I get to hear the rest of your take on Romanian pastries",
+   "next": "end_polite",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "end_hostage": {
+   "t": "end",
+   "title": "Hostage situation",
+   "text": "Your scarf is being held hostage. Maya is eating an entire pizza. Tuesday is going to be interesting."
+  },
+  "end_polite": {
+   "t": "end",
+   "title": "The polite route",
+   "text": "You kept it friendly and professional. Ethan, apparently, still wants to talk about pastries."
+  }
+ }
+}

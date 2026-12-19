@@ -1,5 +1,38 @@
 // Unmute · content-pack validation (pure, testable in Node)
-export const PACK_TYPES = ['reflex', 'intent', 'scene', 'ear'];
+// v2 game types + v1 legacy types (still accepted so old imported packs and backups stay valid)
+export const PACK_TYPES = ['episode', 'deck', 'phrases', 'overheard', 'reflex', 'intent', 'scene', 'ear'];
+export const LEGACY_TYPES = ['reflex', 'intent', 'scene', 'ear'];
+import { successors, reachable } from './game/engine.js';
+
+const NODE_TYPES = ['msg', 'say', 'scene', 'choice', 'read', 'wait', 'gate', 'event', 'ret', 'end'];
+function checkNodes(nodes, start, at, { allowRet = false } = {}) {
+  const errs = [];
+  if (!nodes || typeof nodes !== 'object') return [`${at}: 缺少 nodes`];
+  if (!nodes[start]) errs.push(`${at}: start 节点不存在：${start}`);
+  for (const [id, n] of Object.entries(nodes)) {
+    const e = m => errs.push(`${at}.${id}: ${m}`);
+    if (!NODE_TYPES.includes(n.t)) { e(`未知节点类型 ${n.t}`); continue; }
+    if (n.t === 'ret' && !allowRet) e('ret 只能出现在事件卡里');
+    if (['msg', 'say', 'scene'].includes(n.t) && !(typeof n.text === 'string' && n.text)) e('缺少 text');
+    if (n.t === 'msg' && !n.from) e('msg 缺少 from');
+    if (n.t === 'choice') {
+      if (!Array.isArray(n.opts) || n.opts.length < 2) e('choice 至少需要 2 个选项');
+      (n.opts || []).forEach((o, i) => { if (!o.text) e(`opts[${i}] 缺少 text`); });
+    }
+    if (n.t === 'read' && (!n.q || !Array.isArray(n.opts) || n.opts.length < 2)) e('read 需要 q 和至少 2 个解读');
+    if (n.t === 'read') (n.opts || []).forEach((o, i) => { if (!['likely', 'possible', 'unlikely'].includes(o.fit)) e(`opts[${i}].fit 必须是 likely / possible / unlikely`); });
+    if (n.t === 'end' && !n.title) e('end 缺少 title');
+    if (n.t === 'gate' && !Array.isArray(n.if)) e('gate.if 必须是条件列表');
+    for (const s of successors(n)) if (!s || !nodes[s]) e(`指向不存在的节点：${s}`);
+    if (n.text && n.text.includes('{slot}') && !n.slot) e('文本里有 {slot} 但没有 slot 设置');
+    for (const o of (n.opts || [])) if (o.text && o.text.includes('{slot}') && !o.slot) e('选项里有 {slot} 但没有 slot 设置');
+  }
+  if (!errs.length) {
+    const seen = reachable(nodes, start);
+    for (const id of Object.keys(nodes)) if (!seen.has(id)) errs.push(`${at}.${id}: 从 start 无法到达`);
+  }
+  return errs;
+}
 export const AUDIO_SOURCES = {
   tts:     '普通 TTS',
   studio:  '高质量示范音频',
@@ -17,6 +50,39 @@ export function validatePack(p) {
   if (typeof p.version !== 'number') errs.push('缺少数字 version');
   if (!isStr(p.title)) errs.push('缺少 title');
   if (errs.length) return errs;
+
+  if (p.type === 'episode') {
+    if (!['textme', 'passport', 'office', 'maple', 'lines'].includes(p.world)) errs.push('world 未知');
+    errs.push(...checkNodes(p.nodes, p.start, 'nodes'));
+    if (!Object.values(p.nodes || {}).some(n => n.t === 'end')) errs.push('至少需要一个 end 结局');
+    return errs;
+  }
+  if (p.type === 'deck') {
+    if (!Array.isArray(p.cards) || !p.cards.length) return ['cards 不能为空'];
+    p.cards.forEach((c, i) => {
+      if (!c.id || !c.title) errs.push(`cards[${i}] 需要 id 和 title`);
+      errs.push(...checkNodes(c.nodes, c.start, `cards[${i}]`, { allowRet: true }));
+      if (!Object.values(c.nodes || {}).some(n => n.t === 'ret')) errs.push(`cards[${i}] 需要一个 ret 节点返回主线`);
+    });
+    return errs;
+  }
+  if (p.type === 'phrases') {
+    if (!Array.isArray(p.items) || !p.items.length) return ['items 不能为空'];
+    const seen = new Set();
+    p.items.forEach((it, i) => {
+      if (!it.id || seen.has(it.id)) errs.push(`items[${i}] id 缺失或重复`); seen.add(it.id);
+      if (!it.text || !it.en) errs.push(`items[${i}] 需要 text 和 en`);
+    });
+    return errs;
+  }
+  if (p.type === 'overheard') {
+    if (!Array.isArray(p.items) || !p.items.length) return ['items 不能为空'];
+    p.items.forEach((it, i) => {
+      if (!it.id || !it.line || !Array.isArray(it.opts) || it.opts.length < 2) errs.push(`items[${i}] 需要 id、line 和至少 2 个选项`);
+      if (!(Number.isInteger(it.answer) && it.answer >= 0 && it.answer < (it.opts || []).length)) errs.push(`items[${i}].answer 超出范围`);
+    });
+    return errs;
+  }
 
   const ids = new Set();
   const uniq = (id, e) => { if (!isStr(id)) e('缺少 id'); else if (ids.has(id)) e(`id 重复：${id}`); else ids.add(id); };

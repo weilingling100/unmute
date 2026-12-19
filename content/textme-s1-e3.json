@@ -1,0 +1,507 @@
+{
+ "id": "textme-s1-e3",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "season": 1,
+ "order": 3,
+ "title": "haha",
+ "tagline": "Two letters. A lot of thoughts.",
+ "when": "Thursday, 9:40 PM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Best friend since a summer program in Beijing. Lives in Chicago. Just did something impulsive.",
+   "color": "#E07A5F"
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland. Remote software engineer, in Iași until March. Strong opinions about cheese.",
+   "color": "#3D7EA6"
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "+40 742 •• •• 18",
+   "after": {
+    "flag": "ethan_saved",
+    "title": "Ethan"
+   }
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "gate",
+   "if": [
+    "coffee=later"
+   ],
+   "then": "nomeet",
+   "else": "met"
+  },
+  "met": {
+   "t": "msg",
+   "text": "so… on a scale of 1 to 10",
+   "next": "met.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "met.2": {
+   "t": "msg",
+   "text": "how weird was it when I knocked over the entire sugar thing",
+   "next": "c1",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "a solid 7. the waiter's face was a 10 though",
+     "next": "m_tease",
+     "tone": "teasing"
+    },
+    {
+     "text": "honestly? it was kind of cute",
+     "next": "m_flirt",
+     "tone": "flirty",
+     "set": {
+      "flirted": true
+     }
+    },
+    {
+     "text": "don't worry about it! I had a really nice time",
+     "next": "m_warm",
+     "tone": "warm"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Ethan",
+   "th": "ethan"
+  },
+  "m_tease": {
+   "t": "msg",
+   "text": "a 7 is generous. I'll take it",
+   "next": "m_tease.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "m_tease.2": {
+   "t": "msg",
+   "text": "I had a really good time tho",
+   "next": "invite",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "m_flirt": {
+   "t": "msg",
+   "text": "cute. ok. I'm choosing to only hear that word",
+   "next": "m_flirt.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "m_flirt.2": {
+   "t": "msg",
+   "text": "for the record it was a deliberate move. very smooth",
+   "next": "invite",
+   "from": "ethan",
+   "th": "ethan",
+   "x": [
+    "p.smooth"
+   ]
+  },
+  "m_warm": {
+   "t": "msg",
+   "text": "glad my sugar crimes didn't scare you off",
+   "next": "m_warm.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "m_warm.2": {
+   "t": "msg",
+   "text": "I had a great time too",
+   "next": "invite",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "nomeet": {
+   "t": "msg",
+   "text": "hey! scarf report: still safe, slightly judgmental",
+   "next": "nomeet.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "nomeet.2": {
+   "t": "msg",
+   "text": "I know this week was crazy for you, so no pressure on anything",
+   "next": "invite",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "invite": {
+   "t": "msg",
+   "text": "random question",
+   "next": "invite.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "invite.2": {
+   "t": "msg",
+   "text": "you said you've never been to Brașov??",
+   "next": "invite.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "invite.3": {
+   "t": "msg",
+   "text": "there's a Christmas market thing next weekend. a few of us are taking the train up. you should come",
+   "next": "c2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "omg I'd love that!! I've wanted to go forever. I heard the old town is gorgeous and there's a hike up Tâmpa?? wait who's going? how are you getting there? should I bring anything??",
+     "next": "haha",
+     "tone": "excited",
+     "set": {
+      "invite": "excited"
+     }
+    },
+    {
+     "text": "sounds fun! let me check my schedule and get back to you?",
+     "next": "maybe",
+     "tone": "open",
+     "set": {
+      "invite": "maybe"
+     }
+    },
+    {
+     "text": "that's sweet, but a weekend trip feels like a lot this early. coffee again first?",
+     "next": "slow",
+     "tone": "boundary",
+     "x": [
+      "p.take-it-slow"
+     ],
+     "set": {
+      "invite": "slow"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The Brașov invite",
+   "th": "ethan"
+  },
+  "haha": {
+   "t": "msg",
+   "text": "haha",
+   "next": "r1",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r1": {
+   "t": "read",
+   "q": "You sent a long, excited message. Ethan replied: \"haha\". Thoughts?",
+   "opts": [
+    {
+     "text": "He's not that interested after all.",
+     "fit": "possible",
+     "why": "A short reply can feel cold — but one message is not enough evidence."
+    },
+    {
+     "text": "He's busy and replied on the go.",
+     "fit": "likely",
+     "why": "\"haha\" often means \"saw it, will answer properly in a bit.\""
+    },
+    {
+     "text": "He's laughing at you.",
+     "fit": "unlikely",
+     "why": "He invited you five minutes ago."
+    }
+   ],
+   "next": "c3",
+   "th": "ethan",
+   "zh": "一条简短回复不足以说明对方的态度，先别急着下结论。"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "put the phone down and wait",
+     "next": "wait1",
+     "tone": "patient"
+    },
+    {
+     "text": "send: lol sorry, that was a LOT of questions",
+     "next": "selfaware",
+     "tone": "self-aware"
+    },
+    {
+     "text": "text Maya immediately",
+     "next": "maya_panic",
+     "tone": "human"
+    }
+   ],
+   "free": false,
+   "prompt": "What do you do?",
+   "th": "ethan"
+  },
+  "wait1": {
+   "t": "wait",
+   "label": "1 hour later",
+   "hours": 1,
+   "next": "answers",
+   "th": "ethan"
+  },
+  "selfaware": {
+   "t": "msg",
+   "text": "no!! I love the questions",
+   "next": "answers",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "maya_panic": {
+   "t": "say",
+   "text": "he said \"haha\"",
+   "next": "maya_panic.2",
+   "th": "maya"
+  },
+  "maya_panic.2": {
+   "t": "say",
+   "text": "just \"haha\"",
+   "next": "maya_panic.3",
+   "th": "maya"
+  },
+  "maya_panic.3": {
+   "t": "msg",
+   "text": "ok don't panic",
+   "next": "maya_panic.4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya_panic.4": {
+   "t": "msg",
+   "text": "men text like they're paying per letter",
+   "next": "maya_panic.5",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya_panic.5": {
+   "t": "msg",
+   "text": "give it an hour. I'm on standby",
+   "next": "wait2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "wait2": {
+   "t": "wait",
+   "label": "1 hour later",
+   "hours": 1,
+   "next": "answers",
+   "th": "ethan"
+  },
+  "answers": {
+   "t": "msg",
+   "text": "sorry!! was on a call with my sister",
+   "next": "answers.2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "answers.2": {
+   "t": "msg",
+   "text": "ok answers: 4 of us. train friday after work. bring warm socks. that's the whole list",
+   "next": "answers.3",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "answers.3": {
+   "t": "msg",
+   "text": "really glad you want to come",
+   "next": "maya2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "maybe": {
+   "t": "msg",
+   "text": "of course! no pressure",
+   "next": "maybe.2",
+   "from": "ethan",
+   "th": "ethan",
+   "x": [
+    "p.no-pressure"
+   ]
+  },
+  "maybe.2": {
+   "t": "msg",
+   "text": "just let me know by Wednesday-ish so I can book tickets?",
+   "next": "maya2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "slow": {
+   "t": "msg",
+   "text": "totally fair",
+   "next": "slow.2",
+   "from": "ethan",
+   "th": "ethan",
+   "x": [
+    "p.fair"
+   ]
+  },
+  "slow.2": {
+   "t": "msg",
+   "text": "coffee again first. I'll even try not to destroy the sugar",
+   "next": "maya2",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "maya2": {
+   "t": "msg",
+   "text": "ok I need a debrief but first MY news",
+   "next": "maya2.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya2.2": {
+   "t": "msg",
+   "text": "I have an interview. in Denver. thursday",
+   "next": "maya2.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya2.3": {
+   "t": "msg",
+   "text": "so if I go silent it's because I'm practicing my \"greatest weakness\" answer in the mirror",
+   "next": "c4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "you're gonna crush it. ok, practice round: what's your greatest weakness?",
+     "next": "m_practice",
+     "tone": "supportive"
+    },
+    {
+     "text": "Denver?? since when do you want to move to Denver?",
+     "next": "m_denver",
+     "tone": "surprised",
+     "set": {
+      "maya_tension": true
+     }
+    },
+    {
+     "text": "omg GO. call me after, I mean it",
+     "next": "m_call",
+     "tone": "cheering",
+     "set": {
+      "promised_call": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Maya",
+   "th": "maya"
+  },
+  "m_practice": {
+   "t": "msg",
+   "text": "\"I care too much\" 🙄",
+   "next": "m_practice.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_practice.2": {
+   "t": "msg",
+   "text": "kidding. I'll send you my real answer later",
+   "next": "endgate",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_denver": {
+   "t": "msg",
+   "text": "since… last week?",
+   "next": "m_denver.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_denver.2": {
+   "t": "msg",
+   "text": "it's not a big deal",
+   "next": "m_denver.3",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.not-a-big-deal"
+   ]
+  },
+  "m_denver.3": {
+   "t": "msg",
+   "text": "anyway gtg",
+   "next": "r2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "r2": {
+   "t": "read",
+   "q": "\"It's not a big deal. anyway gtg.\" What might Maya be feeling?",
+   "opts": [
+    {
+     "text": "It is a big deal, and your surprise stung a little.",
+     "fit": "likely",
+     "why": "Short reply, quick exit, right after a question that sounded skeptical."
+    },
+    {
+     "text": "She really just had to go.",
+     "fit": "possible",
+     "why": "People do have to go sometimes."
+    },
+    {
+     "text": "She doesn't care what you think.",
+     "fit": "unlikely",
+     "why": "She told you first."
+    }
+   ],
+   "next": "endgate",
+   "th": "maya"
+  },
+  "m_call": {
+   "t": "msg",
+   "text": "WILL DO 💛",
+   "next": "m_call.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_call.2": {
+   "t": "msg",
+   "text": "ok. mirror time",
+   "next": "endgate",
+   "from": "maya",
+   "th": "maya"
+  },
+  "endgate": {
+   "t": "gate",
+   "if": [
+    "invite=slow"
+   ],
+   "then": "end_slow",
+   "else": "end_weekend"
+  },
+  "end_weekend": {
+   "t": "end",
+   "title": "Weekend plans",
+   "text": "A train to Brașov might be in your future. And a friend in Chicago is about to walk into the most important interview of her year."
+  },
+  "end_slow": {
+   "t": "end",
+   "title": "Slow and steady",
+   "text": "You said what you wanted — coffee first. Ethan said \"totally fair\" and meant it."
+  }
+ }
+}

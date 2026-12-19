@@ -1,0 +1,487 @@
+{
+ "id": "textme-s1-e4",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "season": 1,
+ "order": 4,
+ "title": "Read 11:42 PM",
+ "tagline": "Maya got the job. That's not the whole story.",
+ "when": "Sunday, 11:42 PM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Best friend since a summer program in Beijing. Lives in Chicago. Just did something impulsive.",
+   "color": "#E07A5F"
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland. Remote software engineer, in Iași until March. Strong opinions about cheese.",
+   "color": "#3D7EA6"
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "+40 742 •• •• 18",
+   "after": {
+    "flag": "ethan_saved",
+    "title": "Ethan"
+   }
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "text": "hey",
+   "next": "start.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.2": {
+   "t": "msg",
+   "text": "so I got the job",
+   "next": "start.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.3": {
+   "t": "msg",
+   "text": "Denver. January.",
+   "next": "c1",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "MAYA!!! congratulations!!! 🎉",
+     "next": "m1",
+     "tone": "excited"
+    },
+    {
+     "text": "wait, seriously?? that's huge. how are you feeling?",
+     "next": "m1",
+     "tone": "warm"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply",
+   "th": "maya"
+  },
+  "m1": {
+   "t": "gate",
+   "if": [
+    "promised_call"
+   ],
+   "then": "m1_call",
+   "else": "m1_plain"
+  },
+  "m1_call": {
+   "t": "msg",
+   "text": "thanks",
+   "next": "m1_call.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1_call.2": {
+   "t": "msg",
+   "text": "I wanted to tell you thursday. you said call after. I called. twice",
+   "next": "m1_call.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1_call.3": {
+   "t": "msg",
+   "text": "but you were busy. in Brașov. which, cool",
+   "next": "m1_call.4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1_call.4": {
+   "t": "msg",
+   "text": "must be nice",
+   "next": "r1",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.must-be-nice"
+   ]
+  },
+  "m1_plain": {
+   "t": "msg",
+   "text": "thanks",
+   "next": "m1_plain.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1_plain.2": {
+   "t": "msg",
+   "text": "I wanted to tell you thursday. I called. twice",
+   "next": "m1_plain.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1_plain.3": {
+   "t": "msg",
+   "text": "but you were busy. which, cool",
+   "next": "m1_plain.4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m1_plain.4": {
+   "t": "msg",
+   "text": "must be nice",
+   "next": "r1",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.must-be-nice"
+   ]
+  },
+  "r1": {
+   "t": "read",
+   "q": "\"must be nice.\" What's underneath that?",
+   "opts": [
+    {
+     "text": "She feels left out and a bit hurt.",
+     "fit": "likely",
+     "why": "Pointed details, flat punctuation, no emoji, almost midnight."
+    },
+    {
+     "text": "She's jealous of your new life in general.",
+     "fit": "possible",
+     "why": "Big change on her side, fun weekend on yours — it can sting."
+    },
+    {
+     "text": "She's joking.",
+     "fit": "unlikely",
+     "why": "Maya jokes with emoji and caps. This has neither."
+    }
+   ],
+   "next": "c2",
+   "th": "maya",
+   "zh": "“Must be nice”常常带着酸意或委屈，不是真心夸你。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I literally texted you good luck before the interview??",
+     "next": "defend",
+     "tone": "defensive",
+     "set": {
+      "approach": "defend"
+     }
+    },
+    {
+     "text": "you're right. my bad — I should've picked up. I'm really sorry",
+     "next": "apology",
+     "tone": "apologetic",
+     "x": [
+      "p.my-bad"
+     ],
+     "set": {
+      "approach": "apologize"
+     }
+    },
+    {
+     "text": "hey. that sounds like it's about more than two missed calls. can we talk?",
+     "next": "curious",
+     "tone": "curious",
+     "x": [
+      "p.can-we-talk"
+     ],
+     "set": {
+      "approach": "curious"
+     }
+    },
+    {
+     "text": "must be nice to have a job in DENVER, you mean??",
+     "next": "humor",
+     "tone": "humor",
+     "set": {
+      "approach": "humor"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "This could go a few ways. What feels like you?",
+   "th": "maya"
+  },
+  "defend": {
+   "t": "msg",
+   "text": "\"good luck 🍀\" is not the same as picking up, nar",
+   "next": "defend.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "defend.2": {
+   "t": "msg",
+   "text": "whatever. it's late",
+   "next": "c3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "ok. that's fair. I'm sorry. I should've picked up",
+     "next": "apology",
+     "tone": "owning it",
+     "x": [
+      "p.fair"
+     ]
+    },
+    {
+     "text": "I hear you. but I need you to tell me when something matters — I'm not a mind reader",
+     "next": "boundary",
+     "tone": "boundary",
+     "x": [
+      "p.i-hear-you"
+     ],
+     "set": {
+      "said_need": true
+     }
+    },
+    {
+     "text": "fine. it's late. talk tomorrow",
+     "next": "space",
+     "tone": "stepping back"
+    }
+   ],
+   "free": true,
+   "prompt": "She's pulling away. Your move.",
+   "th": "maya"
+  },
+  "boundary": {
+   "t": "msg",
+   "text": "…fair",
+   "next": "boundary.2",
+   "from": "maya",
+   "th": "maya",
+   "x": [
+    "p.fair"
+   ]
+  },
+  "boundary.2": {
+   "t": "msg",
+   "text": "I'm bad at saying when I need stuff",
+   "next": "boundary.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "boundary.3": {
+   "t": "msg",
+   "text": "I need stuff. sometimes.",
+   "next": "core",
+   "from": "maya",
+   "th": "maya"
+  },
+  "apology": {
+   "t": "msg",
+   "text": "…thank you",
+   "next": "core",
+   "from": "maya",
+   "th": "maya"
+  },
+  "curious": {
+   "t": "msg",
+   "text": "ugh. how do you always do that",
+   "next": "core",
+   "from": "maya",
+   "th": "maya"
+  },
+  "humor": {
+   "t": "msg",
+   "text": "😂 I hate you",
+   "next": "humor.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "humor.2": {
+   "t": "msg",
+   "text": "ok. yes. Denver. I got the job and then I cried in a Target parking lot",
+   "next": "humor.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "humor.3": {
+   "t": "msg",
+   "text": "but also… you didn't pick up",
+   "next": "c5",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I know. I'm sorry. tell me about the parking lot cry",
+     "next": "core",
+     "tone": "soft"
+    },
+    {
+     "text": "we were in the mountains with zero signal, I swear. but I'm sorry",
+     "next": "core",
+     "tone": "explaining"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply",
+   "th": "maya"
+  },
+  "core": {
+   "t": "msg",
+   "text": "it's not really the call",
+   "next": "core.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "core.2": {
+   "t": "msg",
+   "text": "you have this whole life there. friends, a maybe-boyfriend, Christmas markets",
+   "next": "core.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "core.3": {
+   "t": "msg",
+   "text": "and I'm about to move to a city where I know literally no one",
+   "next": "core.4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "core.4": {
+   "t": "msg",
+   "text": "and I didn't want to say it bc it sounds dumb",
+   "next": "c4",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "it doesn't sound dumb at all. I miss you too. a lot",
+     "next": "close",
+     "tone": "tender",
+     "set": {
+      "maya_close": true
+     }
+    },
+    {
+     "text": "what if I visit you in Denver in the spring? first official visitor",
+     "next": "close",
+     "tone": "a plan",
+     "set": {
+      "maya_close": true,
+      "promise_visit": true
+     }
+    },
+    {
+     "text": "you know you can call me even when I'm busy, right? like, actually call. I'll pick up",
+     "next": "close",
+     "tone": "reassuring",
+     "set": {
+      "maya_close": true
+     }
+    },
+    {
+     "text": "I get it. I think I need to sleep on this though — can we talk tomorrow?",
+     "next": "space_kind",
+     "tone": "pausing",
+     "x": [
+      "p.i-need-space"
+     ]
+    }
+   ],
+   "free": true,
+   "prompt": "She said the real thing. What do you say?",
+   "th": "maya"
+  },
+  "close": {
+   "t": "msg",
+   "text": "ok I'm crying again but in a good way",
+   "next": "close.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "close.2": {
+   "t": "msg",
+   "text": "thank you for not being weird about this",
+   "next": "close.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "close.3": {
+   "t": "msg",
+   "text": "and FINE. tell me about Brașov. I want every detail",
+   "next": "closegate",
+   "from": "maya",
+   "th": "maya"
+  },
+  "closegate": {
+   "t": "gate",
+   "if": [
+    "promise_visit"
+   ],
+   "then": "end_visit",
+   "else": "end_close"
+  },
+  "space_kind": {
+   "t": "msg",
+   "text": "yeah. ok",
+   "next": "space_kind.2",
+   "from": "maya",
+   "th": "maya"
+  },
+  "space_kind.2": {
+   "t": "msg",
+   "text": "thanks for not just going quiet",
+   "next": "space_kind.3",
+   "from": "maya",
+   "th": "maya"
+  },
+  "space_kind.3": {
+   "t": "msg",
+   "text": "night nar 💛",
+   "next": "end_pause",
+   "from": "maya",
+   "th": "maya"
+  },
+  "space": {
+   "t": "msg",
+   "text": "night",
+   "next": "end_space",
+   "from": "maya",
+   "th": "maya"
+  },
+  "end_close": {
+   "t": "end",
+   "title": "Closer than before",
+   "text": "Some conversations hurt on the way in and help on the way out. This was one of them."
+  },
+  "end_visit": {
+   "t": "end",
+   "title": "First visitor",
+   "text": "You're going to Denver in the spring. Maya has already made a spreadsheet.",
+   "hidden": true
+  },
+  "end_pause": {
+   "t": "end",
+   "title": "Sleep on it",
+   "text": "Not every talk has to finish tonight. You both said what mattered, and you'll pick it up tomorrow."
+  },
+  "end_space": {
+   "t": "end",
+   "title": "Read 11:58 PM",
+   "text": "Sometimes it needs a night's sleep. Maya will text again — she always does."
+  }
+ }
+}

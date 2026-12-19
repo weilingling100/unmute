@@ -33,8 +33,18 @@ export function byType(type) { return (packs || []).filter(p => p.type === type)
 export function itemsOf(type) {
   return byType(type).flatMap(p => (p.items || []).map(it => ({ ...it, _pack: p.id, _packTitle: p.title })));
 }
-export function scenes() { return byType('scene'); }
-export function scene(id) { return (packs || []).find(p => p.type === 'scene' && p.id === id) || null; }
+// ---- Unmute 2.0 game content ----
+export function episodes(world) {
+  return byType('episode').filter(p => !world || p.world === world).sort((a, b) => (a.season || 1) - (b.season || 1) || (a.order || 0) - (b.order || 0));
+}
+export function episode(id) { return byType('episode').find(p => p.id === id) || null; }
+export function decks() { return byType('deck'); }
+let phraseMap = null, phraseSrc = null;
+export function phrases() {
+  if (phraseSrc !== packs) { phraseSrc = packs; phraseMap = Object.fromEntries(itemsOf('phrases').map(p => [p.id, p])); }
+  return phraseMap;
+}
+export function overheardItems() { return itemsOf('overheard'); }
 
 /** Parse a pasted / uploaded pack (single pack or array). Nothing is saved yet. */
 export function parsePacks(text) {
@@ -47,7 +57,7 @@ export function parsePacks(text) {
 }
 
 export function describePack(p) {
-  const n = p.type === 'scene' ? Object.keys(p.nodes || {}).length + ' 个节点' : (p.items || []).length + ' 条';
+  const n = p.nodes ? Object.keys(p.nodes).length + ' 个节点' : p.cards ? p.cards.length + ' 张卡' : (p.items || []).length + ' 条';
   const existing = (packs || []).find(x => x.id === p.id);
   return { id: p.id, title: p.title, type: p.type, version: p.version, size: n, replaces: existing ? `替换已有版本 v${existing.version}` : '新增' };
 }

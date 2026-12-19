@@ -1,23 +1,21 @@
-// Unmute service worker: caches program files and content for offline use.
-// It never touches IndexedDB, so updating the app cannot erase learning data.
-const VERSION = 'unmute-v1.0.1';
+// Unmute service worker: caches program files and content for offline play.
+// It never touches IndexedDB, so updating the app cannot erase game progress.
+const VERSION = 'unmute-v2.0.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/ui.js', 'js/db.js', 'js/data.js', 'js/store.js', 'js/schema.js', 'js/audio.js', 'js/speech.js',
-  'js/speak.js', 'js/content.js', 'js/backup.js', 'js/ai.js', 'js/lifecycle.js', 'js/backupcheck.js',
-  'js/engines/reflex.js', 'js/engines/sss.js', 'js/engines/scene.js', 'js/engines/ear.js', 'js/engines/diary.js', 'js/engines/stuck.js',
-  'content/manifest.json', 'content/reflex-core.json', 'content/intent-core.json', 'content/ear-core.json',
-  'content/scene-travel-eu-demo.json', 'content/scene-love-demo.json',
+  'js/app.js', 'js/ui.js', 'js/db.js', 'js/data.js', 'js/store.js', 'js/schema.js', 'js/content.js', 'js/backup.js', 'js/backupcheck.js', 'js/lifecycle.js',
+  'js/game/engine.js', 'js/game/progress.js', 'js/game/runner.js', 'js/game/chat.js', 'js/game/journey.js', 'js/game/phrasebook.js', 'js/game/overheard.js',
+  'content/manifest.json', 'content/phrases-core.json', 'content/textme-s1-e1.json', 'content/textme-s1-e2.json', 'content/textme-s1-e3.json',
+  'content/textme-s1-e4.json', 'content/textme-s1-e5.json', 'content/passport-run1.json', 'content/eu-events.json', 'content/overheard-core.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
-
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// Content: network first (new packs show up), fall back to cache. Program: cache first, refreshed in background.
+// Content: network first (new episodes show up), fall back to cache. Program: cache first, refreshed in background.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;

@@ -85,21 +85,26 @@ export function chipIds(x, gl) {
   return (x || []).filter(id => !under.has(id));
 }
 
-/** Translation line under a bubble/paragraph. Hidden in Tap mode until the line is tapped. */
+/** A folded "查看中文" control under a line, with the translation right below it.
+ *  Tap and Full modes both show the control; Full starts unfolded. English Only shows nothing. */
 export function trLine(tr) {
   if (mode === 'english' || !tr) return null;
-  return h('div', { class: 'tr', hidden: mode === 'full' ? null : true, lang: 'zh' }, tr);
+  let open = mode === 'full';
+  const text = h('div', { class: 'tr', lang: 'zh', hidden: open ? null : true }, tr);
+  const btn = h('span', { class: 'tr-btn', role: 'button', tabindex: '0', lang: 'zh' });
+  const paint = () => { btn.textContent = open ? '⌃ 收起中文' : '⌄ 查看中文'; btn.setAttribute('aria-expanded', String(open)); text.hidden = !open; };
+  const toggle = e => {
+    e.stopPropagation(); e.preventDefault();
+    open = !open; paint();
+    if (open) requestAnimationFrame(() => text.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+  };
+  btn.addEventListener('click', toggle);
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
+  paint();
+  return h('div', { class: 'tr-wrap' }, btn, text);
 }
-/** Make a bubble/paragraph toggle its translation when tapped (Tap mode). */
-export function tapToTranslate(target, trEl) {
-  if (!trEl || mode === 'english') return;
-  target.classList.add('has-tr');
-  target.addEventListener('click', e => {
-    e.stopPropagation();
-    trEl.hidden = !trEl.hidden;
-    if (!trEl.hidden) requestAnimationFrame(() => trEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
-  });
-}
+/** Kept for compatibility: translation now has its own button, so tapping the bubble does nothing extra. */
+export function tapToTranslate() {}
 
 /** The phrase card. ctx = what it means in this line (optional). */
 export function openCard(id, { ctx = '', surface = '', where = '', state: pstate = null, closeLabel = 'Back to the story' } = {}) {

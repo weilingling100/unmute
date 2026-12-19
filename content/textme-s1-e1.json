@@ -40,7 +40,7 @@
    "next": "start.2",
    "from": "maya",
    "th": "maya",
-   "tr": "娜！（Narak 的昵称，大写表示在大声喊你）"
+   "tr": "娜！！"
   },
   "start.2": {
    "t": "msg",
@@ -48,7 +48,7 @@
    "next": "start.3",
    "from": "maya",
    "th": "maya",
-   "tr": "娜娜娜"
+   "tr": "娜娜娜娜！"
   },
   "start.3": {
    "t": "msg",
@@ -435,7 +435,7 @@
    "next": "hype.3",
    "from": "maya",
    "th": "maya",
-   "tr": "好吧，我正需要这句话",
+   "tr": "好，我就需要听你这么说",
    "gl": [
     [
      "I needed that",

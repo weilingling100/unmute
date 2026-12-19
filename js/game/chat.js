@@ -72,7 +72,7 @@ export function chatRenderer(el, pack) {
     if (e.k === 'me') return h('div', { class: 'row-msg me' }, bubble(e, e.own ? ' own' : ''), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
     if (e.k === 'wait') return h('div', { class: 'divider' }, e.label);
     if (e.k === 'read') return h('div', { class: 'thought' }, '✎ You read it as: ', h('i', {}, e.opts[e.pick] ? e.opts[e.pick].text : ''));
-    if (e.k === 'scene') return h('div', { class: 'divider' }, e.text);
+    if (e.k === 'scene') { const { tr, gl } = help.helpFor(e); return h('div', { class: 'divider' }, h('div', {}, help.lineNodes(e.text, gl, { where: pack.title })), help.trLine(tr)); }
     if (e.k === 'event') return h('div', { class: 'divider' }, e.title);
     return null;
   }

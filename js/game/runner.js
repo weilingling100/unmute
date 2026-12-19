@@ -191,16 +191,12 @@ function composeChoice(R, n, opts, settings, gen) {
     let diff = settings.difficulty || 'normal';
 
     const zhOn = help.getMode() !== 'english';
-    let showTr = help.getMode() === 'full';
     const optList = () => h('div', { class: 'opts' }, opts.map((o, i) => h('button', { class: 'opt', onclick: () => done({ idx: i }) },
       diff === 'easy' && o.tone ? h('span', { class: 'opt-tone' }, o.tone) : null,
       h('span', { class: 'opt-text' }, help.lineNodes(o.text, o.gl, { where: n.prompt || '' })),
       o.note ? h('span', { class: 'opt-note' }, o.note) : null,
-      zhOn && showTr && o.tr ? h('span', { class: 'opt-tr', lang: 'zh' }, o.tr) : null,
+      help.trLine(o.tr),
       zhOn && diff === 'easy' && o.zh ? h('span', { class: 'opt-zh' }, o.zh) : null)));
-    const trToggle = () => zhOn && opts.some(o => o.tr)
-      ? h('button', { class: 'tr-toggle' + (showTr ? ' on' : ''), 'aria-pressed': String(showTr), title: 'Show the replies in Chinese', onclick: () => { showTr = !showTr; render(false); } }, '中')
-      : null;
 
     const writeBox = () => {
       const ta = h('textarea', { class: 'reply-input', rows: 2, placeholder: 'Reply in your own words… (keyboard dictation works too)', autocapitalize: 'sentences', enterkeyhint: 'send' });
@@ -228,7 +224,7 @@ function composeChoice(R, n, opts, settings, gen) {
       diff = settings.difficulty || 'normal';
       if (writing === undefined) writing = diff === 'challenge' && canWrite;
       R.composer(h('div', { class: 'choice' },
-        h('div', { class: 'prompt' }, h('span', {}, n.prompt || 'Your reply'), writing ? null : trToggle()),
+        h('div', { class: 'prompt' }, h('span', {}, n.prompt || 'Your reply')),
         writing ? writeBox() : optList(),
         canWrite ? h('button', { class: 'link', onclick: () => render(!writing) }, writing ? 'Show reply options' : 'Write my own reply') : null));
     };

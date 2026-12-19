@@ -11,7 +11,7 @@ import * as help from './game/help.js';
 import { phrasebookPage } from './game/phrasebook.js';
 import { overheardState, playOverheard } from './game/overheard.js';
 
-export const APP_VERSION = '2.1.0';
+export const APP_VERSION = '2.1.1';
 window.__unmute = { version: APP_VERSION };
 const view = () => $('#view');
 

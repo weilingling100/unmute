@@ -341,7 +341,6 @@ details.zh summary { cursor: pointer; font-weight: 600; font-size: 13px; padding
 .gl.strong { text-decoration-style: solid; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
 .gl.again { text-decoration-style: solid; text-decoration-color: var(--amber); }
 .me .gl.again { text-decoration-color: #FFD48A; }
-.has-tr { cursor: pointer; }
 .tr { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 3px 6px 2px; max-width: 100%; animation: fade .15s; }
 .row-msg.me .tr { text-align: right; }
 .narr .tr { margin: -8px 0 14px; font-size: 14px; }
@@ -373,3 +372,16 @@ details.zh summary { cursor: pointer; font-weight: 600; font-size: 13px; padding
 .gl-save.on { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 50%, var(--line)); }
 .pb-card .pb-saved { position: absolute; top: 10px; right: 12px; color: var(--amber); font-size: 14px; }
 .pb-card .pb-again { font-size: 11px; font-weight: 700; color: var(--amber); }
+
+/* 2.1.1 · folded whole-line Chinese under every line */
+.tr-wrap { display: flex; flex-direction: column; align-items: flex-start; margin: 3px 6px 2px; max-width: 100%; }
+.row-msg.me .tr-wrap { align-items: flex-end; }
+.tr-btn { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: .75; cursor: pointer; padding: 2px 2px 3px; border-radius: 6px; user-select: none; -webkit-tap-highlight-color: transparent; }
+.tr-btn:hover, .tr-btn:focus-visible { opacity: 1; color: var(--ink); outline: none; }
+.tr-wrap .tr { margin: 0 2px 2px; }
+.narr .tr-wrap { margin: -10px 0 14px; }
+.narr .tr-wrap .tr { font-size: 14px; margin: 0; }
+.line .tr-wrap { margin: 2px 0 0; }
+.opt .tr-wrap { margin: 2px 0 0; }
+.opt .tr-wrap .tr { font-size: 13px; margin: 0; }
+.divider .tr-wrap { align-items: center; margin: 2px auto 0; }

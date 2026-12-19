@@ -1,4 +1,4 @@
-# Browser regression tests for Unmute 2.0 (Playwright + Chromium).
+# Browser regression tests for Unmute 2.1 (Playwright + Chromium).
 # Usage: serve the project (python3 -m http.server 8765), then: python3 tests/browser-regress.py [base-url] [v1-backup.json]
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
@@ -17,13 +17,15 @@ async def step(pg, pick=0, until=None, maxsteps=80):
     for _ in range(maxsteps):
         if until and await until(): return True
         if await pg.locator('.ending').count(): return True
+        if await pg.locator('.gl-wrap').count():
+            await pg.click('.gl-x'); await pg.wait_for_timeout(250); continue
         if await pg.locator('.read .btn.primary').count():
             await pg.click('.read .btn.primary'); await pg.wait_for_timeout(250); continue
         if await pg.locator('.read .opt').count():
             await pg.locator('.read .opt').first.click(); await pg.wait_for_timeout(250); continue
         opts = pg.locator('.composer .choice .opt')
         if await opts.count():
-            n = await opts.count(); await opts.nth(min(pick, n - 1)).click(); await pg.wait_for_timeout(300); continue
+            n = await opts.count(); await opts.nth(min(pick, n - 1)).click(position={'x': 8, 'y': 10}); await pg.wait_for_timeout(300); continue
         await pg.wait_for_timeout(300)
     return False
 
@@ -39,7 +41,7 @@ async def main():
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(BASE + '#/home'); await pg.wait_for_timeout(800)
-        check('version 2.0.0', await pg.evaluate('window.__unmute.version') == '2.0.0')
+        check('version 2.1.0', await pg.evaluate('window.__unmute.version') == '2.1.0')
         check('home shows worlds, no study-time stats', await pg.locator('.world').count() >= 5 and 'minutes' not in (await pg.inner_text('.view')).lower())
         await setting(pg, 'speed', 'instant')
 
@@ -124,12 +126,68 @@ async def main():
         me_txt = await pg.inner_text('.view')
         check('Me shows level, endings and an own-words count', 'Level' in me_txt and 'endings found' in me_txt and 'same XP' in me_txt)
 
+        # ---------- Tap to Understand ----------
+        await pg.goto(BASE + '#/settings'); await pg.wait_for_timeout(400)
+        check('language help defaults to Tap for Help', await pg.locator('input[name=assist][value=tap]').is_checked())
+        await setting(pg, 'speed', 'relaxed')
+        await pg.goto(BASE + '#/play/textme-s1-e1/fresh'); await pg.wait_for_timeout(300)
+        await pg.wait_for_selector('.row-msg .gl', timeout=15000)
+        check('chunks are underlined, translations hidden by default', await pg.locator('.row-msg .gl').count() >= 1 and await pg.locator('.row-msg .tr:visible').count() == 0)
+        await pg.locator('.row-msg.them .bubble').first.click(position={'x': 6, 'y': 16}); await pg.wait_for_timeout(200)
+        check('tapping a message shows its Chinese', await pg.locator('.row-msg .tr:visible').count() == 1, await pg.locator('.row-msg .tr:visible').first.inner_text() if await pg.locator('.row-msg .tr:visible').count() else '')
+        await pg.locator('.row-msg .gl').first.click(); await pg.wait_for_selector('.gl-card')
+        card = await pg.inner_text('.gl-card')
+        check('phrase card: expression, meaning, another example', 'another way to use it' in card.lower() and await pg.locator('.gl-expr').count() == 1, ' '.join(card.split())[:120])
+        check('Chinese stays folded until asked', await pg.locator('.gl-zh:visible').count() == 0)
+        n0 = await pg.locator('.row-msg').count()
+        await pg.wait_for_timeout(3500)
+        check('the story pauses while a card is open', await pg.locator('.row-msg').count() == n0)
+        await pg.click('.gl-zh-btn'); await pg.wait_for_timeout(150)
+        zh = await pg.inner_text('.gl-zh')
+        check('中文解释 shows meaning, this-context note and tone', '中文' in zh and '这里' in zh and '语气' in zh, ' '.join(zh.split())[:120])
+        gid = await pg.locator('.row-msg .gl').first.get_attribute('data-gl')
+        await pg.click('.gl-save'); await pg.wait_for_timeout(200)
+        check('one tap saves to Phrasebook', 'Saved' in await pg.inner_text('.gl-save'))
+        await pg.get_by_role('button', name='Back to the story').click(); await pg.wait_for_timeout(300)
+        check('looked-up chunk is marked for practice in the story', 'again' in (await pg.locator(f'.gl[data-gl="{gid}"]').first.get_attribute('class')))
+        await pg.wait_for_function("document.querySelectorAll('.row-msg').length > %d" % n0, timeout=15000)
+        check('closing the card resumes the story', True)
+        await step(pg, until=lambda: pg.locator('.composer .choice .opt').count())
+        await pg.wait_for_timeout(200)
+        og = pg.locator('.composer .choice .opt .gl')
+        if await og.count():
+            await og.first.click(); await pg.wait_for_selector('.gl-card')
+            check('tapping a chunk inside a reply explains it instead of sending it', await pg.locator('.composer .choice').count() == 1)
+            await pg.click('.gl-x'); await pg.wait_for_timeout(250)
+        await pg.click('.tr-toggle'); await pg.wait_for_timeout(150)
+        check('中 shows every reply in Chinese', await pg.locator('.opt-tr').count() == await pg.locator('.composer .choice .opt').count())
+        await pg.goto(BASE + '#/phrasebook'); await pg.wait_for_timeout(500)
+        await pg.locator('.fchip', has_text='Saved').click(); await pg.wait_for_timeout(150)
+        check('saved chunk appears under Saved', await pg.locator('.pb-card:not(.locked)').count() >= 1)
+        await pg.locator('.fchip', has_text='Practicing').click(); await pg.wait_for_timeout(150)
+        check('looked-up chunk appears under Practicing', await pg.locator('.pb-again').count() >= 1)
+        await setting(pg, 'speed', 'instant')
+        await setting(pg, 'assist', 'english')
+        await pg.goto(BASE + '#/play/textme-s1-e1/fresh'); await pg.wait_for_timeout(1500)
+        await pg.locator('.row-msg.them .bubble').first.click(position={'x': 6, 'y': 16}); await pg.wait_for_timeout(200)
+        check('English Only: no underlines, no Chinese', await pg.locator('.gl').count() == 0 and await pg.locator('.tr').count() == 0 and await pg.locator('.tr-toggle').count() == 0)
+        await setting(pg, 'assist', 'full')
+        await pg.goto(BASE + '#/play/textme-s1-e1/fresh'); await pg.wait_for_timeout(1500)
+        check('Full Support: Chinese under each line and reply', await pg.locator('.row-msg .tr:visible').count() >= 3 and await pg.locator('.opt-tr').count() >= 2)
+        await pg.locator('.row-msg .gl').first.click(); await pg.wait_for_selector('.gl-card')
+        check('Full Support: card opens with Chinese already shown', await pg.locator('.gl-zh:visible').count() == 1)
+        await pg.click('.gl-x'); await pg.wait_for_timeout(250)
+        await setting(pg, 'assist', 'tap')
+        await pg.goto(BASE + '#/play/textme-s1-e2'); await pg.wait_for_timeout(1200)
+        check('older saved runs get help too (lines matched from the packs)', await pg.locator('.row-msg .gl').count() >= 1)
+
         # Backup round trip: export → clear → restore
         await pg.goto(BASE + '#/data'); await pg.wait_for_timeout(500)
         async with pg.expect_download() as dl: await pg.get_by_role('button', name='导出备份文件').click()
         d = await dl.value; full = OUT + '/v2.json'; await d.save_as(full)
         bk = json.load(open(full))
         check('backup carries game state (runs, finals, overheard)', any(k.startswith('final:') for k in bk.get('gameState', {})) and bk['schemaVersion'] == 2)
+        check('backup carries look-ups and saved phrases', any(e['type'] == 'save' for e in bk['events']) and any(e['type'] == 'gloss' for e in bk['events']))
         await pg.evaluate("indexedDB.deleteDatabase('unmute')"); await pg.reload(); await pg.wait_for_timeout(900)
         await pg.goto(BASE + '#/textme'); await pg.wait_for_timeout(500)
         check('after wipe, progress is gone', 'endings' not in await pg.inner_text('.ep-list'))
@@ -138,7 +196,11 @@ async def main():
         await pg.get_by_role('button', name='恢复（覆盖）').click(); await pg.wait_for_timeout(300)
         await pg.get_by_role('button', name='覆盖', exact=True).click(); await pg.wait_for_timeout(1200)
         await pg.goto(BASE + '#/textme'); await pg.wait_for_timeout(600)
-        check('restore brings back endings and unlocks', 'endings' in await pg.inner_text('.ep-list'))
+        el_txt = await pg.inner_text('.ep-list')
+        check('restore brings back endings, unlocks and open runs', ('endings' in el_txt or 'In progress' in el_txt) and el_txt.count('Locked') <= 2, ' '.join(el_txt.split())[:160])
+        await pg.goto(BASE + '#/phrasebook'); await pg.wait_for_timeout(500)
+        await pg.locator('.fchip', has_text='Saved').click(); await pg.wait_for_timeout(150)
+        check('restore brings back saved phrases', await pg.locator('.pb-card:not(.locked)').count() >= 1)
         await pg.goto(BASE + '#/data'); await pg.wait_for_timeout(500)
         await pg.set_input_files('#backup-file', full); await pg.wait_for_selector('.modal')
         mt = ' '.join((await pg.inner_text('.modal')).split())

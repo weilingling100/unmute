@@ -1,4 +1,4 @@
-# Unmute 2.0 · a story game in American English
+# Unmute 2.1 · a story game in American English
 
 Unmute is a story game written in American English. Narak teaches Mandarin in Iași. Her best friend Maya has just quit her job in Chicago, and someone named Ethan is holding her scarf hostage. You play by reading, choosing and sometimes writing your own replies.
 
@@ -37,10 +37,18 @@ Content lives in `content/*.json` and is listed in `content/manifest.json`. You 
 | --- | --- |
 | `episode` | A story graph. `world` is `textme` or `passport`. Nodes: `msg`, `say`, `scene`, `choice`, `read`, `wait`, `gate`, `event`, `end` |
 | `deck` | Event cards for `event` nodes. Each card ends with a `ret` node |
-| `phrases` | Phrasebook entries: `text`, `en` (plain-English meaning), `zh` (optional, collapsed by default), `fn` (function used by slots) |
+| `phrases` | Phrasebook entries: `text`, `en` (plain-English meaning), `zh` (optional, collapsed by default), `fn` (function used by slots). Story chunks add `lex: true`, `reg`, `tone`, `ex` |
 | `overheard` | `line`, `ctx`, `q`, `opts`, `answer`, `clues`, `explain`, `zh`, `x` |
 
 The easiest way to write stories is the Python kit in `tools/`. Write a story in `tools/content_*.py`, then run `python3 tools/build_content.py`. The app validates every pack on import: missing nodes, unreachable nodes and broken slots are all reported. To write a new episode with Claude, share `tools/story_kit.py` and one existing episode file as the format reference.
+
+**Tap to Understand.** Any `msg`, `say`, `scene` node or choice option can carry `tr` (the whole line in Chinese) and `gl` (underlined chunks: `[surface as it appears in the line, phrase id, what it means in this line]`). The phrase id must exist in a `phrases` pack. In the kit, Chinese lives in `tools/content_zh_*.py` and chunk entries in `tools/content_gloss.py`; the build fails if a line has no translation or a chunk isn't found in its line.
+
+```json
+{"t": "msg", "from": "ethan", "text": "I get to hear the rest of your take on Romanian pastries",
+ "tr": "我能听你把对罗马尼亚糕点的看法讲完",
+ "gl": [["I get to hear", "g.get-to", "“我能有机会听”——他把见面说成对自己的奖励。"], ["the rest of", "g.the-rest-of", "上次你们聊到一半。"], ["your take on", "g.take-on", "你的看法。"]]}
+```
 
 Node examples:
 

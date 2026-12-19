@@ -4,7 +4,7 @@ import { SCHEMA_VERSION } from './store.js';
 import { validatePack } from './schema.js';
 
 // v1 legacy types + v2 game types
-const EVENT_TYPES = new Set(['attempt', 'scene-turn', 'scene-complete', 'diary', 'session', 'choice', 'read', 'expr', 'ending', 'overheard', 'episode-start']);
+const EVENT_TYPES = new Set(['attempt', 'scene-turn', 'scene-complete', 'diary', 'session', 'choice', 'read', 'expr', 'ending', 'overheard', 'episode-start', 'gloss', 'save']);
 const RATINGS = new Set(['easy', 'good', 'off', 'stuck']);
 const B64 = /^[A-Za-z0-9+/]*={0,2}$/;
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);

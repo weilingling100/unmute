@@ -6,11 +6,12 @@ import { loadPacks, episodes, episode, decks, phrases as getPhrases, overheardIt
 import { downloadBackup, buildBackup, previewImport, applyImport, listSnapshots, restoreSnapshot } from './backup.js';
 import { stopAll } from './lifecycle.js';
 import { runEpisode, loadRun } from './game/runner.js';
-import { derivePhrasebook, deriveXP, levelFor, endingsFound, achievements } from './game/progress.js';
+import { derivePhrasebook, deriveXP, levelFor, endingsFound, achievements, deriveHelp } from './game/progress.js';
+import * as help from './game/help.js';
 import { phrasebookPage } from './game/phrasebook.js';
 import { overheardState, playOverheard } from './game/overheard.js';
 
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.1.0';
 window.__unmute = { version: APP_VERSION };
 const view = () => $('#view');
 
@@ -40,9 +41,10 @@ async function route() {
 async function snapshot() {
   const evs = await data.events();
   const pstates = derivePhrasebook(evs);
-  const xp = deriveXP(evs, pstates);
+  const xp = deriveXP(evs, pstates, isCore);
   return { evs, pstates, xp, lvl: levelFor(xp), found: endingsFound(evs) };
 }
+const isCore = id => { const p = getPhrases()[id]; return !!p && !p.lex; };
 const endsOf = p => Object.entries(p.nodes).filter(([, n]) => n.t === 'end').map(([id, n]) => ({ id, ...n }));
 function unlocked(ep, list, found) {
   const i = list.indexOf(ep);
@@ -172,15 +174,21 @@ async function overheard(arg) {
 }
 
 async function phrasebook() {
-  const { pstates } = await snapshot();
-  phrasebookPage(view(), { phrases: getPhrases(), states: pstates, where: phraseWhere() });
+  const { evs, pstates } = await snapshot();
+  const s = await data.getSettings();
+  help.setMode(s.assist);
+  const { saved, review } = deriveHelp(evs);
+  await help.refresh(evs);
+  const y = window.scrollY;
+  phrasebookPage(view(), { phrases: getPhrases(), states: pstates, where: phraseWhere(), saved, review, onChange: async () => { await phrasebook(); window.scrollTo(0, y); } });
 }
 /** Where each phrase can actually be met, read from the content itself. */
 function phraseWhere() {
   const out = {}, phr = getPhrases();
   const mark = (ids, w) => { for (const id of ids || []) if (!out[id]) out[id] = w; };
+  const glOf = o => (o.gl || []).map(g => g[1]);
   const fromNodes = (nodes, w) => { for (const n of Object.values(nodes || {})) {
-    mark(n.x, w); if (n.slot) mark(n.slot.any || Object.values(phr).filter(p => p.fn === n.slot.fn).map(p => p.id), w);
+    mark(n.x, w); mark(glOf(n), w); for (const o of n.opts || []) mark(glOf(o), w); if (n.slot) mark(n.slot.any || Object.values(phr).filter(p => p.fn === n.slot.fn).map(p => p.id), w);
     for (const o of n.opts || []) { mark(o.x, w); if (o.slot) mark(o.slot.any || Object.values(phr).filter(p => p.fn === o.slot.fn).map(p => p.id), w); }
   } };
   const W = { textme: 'Text Me', passport: 'Passport' };
@@ -193,7 +201,7 @@ function phraseWhere() {
 async function me() {
   const { evs, pstates, xp, lvl, found } = await snapshot();
   const counts = Object.fromEntries([...episodes()].map(e => [e.id, endsOf(e).length]));
-  const ach = achievements(evs, pstates, counts);
+  const ach = achievements(evs, pstates, counts, isCore);
   const totalEnds = Object.values(counts).reduce((a, b) => a + b, 0);
   const foundEnds = Object.values(found).reduce((a, s) => a + s.size, 0);
   const own = evs.filter(e => e.type === 'choice' && e.data && e.data.own).length;
@@ -203,7 +211,7 @@ async function me() {
       h('p', { class: 'muted sm' }, 'Easy, Normal and Challenge earn exactly the same XP. Play the way tonight feels.')),
     h('div', { class: 'stat-row' },
       h('div', {}, h('b', {}, `${foundEnds}/${totalEnds}`), h('span', {}, 'endings found')),
-      h('div', {}, h('b', {}, Object.values(pstates).filter(s => s.level >= 1).length), h('span', {}, 'phrases collected')),
+      h('div', {}, h('b', {}, Object.entries(pstates).filter(([id, s]) => isCore(id) && s.level >= 1).length), h('span', {}, 'phrases collected')),
       h('div', {}, h('b', {}, own), h('span', {}, 'replies in your own words'))),
     h('h2', { class: 'section-title' }, 'Achievements'),
     h('div', { class: 'ach' }, ach.map(a => h('div', { class: 'ach-item' + (a.got ? ' got' : '') }, h('span', { class: 'ach-ico' }, a.got ? '★' : '☆'), h('div', {}, h('b', {}, a.name), h('span', {}, a.desc))))));
@@ -229,6 +237,9 @@ async function settings() {
     h('section', { class: 'card' }, h('h2', { class: 'section-title' }, 'Difficulty'),
       seg('difficulty', [['easy', 'Easy', 'Clear options, tone labels'], ['normal', 'Normal', 'Natural options, no labels'], ['challenge', 'Challenge', 'Write your own reply first']]),
       h('p', { class: 'muted sm' }, 'All three play the full story and earn the same XP. You can also switch any time from the pill at the top of an episode.')),
+    h('section', { class: 'card' }, h('h2', { class: 'section-title' }, 'Language help'),
+      seg('assist', Object.entries(help.ASSIST).map(([k, v]) => [k, v.label, v.desc])),
+      h('p', { class: 'muted sm' }, 'All explanations and translations are built into the stories and work offline. Looking something up never costs XP.')),
     h('section', { class: 'card' }, h('h2', { class: 'section-title' }, 'Story mode'),
       seg('mode', [['binge', 'Binge Mode', 'Keep reading — waits are skipped'], ['realtime', 'Real-Time Mode', 'Messages arrive on real time']])),
     h('section', { class: 'card' }, h('h2', { class: 'section-title' }, 'Text speed'),

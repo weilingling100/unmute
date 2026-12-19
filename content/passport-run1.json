@@ -59,17 +59,27 @@
    "t": "scene",
    "text": "Friday, 10:40 PM. Iași train station.",
    "next": "start.2",
-   "stop": "krakow"
+   "stop": "krakow",
+   "tr": "周五晚上10:40，雅西火车站。"
   },
   "start.2": {
    "t": "scene",
    "text": "You have one backpack, €320, a week off, and absolutely no plan beyond the first ticket.",
-   "next": "start.3"
+   "next": "start.3",
+   "tr": "你有一个背包、320欧、一周假期，除了第一张车票之外毫无计划。",
+   "gl": [
+    [
+     "no plan beyond the first ticket",
+     "g.no-plan-beyond",
+     "说明这是一场随性的旅行。"
+    ]
+   ]
   },
   "start.3": {
    "t": "scene",
    "text": "The night train to Kraków hisses on platform 2.",
-   "next": "jake1"
+   "next": "jake1",
+   "tr": "开往克拉科夫的夜车在2号站台嘶嘶作响。"
   },
   "jake1": {
    "t": "msg",
@@ -78,13 +88,34 @@
    "from": "jake",
    "x": [
     "p.mind-if"
+   ],
+   "tr": "嘿！介意我睡上铺吗？",
+   "gl": [
+    [
+     "Mind if I",
+     "p.mind-if",
+     "礼貌地征求同意。"
+    ],
+    [
+     "top bunk",
+     "g.top-bunk",
+     "卧铺的上铺。"
+    ]
    ]
   },
   "jake1.2": {
    "t": "msg",
    "text": "I'm Jake. Ohio. I talk a lot — sorry in advance.",
    "next": "c1",
-   "from": "jake"
+   "from": "jake",
+   "tr": "我是 Jake，俄亥俄来的。我话很多——先说声抱歉。",
+   "gl": [
+    [
+     "sorry in advance",
+     "g.sorry-in-advance",
+     "幽默的自我介绍。"
+    ]
+   ]
   },
   "c1": {
    "t": "choice",
@@ -95,7 +126,15 @@
      "tone": "friendly",
      "set": {
       "jake": "friend"
-     }
+     },
+     "tr": "请便！我是 Narak。",
+     "gl": [
+      [
+       "Go for it",
+       "g.go-for-it",
+       "爽快地同意。"
+      ]
+     ]
     },
     {
      "text": "Sure. Fair warning: I'm planning to sleep the whole way.",
@@ -103,7 +142,20 @@
      "tone": "polite boundary",
      "set": {
       "jake": "polite"
-     }
+     },
+     "tr": "好啊。先提醒你：我打算一路睡过去。",
+     "gl": [
+      [
+       "Fair warning",
+       "g.fair-warning",
+       "友好地提前说明。"
+      ],
+      [
+       "the whole way",
+       "g.the-whole-way",
+       "整段路程。"
+      ]
+     ]
     },
     {
      "text": "Only if you promise not to snore.",
@@ -111,7 +163,20 @@
      "tone": "teasing",
      "set": {
       "jake": "friend"
-     }
+     },
+     "tr": "前提是你保证不打呼噜。",
+     "gl": [
+      [
+       "Only if",
+       "g.only-if",
+       "开玩笑地提条件。"
+      ],
+      [
+       "snore",
+       "g.snore",
+       "打呼噜。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -124,12 +189,38 @@
    "from": "jake",
    "x": [
     "p.where-headed"
+   ],
+   "tr": "Narak！名字真酷。克拉科夫之后你去哪儿？",
+   "gl": [
+    [
+     "Cool name",
+     "g.cool-name",
+     "随口的称赞。"
+    ],
+    [
+     "Where are you headed",
+     "p.where-headed",
+     "问旅行下一站。"
+    ]
    ]
   },
   "jake_friendly.2": {
    "t": "say",
    "text": "Honestly? No idea yet.",
-   "next": "jake_friendly.3"
+   "next": "jake_friendly.3",
+   "tr": "说实话？还不知道。",
+   "gl": [
+    [
+     "Honestly?",
+     "g.honestly",
+     "坦白。"
+    ],
+    [
+     "No idea yet",
+     "g.no-idea-yet",
+     "还没决定。"
+    ]
+   ]
   },
   "jake_friendly.3": {
    "t": "msg",
@@ -138,36 +229,68 @@
    "from": "jake",
    "x": [
     "p.no-way"
+   ],
+   "tr": "不会吧。我也是。我们简直是同一个人。",
+   "gl": [
+    [
+     "No way",
+     "p.no-way",
+     "惊喜的“不会吧”。"
+    ],
+    [
+     "Same.",
+     "g.same",
+     "我也一样。"
+    ]
    ]
   },
   "jake_polite": {
    "t": "msg",
    "text": "Totally. I'll be quiet as a mouse.",
    "next": "jake_polite.2",
-   "from": "jake"
+   "from": "jake",
+   "tr": "没问题。我会安静得像只老鼠。",
+   "gl": [
+    [
+     "quiet as a mouse",
+     "g.quiet-as-a-mouse",
+     "保证会很安静。"
+    ]
+   ]
   },
   "jake_polite.2": {
    "t": "msg",
    "text": "…a mouse who has a lot of thoughts about Polish dumplings. But a quiet one.",
    "next": "arrive",
-   "from": "jake"
+   "from": "jake",
+   "tr": "……一只对波兰饺子有很多想法的老鼠。不过是安静的那种。"
   },
   "jake_tease": {
    "t": "msg",
    "text": "I can't promise that. Nobody has ever told me the truth about my snoring.",
    "next": "jake_tease.2",
-   "from": "jake"
+   "from": "jake",
+   "tr": "这我可保证不了。从来没人跟我说过我打呼噜的实话。",
+   "gl": [
+    [
+     "told me the truth",
+     "g.tell-me-the-truth",
+     "他在自嘲。"
+    ]
+   ]
   },
   "jake_tease.2": {
    "t": "msg",
    "text": "You'll be the first. I trust you.",
    "next": "arrive",
-   "from": "jake"
+   "from": "jake",
+   "tr": "那你就是第一个。我相信你。"
   },
   "arrive": {
    "t": "scene",
    "text": "Saturday, 7:15 AM. Kraków. The old town smells like coffee and fresh pretzels.",
-   "next": "ev1"
+   "next": "ev1",
+   "tr": "周六早上7:15，克拉科夫。老城弥漫着咖啡和新鲜椒盐卷饼的香味。"
   },
   "ev1": {
    "t": "event",
@@ -178,7 +301,15 @@
    "t": "msg",
    "text": "Hey! A bunch of us are doing the free walking tour at ten.",
    "next": "tour.2",
-   "from": "jake"
+   "from": "jake",
+   "tr": "嘿！我们一群人十点要参加免费徒步导览。",
+   "gl": [
+    [
+     "A bunch of us",
+     "g.a-bunch-of-us",
+     "一群人。"
+    ]
+   ]
   },
   "tour.2": {
    "t": "msg",
@@ -187,6 +318,14 @@
    "from": "jake",
    "x": [
     "p.im-down"
+   ],
+   "tr": "你来吗？",
+   "gl": [
+    [
+     "You down?",
+     "g.you-down",
+     "邀请你加入。"
+    ]
    ]
   },
   "c2": {
@@ -203,7 +342,15 @@
      "set": {
       "jake": "friend"
      },
-     "note": "−1 energy · €10 tip for the guide"
+     "note": "−1 energy · €10 tip for the guide",
+     "tr": "我去！走吧。",
+     "gl": [
+      [
+       "I'm down",
+       "p.im-down",
+       "爽快答应。"
+      ]
+     ]
     },
     {
      "text": "{slot} — I want to wander on my own.",
@@ -216,7 +363,15 @@
      "fx": {
       "energy": -1
      },
-     "note": "−1 energy"
+     "note": "−1 energy",
+     "tr": "{slot}——我想一个人随便逛逛。",
+     "gl": [
+      [
+       "on my own",
+       "g.on-my-own",
+       "一个人。"
+      ]
+     ]
     },
     {
      "text": "Can I take a rain check? I need a nap first.",
@@ -228,7 +383,15 @@
      "fx": {
       "energy": 1
      },
-     "note": "+1 energy"
+     "note": "+1 energy",
+     "tr": "改天行吗？我得先睡个午觉。",
+     "gl": [
+      [
+       "Can I take a rain check?",
+       "p.rain-check",
+       "友好地推迟。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -237,29 +400,60 @@
   "tour_yes": {
    "t": "scene",
    "text": "The guide is hilarious, Jake asks eleven questions, and you learn that the trumpet call from St. Mary's tower stops mid-note on purpose.",
-   "next": "train"
+   "next": "train",
+   "tr": "导游非常搞笑，Jake 问了十一个问题，你还知道了圣玛丽教堂塔楼的号声是故意在中途戛然而止的。",
+   "gl": [
+    [
+     "on purpose",
+     "g.on-purpose",
+     "故意地。"
+    ]
+   ]
   },
   "tour_solo": {
    "t": "scene",
    "text": "You get lost in Kazimierz, find a bookshop with a cat asleep on the poetry shelf, and don't regret it at all.",
-   "next": "train"
+   "next": "train",
+   "tr": "你在卡齐米日区迷了路，发现一家书店，一只猫在诗歌架上睡觉，你一点都不后悔。",
+   "gl": [
+    [
+     "get lost in",
+     "g.get-lost",
+     "开心地迷路闲逛。"
+    ]
+   ]
   },
   "tour_nap": {
    "t": "scene",
    "text": "You sleep for two glorious hours. Later, Jake sends you a blurry photo of a dragon statue: 'you missed this. it breathes FIRE.'",
-   "next": "train"
+   "next": "train",
+   "tr": "你美美地睡了两个小时。后来 Jake 发来一张模糊的龙雕像照片：“你错过了这个。它会喷火！”",
+   "gl": [
+    [
+     "two glorious hours",
+     "g.glorious",
+     "夸张地说睡得很爽。"
+    ],
+    [
+     "you missed this",
+     "g.you-missed-this",
+     "朋友在逗你。"
+    ]
+   ]
   },
   "train": {
    "t": "msg",
    "text": "Vienna? There's the 9:20 for 79 euros.",
    "next": "train.2",
-   "from": "clerk"
+   "from": "clerk",
+   "tr": "去维也纳？有一班9:20的，79欧。"
   },
   "train.2": {
    "t": "msg",
    "text": "Or the 6:05 tomorrow morning for 49.",
    "next": "c3",
-   "from": "clerk"
+   "from": "clerk",
+   "tr": "或者明早6:05那班，49欧。"
   },
   "c3": {
    "t": "choice",
@@ -272,7 +466,8 @@
       "budget": -49,
       "energy": -1
      },
-     "note": "−€49 · −1 energy"
+     "note": "−€49 · −1 energy",
+     "tr": "请给我6:05那班。我可以在车上睡。"
     },
     {
      "text": "The 9:20, please.",
@@ -281,7 +476,8 @@
      "fx": {
       "budget": -79
      },
-     "note": "−€79"
+     "note": "−€79",
+     "tr": "请给我9:20那班。"
     },
     {
      "text": "Is there any way you could check for anything cheaper?",
@@ -289,6 +485,19 @@
      "tone": "negotiating",
      "x": [
       "p.is-there-any-way"
+     ],
+     "tr": "能不能帮我看看还有没有更便宜的？",
+     "gl": [
+      [
+       "Is there any way you could",
+       "p.is-there-any-way",
+       "非常礼貌的请求方式。"
+      ],
+      [
+       "anything cheaper",
+       "g.any-cheaper",
+       "更便宜的选项。"
+      ]
      ]
     }
    ],
@@ -299,12 +508,28 @@
    "t": "msg",
    "text": "…There's a saver fare on the 7:40. 55 euros. Last seat.",
    "next": "train_ask.2",
-   "from": "clerk"
+   "from": "clerk",
+   "tr": "……7:40那班有个特价票，55欧。最后一个座位。",
+   "gl": [
+    [
+     "Last seat",
+     "g.last-seat",
+     "只剩一个了。"
+    ]
+   ]
   },
   "train_ask.2": {
    "t": "say",
    "text": "I'll take it. Thank you so much!",
-   "next": "vienna_saver"
+   "next": "vienna_saver",
+   "tr": "我要了。太谢谢了！",
+   "gl": [
+    [
+     "I'll take it",
+     "g.ill-take-it",
+     "买下。"
+    ]
+   ]
   },
   "vienna_saver": {
    "t": "scene",
@@ -312,13 +537,27 @@
    "next": "vienna",
    "fx": {
     "budget": -55
-   }
+   },
+   "tr": "只是客气地问了一句，你就拿到了好价钱。记下了。",
+   "gl": [
+    [
+     "a good deal",
+     "g.good-deal",
+     "划算。"
+    ],
+    [
+     "just by",
+     "g.just-by",
+     "只是因为。"
+    ]
+   ]
   },
   "vienna": {
    "t": "scene",
    "text": "Vienna. Grand buildings, serious coffee, and every café table taken by someone writing a novel.",
    "next": "ev2",
-   "stop": "vienna"
+   "stop": "vienna",
+   "tr": "维也纳。宏伟的建筑，讲究的咖啡，每张咖啡桌都坐着一个在写小说的人。"
   },
   "ev2": {
    "t": "event",
@@ -329,13 +568,34 @@
    "t": "msg",
    "text": "Sorry — is this seat taken? Every café in this city is full of people writing novels.",
    "next": "priya1.2",
-   "from": "priya"
+   "from": "priya",
+   "tr": "抱歉——这里有人坐吗？这城里每家咖啡馆都坐满了写小说的人。",
+   "gl": [
+    [
+     "is this seat taken?",
+     "g.is-this-seat-taken",
+     "问座位的标准说法。"
+    ]
+   ]
   },
   "priya1.2": {
    "t": "msg",
    "text": "I'm one of them, technically. I'm Priya. Travel writer, permanently on deadline.",
    "next": "c4",
-   "from": "priya"
+   "from": "priya",
+   "tr": "严格来说我也是其中之一。我是 Priya，旅行作家，永远在赶稿。",
+   "gl": [
+    [
+     "technically",
+     "g.technically",
+     "自嘲。"
+    ],
+    [
+     "on deadline",
+     "g.on-deadline",
+     "赶截稿。"
+    ]
+   ]
   },
   "c4": {
    "t": "choice",
@@ -346,7 +606,8 @@
      "tone": "curious",
      "set": {
       "priya": "friend"
-     }
+     },
+     "tr": "请坐！我是 Narak。你在写什么？"
     },
     {
      "text": "Go ahead. I'm just here for the cake, honestly.",
@@ -354,12 +615,33 @@
      "tone": "easygoing",
      "set": {
       "priya": "friend"
-     }
+     },
+     "tr": "请便。说实话我只是来吃蛋糕的。",
+     "gl": [
+      [
+       "Go ahead",
+       "g.go-ahead",
+       "请坐。"
+      ],
+      [
+       "honestly",
+       "g.honestly",
+       "句末的“说实话”。"
+      ]
+     ]
     },
     {
      "text": "Sure — I'm about to head out anyway.",
      "next": "priya_short",
-     "tone": "brief"
+     "tone": "brief",
+     "tr": "当然——反正我正要走。",
+     "gl": [
+      [
+       "head out",
+       "g.head-out",
+       "离开。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -369,13 +651,34 @@
    "t": "msg",
    "text": "Ten ways to do Vienna on a budget. Which is funny, because this cake was eleven euros.",
    "next": "priya_chat.2",
-   "from": "priya"
+   "from": "priya",
+   "tr": "十种低预算游维也纳的方法。挺好笑的，因为这块蛋糕要十一欧。",
+   "gl": [
+    [
+     "on a budget",
+     "g.on-a-budget",
+     "省钱地。"
+    ]
+   ]
   },
   "priya_chat.2": {
    "t": "msg",
    "text": "Hey — random, but I have an extra standing-room ticket for the opera tonight. Five euros. You in?",
    "next": "c5",
-   "from": "priya"
+   "from": "priya",
+   "tr": "嘿——有点突然，不过我多了一张今晚歌剧的站票。五欧。你来吗？",
+   "gl": [
+    [
+     "random, but",
+     "g.random-but",
+     "突然的提议。"
+    ],
+    [
+     "You in?",
+     "g.you-in",
+     "问你要不要加入。"
+    ]
+   ]
   },
   "c5": {
    "t": "choice",
@@ -394,7 +697,15 @@
      "set": {
       "opera": true
      },
-     "note": "−€5 · −1 energy"
+     "note": "−€5 · −1 energy",
+     "tr": "不会吧。去！当然去。",
+     "gl": [
+      [
+       "No way",
+       "p.no-way",
+       "惊喜。"
+      ]
+     ]
     },
     {
      "text": "That sounds amazing, but I'm exhausted. {slot}",
@@ -407,7 +718,8 @@
      "fx": {
       "energy": 1
      },
-     "note": "+1 energy"
+     "note": "+1 energy",
+     "tr": "听起来太棒了，但我累坏了。{slot}"
     }
    ],
    "free": true,
@@ -419,33 +731,53 @@
    "next": "opera.2",
    "x": [
     "p.worth-it"
-   ]
+   ],
+   "tr": "在维也纳国家歌剧院最后一排站了三个小时。"
   },
   "opera.2": {
    "t": "scene",
    "text": "Your feet hurt. You almost cry at the end. Priya definitely cries.",
-   "next": "opera.3"
+   "next": "opera.3",
+   "tr": "你的脚很疼。结尾你差点哭了。Priya 肯定哭了。"
   },
   "opera.3": {
    "t": "scene",
    "text": "\"Totally worth it,\" she says on the way out. You agree.",
-   "next": "to_lj"
+   "next": "to_lj",
+   "tr": "“太值了，”她出门时说。你也同意。",
+   "gl": [
+    [
+     "Totally worth it",
+     "p.worth-it",
+     "辛苦但值得。"
+    ]
+   ]
   },
   "no_opera": {
    "t": "scene",
    "text": "You sleep like a stone. Priya sends a photo of the chandelier with no caption — just a single crying emoji.",
-   "next": "to_lj"
+   "next": "to_lj",
+   "tr": "你睡得很沉。Priya 发来一张吊灯的照片，没有配文——只有一个哭泣的表情。",
+   "gl": [
+    [
+     "sleep like a stone",
+     "g.sleep-like-a-stone",
+     "睡得很死。"
+    ]
+   ]
   },
   "priya_short": {
    "t": "scene",
    "text": "You leave her the table and a nod. Somewhere, a novel gets written.",
-   "next": "to_lj"
+   "next": "to_lj",
+   "tr": "你把桌子留给她，点头示意。某处，一部小说正在被写出来。"
   },
   "to_lj": {
    "t": "scene",
    "text": "Ljubljana. A green river, dragons on the bridges, and the calmest city you've ever seen.",
    "next": "ev3",
-   "stop": "ljubljana"
+   "stop": "ljubljana",
+   "tr": "卢布尔雅那。碧绿的河，桥上的龙雕，你见过最安静的城市。"
   },
   "ev3": {
    "t": "event",
@@ -473,37 +805,78 @@
    "t": "msg",
    "text": "Okay this is wild. Priya, you know Narak?",
    "next": "dinner_both.2",
-   "from": "jake"
+   "from": "jake",
+   "tr": "好吧这也太离谱了。Priya，你认识 Narak？",
+   "gl": [
+    [
+     "this is wild",
+     "g.this-is-wild",
+     "惊讶于巧合。"
+    ]
+   ]
   },
   "dinner_both.2": {
    "t": "msg",
    "text": "Vienna opera crew! Small continent.",
    "next": "dinner_both.3",
-   "from": "priya"
+   "from": "priya",
+   "tr": "维也纳歌剧小分队！这大陆真小。",
+   "gl": [
+    [
+     "Small continent",
+     "g.small-continent",
+     "改编自“世界真小”。"
+    ]
+   ]
   },
   "dinner_both.3": {
    "t": "msg",
    "text": "We're doing dinner by the river. No arguments.",
    "next": "bill",
-   "from": "jake"
+   "from": "jake",
+   "tr": "我们去河边吃晚饭。不许拒绝。",
+   "gl": [
+    [
+     "No arguments",
+     "g.no-arguments",
+     "热情地坚持。"
+    ]
+   ]
   },
   "dinner_jake": {
    "t": "msg",
    "text": "NARAK. You're in Ljubljana too?? Dinner. By the river. I insist.",
    "next": "bill",
-   "from": "jake"
+   "from": "jake",
+   "tr": "NARAK！你也在卢布尔雅那？？晚饭。河边。我坚持。",
+   "gl": [
+    [
+     "I insist",
+     "g.i-insist",
+     "热情地坚持。"
+    ]
+   ]
   },
   "bill": {
    "t": "msg",
    "text": "Here's the bill — 72 euros together.",
    "next": "bill.2",
-   "from": "local"
+   "from": "local",
+   "tr": "这是账单——一共72欧。"
   },
   "bill.2": {
    "t": "msg",
    "text": "So how do we wanna do this?",
    "next": "c6",
-   "from": "jake"
+   "from": "jake",
+   "tr": "那这个我们怎么弄？",
+   "gl": [
+    [
+     "how do we wanna do this?",
+     "g.how-do-we-wanna",
+     "委婉地问怎么付钱。"
+    ]
+   ]
   },
   "c6": {
    "t": "choice",
@@ -518,7 +891,15 @@
      "fx": {
       "budget": -24
      },
-     "note": "−€24"
+     "note": "−€24",
+     "tr": "要不我们平分吧？",
+     "gl": [
+      [
+       "split it",
+       "p.split",
+       "AA。"
+      ]
+     ]
     },
     {
      "text": "Put your wallets away — my treat.",
@@ -533,7 +914,20 @@
      "set": {
       "treated": true
      },
-     "note": "−€72"
+     "note": "−€72",
+     "tr": "把钱包收起来——我请客。",
+     "gl": [
+      [
+       "Put your wallets away",
+       "g.put-your-wallets-away",
+       "我来付。"
+      ],
+      [
+       "my treat",
+       "p.my-treat",
+       "我请。"
+      ]
+     ]
     },
     {
      "text": "I only had soup — mind if I just pay for mine?",
@@ -545,7 +939,15 @@
      "fx": {
       "budget": -11
      },
-     "note": "−€11"
+     "note": "−€11",
+     "tr": "我只喝了汤——介意我只付我自己的吗？",
+     "gl": [
+      [
+       "mind if I",
+       "p.mind-if",
+       "礼貌地提出。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -555,30 +957,61 @@
    "t": "msg",
    "text": "Perfect. Easy math. My favorite kind of math.",
    "next": "final",
-   "from": "jake"
+   "from": "jake",
+   "tr": "完美。简单的算术。我最喜欢的那种数学。"
   },
   "bill_treat": {
    "t": "msg",
    "text": "Wait, seriously?? You're a legend.",
    "next": "bill_treat.2",
-   "from": "jake"
+   "from": "jake",
+   "tr": "等等，真的吗？？你太够意思了。",
+   "gl": [
+    [
+     "You're a legend",
+     "g.youre-a-legend",
+     "夸你大方。"
+    ]
+   ]
   },
   "bill_treat.2": {
    "t": "msg",
    "text": "Next one's on us. That's a promise.",
    "next": "final",
-   "from": "priya"
+   "from": "priya",
+   "tr": "下次我们请。说定了。",
+   "gl": [
+    [
+     "Next one's on us",
+     "g.on-us",
+     "回请的承诺。"
+    ]
+   ]
   },
   "bill_mine": {
    "t": "msg",
    "text": "Totally fair. I ordered three things, that's on me.",
    "next": "final",
-   "from": "jake"
+   "from": "jake",
+   "tr": "完全合理。我点了三样，那算我的。",
+   "gl": [
+    [
+     "Totally fair",
+     "g.totally-fair",
+     "认同。"
+    ],
+    [
+     "that's on me",
+     "g.thats-on-me",
+     "我来负责付。"
+    ]
+   ]
   },
   "solo_end": {
    "t": "scene",
    "text": "You eat a bowl of soup by the river, alone and perfectly happy, watching the light go gold on the water.",
-   "next": "final"
+   "next": "final",
+   "tr": "你在河边喝了一碗汤，一个人，非常快乐，看着水面上的光变成金色。"
   },
   "final": {
    "t": "gate",

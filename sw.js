@@ -1,11 +1,11 @@
 // Unmute service worker: caches program files and content for offline play.
 // It never touches IndexedDB, so updating the app cannot erase game progress.
-const VERSION = 'unmute-v2.0.0';
+const VERSION = 'unmute-v2.1.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/ui.js', 'js/db.js', 'js/data.js', 'js/store.js', 'js/schema.js', 'js/content.js', 'js/backup.js', 'js/backupcheck.js', 'js/lifecycle.js',
-  'js/game/engine.js', 'js/game/progress.js', 'js/game/runner.js', 'js/game/chat.js', 'js/game/journey.js', 'js/game/phrasebook.js', 'js/game/overheard.js',
-  'content/manifest.json', 'content/phrases-core.json', 'content/textme-s1-e1.json', 'content/textme-s1-e2.json', 'content/textme-s1-e3.json',
+  'js/game/engine.js', 'js/game/progress.js', 'js/game/runner.js', 'js/game/chat.js', 'js/game/journey.js', 'js/game/phrasebook.js', 'js/game/overheard.js', 'js/game/help.js',
+  'content/manifest.json', 'content/phrases-core.json', 'content/phrases-story.json', 'content/textme-s1-e1.json', 'content/textme-s1-e2.json', 'content/textme-s1-e3.json',
   'content/textme-s1-e4.json', 'content/textme-s1-e5.json', 'content/passport-run1.json', 'content/eu-events.json', 'content/overheard-core.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];

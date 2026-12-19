@@ -98,13 +98,46 @@ function applyEffects(st, src) {
 
 /** Text for a node or option, with any expression slot filled. The pick is cached in st.slots so a resumed run reads the same. */
 export function fillText(st, key, obj, { pick, phrases = {} } = {}) {
-  if (!obj.slot || !obj.text.includes('{slot}')) return { text: obj.text, x: obj.x || [] };
+  const base = { text: obj.text, x: obj.x || [], tr: obj.tr || null, gl: obj.gl || [] };
+  if (!obj.slot || !obj.text.includes('{slot}')) return base;
   let pid = st.slots[key];
   if (!pid || !phrases[pid]) { pid = (pick && pick(obj.slot)) || obj.slot.def; st.slots[key] = pid; }
-  let fill = phrases[pid] ? phrases[pid].text : '';
+  const ph = phrases[pid];
+  let fill = ph ? ph.text : '';
   const at = obj.text.indexOf('{slot}');
   if (at === 0 || /[.!?—]\s*$/.test(obj.text.slice(0, at))) fill = fill.charAt(0).toUpperCase() + fill.slice(1);
-  return { text: obj.text.replace('{slot}', fill).replace(/\s+([,.!?])/g, '$1'), x: [...(obj.x || []), pid] };
+  const zh = ph && ph.zh ? ph.zh.replace(/（.*?）|\(.*?\)/g, '').trim() : '';
+  return {
+    text: obj.text.replace('{slot}', fill).replace(/\s+([,.!?])/g, '$1'),
+    x: [...(obj.x || []), pid],
+    tr: base.tr ? base.tr.replace('{slot}', zh) : null,
+    gl: ph ? [[fill, pid, ''], ...base.gl] : base.gl,
+  };
+}
+
+/** Tap to Understand: Split a line into plain text and tappable chunks. Chunks never overlap; first match wins. */
+export function segments(text, gl) {
+  const spans = [];
+  for (const g of gl || []) {
+    const [surface, id, ctx] = g;
+    if (!surface) continue;
+    let from = 0, at = -1;
+    while ((at = text.indexOf(surface, from)) !== -1) {
+      const end = at + surface.length;
+      if (!spans.some(s => at < s.end && end > s.start)) { spans.push({ start: at, end, id, ctx }); break; }
+      from = at + 1;
+    }
+  }
+  spans.sort((a, b) => a.start - b.start);
+  const out = [];
+  let pos = 0;
+  for (const s of spans) {
+    if (s.start > pos) out.push({ text: text.slice(pos, s.start) });
+    out.push({ text: text.slice(s.start, s.end), id: s.id, ctx: s.ctx });
+    pos = s.end;
+  }
+  if (pos < text.length) out.push({ text: text.slice(pos) });
+  return out;
 }
 
 /** Advance past a display node (msg, say, scene, wait, read). */
@@ -112,9 +145,13 @@ export function advance(pack, decks, st, extra = {}) {
   const n = nodeById(pack, decks, st.node);
   if (!n) return;
   const entry = { k: n.t, th: n.th || null };
-  if (n.t === 'msg') Object.assign(entry, { from: n.from, text: extra.text || n.text, x: extra.x || n.x || [] });
-  if (n.t === 'say') Object.assign(entry, { k: 'me', text: n.text, x: n.x || [] });
-  if (n.t === 'scene') Object.assign(entry, { text: n.text, x: n.x || [] });
+  const line = { text: extra.text || n.text, x: extra.x || n.x || [] };
+  const help = { tr: extra.tr !== undefined ? extra.tr : (n.tr || null), gl: extra.gl || n.gl || [] };
+  if (help.tr) line.tr = help.tr;
+  if (help.gl.length) line.gl = help.gl;
+  if (n.t === 'msg') Object.assign(entry, { from: n.from }, line);
+  if (n.t === 'say') Object.assign(entry, { k: 'me' }, line);
+  if (n.t === 'scene') Object.assign(entry, line);
   if (n.t === 'wait') Object.assign(entry, { label: n.label });
   if (n.t === 'read') Object.assign(entry, { q: n.q, pick: extra.pick, opts: n.opts });
   st.log.push(entry);
@@ -125,10 +162,12 @@ export function advance(pack, decks, st, extra = {}) {
 }
 
 /** Choose an option (index). own = the player's own typed text, if any. */
-export function choose(pack, decks, st, idx, { own = null, text = null, x = null } = {}) {
+export function choose(pack, decks, st, idx, { own = null, text = null, x = null, tr, gl } = {}) {
   const n = nodeById(pack, decks, st.node);
   const o = n.opts[idx];
-  st.log.push({ k: 'me', th: n.th || null, text: own || text || o.text, own: !!own, picked: idx, x: x || o.x || [] });
+  const entry = { k: 'me', th: n.th || null, text: own || text || o.text, own: !!own, picked: idx, x: x || o.x || [] };
+  if (!own) { const t = tr !== undefined ? tr : o.tr; const g = gl || o.gl; if (t) entry.tr = t; if (g && g.length) entry.gl = g; }
+  st.log.push(entry);
   applyEffects(st, o);
   st.node = qualify(st, o.next);
   st.updatedAt = Date.now();

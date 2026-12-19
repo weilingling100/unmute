@@ -7,6 +7,7 @@ export const DEFAULT_SETTINGS = {
   mode: 'binge',            // binge (skip waits) | realtime (messages arrive on real time)
   speed: 'normal',          // relaxed | normal | fast | instant
   chips: true,              // show expression chips under messages
+  assist: 'tap',            // english | tap | full — Tap to Understand language help
 };
 
 let cache = { events: null, states: null, settings: null, deviceId: null };

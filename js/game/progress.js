@@ -17,12 +17,34 @@ export function derivePhrasebook(events) {
   for (const e of events) {
     const d = e.data || {};
     if (e.type === 'expr' && Array.isArray(d.ids)) for (const id of d.ids) bump(id, Math.max(1, Math.min(4, d.level || 1)), e);
+    if (e.type === 'expr' && Array.isArray(d.gl)) for (const id of d.gl) if (!(d.ids || []).includes(id)) bump(id, Math.max(1, Math.min(4, d.level || 1)), e);
     if (e.type === 'overheard' && d.solved && Array.isArray(d.x)) for (const id of d.x) bump(id, 2, e);
   }
   return st;
 }
 
-export function deriveXP(events, phraseStates = derivePhrasebook(events)) {
+/** Tap to Understand state, derived from the log (merge-safe).
+ *  saved: chunks saved to the Phrasebook (latest save/unsave wins).
+ *  review: chunks whose Chinese you opened, until you've met them in 2 more lines on your own. */
+export const REVIEW_CLEARS_AFTER = 2;
+export function deriveHelp(events) {
+  const saveTs = {}, saved = new Set(), zhTs = {};
+  const sorted = [...events].sort((a, b) => a.ts - b.ts);
+  for (const e of sorted) {
+    const d = e.data || {};
+    if (e.type === 'save' && e.itemId) { if (!saveTs[e.itemId] || e.ts >= saveTs[e.itemId]) { saveTs[e.itemId] = e.ts; d.on ? saved.add(e.itemId) : saved.delete(e.itemId); } }
+    if (e.type === 'gloss' && e.itemId && d.zh) zhTs[e.itemId] = Math.max(zhTs[e.itemId] || 0, e.ts);
+  }
+  const after = {};
+  for (const e of sorted) {
+    if (e.type !== 'expr' || !e.data) continue;
+    for (const id of new Set([...(e.data.gl || []), ...(e.data.ids || [])])) if (zhTs[id] && e.ts > zhTs[id]) after[id] = (after[id] || 0) + 1;
+  }
+  const review = new Set(Object.keys(zhTs).filter(id => (after[id] || 0) < REVIEW_CLEARS_AFTER));
+  return { saved, review, zhTs, after };
+}
+
+export function deriveXP(events, phraseStates = derivePhrasebook(events), isCore = () => true) {
   let xp = 0;
   const endings = new Set(), reads = new Set(), heard = new Set();
   for (const e of events) {
@@ -31,7 +53,7 @@ export function deriveXP(events, phraseStates = derivePhrasebook(events)) {
     if (e.type === 'read') { const k = e.itemId + '|' + d.node; if (!reads.has(k)) { reads.add(k); xp += 3; } }
     if (e.type === 'overheard' && d.solved && !heard.has(e.itemId)) { heard.add(e.itemId); xp += 10; }
   }
-  for (const s of Object.values(phraseStates)) xp += LEVEL_XP[s.level] || 0;
+  for (const [id, s] of Object.entries(phraseStates)) if (isCore(id)) xp += LEVEL_XP[s.level] || 0;
   return xp;
 }
 
@@ -49,10 +71,10 @@ export function endingsFound(events) {
   return out;
 }
 
-export function achievements(events, phraseStates, epEndingCounts = {}) {
+export function achievements(events, phraseStates, epEndingCounts = {}, isCore = () => true) {
   const ends = events.filter(e => e.type === 'ending');
   const found = endingsFound(events);
-  const levels = Object.values(phraseStates);
+  const levels = Object.entries(phraseStates).filter(([id]) => isCore(id)).map(([, s]) => s);
   const ownReplies = events.filter(e => e.type === 'choice' && e.data && e.data.own).length;
   const heard = new Set(events.filter(e => e.type === 'overheard' && e.data && e.data.solved).map(e => e.itemId)).size;
   const fullEp = Object.entries(epEndingCounts).some(([ep, n]) => n > 0 && found[ep] && found[ep].size >= n);
@@ -72,7 +94,7 @@ export function achievements(events, phraseStates, epEndingCounts = {}) {
 }
 
 /** Pick a phrase for an expression slot: prefer ones you've met but not mastered, least recently seen first. */
-export function pickSlotPhrase(slot, phraseStates, phrases) {
+export function pickSlotPhrase(slot, phraseStates, phrases, review = new Set()) {
   const pool = (slot.any && slot.any.length ? slot.any : Object.values(phrases).filter(p => p.fn === slot.fn).map(p => p.id))
     .filter(id => phrases[id]);
   if (!pool.length) return slot.def;
@@ -80,7 +102,8 @@ export function pickSlotPhrase(slot, phraseStates, phrases) {
     const s = phraseStates[id];
     const lvl = s ? s.level : 0;
     // met but not mastered → best (0); unseen → next (1); mastered → last (2)
-    const band = s && lvl >= 1 && lvl < 4 ? 0 : !s ? 1 : 2;
+    // looked up in Chinese recently → first (-1); met but not mastered → 0; unseen → 1; mastered → 2
+    const band = review.has(id) ? -1 : s && lvl >= 1 && lvl < 4 ? 0 : !s ? 1 : 2;
     return { id, band, lvl, last: s ? s.lastTs : 0 };
   }).sort((a, b) => a.band - b.band || a.lvl - b.lvl || a.last - b.last);
   return scored[0].id;

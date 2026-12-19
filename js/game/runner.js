@@ -8,8 +8,8 @@ import { derivePhrasebook, pickSlotPhrase } from './progress.js';
 import { generation, isCurrent, track } from '../lifecycle.js';
 import { chatRenderer } from './chat.js';
 import { journeyRenderer } from './journey.js';
-import { phraseSheet } from './phrasebook.js';
 import { saveSnapshot } from '../backup.js';
+import * as help from './help.js';
 
 const SPEED = { relaxed: 1.4, normal: 1, fast: 0.45, instant: 0 };
 let rerender = null;
@@ -37,14 +37,17 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
   const settings = await data.getSettings();
   const decks = getDecks();
   const phrases = getPhrases();
-  let pstates = derivePhrasebook(await data.events());
+  const evs0 = await data.events();
+  let pstates = derivePhrasebook(evs0);
+  help.setMode(settings.assist);
+  await help.refresh(evs0);
   let st = fresh ? null : await loadRun(pack);
   const resumed = !!st;
   if (!st) {
     st = newRun(pack, { worldFlags: await worldFlags(pack) });
     await data.log('episode-start', pack.id, { diff: settings.difficulty });
   }
-  const pick = slot => pickSlotPhrase(slot, pstates, phrases);
+  const pick = slot => pickSlotPhrase(slot, pstates, phrases, help.reviewSet());
   const R = pack.world === 'passport' ? journeyRenderer(el, pack) : chatRenderer(el, pack);
   let fast = false;
 
@@ -56,7 +59,7 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
     await data.saveSettings({ difficulty: d });
     toast(DIFFS[d] + ' — same story, same rewards');
   });
-  R.onPhrase(id => phraseSheet(phrases[id], pstates[id]));
+  R.onPhrase(id => help.openCard(id, { state: pstates[id], where: pack.title }));
   R.setChips(settings.chips !== false, id => (phrases[id] ? phrases[id].text : id));
 
   // replay the log instantly
@@ -71,11 +74,16 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
     const t = setTimeout(res, ms);
     const un = track(() => { clearTimeout(t); res(); });
     setTimeout(un, ms + 5);
-  });
+  }).then(() => help.idle());   // the story waits while a phrase card is open
   const where = () => `${pack.title}`;
-  const logExpr = async (ids, level) => { if (ids && ids.length) await data.log('expr', null, { ids, level, ep: pack.id, where: where() }); };
+  const glIds = gl => [...new Set((gl || []).map(g => g[1]).filter(id => phrases[id]))];
+  const logExpr = async (ids, level, gl = []) => { ids = ids || []; if (ids.length || gl.length) await data.log('expr', null, { ids, gl, level, ep: pack.id, where: where() }); };
 
   if (resumed && st.log.length) R.note('Picking up where you left off.');
+  if (help.getMode() === 'tap' && !(await db.getKV('game:hint-tap'))) {
+    R.note('Tip: tap an underlined phrase for a quick explanation, or tap a message to see it in Chinese.');
+    await db.setKV('game:hint-tap', { updatedAt: Date.now() });
+  }
 
   while (isCurrent(gen)) {
     const n = settle(pack, decks, st);
@@ -84,7 +92,7 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
     R.update(st);
 
     if (n.t === 'msg' || n.t === 'say' || n.t === 'scene') {
-      const { text, x } = fillText(st, st.node, n, { pick, phrases });
+      const { text, x, tr, gl } = fillText(st, st.node, n, { pick, phrases });
       if (n.t === 'msg') {
         const stopTyping = R.typing(n.from, n.th);
         await sleep(Math.min(1700, 450 + text.length * 20) * SPEED[settings.speed || 'normal']);
@@ -93,9 +101,9 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
         await sleep((n.t === 'scene' ? 900 : 350) * SPEED[settings.speed || 'normal']);
       }
       if (!isCurrent(gen)) return;
-      advance(pack, decks, st, { text, x });
+      advance(pack, decks, st, { text, x, tr, gl });
       flush();
-      await logExpr(x, 1);
+      await logExpr(x, 1, glIds(gl));
       await save();
       continue;
     }
@@ -107,12 +115,14 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
       const res = await composeChoice(R, n, opts, settings, gen);
       if (!res || !isCurrent(gen)) return;
       const nodeId = st.node;
-      const o = choose(pack, decks, st, res.idx, { own: res.own, text: opts[res.idx].text, x: opts[res.idx].x });
+      const o = choose(pack, decks, st, res.idx, { own: res.own, text: opts[res.idx].text, x: opts[res.idx].x, tr: opts[res.idx].tr, gl: opts[res.idx].gl });
       flush();
       await data.log('choice', pack.id, { node: nodeId, opt: res.idx, own: !!res.own, diff: settings.difficulty, tone: o.tone || null });
-      await logExpr(opts[res.idx].x, 3);
-      if (res.own) await logExpr(phrasesUsed(res.own, Object.values(phrases)), 4);
-      pstates = derivePhrasebook(await data.events());
+      await logExpr(opts[res.idx].x, 3, res.own ? [] : glIds(opts[res.idx].gl));
+      if (res.own) await logExpr(phrasesUsed(res.own, Object.values(phrases).filter(p => !p.lex)), 4);
+      const evs = await data.events();
+      pstates = derivePhrasebook(evs);
+      await help.refresh(evs);
       await save();
       continue;
     }
@@ -123,10 +133,11 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
       const nodeId = st.node;
       // the lines you just interpreted count as "understood"
       const recent = st.log.slice(-6).flatMap(e => e.x || []);
+      const recentGl = st.log.slice(-6).flatMap(e => glIds(e.gl));
       advance(pack, decks, st, { pick: pickIdx });
       flush();
       await data.log('read', pack.id, { node: nodeId, pick: pickIdx, fit: n.opts[pickIdx].fit });
-      await logExpr([...new Set(recent)], 2);
+      await logExpr([...new Set(recent)], 2, [...new Set(recentGl)]);
       await save();
       continue;
     }
@@ -179,11 +190,17 @@ function composeChoice(R, n, opts, settings, gen) {
     const done = v => { rerender = null; untrack(); resolve(v); };
     let diff = settings.difficulty || 'normal';
 
+    const zhOn = help.getMode() !== 'english';
+    let showTr = help.getMode() === 'full';
     const optList = () => h('div', { class: 'opts' }, opts.map((o, i) => h('button', { class: 'opt', onclick: () => done({ idx: i }) },
       diff === 'easy' && o.tone ? h('span', { class: 'opt-tone' }, o.tone) : null,
-      h('span', { class: 'opt-text' }, o.text),
+      h('span', { class: 'opt-text' }, help.lineNodes(o.text, o.gl, { where: n.prompt || '' })),
       o.note ? h('span', { class: 'opt-note' }, o.note) : null,
-      diff === 'easy' && o.zh ? h('span', { class: 'opt-zh' }, o.zh) : null)));
+      zhOn && showTr && o.tr ? h('span', { class: 'opt-tr', lang: 'zh' }, o.tr) : null,
+      zhOn && diff === 'easy' && o.zh ? h('span', { class: 'opt-zh' }, o.zh) : null)));
+    const trToggle = () => zhOn && opts.some(o => o.tr)
+      ? h('button', { class: 'tr-toggle' + (showTr ? ' on' : ''), 'aria-pressed': String(showTr), title: 'Show the replies in Chinese', onclick: () => { showTr = !showTr; render(false); } }, '中')
+      : null;
 
     const writeBox = () => {
       const ta = h('textarea', { class: 'reply-input', rows: 2, placeholder: 'Reply in your own words… (keyboard dictation works too)', autocapitalize: 'sentences', enterkeyhint: 'send' });
@@ -211,7 +228,7 @@ function composeChoice(R, n, opts, settings, gen) {
       diff = settings.difficulty || 'normal';
       if (writing === undefined) writing = diff === 'challenge' && canWrite;
       R.composer(h('div', { class: 'choice' },
-        h('div', { class: 'prompt' }, n.prompt || 'Your reply'),
+        h('div', { class: 'prompt' }, h('span', {}, n.prompt || 'Your reply'), writing ? null : trToggle()),
         writing ? writeBox() : optList(),
         canWrite ? h('button', { class: 'link', onclick: () => render(!writing) }, writing ? 'Show reply options' : 'Write my own reply') : null));
     };
@@ -235,7 +252,7 @@ function composeRead(R, n, gen) {
         h('ul', { class: 'readings' }, n.opts.map((o, i) => h('li', { class: 'fit-' + o.fit + (i === pickIdx ? ' mine' : '') },
           h('div', { class: 'reading-top' }, h('span', { class: 'fit' }, FIT[o.fit]), i === pickIdx ? h('span', { class: 'mine-tag' }, 'your read') : null),
           h('b', {}, o.text), h('span', {}, o.why)))),
-        n.zh ? h('details', { class: 'zh' }, h('summary', {}, '中文提示'), h('p', {}, n.zh)) : null,
+        n.zh && help.getMode() !== 'english' ? h('details', { class: 'zh', open: help.getMode() === 'full' ? true : null }, h('summary', {}, '中文提示'), h('p', {}, n.zh)) : null,
         h('button', { class: 'btn primary', onclick: () => { untrack(); resolve(pickIdx); } }, 'Continue')));
     }
   });

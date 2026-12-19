@@ -39,14 +39,16 @@
    "text": "NAR.",
    "next": "start.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "娜！（Narak 的昵称，大写表示在大声喊你）"
   },
   "start.2": {
    "t": "msg",
    "text": "nar nar nar",
    "next": "start.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "娜娜娜"
   },
   "start.3": {
    "t": "msg",
@@ -56,6 +58,14 @@
    "th": "maya",
    "x": [
     "p.i-have-news"
+   ],
+   "tr": "好，我有个消息",
+   "gl": [
+    [
+     "ok I have news",
+     "p.i-have-news",
+     "Maya 在铺垫一件大事，让你做好准备。"
+    ]
    ]
   },
   "start.4": {
@@ -63,14 +73,23 @@
    "text": "are you sitting down",
    "next": "start.5",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "你坐着吗"
   },
   "start.5": {
    "t": "msg",
    "text": "actually don't sit down. lie down. it's that kind of news",
    "next": "c1",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "算了别坐了，躺下吧。就是那种消息",
+   "gl": [
+    [
+     "it's that kind of news",
+     "g.that-kind-of",
+     "她故意夸张，暗示消息很劲爆。"
+    ]
+   ]
   },
   "c1": {
    "t": "choice",
@@ -81,17 +100,41 @@
      "tone": "curious",
      "x": [
       "p.spill"
+     ],
+     "tr": "天哪什么事，快说 ☕",
+     "gl": [
+      [
+       "spill",
+       "p.spill",
+       "催她把八卦全说出来；☕ 是 tea（八卦）的暗示。"
+      ]
      ]
     },
     {
      "text": "lying down. emotionally prepared. go",
      "next": "news",
-     "tone": "deadpan"
+     "tone": "deadpan",
+     "tr": "躺好了，心理准备好了，说吧",
+     "gl": [
+      [
+       "emotionally prepared",
+       "g.emotionally-prepared",
+       "一本正经地配合她的夸张。"
+      ]
+     ]
     },
     {
      "text": "is this a good news or a bad news situation",
      "next": "news_unsure",
-     "tone": "cautious"
+     "tone": "cautious",
+     "tr": "这是好消息还是坏消息？",
+     "gl": [
+      [
+       "situation",
+       "g.situation",
+       "用 situation 让问题听起来轻松、有点好笑。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -103,35 +146,71 @@
    "text": "I QUIT MY JOB",
    "next": "news.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我辞职了！！"
   },
   "news.2": {
    "t": "msg",
    "text": "like today. at 3pm. in a meeting.",
    "next": "news.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "就今天，下午三点，在会上。"
   },
   "news.3": {
    "t": "msg",
    "text": "I said, and I quote, \"I think I'm done here\" and walked out",
    "next": "fine",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我原话是：“我想我在这儿干完了”，然后就走了",
+   "gl": [
+    [
+     "and I quote",
+     "g.and-i-quote",
+     "强调这是她一字不差的原话，带戏剧感。"
+    ],
+    [
+     "I'm done here",
+     "g.im-done-here",
+     "她当着大家的面宣布“不干了”。"
+    ],
+    [
+     "walked out",
+     "g.walk-out",
+     "直接起身离开会议，很决绝。"
+    ]
+   ]
   },
   "news_unsure": {
    "t": "msg",
    "text": "honestly? unclear",
    "next": "news_unsure.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "说实话？不好说",
+   "gl": [
+    [
+     "honestly?",
+     "g.honestly",
+     "她自己都不确定是好是坏。"
+    ]
+   ]
   },
   "news_unsure.2": {
    "t": "msg",
    "text": "I quit my job. today. in the middle of a meeting.",
    "next": "fine",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我辞职了。今天。开会开到一半。",
+   "gl": [
+    [
+     "in the middle of",
+     "g.in-the-middle-of",
+     "会还没开完她就走了。"
+    ]
+   ]
   },
   "fine": {
    "t": "msg",
@@ -141,6 +220,19 @@
    "th": "maya",
    "x": [
     "p.its-whatever"
+   ],
+   "tr": "总之，无所谓啦",
+   "gl": [
+    [
+     "anyway",
+     "g.anyway",
+     "她想把话题带过去。"
+    ],
+    [
+     "it's whatever",
+     "p.its-whatever",
+     "装作不在意，其实很在意。"
+    ]
    ]
   },
   "fine.2": {
@@ -151,6 +243,14 @@
    "th": "maya",
    "x": [
     "p.im-fine"
+   ],
+   "tr": "我没事",
+   "gl": [
+    [
+     "I'm fine",
+     "p.im-fine",
+     "紧接着“无所谓”，这句“没事”更像是在硬撑。"
+    ]
    ]
   },
   "fine.3": {
@@ -158,7 +258,15 @@
    "text": "totally fine",
    "next": "r1",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "完全没事",
+   "gl": [
+    [
+     "totally",
+     "g.totally",
+     "连说三次没事，反而说明有事。"
+    ]
+   ]
   },
   "r1": {
    "t": "read",
@@ -193,7 +301,15 @@
      "tone": "caring",
      "set": {
       "maya_style": "caring"
-     }
+     },
+     "tr": "等等，你真的没事吗？我是说，真的？",
+     "gl": [
+      [
+       "like, really?",
+       "g.like-really",
+       "你在温柔地追问她的真实状态。"
+      ]
+     ]
     },
     {
      "text": "the AUDACITY. iconic. I'm so proud of you",
@@ -204,7 +320,25 @@
      ],
      "set": {
       "maya_style": "hype"
-     }
+     },
+     "tr": "也太敢了吧！太经典了。我真为你骄傲",
+     "gl": [
+      [
+       "the AUDACITY",
+       "p.the-audacity",
+       "夸张地赞叹她的胆量。"
+      ],
+      [
+       "iconic",
+       "g.iconic",
+       "说她这一举动可以“载入史册”。"
+      ],
+      [
+       "I'm so proud of you",
+       "g.so-proud",
+       "真诚地支持她。"
+      ]
+     ]
     },
     {
      "text": "ok but… do you have a plan? rent? health insurance?",
@@ -212,7 +346,8 @@
      "tone": "practical",
      "set": {
       "maya_style": "practical"
-     }
+     },
+     "tr": "好吧但是……你有计划吗？房租呢？医保呢？"
     }
    ],
    "free": true,
@@ -224,35 +359,90 @@
    "text": "…ok no. I'm a little freaked out",
    "next": "caring.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "……好吧，没有。我有点慌",
+   "gl": [
+    [
+     "a little freaked out",
+     "g.freaked-out",
+     "她终于承认自己害怕了；a little 是轻描淡写。"
+    ]
+   ]
   },
   "caring.2": {
    "t": "msg",
    "text": "like 40% proud, 60% what have I done",
    "next": "caring.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "大概40%骄傲，60%“我都干了什么”",
+   "gl": [
+    [
+     "like",
+     "g.like",
+     "“大概”的意思。"
+    ],
+    [
+     "what have I done",
+     "g.what-have-i-done",
+     "她开始后怕。"
+    ]
+   ]
   },
   "caring.3": {
    "t": "msg",
    "text": "thanks for asking tho. for real",
    "next": "pizza",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "不过谢谢你问我，真的",
+   "gl": [
+    [
+     "thanks for asking",
+     "g.thanks-for-asking",
+     "她感受到了你的关心。"
+    ],
+    [
+     "tho",
+     "g.tho",
+     "短信里的 though。"
+    ],
+    [
+     "for real",
+     "g.for-real",
+     "强调这句感谢是真心的。"
+    ]
+   ]
   },
   "hype": {
    "t": "msg",
    "text": "RIGHT??",
    "next": "hype.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "对吧？！",
+   "gl": [
+    [
+     "RIGHT??",
+     "g.right",
+     "她激动地同意你的夸奖。"
+    ]
+   ]
   },
   "hype.2": {
    "t": "msg",
    "text": "ok I needed that",
    "next": "hype.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "好吧，我正需要这句话",
+   "gl": [
+    [
+     "I needed that",
+     "g.i-needed-that",
+     "你的话让她心情好起来了。"
+    ]
+   ]
   },
   "hype.3": {
    "t": "msg",
@@ -263,6 +453,24 @@
    "x": [
     "p.ngl",
     "p.lowkey"
+   ],
+   "tr": "说实话我也有点慌",
+   "gl": [
+    [
+     "ngl",
+     "p.ngl",
+     "先说“说实话”，再吐露真实感受。"
+    ],
+    [
+     "lowkey",
+     "p.lowkey",
+     "“暗暗地、有点儿”，弱化了慌张。"
+    ],
+    [
+     "panicking",
+     "g.panicking",
+     "其实就是害怕。"
+    ]
    ]
   },
   "hype.4": {
@@ -270,21 +478,45 @@
    "text": "but mostly iconic",
    "next": "pizza",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "但主要还是很酷",
+   "gl": [
+    [
+     "but mostly",
+     "g.mostly",
+     "把情绪拉回积极的一面。"
+    ]
+   ]
   },
   "practical": {
    "t": "msg",
    "text": "ugh. yes mom",
    "next": "practical.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "唉，好的，妈",
+   "gl": [
+    [
+     "yes mom",
+     "g.yes-mom",
+     "你问得太像家长了，她在调侃你。"
+    ]
+   ]
   },
   "practical.2": {
    "t": "msg",
    "text": "kidding. kind of.",
    "next": "practical.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "开玩笑的。算是吧。",
+   "gl": [
+    [
+     "kidding. kind of.",
+     "g.kidding",
+     "她其实真觉得你有点像妈妈，但是带着亲昵。"
+    ]
+   ]
   },
   "practical.3": {
    "t": "msg",
@@ -294,6 +526,29 @@
    "th": "maya",
    "x": [
     "p.that-tracks"
+   ],
+   "tr": "我大概有三个月的积蓄，完全没有计划。所以嘛……挺合理的",
+   "gl": [
+    [
+     "like",
+     "g.like",
+     "“大约”三个月。"
+    ],
+    [
+     "zero plan",
+     "g.zero-plan",
+     "一点计划都没有。"
+    ],
+    [
+     "so.",
+     "g.so",
+     "尴尬的停顿。"
+    ],
+    [
+     "that tracks",
+     "p.that-tracks",
+     "自嘲：这很符合她冲动的性格。"
+    ]
    ]
   },
   "pizza": {
@@ -301,14 +556,40 @@
    "text": "ok I'm gonna go eat an entire pizza and stare at the ceiling",
    "next": "pizza.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "好了，我要去吃一整个披萨然后盯着天花板发呆",
+   "gl": [
+    [
+     "gonna",
+     "g.gonna",
+     "= going to。"
+    ],
+    [
+     "an entire pizza",
+     "g.an-entire",
+     "夸张地表示要放纵一下。"
+    ],
+    [
+     "stare at the ceiling",
+     "g.stare-at-the-ceiling",
+     "放空、消化情绪。"
+    ]
+   ]
   },
   "pizza.2": {
    "t": "msg",
    "text": "call you this weekend?",
    "next": "c3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "周末给你打电话？",
+   "gl": [
+    [
+     "call you this weekend?",
+     "g.call-you",
+     "省略了 Can I，很口语。"
+    ]
+   ]
   },
   "c3": {
    "t": "choice",
@@ -316,7 +597,20 @@
     {
      "text": "always. text me if you spiral 💛",
      "next": "bye",
-     "tone": "warm"
+     "tone": "warm",
+     "tr": "随时。要是越想越糟就给我发消息 💛",
+     "gl": [
+      [
+       "always.",
+       "g.always",
+       "温暖而肯定的“当然”。"
+      ],
+      [
+       "spiral",
+       "g.spiral",
+       "指她情绪失控、越想越焦虑。"
+      ]
+     ]
     },
     {
      "text": "I'm down. Saturday?",
@@ -324,12 +618,28 @@
      "tone": "easy",
      "x": [
       "p.im-down"
+     ],
+     "tr": "好啊，周六？",
+     "gl": [
+      [
+       "I'm down",
+       "p.im-down",
+       "爽快地答应。"
+      ]
      ]
     },
     {
      "text": "only if you send pics of the pizza",
      "next": "bye",
-     "tone": "playful"
+     "tone": "playful",
+     "tr": "前提是你得发披萨照片",
+     "gl": [
+      [
+       "only if",
+       "g.only-if",
+       "开玩笑地提条件，其实就是答应了。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -341,7 +651,15 @@
    "text": "😂 deal",
    "next": "w1",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "😂 成交",
+   "gl": [
+    [
+     "deal",
+     "g.deal",
+     "说定了。"
+    ]
+   ]
   },
   "w1": {
    "t": "wait",
@@ -355,28 +673,53 @@
    "text": "hey! is this Narak?",
    "next": "eth.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "嘿！请问是 Narak 吗？",
+   "gl": [
+    [
+     "is this Narak?",
+     "g.is-this",
+     "陌生号码发消息时确认对方身份。"
+    ]
+   ]
   },
   "eth.2": {
    "t": "msg",
    "text": "it's Ethan — from the language exchange night at Café Acuarela",
    "next": "eth.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "我是 Ethan——Acuarela 咖啡馆语言交换活动上的那个",
+   "gl": [
+    [
+     "language exchange night",
+     "g.language-exchange",
+     "大家练习彼此语言的聚会。"
+    ]
+   ]
   },
   "eth.3": {
    "t": "msg",
    "text": "tall, bad Romanian, very strong opinions about cheese",
    "next": "eth.4",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "个子高，罗马尼亚语很烂，对奶酪有非常强烈的看法",
+   "gl": [
+    [
+     "very strong opinions about cheese",
+     "g.strong-opinions",
+     "他在自嘲，用一个好笑的细节帮你想起他。"
+    ]
+   ]
   },
   "eth.4": {
    "t": "msg",
    "text": "you left your scarf on the chair 😅",
    "next": "c4",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "你把围巾落在椅子上了 😅"
   },
   "c4": {
    "t": "choice",
@@ -387,7 +730,15 @@
      "tone": "warm",
      "set": {
       "ethan_saved": true
-     }
+     },
+     "tr": "哎呀，是那条绿色的吗？？谢谢你“救”了它！",
+     "gl": [
+      [
+       "thank you for rescuing it",
+       "g.rescue",
+       "把捡到围巾说成救援，俏皮地道谢。"
+      ]
+     ]
     },
     {
      "text": "ah yes. Mr. Strong Opinions About Cheese. hi 😄",
@@ -396,7 +747,15 @@
      "set": {
       "ethan_saved": true,
       "ethan_vibe": "playful"
-     }
+     },
+     "tr": "哦对，“奶酪意见先生”。嗨 😄",
+     "gl": [
+      [
+       "Mr. Strong Opinions About Cheese",
+       "g.strong-opinions",
+       "你用他的自我介绍给他起外号，是一种调侃式的友好。"
+      ]
+     ]
     },
     {
      "text": "Hi Ethan. Thanks for letting me know.",
@@ -405,7 +764,15 @@
      "set": {
       "ethan_saved": true,
       "ethan_vibe": "reserved"
-     }
+     },
+     "tr": "你好 Ethan，谢谢告知。",
+     "gl": [
+      [
+       "Thanks for letting me know",
+       "g.letting-me-know",
+       "礼貌但偏客气，保持距离。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -417,21 +784,48 @@
    "text": "the green one, yes. it's safe. it's had a long night",
    "next": "scarf.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "对，绿色那条。它很安全。它度过了漫长的一夜",
+   "gl": [
+    [
+     "it's safe",
+     "g.its-safe",
+     "让你放心。"
+    ],
+    [
+     "it's had a long night",
+     "g.long-night",
+     "把围巾拟人化，开玩笑。"
+    ]
+   ]
   },
   "scarf.2": {
    "t": "msg",
    "text": "so…",
    "next": "scarf.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "那个……"
   },
   "scarf.3": {
    "t": "msg",
    "text": "want me to drop it off, or…",
    "next": "scarf.4",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "要我给你送过去吗，还是……",
+   "gl": [
+    [
+     "drop it off",
+     "g.drop-it-off",
+     "顺路送去你那儿。"
+    ],
+    [
+     "or…",
+     "g.or",
+     "后面藏着另一个更大胆的提议。"
+    ]
+   ]
   },
   "scarf.4": {
    "t": "msg",
@@ -441,6 +835,14 @@
    "th": "ethan",
    "x": [
     "p.hold-hostage"
+   ],
+   "tr": "还是我把它扣作“人质”，约你喝杯咖啡再还？",
+   "gl": [
+    [
+     "hold it hostage",
+     "p.hold-hostage",
+     "开玩笑地把围巾当成约你见面的理由——这是在调情。"
+    ]
    ]
   },
   "scarf_polite": {
@@ -448,21 +850,70 @@
    "text": "of course! it's in safe hands",
    "next": "scarf_polite.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "当然！它在可靠的人手里",
+   "gl": [
+    [
+     "it's in safe hands",
+     "g.in-safe-hands",
+     "他让你放心，也顺便夸了自己。"
+    ]
+   ]
   },
   "scarf_polite.2": {
    "t": "msg",
    "text": "honestly I'd rather not hand it over in a sad plastic bag on a street corner",
    "next": "scarf_polite.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "说实话，我不太想在街角用一个可怜的塑料袋把它交给你",
+   "gl": [
+    [
+     "honestly",
+     "g.honestly",
+     "引出真心话。"
+    ],
+    [
+     "I'd rather not",
+     "g.id-rather-not",
+     "委婉地表达不想这样。"
+    ],
+    [
+     "hand it over",
+     "g.hand-over",
+     "把东西交出去。"
+    ],
+    [
+     "on a street corner",
+     "g.street-corner",
+     "暗示随便交接太没意思，他想正式见一面。"
+    ]
+   ]
   },
   "scarf_polite.3": {
    "t": "msg",
    "text": "coffee this week? you get your scarf back, I get to hear the rest of your take on Romanian pastries",
    "next": "end_polite",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "这周喝杯咖啡？你拿回围巾，我能听你把对罗马尼亚糕点的看法讲完",
+   "gl": [
+    [
+     "I get to hear",
+     "g.get-to",
+     "“我能有机会听”——他把见面说成对自己的奖励。"
+    ],
+    [
+     "the rest of",
+     "g.the-rest-of",
+     "上次你们聊到一半。"
+    ],
+    [
+     "your take on",
+     "g.take-on",
+     "你的看法、你的观点。"
+    ]
+   ]
   },
   "end_hostage": {
    "t": "end",

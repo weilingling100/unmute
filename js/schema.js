@@ -26,6 +26,18 @@ function checkNodes(nodes, start, at, { allowRet = false } = {}) {
     for (const s of successors(n)) if (!s || !nodes[s]) e(`指向不存在的节点：${s}`);
     if (n.text && n.text.includes('{slot}') && !n.slot) e('文本里有 {slot} 但没有 slot 设置');
     for (const o of (n.opts || [])) if (o.text && o.text.includes('{slot}') && !o.slot) e('选项里有 {slot} 但没有 slot 设置');
+    // Tap to Understand: tr = whole-line Chinese, gl = [[surface, phraseId, contextNote], ...]
+    const checkHelp = (o, where) => {
+      if (o.tr !== undefined && typeof o.tr !== 'string') e(`${where}tr 必须是文字`);
+      if (o.gl === undefined) return;
+      if (!Array.isArray(o.gl)) return e(`${where}gl 必须是数组`);
+      o.gl.forEach((g, j) => {
+        if (!Array.isArray(g) || typeof g[0] !== 'string' || typeof g[1] !== 'string' || (g[2] !== undefined && typeof g[2] !== 'string')) return e(`${where}gl[${j}] 应为 [短语原文, 短语 id, 语境说明]`);
+        if (o.text && !o.text.includes(g[0])) e(`${where}gl[${j}]「${g[0]}」不在这句台词里`);
+      });
+    };
+    checkHelp(n, '');
+    (n.opts || []).forEach((o, i) => checkHelp(o, `opts[${i}].`));
   }
   if (!errs.length) {
     const seen = reachable(nodes, start);

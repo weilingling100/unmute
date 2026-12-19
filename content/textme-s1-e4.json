@@ -39,21 +39,24 @@
    "text": "hey",
    "next": "start.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "嘿"
   },
   "start.2": {
    "t": "msg",
    "text": "so I got the job",
    "next": "start.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "所以，我拿到那份工作了"
   },
   "start.3": {
    "t": "msg",
    "text": "Denver. January.",
    "next": "c1",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "丹佛。一月。"
   },
   "c1": {
    "t": "choice",
@@ -61,12 +64,31 @@
     {
      "text": "MAYA!!! congratulations!!! 🎉",
      "next": "m1",
-     "tone": "excited"
+     "tone": "excited",
+     "tr": "MAYA！！！恭喜！！！🎉"
     },
     {
      "text": "wait, seriously?? that's huge. how are you feeling?",
      "next": "m1",
-     "tone": "warm"
+     "tone": "warm",
+     "tr": "等等，真的吗？？这可是大事。你感觉怎么样？",
+     "gl": [
+      [
+       "seriously",
+       "g.seriously",
+       "真的吗。"
+      ],
+      [
+       "that's huge",
+       "g.thats-huge",
+       "认可这件事的重要性。"
+      ],
+      [
+       "how are you feeling?",
+       "g.how-are-you-feeling",
+       "关心她的情绪而不只是结果。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -86,21 +108,31 @@
    "text": "thanks",
    "next": "m1_call.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "谢了"
   },
   "m1_call.2": {
    "t": "msg",
    "text": "I wanted to tell you thursday. you said call after. I called. twice",
    "next": "m1_call.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我本来周四就想告诉你。你说面完打电话。我打了。两次"
   },
   "m1_call.3": {
    "t": "msg",
    "text": "but you were busy. in Brașov. which, cool",
    "next": "m1_call.4",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "但你在忙。在布拉索夫。挺好啊",
+   "gl": [
+    [
+     "which, cool",
+     "g.which-cool",
+     "反话——她其实很受伤。"
+    ]
+   ]
   },
   "m1_call.4": {
    "t": "msg",
@@ -110,6 +142,14 @@
    "th": "maya",
    "x": [
     "p.must-be-nice"
+   ],
+   "tr": "你可真好啊",
+   "gl": [
+    [
+     "must be nice",
+     "p.must-be-nice",
+     "酸溜溜的话，暗示她觉得被冷落。"
+    ]
    ]
   },
   "m1_plain": {
@@ -117,21 +157,31 @@
    "text": "thanks",
    "next": "m1_plain.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "谢了"
   },
   "m1_plain.2": {
    "t": "msg",
    "text": "I wanted to tell you thursday. I called. twice",
    "next": "m1_plain.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我本来周四就想告诉你。我打了电话。两次"
   },
   "m1_plain.3": {
    "t": "msg",
    "text": "but you were busy. which, cool",
    "next": "m1_plain.4",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "但你在忙。挺好啊",
+   "gl": [
+    [
+     "which, cool",
+     "g.which-cool",
+     "反话，带着委屈。"
+    ]
+   ]
   },
   "m1_plain.4": {
    "t": "msg",
@@ -141,6 +191,14 @@
    "th": "maya",
    "x": [
     "p.must-be-nice"
+   ],
+   "tr": "你可真好啊",
+   "gl": [
+    [
+     "must be nice",
+     "p.must-be-nice",
+     "酸溜溜的话，暗示她觉得被冷落。"
+    ]
    ]
   },
   "r1": {
@@ -176,7 +234,15 @@
      "tone": "defensive",
      "set": {
       "approach": "defend"
-     }
+     },
+     "tr": "我面试前明明给你发了祝你好运啊？？",
+     "gl": [
+      [
+       "literally",
+       "g.literally",
+       "强调“明明”。"
+      ]
+     ]
     },
     {
      "text": "you're right. my bad — I should've picked up. I'm really sorry",
@@ -187,7 +253,20 @@
      ],
      "set": {
       "approach": "apologize"
-     }
+     },
+     "tr": "你说得对。是我的错——我应该接电话的。真的对不起",
+     "gl": [
+      [
+       "my bad",
+       "p.my-bad",
+       "直接认错。"
+      ],
+      [
+       "I should've picked up",
+       "g.shouldve-picked-up",
+       "承认具体的错误。"
+      ]
+     ]
     },
     {
      "text": "hey. that sounds like it's about more than two missed calls. can we talk?",
@@ -198,7 +277,20 @@
      ],
      "set": {
       "approach": "curious"
-     }
+     },
+     "tr": "嘿。听起来这不只是两个未接电话的事。我们能聊聊吗？",
+     "gl": [
+      [
+       "it's about more than",
+       "g.about-more-than",
+       "你察觉到背后的情绪。"
+      ],
+      [
+       "can we talk?",
+       "p.can-we-talk",
+       "邀请她认真谈谈。"
+      ]
+     ]
     },
     {
      "text": "must be nice to have a job in DENVER, you mean??",
@@ -206,7 +298,15 @@
      "tone": "humor",
      "set": {
       "approach": "humor"
-     }
+     },
+     "tr": "你是说，在丹佛有份工作“可真好”吧？？",
+     "gl": [
+      [
+       "must be nice",
+       "p.must-be-nice",
+       "你把她的酸话反弹回去——火药味很重。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -218,14 +318,30 @@
    "text": "\"good luck 🍀\" is not the same as picking up, nar",
    "next": "defend.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "“祝好运🍀”跟接电话不一样，娜",
+   "gl": [
+    [
+     "is not the same as",
+     "g.not-the-same-as",
+     "她觉得发消息不够。"
+    ]
+   ]
   },
   "defend.2": {
    "t": "msg",
    "text": "whatever. it's late",
    "next": "c3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "随便吧。很晚了",
+   "gl": [
+    [
+     "whatever.",
+     "g.whatever",
+     "冷淡地结束争吵。"
+    ]
+   ]
   },
   "c3": {
    "t": "choice",
@@ -236,6 +352,19 @@
      "tone": "owning it",
      "x": [
       "p.fair"
+     ],
+     "tr": "好吧。这倒公平。对不起。我应该接的",
+     "gl": [
+      [
+       "that's fair",
+       "p.fair",
+       "她的话有道理。"
+      ],
+      [
+       "I should've picked up",
+       "g.shouldve-picked-up",
+       "道歉。"
+      ]
      ]
     },
     {
@@ -247,12 +376,33 @@
      ],
      "set": {
       "said_need": true
-     }
+     },
+     "tr": "我理解你的感受。但重要的事你得告诉我——我又不会读心术",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "先接住她的情绪。"
+      ],
+      [
+       "I'm not a mind reader",
+       "g.mind-reader",
+       "坦率地说出你的需要。"
+      ]
+     ]
     },
     {
      "text": "fine. it's late. talk tomorrow",
      "next": "space",
-     "tone": "stepping back"
+     "tone": "stepping back",
+     "tr": "好吧。很晚了。明天再聊",
+     "gl": [
+      [
+       "talk tomorrow",
+       "g.talk-tomorrow",
+       "暂停争吵。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -267,6 +417,14 @@
    "th": "maya",
    "x": [
     "p.fair"
+   ],
+   "tr": "……有道理",
+   "gl": [
+    [
+     "fair",
+     "p.fair",
+     "她勉强承认你说得对。"
+    ]
    ]
   },
   "boundary.2": {
@@ -274,49 +432,84 @@
    "text": "I'm bad at saying when I need stuff",
    "next": "boundary.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我不擅长说自己需要什么",
+   "gl": [
+    [
+     "I'm bad at",
+     "g.bad-at",
+     "她承认自己的弱点。"
+    ]
+   ]
   },
   "boundary.3": {
    "t": "msg",
    "text": "I need stuff. sometimes.",
    "next": "core",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我也需要一些东西。有时候。"
   },
   "apology": {
    "t": "msg",
    "text": "…thank you",
    "next": "core",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "……谢谢你"
   },
   "curious": {
    "t": "msg",
    "text": "ugh. how do you always do that",
    "next": "core",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "唉。你怎么总能这样",
+   "gl": [
+    [
+     "how do you always do that",
+     "g.how-do-you-always",
+     "无奈又感激——你又让她心软了。"
+    ]
+   ]
   },
   "humor": {
    "t": "msg",
    "text": "😂 I hate you",
    "next": "humor.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "😂 讨厌你",
+   "gl": [
+    [
+     "I hate you",
+     "g.i-hate-you",
+     "亲昵的反话。"
+    ]
+   ]
   },
   "humor.2": {
    "t": "msg",
    "text": "ok. yes. Denver. I got the job and then I cried in a Target parking lot",
    "next": "humor.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "好吧。是的。丹佛。我拿到了工作，然后在 Target 停车场哭了一场",
+   "gl": [
+    [
+     "cried in a Target parking lot",
+     "g.parking-lot",
+     "很真实的情绪崩溃时刻。"
+    ]
+   ]
   },
   "humor.3": {
    "t": "msg",
    "text": "but also… you didn't pick up",
    "next": "c5",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "但是……你也没接电话"
   },
   "c5": {
    "t": "choice",
@@ -324,12 +517,26 @@
     {
      "text": "I know. I'm sorry. tell me about the parking lot cry",
      "next": "core",
-     "tone": "soft"
+     "tone": "soft",
+     "tr": "我知道。对不起。跟我说说停车场那场哭吧"
     },
     {
      "text": "we were in the mountains with zero signal, I swear. but I'm sorry",
      "next": "core",
-     "tone": "explaining"
+     "tone": "explaining",
+     "tr": "我们在山里完全没信号，我发誓。但我还是很抱歉",
+     "gl": [
+      [
+       "zero signal",
+       "g.zero-signal",
+       "完全没信号。"
+      ],
+      [
+       "I swear",
+       "g.i-swear",
+       "保证是真的。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -341,28 +548,58 @@
    "text": "it's not really the call",
    "next": "core.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "其实不是电话的问题"
   },
   "core.2": {
    "t": "msg",
    "text": "you have this whole life there. friends, a maybe-boyfriend, Christmas markets",
    "next": "core.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "你在那边有一整个生活。朋友，准男友，圣诞市集",
+   "gl": [
+    [
+     "a maybe-boyfriend",
+     "g.maybe-boyfriend",
+     "她指 Ethan。"
+    ]
+   ]
   },
   "core.3": {
    "t": "msg",
    "text": "and I'm about to move to a city where I know literally no one",
    "next": "core.4",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "而我要搬去一个真的一个人都不认识的城市",
+   "gl": [
+    [
+     "literally",
+     "g.literally",
+     "加强语气：一个人都不认识。"
+    ]
+   ]
   },
   "core.4": {
    "t": "msg",
    "text": "and I didn't want to say it bc it sounds dumb",
    "next": "c4",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我不想说，因为听起来很傻",
+   "gl": [
+    [
+     "bc",
+     "g.bc",
+     "= because。"
+    ],
+    [
+     "it sounds dumb",
+     "g.sounds-dumb",
+     "她怕显得脆弱。"
+    ]
+   ]
   },
   "c4": {
    "t": "choice",
@@ -373,7 +610,15 @@
      "tone": "tender",
      "set": {
       "maya_close": true
-     }
+     },
+     "tr": "一点都不傻。我也想你。很想",
+     "gl": [
+      [
+       "I miss you too. a lot",
+       "g.miss-you",
+       "直接说出想念。"
+      ]
+     ]
     },
     {
      "text": "what if I visit you in Denver in the spring? first official visitor",
@@ -382,7 +627,15 @@
      "set": {
       "maya_close": true,
       "promise_visit": true
-     }
+     },
+     "tr": "要不我春天去丹佛看你？首位官方访客",
+     "gl": [
+      [
+       "first official visitor",
+       "g.first-official-visitor",
+       "用玩笑给出一个具体承诺。"
+      ]
+     ]
     },
     {
      "text": "you know you can call me even when I'm busy, right? like, actually call. I'll pick up",
@@ -390,7 +643,15 @@
      "tone": "reassuring",
      "set": {
       "maya_close": true
-     }
+     },
+     "tr": "你知道就算我忙你也可以打给我的，对吧？我是说真的打。我会接",
+     "gl": [
+      [
+       "like, actually call",
+       "g.like-actually",
+       "强调真打电话。"
+      ]
+     ]
     },
     {
      "text": "I get it. I think I need to sleep on this though — can we talk tomorrow?",
@@ -398,6 +659,19 @@
      "tone": "pausing",
      "x": [
       "p.i-need-space"
+     ],
+     "tr": "我明白。不过我想我得睡一觉再想想——我们明天聊好吗？",
+     "gl": [
+      [
+       "sleep on this",
+       "g.sleep-on-it",
+       "先冷静一下。"
+      ],
+      [
+       "though",
+       "g.though",
+       "“不过”。"
+      ]
      ]
     }
    ],
@@ -410,21 +684,45 @@
    "text": "ok I'm crying again but in a good way",
    "next": "close.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "好吧我又哭了，不过是好的那种",
+   "gl": [
+    [
+     "in a good way",
+     "g.in-a-good-way",
+     "感动的哭。"
+    ]
+   ]
   },
   "close.2": {
    "t": "msg",
    "text": "thank you for not being weird about this",
    "next": "close.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "谢谢你没把这事搞得很尴尬",
+   "gl": [
+    [
+     "not being weird about this",
+     "g.not-being-weird",
+     "她感谢你自然地接住了她。"
+    ]
+   ]
   },
   "close.3": {
    "t": "msg",
    "text": "and FINE. tell me about Brașov. I want every detail",
    "next": "closegate",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "还有，好吧。跟我说说布拉索夫。我要听所有细节",
+   "gl": [
+    [
+     "I want every detail",
+     "g.every-detail",
+     "她释怀了，愿意听你的事了。"
+    ]
+   ]
   },
   "closegate": {
    "t": "gate",
@@ -439,28 +737,53 @@
    "text": "yeah. ok",
    "next": "space_kind.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "嗯。好吧"
   },
   "space_kind.2": {
    "t": "msg",
    "text": "thanks for not just going quiet",
    "next": "space_kind.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "谢谢你没有直接冷处理",
+   "gl": [
+    [
+     "going quiet",
+     "g.going-quiet",
+     "感谢你没有沉默回避。"
+    ]
+   ]
   },
   "space_kind.3": {
    "t": "msg",
    "text": "night nar 💛",
    "next": "end_pause",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "晚安娜 💛",
+   "gl": [
+    [
+     "night",
+     "g.night",
+     "晚安。"
+    ]
+   ]
   },
   "space": {
    "t": "msg",
    "text": "night",
    "next": "end_space",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "晚安",
+   "gl": [
+    [
+     "night",
+     "g.night",
+     "晚安。"
+    ]
+   ]
   },
   "end_close": {
    "t": "end",

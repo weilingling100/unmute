@@ -39,35 +39,85 @@
    "text": "ok I've been thinking",
    "next": "start.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "好，我一直在想",
+   "gl": [
+    [
+     "I've been thinking",
+     "g.been-thinking",
+     "严肃话题的开场。"
+    ]
+   ]
   },
   "start.2": {
    "t": "msg",
    "text": "and maybe this is too much for a text",
    "next": "start.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "也许这事发短信说太重了",
+   "gl": [
+    [
+     "too much for a text",
+     "g.too-much-for-a-text",
+     "他要说重要的事。"
+    ]
+   ]
   },
   "start.3": {
    "t": "msg",
    "text": "but I'm terrible at saying things in person, as proven by the sugar incident",
    "next": "start.4",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "但我当面说话很不在行，糖罐事件就是证据",
+   "gl": [
+    [
+     "terrible at",
+     "g.terrible-at",
+     "很不擅长。"
+    ],
+    [
+     "in person",
+     "g.in-person",
+     "当面。"
+    ],
+    [
+     "as proven by",
+     "g.as-proven-by",
+     "用玩笑缓和紧张。"
+    ]
+   ]
   },
   "start.4": {
    "t": "msg",
    "text": "I really like spending time with you. like, a lot",
    "next": "start.5",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "我真的很喜欢和你在一起。我是说，非常",
+   "gl": [
+    [
+     "like, a lot",
+     "g.like-a-lot",
+     "他在加重语气——这是告白。"
+    ]
+   ]
   },
   "start.5": {
    "t": "msg",
    "text": "I'm here till March, and after that I honestly don't know. which is part of why I'm saying it now",
    "next": "r1",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "我在这儿待到三月，之后说实话我也不知道。这也是我现在说出来的原因之一",
+   "gl": [
+    [
+     "which is part of why",
+     "g.part-of-why",
+     "他坦白时间压力。"
+    ]
+   ]
   },
   "r1": {
    "t": "read",
@@ -101,7 +151,15 @@
      "tone": "open-hearted",
      "set": {
       "rel": "yes"
-     }
+     },
+     "tr": "我也很喜欢你。我想看看我们会怎样",
+     "gl": [
+      [
+       "see where this goes",
+       "g.see-where-this-goes",
+       "愿意让关系发展。"
+      ]
+     ]
     },
     {
      "text": "I like you too — but March makes me nervous. can we take it slow and see?",
@@ -112,7 +170,20 @@
      ],
      "set": {
       "rel": "slow"
-     }
+     },
+     "tr": "我也喜欢你——但三月让我有点不安。我们能慢慢来看看吗？",
+     "gl": [
+      [
+       "makes me nervous",
+       "g.makes-me-nervous",
+       "坦白担忧。"
+      ],
+      [
+       "can we take it slow",
+       "p.take-it-slow",
+       "提出节奏。"
+      ]
+     ]
     },
     {
      "text": "I like hanging out with you, but I'm not looking for anything serious right now",
@@ -120,7 +191,15 @@
      "tone": "clear",
      "set": {
       "rel": "friends"
-     }
+     },
+     "tr": "我喜欢和你一起玩，但我现在不想谈认真的感情",
+     "gl": [
+      [
+       "not looking for anything serious",
+       "g.anything-serious",
+       "清楚地划定界限。"
+      ]
+     ]
     },
     {
      "text": "can I think about it? I don't want to give you a half answer",
@@ -128,7 +207,15 @@
      "tone": "thoughtful",
      "set": {
       "rel": "think"
-     }
+     },
+     "tr": "我能想想吗？我不想随便敷衍你",
+     "gl": [
+      [
+       "a half answer",
+       "g.half-answer",
+       "你想认真回答。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -140,7 +227,15 @@
    "text": "of course. take your time",
    "next": "think.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "当然。慢慢来",
+   "gl": [
+    [
+     "take your time",
+     "g.take-your-time",
+     "他尊重你。"
+    ]
+   ]
   },
   "think.2": {
    "t": "msg",
@@ -154,7 +249,15 @@
      "p.no-worries"
     ],
     "def": "p.no-pressure"
-   }
+   },
+   "tr": "{slot}。我是认真的",
+   "gl": [
+    [
+     "I mean it",
+     "g.i-mean-it",
+     "他强调不是客套。"
+    ]
+   ]
   },
   "w1": {
    "t": "wait",
@@ -172,7 +275,15 @@
      "tone": "open-hearted",
      "set": {
       "rel": "yes"
-     }
+     },
+     "tr": "好。我想过了。我也很喜欢你。我们看看会怎样吧",
+     "gl": [
+      [
+       "let's see where this goes",
+       "g.see-where-this-goes",
+       "你选择接受。"
+      ]
+     ]
     },
     {
      "text": "I like you — and I'd like to take it slow",
@@ -183,7 +294,15 @@
      ],
      "set": {
       "rel": "slow"
-     }
+     },
+     "tr": "我喜欢你——我想慢慢来",
+     "gl": [
+      [
+       "take it slow",
+       "p.take-it-slow",
+       "喜欢但要自己的节奏。"
+      ]
+     ]
     },
     {
      "text": "I thought about it, and I think I'd rather stay friends",
@@ -191,7 +310,20 @@
      "tone": "clear",
      "set": {
       "rel": "friends"
-     }
+     },
+     "tr": "我想过了，我觉得还是做朋友比较好",
+     "gl": [
+      [
+       "I'd rather",
+       "g.id-rather-not",
+       "委婉地表达偏好。"
+      ],
+      [
+       "stay friends",
+       "g.stay-friends",
+       "保留友谊。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -203,35 +335,75 @@
    "text": "ok wow. I was fully prepared to throw my phone in the river",
    "next": "yes.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "哇。我都准备好把手机扔河里了",
+   "gl": [
+    [
+     "I was fully prepared to",
+     "g.fully-prepared",
+     "他太紧张了，现在松了口气。"
+    ]
+   ]
   },
   "yes.2": {
    "t": "msg",
    "text": "I'd like that a lot",
    "next": "yes.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "我非常乐意",
+   "gl": [
+    [
+     "I'd like that",
+     "g.id-like-that",
+     "他很开心。"
+    ]
+   ]
   },
   "yes.3": {
    "t": "msg",
    "text": "one more thing, and you can absolutely say no",
    "next": "yes.4",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "还有一件事，你完全可以拒绝",
+   "gl": [
+    [
+     "you can absolutely say no",
+     "g.you-can-say-no",
+     "先给你拒绝的空间。"
+    ]
+   ]
   },
   "yes.4": {
    "t": "msg",
    "text": "I'm video calling my parents for Christmas and my mom keeps asking about \"the teacher\"",
    "next": "yes.5",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "圣诞节我要和爸妈视频，我妈一直问起“那个老师”",
+   "gl": [
+    [
+     "keeps asking about",
+     "g.keeps-asking",
+     "他妈妈好奇你。"
+    ]
+   ]
   },
   "yes.5": {
    "t": "msg",
    "text": "would you want to say hi?",
    "next": "c2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "你想打个招呼吗？",
+   "gl": [
+    [
+     "say hi",
+     "g.say-hi",
+     "只是简单问候。"
+    ]
+   ]
   },
   "c2": {
    "t": "choice",
@@ -242,7 +414,15 @@
      "tone": "game",
      "set": {
       "parents": "yes"
-     }
+     },
+     "tr": "哈哈好啊，我很乐意打个招呼！",
+     "gl": [
+      [
+       "say hi",
+       "g.say-hi",
+       "爽快答应。"
+      ]
+     ]
     },
     {
      "text": "that feels a bit soon for me. I'm not saying no — just not yet",
@@ -253,12 +433,28 @@
      ],
      "set": {
       "parents": "later"
-     }
+     },
+     "tr": "这对我来说有点早。我不是说不——只是还没到时候",
+     "gl": [
+      [
+       "that feels a bit soon",
+       "g.too-soon",
+       "温和地设定边界。"
+      ]
+     ]
     },
     {
      "text": "\"the teacher\"?? what exactly have you been telling her",
      "next": "parents_tease",
-     "tone": "teasing"
+     "tone": "teasing",
+     "tr": "“那个老师”？？你到底跟她说了些什么",
+     "gl": [
+      [
+       "what exactly have you been telling her",
+       "g.what-exactly",
+       "俏皮地追问。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -270,14 +466,23 @@
    "text": "only good things. mostly about the scarf",
    "next": "parents_tease.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "都是好话。主要是关于围巾的",
+   "gl": [
+    [
+     "only good things",
+     "g.only-good-things",
+     "他在逗你。"
+    ]
+   ]
   },
   "parents_tease.2": {
    "t": "msg",
    "text": "so is that a yes or a \"let me hide from your mother\" 😅",
    "next": "c3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "所以这是答应了，还是“让我躲着你妈”😅"
   },
   "c3": {
    "t": "choice",
@@ -288,7 +493,15 @@
      "tone": "game",
      "set": {
       "parents": "yes"
-     }
+     },
+     "tr": "好吧。答应了。我会把你妈妈哄开心的",
+     "gl": [
+      [
+       "I'll charm",
+       "g.charm",
+       "自信又俏皮。"
+      ]
+     ]
     },
     {
      "text": "hiding from your mother. for now",
@@ -296,7 +509,15 @@
      "tone": "boundary",
      "set": {
       "parents": "later"
-     }
+     },
+     "tr": "躲着你妈。暂时",
+     "gl": [
+      [
+       "for now",
+       "g.for-now",
+       "不是永远，只是现在。"
+      ]
+     ]
     }
    ],
    "free": true,
@@ -308,28 +529,60 @@
    "text": "she's going to ask you 40 questions about China. I apologize in advance",
    "next": "realgate",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "她会问你40个关于中国的问题。先道个歉",
+   "gl": [
+    [
+     "I apologize in advance",
+     "g.apologize-in-advance",
+     "开玩笑地打预防针。"
+    ]
+   ]
   },
   "parents_later": {
    "t": "msg",
    "text": "totally. that's completely fair",
    "next": "parents_later.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "当然。完全可以理解",
+   "gl": [
+    [
+     "that's completely fair",
+     "g.totally-fair",
+     "他尊重你的边界。"
+    ]
+   ]
   },
   "parents_later.2": {
    "t": "msg",
    "text": "thanks for telling me instead of just going quiet",
    "next": "parents_later.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "谢谢你直接告诉我，而不是一声不吭",
+   "gl": [
+    [
+     "instead of just going quiet",
+     "g.instead-of",
+     "他欣赏你的坦诚。"
+    ]
+   ]
   },
   "parents_later.3": {
    "t": "msg",
    "text": "I'll tell my mom \"the teacher\" is busy being mysterious",
    "next": "realgate",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "我会告诉我妈“那个老师”正忙着保持神秘",
+   "gl": [
+    [
+     "busy being mysterious",
+     "g.being-mysterious",
+     "体贴地帮你找台阶。"
+    ]
+   ]
   },
   "realgate": {
    "t": "gate",
@@ -345,21 +598,50 @@
    "text": "ok I can FEEL that something happened",
    "next": "maya_vet.2",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "好，我能感觉到发生了什么",
+   "gl": [
+    [
+     "I can FEEL",
+     "g.i-can-feel",
+     "Maya 的雷达响了。"
+    ]
+   ]
   },
   "maya_vet.2": {
    "t": "msg",
    "text": "did he say the thing",
    "next": "maya_vet.3",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "他说那件事了吗",
+   "gl": [
+    [
+     "the thing",
+     "g.the-thing",
+     "指告白。"
+    ]
+   ]
   },
   "maya_vet.3": {
    "t": "msg",
    "text": "I'm making a group chat. I need to vet him. this is non-negotiable",
    "next": "c4",
    "from": "maya",
-   "th": "maya"
+   "th": "maya",
+   "tr": "我要建个群。我得审查一下他。这没得商量",
+   "gl": [
+    [
+     "vet him",
+     "g.vet",
+     "Maya 要替你把关。"
+    ],
+    [
+     "non-negotiable",
+     "g.non-negotiable",
+     "夸张的强硬。"
+    ]
+   ]
   },
   "c4": {
    "t": "choice",
@@ -367,12 +649,28 @@
     {
      "text": "absolutely not",
      "next": "end_group",
-     "tone": "mortified"
+     "tone": "mortified",
+     "tr": "绝对不行",
+     "gl": [
+      [
+       "absolutely not",
+       "g.absolutely-not",
+       "坚决拒绝。"
+      ]
+     ]
     },
     {
      "text": "…fine. be nice",
      "next": "end_group",
-     "tone": "resigned"
+     "tone": "resigned",
+     "tr": "……好吧。对他好点",
+     "gl": [
+      [
+       "be nice",
+       "g.be-nice",
+       "答应了，但要她客气。"
+      ]
+     ]
     }
    ],
    "free": false,
@@ -384,42 +682,67 @@
    "text": "slow is good. slow is great",
    "next": "slow.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "慢点好。慢点很好"
   },
   "slow.2": {
    "t": "msg",
    "text": "honestly that takes some pressure off me too",
    "next": "slow.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "说实话，这也让我压力小了点",
+   "gl": [
+    [
+     "honestly",
+     "g.honestly",
+     "真心话。"
+    ],
+    [
+     "that takes some pressure off",
+     "g.takes-pressure-off",
+     "他也松了口气。"
+    ]
+   ]
   },
   "slow.3": {
    "t": "msg",
    "text": "same café next week? I'll bring my own sugar",
    "next": "end_slow",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "下周还是那家咖啡馆？我自带糖"
   },
   "friends": {
    "t": "msg",
    "text": "ah. ok",
    "next": "friends.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "啊。好吧"
   },
   "friends.2": {
    "t": "msg",
    "text": "honestly, thank you for being straight with me",
    "next": "friends.3",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "说真的，谢谢你对我坦诚",
+   "gl": [
+    [
+     "being straight with me",
+     "g.straight-with-me",
+     "他尊重你的诚实。"
+    ]
+   ]
   },
   "friends.3": {
    "t": "msg",
    "text": "I'd still really like to be friends. if that's not weird",
    "next": "c5",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "我还是很想做朋友。如果这不奇怪的话"
   },
   "c5": {
    "t": "choice",
@@ -427,7 +750,15 @@
     {
      "text": "not weird at all. I'd like that",
      "next": "friends_yes",
-     "tone": "warm"
+     "tone": "warm",
+     "tr": "一点都不奇怪。我很乐意",
+     "gl": [
+      [
+       "I'd like that",
+       "g.id-like-that",
+       "你接受友谊。"
+      ]
+     ]
     },
     {
      "text": "I'd like that — but I think I need a little space first, if that's ok",
@@ -435,6 +766,19 @@
      "tone": "boundary",
      "x": [
       "p.i-need-space"
+     ],
+     "tr": "我很乐意——不过我想先需要一点空间，可以吗",
+     "gl": [
+      [
+       "I'd like that",
+       "g.id-like-that",
+       "接受。"
+      ],
+      [
+       "I need a little space",
+       "p.i-need-space",
+       "温和地设定边界。"
+      ]
      ]
     }
    ],
@@ -447,28 +791,53 @@
    "text": "deal. I'll still send you cheese opinions",
    "next": "friends_yes.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "说定了。我还是会给你发奶酪观点",
+   "gl": [
+    [
+     "deal",
+     "g.deal",
+     "接受。"
+    ]
+   ]
   },
   "friends_yes.2": {
    "t": "msg",
    "text": "unsolicited. daily",
    "next": "end_friends",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "不请自来。每天",
+   "gl": [
+    [
+     "unsolicited",
+     "g.unsolicited",
+     "幽默地化解尴尬。"
+    ]
+   ]
   },
   "friends_space": {
    "t": "msg",
    "text": "of course. take all the time you need",
    "next": "friends_space.2",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "当然。需要多久都行",
+   "gl": [
+    [
+     "take all the time you need",
+     "g.all-the-time",
+     "非常体贴。"
+    ]
+   ]
   },
   "friends_space.2": {
    "t": "msg",
    "text": "the scarf and I will be fine",
    "next": "end_space",
    "from": "ethan",
-   "th": "ethan"
+   "th": "ethan",
+   "tr": "围巾和我都会没事的"
   },
   "end_real": {
    "t": "end",

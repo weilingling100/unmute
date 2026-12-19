@@ -2,6 +2,7 @@
  "note": "Built-in content packs. Add a file name here, or import packs from Settings → Data & content. No code changes needed.",
  "packs": [
   "phrases-core.json",
+  "phrases-story.json",
   "textme-s1-e1.json",
   "textme-s1-e2.json",
   "textme-s1-e3.json",

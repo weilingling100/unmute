@@ -14,7 +14,15 @@
      "t": "msg",
      "text": "Hmm… I don't see a booking under that name. And we're full tonight.",
      "next": "c",
-     "from": "host"
+     "from": "host",
+     "tr": "嗯……我没看到这个名字的预订。而且我们今晚客满了。",
+     "gl": [
+      [
+       "we're full tonight",
+       "g.full-tonight",
+       "没有空房。"
+      ]
+     ]
     },
     "c": {
      "t": "choice",
@@ -25,6 +33,19 @@
        "tone": "polite & firm",
        "x": [
         "p.mix-up"
+       ],
+       "tr": "确认单就在这儿——一定是哪里弄错了。",
+       "gl": [
+        [
+         "right here",
+         "g.right-here",
+         "就在这儿。"
+        ],
+        [
+         "there must be a mix-up",
+         "p.mix-up",
+         "礼貌地说可能是对方弄错了，不指责。"
+        ]
        ]
       },
       {
@@ -33,6 +54,14 @@
        "tone": "polite request",
        "x": [
         "p.is-there-any-way"
+       ],
+       "tr": "能不能再帮我查一下？也许是用我的名字登记的？",
+       "gl": [
+        [
+         "Is there any way you could",
+         "p.is-there-any-way",
+         "非常礼貌的请求。"
+        ]
        ]
       },
       {
@@ -42,7 +71,15 @@
        "fx": {
         "budget": -20
        },
-       "note": "−€20 (pricier place)"
+       "note": "−€20 (pricier place)",
+       "tr": "好吧……你知道附近哪里有床位吗？",
+       "gl": [
+        [
+         "anywhere nearby",
+         "g.nearby",
+         "附近。"
+        ]
+       ]
       }
      ],
      "free": true,
@@ -52,12 +89,21 @@
      "t": "msg",
      "text": "Oh! Found it — it was under 'Narak Narak'. Sorry about that! Here's your key.",
      "next": "end",
-     "from": "host"
+     "from": "host",
+     "tr": "哦！找到了——登记成了“Narak Narak”。抱歉！这是你的钥匙。"
     },
     "b": {
      "t": "scene",
      "text": "She sends you to a guesthouse two streets over. Nicer, quieter — and twenty euros more.",
-     "next": "end"
+     "next": "end",
+     "tr": "她把你介绍到隔两条街的一家民宿。更好、更安静——但贵二十欧。",
+     "gl": [
+      [
+       "two streets over",
+       "g.two-streets-over",
+       "隔两条街。"
+      ]
+     ]
     },
     "end": {
      "t": "ret"
@@ -73,7 +119,15 @@
      "t": "msg",
      "text": "Sorry, it says declined. Do you have another card?",
      "next": "c",
-     "from": "local"
+     "from": "local",
+     "tr": "抱歉，显示被拒了。你有别的卡吗？",
+     "gl": [
+      [
+       "it says declined",
+       "g.declined",
+       "刷卡失败。"
+      ]
+     ]
     },
     "c": {
      "t": "choice",
@@ -84,6 +138,24 @@
        "tone": "calm",
        "x": [
         "p.hang-on"
+       ],
+       "tr": "等一下——我再试一次。在国外有时会这样。",
+       "gl": [
+        [
+         "Hang on",
+         "p.hang-on",
+         "请对方稍等。"
+        ],
+        [
+         "let me try again",
+         "g.try-again",
+         "再试。"
+        ],
+        [
+         "abroad",
+         "g.abroad",
+         "在国外。"
+        ]
        ]
       },
       {
@@ -96,7 +168,20 @@
        "fx": {
         "budget": -3
        },
-       "note": "−€3 (rounded up)"
+       "note": "−€3 (rounded up)",
+       "tr": "我能付现金吗？不用找了。",
+       "gl": [
+        [
+         "pay cash",
+         "g.pay-cash",
+         "付现金。"
+        ],
+        [
+         "Keep the change",
+         "p.keep-the-change",
+         "零钱不用找了。"
+        ]
+       ]
       }
      ],
      "free": true,
@@ -105,12 +190,28 @@
     "a": {
      "t": "scene",
      "text": "Second try: approved. Your heart rate slowly returns to normal.",
-     "next": "end"
+     "next": "end",
+     "tr": "第二次：成功了。你的心跳慢慢恢复正常。",
+     "gl": [
+      [
+       "Your heart rate slowly returns to normal",
+       "g.heart-rate",
+       "幽默地描写你松了口气。"
+      ]
+     ]
     },
     "b": {
      "t": "scene",
      "text": "You hand over a note. The barista smiles for the first time all day.",
-     "next": "end"
+     "next": "end",
+     "tr": "你递过去一张纸币。咖啡师今天第一次笑了。",
+     "gl": [
+      [
+       "hand over",
+       "g.hand-over",
+       "递过去。"
+      ]
+     ]
     },
     "end": {
      "t": "ret"
@@ -126,7 +227,8 @@
      "t": "msg",
      "text": "This train? No, no — this one goes to Budapest.",
      "next": "c",
-     "from": "local"
+     "from": "local",
+     "tr": "这趟车？不不——这趟去布达佩斯。"
     },
     "c": {
      "t": "choice",
@@ -134,7 +236,15 @@
       {
        "text": "Wait, seriously? Which platform do I need?",
        "next": "a",
-       "tone": "quick"
+       "tone": "quick",
+       "tr": "等等，真的吗？我要去哪个站台？",
+       "gl": [
+        [
+         "seriously",
+         "g.seriously",
+         "惊讶。"
+        ]
+       ]
       },
       {
        "text": "No way. Okay — I'm running.",
@@ -146,7 +256,15 @@
        "fx": {
         "energy": -1
        },
-       "note": "−1 energy"
+       "note": "−1 energy",
+       "tr": "不会吧。好——我跑了。",
+       "gl": [
+        [
+         "No way",
+         "p.no-way",
+         "震惊。"
+        ]
+       ]
       }
      ],
      "free": true,
@@ -155,7 +273,15 @@
     "a": {
      "t": "scene",
      "text": "Platform 7. You make it with forty seconds to spare and a new respect for reading signs.",
-     "next": "end"
+     "next": "end",
+     "tr": "7号站台。你在只剩四十秒时赶上了车，并且对看指示牌有了新的敬意。",
+     "gl": [
+      [
+       "with forty seconds to spare",
+       "g.with-seconds-to-spare",
+       "刚好赶上。"
+      ]
+     ]
     },
     "end": {
      "t": "ret"
@@ -170,7 +296,8 @@
     "start": {
      "t": "scene",
      "text": "Turning into a courtyard, you find a string quartet playing to twelve people and a pigeon.",
-     "next": "c"
+     "next": "c",
+     "tr": "拐进一个庭院，你发现一支弦乐四重奏正在为十二个人和一只鸽子演奏。"
     },
     "c": {
      "t": "choice",
@@ -186,12 +313,28 @@
        "set": {
         "quartet": true
        },
-       "note": "−€5 · +1 energy"
+       "note": "−€5 · +1 energy",
+       "tr": "待到结束，往琴盒里放几欧",
+       "gl": [
+        [
+         "drop a few euros in the case",
+         "g.drop-in",
+         "给街头艺人打赏。"
+        ]
+       ]
       },
       {
        "text": "Listen for one song, then keep exploring",
        "next": "b",
-       "tone": "curious"
+       "tone": "curious",
+       "tr": "听一首歌，然后继续逛",
+       "gl": [
+        [
+         "keep exploring",
+         "g.keep-exploring",
+         "继续逛。"
+        ]
+       ]
       }
      ],
      "free": false,
@@ -201,7 +344,15 @@
      "t": "msg",
      "text": "Thank you for staying. Most people walk past. Where are you from?",
      "next": "a2",
-     "from": "local"
+     "from": "local",
+     "tr": "谢谢你留下来。大多数人都直接走过去。你是哪里人？",
+     "gl": [
+      [
+       "walk past",
+       "g.walk-past",
+       "路过不停。"
+      ]
+     ]
     },
     "a2": {
      "t": "say",
@@ -209,18 +360,40 @@
      "next": "a2.2",
      "x": [
       "p.long-story"
+     ],
+     "tr": "罗马尼亚，不过是从中国过去的。说来话长。",
+     "gl": [
+      [
+       "by way of China",
+       "g.by-way-of",
+       "先在中国，后到罗马尼亚。"
+      ],
+      [
+       "Long story",
+       "p.long-story",
+       "说来话长。"
+      ]
      ]
     },
     "a2.2": {
      "t": "msg",
      "text": "The best people always have a long story.",
      "next": "end",
-     "from": "local"
+     "from": "local",
+     "tr": "最好的人总有说来话长的故事。",
+     "gl": [
+      [
+       "a long story",
+       "p.long-story",
+       "接住你的话。"
+      ]
+     ]
     },
     "b": {
      "t": "scene",
      "text": "The music follows you down the street for a whole block.",
-     "next": "end"
+     "next": "end",
+     "tr": "音乐跟着你走过了整整一个街区。"
     },
     "end": {
      "t": "ret"
@@ -236,12 +409,21 @@
      "t": "msg",
      "text": "Forty euros.",
      "next": "start.2",
-     "from": "local"
+     "from": "local",
+     "tr": "四十欧。"
     },
     "start.2": {
      "t": "say",
      "text": "Forty? The app said twelve.",
-     "next": "c"
+     "next": "c",
+     "tr": "四十？软件上显示十二。",
+     "gl": [
+      [
+       "The app said",
+       "g.the-app-said",
+       "拿证据说话。"
+      ]
+     ]
     },
     "c": {
      "t": "choice",
@@ -256,7 +438,20 @@
        "fx": {
         "budget": -12
        },
-       "note": "−€12"
+       "note": "−€12",
+       "tr": "这是宰人。我按计价器付。",
+       "gl": [
+        [
+         "That's a rip-off",
+         "p.rip-off",
+         "直接指出被宰。"
+        ],
+        [
+         "what the meter says",
+         "g.what-the-meter-says",
+         "计价器上的价格。"
+        ]
+       ]
       },
       {
        "text": "I think there's been a mistake — the meter says twelve.",
@@ -265,7 +460,8 @@
        "fx": {
         "budget": -12
        },
-       "note": "−€12"
+       "note": "−€12",
+       "tr": "我觉得弄错了——计价器显示十二。"
       },
       {
        "text": "…Fine. Here.",
@@ -274,7 +470,8 @@
        "fx": {
         "budget": -40
        },
-       "note": "−€40"
+       "note": "−€40",
+       "tr": "……行吧。给。"
       }
      ],
      "free": true,
@@ -284,12 +481,21 @@
      "t": "msg",
      "text": "…Okay, okay. Twelve.",
      "next": "end",
-     "from": "local"
+     "from": "local",
+     "tr": "……好吧好吧。十二。"
     },
     "b": {
      "t": "scene",
      "text": "You pay, and spend the next ten minutes composing the perfect comeback in your head.",
-     "next": "end"
+     "next": "end",
+     "tr": "你付了钱，接下来十分钟都在脑子里编写完美的回怼。",
+     "gl": [
+      [
+       "the perfect comeback",
+       "g.perfect-comeback",
+       "事后才想到的妙语。"
+      ]
+     ]
     },
     "end": {
      "t": "ret"
@@ -304,7 +510,15 @@
     "start": {
      "t": "scene",
      "text": "2:14 AM. The man in bunk 4 snores like a motorcycle going uphill.",
-     "next": "c"
+     "next": "c",
+     "tr": "凌晨2:14。4号床的男人打呼噜像摩托车在爬坡。",
+     "gl": [
+      [
+       "snores",
+       "g.snore",
+       "打呼噜。"
+      ]
+     ]
     },
     "c": {
      "t": "choice",
@@ -316,7 +530,15 @@
        "fx": {
         "energy": -1
        },
-       "note": "−1 energy"
+       "note": "−1 energy",
+       "tr": "耳塞，枕头蒙头，认命吧",
+       "gl": [
+        [
+         "accept your fate",
+         "g.accept-your-fate",
+         "幽默地放弃。"
+        ]
+       ]
       },
       {
        "text": "Ask the front desk: is there any way I could switch beds?",
@@ -324,6 +546,19 @@
        "tone": "proactive",
        "x": [
         "p.is-there-any-way"
+       ],
+       "tr": "问前台：有没有可能换个床位？",
+       "gl": [
+        [
+         "is there any way I could",
+         "p.is-there-any-way",
+         "礼貌地请求。"
+        ],
+        [
+         "switch beds",
+         "g.switch",
+         "换床位。"
+        ]
        ]
       }
      ],
@@ -333,13 +568,22 @@
     "a": {
      "t": "scene",
      "text": "You sleep. Sort of. In twenty-minute pieces.",
-     "next": "end"
+     "next": "end",
+     "tr": "你睡了。算是吧。二十分钟一段。",
+     "gl": [
+      [
+       "Sort of",
+       "g.sort-of",
+       "勉强算睡着。"
+      ]
+     ]
     },
     "b": {
      "t": "msg",
      "text": "Of course — there's a free bed in room 2. Here's the key. Sorry about him!",
      "next": "end",
-     "from": "host"
+     "from": "host",
+     "tr": "当然——2号房有空床。这是钥匙。抱歉让你被他吵了！"
     },
     "end": {
      "t": "ret"
@@ -354,7 +598,8 @@
     "start": {
      "t": "scene",
      "text": "The sky opens. Not rain — a wall of water. Everyone runs for doorways.",
-     "next": "c"
+     "next": "c",
+     "tr": "天空裂开了。不是雨——是一堵水墙。大家都往门口跑。"
     },
     "c": {
      "t": "choice",
@@ -367,7 +612,15 @@
         "energy": 1,
         "budget": -8
        },
-       "note": "+1 energy · −€8 (you bought a book)"
+       "note": "+1 energy · −€8 (you bought a book)",
+       "tr": "躲进最近的书店，等雨过去",
+       "gl": [
+        [
+         "wait it out",
+         "g.wait-it-out",
+         "等它结束。"
+        ]
+       ]
       },
       {
        "text": "Run for it. It's just water.",
@@ -376,7 +629,15 @@
        "fx": {
         "energy": -1
        },
-       "note": "−1 energy"
+       "note": "−1 energy",
+       "tr": "冲出去。不过是水而已。",
+       "gl": [
+        [
+         "Run for it",
+         "g.run-for-it",
+         "冒雨跑。"
+        ]
+       ]
       }
      ],
      "free": false,
@@ -385,7 +646,15 @@
     "a": {
      "t": "scene",
      "text": "Forty minutes, one hot chocolate and one secondhand paperback later, the sun is back.",
-     "next": "end"
+     "next": "end",
+     "tr": "四十分钟、一杯热巧克力和一本二手平装书之后，太阳回来了。",
+     "gl": [
+      [
+       "secondhand",
+       "g.secondhand",
+       "二手的。"
+      ]
+     ]
     },
     "b": {
      "t": "scene",
@@ -393,6 +662,19 @@
      "next": "end",
      "x": [
       "p.long-story"
+     ],
+     "tr": "你浑身湿透、笑着到了。有人问你头发怎么湿了：“说来话长。”",
+     "gl": [
+      [
+       "soaked",
+       "g.soaked",
+       "湿透了。"
+      ],
+      [
+       "Long story",
+       "p.long-story",
+       "懒得解释。"
+      ]
      ]
     },
     "end": {
@@ -409,7 +691,8 @@
      "t": "msg",
      "text": "Excuse me — is this your phone? It was on the bench by the museum.",
      "next": "c",
-     "from": "local"
+     "from": "local",
+     "tr": "打扰一下——这是你的手机吗？在博物馆旁的长椅上。"
     },
     "c": {
      "t": "choice",
@@ -424,12 +707,33 @@
        "fx": {
         "budget": -4
        },
-       "note": "−€4"
+       "note": "−€4",
+       "tr": "天哪，谢谢你！我该怎么谢你？我请你喝杯咖啡吧。",
+       "gl": [
+        [
+         "Oh my gosh",
+         "g.oh-my-gosh",
+         "惊喜。"
+        ],
+        [
+         "What do I owe you?",
+         "p.what-do-i-owe",
+         "这里是想表达感谢，不是真问价钱。"
+        ]
+       ]
       },
       {
        "text": "Thank you so much — you just saved my whole trip.",
        "next": "b",
-       "tone": "warm"
+       "tone": "warm",
+       "tr": "太谢谢了——你救了我整趟旅行。",
+       "gl": [
+        [
+         "you just saved my whole trip",
+         "g.saved-my-trip",
+         "夸张的感激。"
+        ]
+       ]
       }
      ],
      "free": true,
@@ -439,13 +743,29 @@
      "t": "msg",
      "text": "Nothing! But I'll never say no to coffee.",
      "next": "end",
-     "from": "local"
+     "from": "local",
+     "tr": "不用！不过我从不拒绝咖啡。",
+     "gl": [
+      [
+       "I'll never say no to",
+       "g.never-say-no",
+       "顺势接受。"
+      ]
+     ]
     },
     "b": {
      "t": "msg",
      "text": "Happens to everyone. Enjoy the city!",
      "next": "end",
-     "from": "local"
+     "from": "local",
+     "tr": "谁都会这样。好好玩！",
+     "gl": [
+      [
+       "Happens to everyone",
+       "g.happens-to-everyone",
+       "安慰对方不用自责。"
+      ]
+     ]
     },
     "end": {
      "t": "ret"

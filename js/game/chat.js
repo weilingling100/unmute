@@ -1,5 +1,6 @@
 // Text Me renderer: a phone-style messenger with one tab per conversation.
 import { h, icon, mount } from '../ui.js';
+import * as help from './help.js';
 
 const initials = n => (n || '?').replace(/[^A-Za-z]/g, '').slice(0, 1).toUpperCase() || '#';
 
@@ -55,12 +56,20 @@ export function chatRenderer(el, pack) {
     return h('div', { class: 'chips' }, x.map(id => h('button', { class: 'chip', onclick: e => { e.stopPropagation(); handlers.phrase && handlers.phrase(id); } }, h('span', {}, '✦'), handlers.phraseText ? handlers.phraseText(id) : id)));
   }
 
+  // a bubble with tappable chunks; tapping the bubble itself shows the line in Chinese
+  function bubble(e, cls) {
+    const { tr, gl } = help.helpFor(e);
+    const b = h('div', { class: 'bubble' + (cls || '') }, help.lineNodes(e.text, gl, { where: pack.title }));
+    const t = help.trLine(tr);
+    help.tapToTranslate(b, t);
+    return [b, t];
+  }
   function entryEl(e) {
     if (e.k === 'msg') {
       const who = cast[e.from] ? cast[e.from].name : e.from;
-      return h('div', { class: 'row-msg them' }, h('div', { class: 'bubble' }, e.text), chips(e.x), h('span', { class: 'sr' }, who));
+      return h('div', { class: 'row-msg them' }, bubble(e), chips(help.chipIds(e.x, help.helpFor(e).gl)), h('span', { class: 'sr' }, who));
     }
-    if (e.k === 'me') return h('div', { class: 'row-msg me' }, h('div', { class: 'bubble' + (e.own ? ' own' : '') }, e.text), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
+    if (e.k === 'me') return h('div', { class: 'row-msg me' }, bubble(e, e.own ? ' own' : ''), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
     if (e.k === 'wait') return h('div', { class: 'divider' }, e.label);
     if (e.k === 'read') return h('div', { class: 'thought' }, '✎ You read it as: ', h('i', {}, e.opts[e.pick] ? e.opts[e.pick].text : ''));
     if (e.k === 'scene') return h('div', { class: 'divider' }, e.text);

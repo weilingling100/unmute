@@ -125,5 +125,85 @@ const m = S.mergeEvents(v1.events, v2.events.concat(v1.events));
 assert(m.events.length === 2 && m.duplicates === 1, 'merge keeps v1 and v2 records, dedupes');
 assert(S.migrateBackup(structuredClone(v1)).gameState && S.SCHEMA_VERSION === 2, 'v1 → v2 migration adds gameState');
 
+// ---------- Tap to Understand (2.1) ----------
+{
+  const lines = [], glIds = new Set();
+  const walk = (nodes, where) => { for (const [id, n] of Object.entries(nodes)) {
+    if (['msg', 'say', 'scene'].includes(n.t)) lines.push([n, where + '.' + id]);
+    if (n.t === 'choice') n.opts.forEach((o, i) => lines.push([o, where + '.' + id + '#' + i]));
+  } };
+  for (const ep of eps) walk(ep.nodes, ep.id);
+  for (const d of decks) for (const c of d.cards) walk(c.nodes, c.id);
+  const noTr = lines.filter(([o]) => !o.tr);
+  assert(noTr.length === 0, 'every story line and reply has a whole-line Chinese translation: ' + noTr.slice(0, 3).map(l => l[1]).join(', '));
+  let badSurface = 0, badId = 0, noCtx = 0;
+  for (const [o] of lines) for (const [surface, id, ctx] of o.gl || []) {
+    glIds.add(id);
+    if (!o.text.includes(surface)) badSurface++;
+    if (!phrases[id]) badId++;
+    if (!ctx && !(o.slot && id === o.slot.def)) noCtx++;
+  }
+  assert(badSurface === 0 && badId === 0, `every chunk is in its line and in a phrase pack (${badSurface} surface, ${badId} id problems)`);
+  assert(noCtx === 0, 'every underlined chunk has a note for this context');
+  assert(glIds.size >= 250, `250+ distinct chunks underlined across the stories (${glIds.size})`);
+  const lex = Object.values(phrases).filter(p => p.lex);
+  assert(lex.length >= 200 && lex.every(p => p.zh && p.en && p.ex), `${lex.length} story chunks each have English meaning, Chinese meaning and another example`);
+  // segments never overlap and rebuild the exact line
+  let segBad = 0;
+  for (const [o] of lines) { const sg = E.segments(o.text, o.gl); if (sg.map(x => x.text).join('') !== o.text) segBad++; }
+  assert(segBad === 0, 'underlining never changes or loses text');
+  const sg = E.segments('so I get to hear the rest of it', [['get to', 'a', ''], ['the rest of', 'b', ''], ['get', 'c', '']]);
+  assert(sg.filter(x => x.id).map(x => x.id).join() === 'a,b', 'overlapping chunks: first one wins');
+  // slot lines: translation filled, filled phrase underlined
+  const e2 = eps.find(e => e.id === 'textme-s1-e2');
+  const slotNode = Object.values(e2.nodes).find(n => n.t === 'choice' && n.opts.some(o => o.slot));
+  const so = slotNode.opts.find(o => o.slot);
+  const run = E.newRun(e2, {});
+  const f = E.fillText(run, 'k', so, { pick: () => 'p.cant-make-it', phrases });
+  assert(!f.tr.includes('{slot}') && f.tr.includes('我去不了') && f.gl.some(g => g[1] === 'p.cant-make-it' && f.text.includes(g[0])), 'slot lines: Chinese filled in and the slotted phrase is tappable');
+  // advance/choose keep tr + gl in the log (resumed runs keep their help)
+  const e1 = eps.find(e => e.id === 'textme-s1-e1');
+  const r1 = E.newRun(e1, {});
+  E.settle(e1, decks, r1); E.advance(e1, decks, r1, E.fillText(r1, r1.node, e1.nodes[r1.node], { phrases }));
+  assert(r1.log[0].tr, 'log entries carry the line translation');
+  while (E.settle(e1, decks, r1).t !== 'choice') E.advance(e1, decks, r1, E.fillText(r1, r1.node, E.settle(e1, decks, r1), { phrases }));
+  E.choose(e1, decks, r1, 0, {});
+  assert(r1.log.at(-1).gl && r1.log.at(-1).tr, 'chosen reply keeps its chunks');
+  E.settle(e1, decks, r1);
+  const r1b = structuredClone(r1);
+  while (E.settle(e1, decks, r1b).t !== 'choice') E.advance(e1, decks, r1b, {});
+  E.choose(e1, decks, r1b, 0, { own: 'my own words here' });
+  assert(!r1b.log.at(-1).gl && !r1b.log.at(-1).tr, 'your own words get no underlines or translation');
+  // looked-up chunks: marked for practice, cleared after meeting them twice more; save/unsave
+  const H = [
+    { id: 'g1', ts: T, type: 'gloss', itemId: 'g.get-to', data: { zh: true } },
+    { id: 'g2', ts: T + 1, type: 'gloss', itemId: 'g.take-on', data: { zh: false } },
+    { id: 's1', ts: T + 2, type: 'save', itemId: 'g.take-on', data: { on: true } },
+    { id: 's2', ts: T + 3, type: 'save', itemId: 'g.get-to', data: { on: true } },
+    { id: 's3', ts: T + 4, type: 'save', itemId: 'g.get-to', data: { on: false } },
+  ];
+  let hs = P.deriveHelp(H);
+  assert(hs.review.has('g.get-to') && !hs.review.has('g.take-on'), 'opening the Chinese marks a chunk for practice; English-only look-ups do not');
+  assert(hs.saved.has('g.take-on') && !hs.saved.has('g.get-to'), 'save / unsave: latest wins');
+  const seen = k => ({ id: 'x' + k, ts: T + 10 + k, type: 'expr', data: { ids: [], gl: ['g.get-to'], level: 1 } });
+  assert(P.deriveHelp([...H, seen(1)]).review.has('g.get-to'), 'still practicing after one later sighting');
+  assert(!P.deriveHelp([...H, seen(1), seen(2)]).review.has('g.get-to'), 'practice clears after meeting it twice more in the story');
+  assert(P.deriveHelp([...H].reverse()).saved.has('g.take-on') && !P.deriveHelp([...H].reverse()).saved.has('g.get-to'), 'help state does not depend on event order (merge-safe)');
+  // looked-up core phrases come back first in expression slots
+  const pickR = P.pickSlotPhrase({ fn: 'decline_soft', def: 'p.rain-check' }, { 'p.cant-make-it': { level: 1, lastTs: 2 } }, phrases, new Set(['p.ill-pass']));
+  assert(pickR === 'p.ill-pass', 'a phrase you looked up returns first in later scenes');
+  // story chunks do not change XP or achievements; levels still tracked
+  const isCore = id => phrases[id] && !phrases[id].lex;
+  const chunkEvs = [{ id: 'c1', ts: T, type: 'expr', data: { ids: [], gl: ['g.get-to', 'g.take-on'], level: 1 } }];
+  assert(P.deriveXP(chunkEvs, P.derivePhrasebook(chunkEvs), isCore) === 0 && P.derivePhrasebook(chunkEvs)['g.get-to'].level === 1, 'chunks are tracked but never inflate XP');
+  assert(P.deriveXP(H, undefined, isCore) === 0, 'looking things up never costs or earns XP');
+  // backups carry the new events
+  const v21 = { app: 'unmute', schemaVersion: 2, events: H, gameState: {} };
+  assert(checkBackup(v21).errors.length === 0, 'backups with look-ups and saved phrases validate');
+  // schema rejects broken annotations in imported packs
+  const broken = structuredClone(e1); broken.id = 'x'; broken.nodes.start.gl = [['not in line', 'p.spill', '']];
+  assert(validatePack(broken).length > 0, 'a pack whose underlined chunk is not in the line is rejected');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exitCode = 1;

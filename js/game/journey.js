@@ -1,5 +1,6 @@
 // Passport renderer: a travel journal with a route, a budget and an energy meter.
 import { h, icon, mount } from '../ui.js';
+import * as help from './help.js';
 
 export function journeyRenderer(el, pack) {
   const cast = pack.cast || {};
@@ -31,13 +32,20 @@ export function journeyRenderer(el, pack) {
     if (!x || !x.length || !handlers.chipsOn) return null;
     return h('div', { class: 'chips' }, x.map(id => h('button', { class: 'chip', onclick: ev => { ev.stopPropagation(); handlers.phrase && handlers.phrase(id); } }, h('span', {}, '✦'), handlers.phraseText ? handlers.phraseText(id) : id)));
   }
+  function para(e, cls) {
+    const { tr, gl } = help.helpFor(e);
+    const p = h('p', { class: cls || null }, help.lineNodes(e.text, gl, { where: pack.title }));
+    const t = help.trLine(tr);
+    help.tapToTranslate(p, t);
+    return [p, t];
+  }
   function entryEl(e) {
-    if (e.k === 'scene') return h('div', { class: 'narr' }, h('p', {}, e.text), chips(e.x));
+    if (e.k === 'scene') return h('div', { class: 'narr' }, para(e), chips(help.chipIds(e.x, help.helpFor(e).gl)));
     if (e.k === 'msg') {
       const c = cast[e.from] || { name: e.from, color: '#888' };
-      return h('div', { class: 'line them' }, h('span', { class: 'who', style: { color: c.color } }, c.name), h('p', {}, e.text), chips(e.x));
+      return h('div', { class: 'line them' }, h('span', { class: 'who', style: { color: c.color } }, c.name), para(e), chips(help.chipIds(e.x, help.helpFor(e).gl)));
     }
-    if (e.k === 'me') return h('div', { class: 'line me' }, h('span', { class: 'who' }, 'Narak'), h('p', { class: e.own ? 'own' : '' }, e.text), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
+    if (e.k === 'me') return h('div', { class: 'line me' }, h('span', { class: 'who' }, 'Narak'), para(e, e.own ? 'own' : ''), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
     if (e.k === 'event') return h('div', { class: 'event-card' }, h('span', {}, 'Event card'), h('b', {}, e.title));
     if (e.k === 'read') return h('div', { class: 'narr soft' }, h('p', {}, '✎ You read it as: ' + (e.opts[e.pick] ? e.opts[e.pick].text : '')));
     if (e.k === 'wait') return h('div', { class: 'narr soft' }, h('p', {}, e.label));

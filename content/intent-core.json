@@ -1,0 +1,57 @@
+{
+  "id": "intent-core",
+  "type": "intent",
+  "version": 1,
+  "title": "说—看—再说 · 语气核心包",
+  "items": [
+    { "id": "i.decline_invite", "domain": "work", "intent_zh": "拒绝一个邀请", "context_zh": "对方请你周五晚上去参加活动，你去不了。",
+      "versions": [
+        { "to": "院长 · 正式邀请", "tone": "formal", "text": "I'm afraid I won't be able to make it, but thank you so much for thinking of me.", "note_zh": "先表遗憾再致谢，不给具体理由也礼貌" },
+        { "to": "同事 · 下班聚餐", "tone": "casual", "text": "Ah, I can't make it this time. Rain check?", "note_zh": "轻松拒绝 + 主动约下次" },
+        { "to": "好友 · 临时约", "tone": "close", "text": "Ugh, I can't, I'm totally wiped. Next time for sure!", "note_zh": "夸张抱怨反而显得亲近" },
+        { "to": "暧昧对象 · 周五约会", "tone": "warm", "text": "I can't this Friday, but I'd really like to. How's Saturday?", "note_zh": "拒绝时间，不拒绝人；一定给替代方案" }
+      ] },
+    { "id": "i.ask_file", "domain": "work", "intent_zh": "请对方把文件发给你", "context_zh": "你需要一份文件来准备活动。",
+      "versions": [
+        { "to": "院长", "tone": "formal", "text": "Would you mind sending me the file when you get a chance?", "note_zh": "would you mind + when you get a chance 给足空间" },
+        { "to": "同事", "tone": "casual", "text": "Could you shoot me that file?", "note_zh": "shoot me = 随手发我" },
+        { "to": "一直拖延的学生", "tone": "firm", "text": "Just a reminder, I still need that file by Friday.", "note_zh": "just a reminder 委婉但明确有截止时间" }
+      ] },
+    { "id": "i.busy", "domain": "work", "intent_zh": "说自己最近很忙", "context_zh": "有人想请你多做一件事。",
+      "versions": [
+        { "to": "上级", "tone": "formal", "text": "I'm a bit stretched this week, but I can take a look on Monday.", "note_zh": "说忙的同时给出可行时间" },
+        { "to": "同事", "tone": "casual", "text": "I'm swamped right now. Can it wait till next week?", "note_zh": "swamped 是职场高频词" },
+        { "to": "好友", "tone": "close", "text": "I'm drowning this week, honestly.", "note_zh": "夸张比喻，朋友之间自然" }
+      ] },
+    { "id": "i.apologize_late", "domain": "daily", "intent_zh": "为迟到道歉", "context_zh": "你晚到了 15 分钟。",
+      "versions": [
+        { "to": "正式会议", "tone": "formal", "text": "My apologies for the delay. Thank you for waiting.", "note_zh": "正式场合用 apologies，并感谢对方等待" },
+        { "to": "好友", "tone": "casual", "text": "So sorry! The bus took forever.", "note_zh": "简短理由即可，不必过度解释" },
+        { "to": "伴侣", "tone": "playful", "text": "I know, I know, I'm late. Forgive me? I'm buying the coffee.", "note_zh": "撒娇式道歉 + 小补偿" }
+      ] },
+    { "id": "i.disagree", "domain": "work", "intent_zh": "表达不同意见", "context_zh": "对方提议把活动改到线上，你觉得不好。",
+      "versions": [
+        { "to": "院长 · 会议上", "tone": "formal", "text": "I see where you're coming from. I'm just a little concerned that we'd lose the in-person energy.", "note_zh": "先认可再表达顾虑，用 a little concerned 软化" },
+        { "to": "同事", "tone": "casual", "text": "Hmm, I'm not sure about that. Students really love the live stuff.", "note_zh": "I'm not sure about that 是温和的不同意" },
+        { "to": "好友", "tone": "close", "text": "No way, online would be so boring!", "note_zh": "朋友之间可以直接" }
+      ] },
+    { "id": "i.thanks", "domain": "friends", "intent_zh": "表达感谢", "context_zh": "对方帮你解决了一个大麻烦。",
+      "versions": [
+        { "to": "合作方", "tone": "formal", "text": "I really appreciate your help with this. It made a huge difference.", "note_zh": "appreciate + 说明影响" },
+        { "to": "同事", "tone": "casual", "text": "You're a lifesaver, thank you!", "note_zh": "lifesaver 热情又自然" },
+        { "to": "好友", "tone": "close", "text": "Seriously, I owe you one.", "note_zh": "I owe you one = 欠你个人情" }
+      ] },
+    { "id": "i.miss_you", "domain": "love", "intent_zh": "表达想念", "context_zh": "你们几天没见了。",
+      "versions": [
+        { "to": "老朋友", "tone": "warm", "text": "I miss you! We need to catch up soon.", "note_zh": "朋友间直说 miss you 很常见" },
+        { "to": "暧昧对象", "tone": "subtle", "text": "It's been kind of quiet without you around.", "note_zh": "不直说想念，留有余地" },
+        { "to": "伴侣", "tone": "intimate", "text": "I miss you so much. Come home already.", "note_zh": "亲密关系可以带点撒娇" }
+      ] },
+    { "id": "i.encourage", "domain": "teacher", "intent_zh": "鼓励学生", "context_zh": "学生在课堂上开口说中文。",
+      "versions": [
+        { "to": "全班", "tone": "teacher", "text": "Great job, everyone. That's a lot of progress for one week.", "note_zh": "表扬具体到进步" },
+        { "to": "有困难的学生", "tone": "gentle", "text": "You're getting there. The tones take time, so don't be hard on yourself.", "note_zh": "you're getting there = 快到了，别着急" },
+        { "to": "表现很好的学生", "tone": "enthusiastic", "text": "Wow, that sounded really natural! Nice work.", "note_zh": "具体表扬自然度，而不是泛泛 good" }
+      ] }
+  ]
+}

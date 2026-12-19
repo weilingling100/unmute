@@ -1,0 +1,340 @@
+{
+  "id": "scene-love-demo",
+  "type": "scene",
+  "version": 1,
+  "title": "第一次咖啡约会",
+  "season": "恋爱 · 第一季 · Demo",
+  "domain": "love",
+  "intro_zh": "周六下午，你和朋友介绍认识的 Ethan 第一次单独见面。他已经在咖啡馆靠窗的位置等你。",
+  "characters": {
+    "ethan": {
+      "name": "Ethan",
+      "role_zh": "朋友介绍认识的软件工程师",
+      "voice": "B"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "ethan",
+      "line": "Hey! You made it. I think I grabbed the last table by the window.",
+      "task_zh": "打个招呼，并对这个位置或这家店说一句评价。",
+      "must": [
+        {
+          "key": "greet",
+          "label_zh": "打招呼",
+          "any": [
+            "hi",
+            "hey",
+            "hello",
+            "nice to",
+            "good to see"
+          ]
+        },
+        {
+          "key": "comment",
+          "label_zh": "评价位置或这家店",
+          "any": [
+            "love",
+            "nice",
+            "cute",
+            "cozy",
+            "great",
+            "perfect",
+            "spot",
+            "place",
+            "window",
+            "view"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "tone": "轻松",
+          "text": "Hey! Good to see you. Wow, perfect spot. This place is so cozy."
+        }
+      ],
+      "else": "n2"
+    },
+    "n2": {
+      "speaker": "ethan",
+      "line": "So I heard you teach Chinese? That's really cool. How'd you get into that?",
+      "task_zh": "简单讲讲你怎么开始教中文，最后把问题抛回给他。",
+      "must": [
+        {
+          "key": "story",
+          "label_zh": "讲一点你的经历",
+          "any": [
+            "started",
+            "because",
+            "i've been",
+            "years",
+            "moved",
+            "i love",
+            "teach",
+            "teaching",
+            "came to"
+          ]
+        },
+        {
+          "key": "back",
+          "label_zh": "把问题抛回给他",
+          "any": [
+            "what about you",
+            "how about you",
+            "what do you do",
+            "and you",
+            "you do"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "tone": "自然",
+          "text": "Kind of by accident, honestly! I started teaching a few years ago and just fell in love with it. What about you? What do you do?"
+        }
+      ],
+      "branches": [
+        {
+          "when": [
+            "story",
+            "back"
+          ],
+          "goto": "n3"
+        }
+      ],
+      "else": "n3b"
+    },
+    "n3": {
+      "speaker": "ethan",
+      "line": "I'm a software engineer. Pretty boring, honestly. But I'm trying to learn to cook... and it's going terribly.",
+      "task_zh": "用轻松的方式接住他的自嘲（可以调侃一下），再表现出兴趣。",
+      "must": [
+        {
+          "key": "react",
+          "label_zh": "接住自嘲",
+          "any": [
+            "haha",
+            "oh no",
+            "terribly",
+            "boring",
+            "not boring",
+            "how bad",
+            "can't be that bad",
+            "same",
+            "me too"
+          ]
+        },
+        {
+          "key": "interest",
+          "label_zh": "表现兴趣、追问",
+          "any": [
+            "what",
+            "how",
+            "tell me",
+            "favorite",
+            "dish",
+            "cook",
+            "burn"
+          ]
+        }
+      ],
+      "subtext": {
+        "question_zh": "他说自己 “pretty boring” 是什么意思？",
+        "readings": [
+          {
+            "reading_zh": "谦虚 / 自嘲，希望你轻松接话",
+            "cue_zh": "紧接着就讲了做饭的糗事，语气轻松"
+          },
+          {
+            "reading_zh": "真的觉得工作没意思",
+            "cue_zh": "如果他之后不愿多谈工作，可能是真的"
+          },
+          {
+            "reading_zh": "有点紧张，在降低期待",
+            "cue_zh": "第一次约会里很常见"
+          }
+        ],
+        "note_zh": "美式闲聊里的自嘲通常是邀请你轻松回应，而不是需要你去安慰。"
+      },
+      "versions": [
+        {
+          "tone": "调侃",
+          "text": "Okay, now I have to know. How bad are we talking?"
+        },
+        {
+          "tone": "温和",
+          "text": "Ha, engineering doesn't sound boring at all! What have you tried cooking?"
+        }
+      ],
+      "else": "n4"
+    },
+    "n3b": {
+      "speaker": "ethan",
+      "line": "Oh, cool. ... Sorry, I'm a little nervous, honestly.",
+      "task_zh": "让气氛放松：说你也有点紧张，或者给他一个台阶，然后问他一个问题。",
+      "must": [
+        {
+          "key": "ease",
+          "label_zh": "让气氛放松",
+          "any": [
+            "me too",
+            "no worries",
+            "it's okay",
+            "it's ok",
+            "same",
+            "totally fine",
+            "don't worry",
+            "that's okay"
+          ]
+        },
+        {
+          "key": "question",
+          "label_zh": "问他一个问题",
+          "any": [
+            "what",
+            "how",
+            "do you",
+            "are you",
+            "tell me"
+          ]
+        }
+      ],
+      "subtext": {
+        "question_zh": "他停顿了一下，然后说自己紧张，这可能意味着什么？",
+        "readings": [
+          {
+            "reading_zh": "他确实紧张",
+            "cue_zh": "第一次约会，很正常"
+          },
+          {
+            "reading_zh": "他不知道该接什么",
+            "cue_zh": "你刚才没有把问题抛回给他"
+          },
+          {
+            "reading_zh": "坦诚是个好信号",
+            "cue_zh": "愿意说出感受，说明他在认真对待这次见面"
+          }
+        ],
+        "note_zh": "几种解读可以同时成立。"
+      },
+      "versions": [
+        {
+          "tone": "温暖",
+          "text": "Honestly, me too! So, what do you do when you're not nervously drinking coffee?"
+        }
+      ],
+      "else": "n4"
+    },
+    "n4": {
+      "speaker": "ethan",
+      "line": "This was really fun. I'd love to do it again sometime... if you're up for it?",
+      "task_zh": "说出你的真实想法：想再见面，就说出来并给一个具体时间；还不确定，就礼貌地给自己留余地。",
+      "must": [
+        {
+          "key": "positive",
+          "label_zh": "表达想再见面",
+          "any": [
+            "i'd love",
+            "me too",
+            "definitely",
+            "yes",
+            "for sure",
+            "i had a great",
+            "i had fun",
+            "i'd like that",
+            "really like",
+            "like that",
+            "would love"
+          ]
+        },
+        {
+          "key": "specific",
+          "label_zh": "给出具体时间",
+          "any": [
+            "saturday",
+            "sunday",
+            "friday",
+            "next week",
+            "weekend",
+            "free on",
+            "how about",
+            "thursday",
+            "wednesday",
+            "tuesday",
+            "monday"
+          ]
+        },
+        {
+          "key": "soft",
+          "label_zh": "或者：礼貌地留余地",
+          "any": [
+            "let me check",
+            "not sure",
+            "see how",
+            "get back to you",
+            "text me",
+            "maybe",
+            "we'll see"
+          ]
+        }
+      ],
+      "subtext": {
+        "question_zh": "“sometime... if you're up for it?” 透露了什么？",
+        "readings": [
+          {
+            "reading_zh": "真心想再约，同时给你留了空间",
+            "cue_zh": "他主动提出，并用问句把选择权交给你"
+          },
+          {
+            "reading_zh": "不太确定你的想法",
+            "cue_zh": "停顿和 if you're up for it 是一种试探"
+          },
+          {
+            "reading_zh": "只是礼貌性收尾（可能性较小）",
+            "cue_zh": "如果是客套，一般不会主动加这句试探"
+          }
+        ],
+        "note_zh": "这里没有好感度分数。同一句话有几种合理解读，回应的关键是说清楚你自己的意思。"
+      },
+      "versions": [
+        {
+          "tone": "想再见",
+          "text": "I'd really like that. How about next Saturday?"
+        },
+        {
+          "tone": "留余地",
+          "text": "I had a nice time too. Let me check my schedule and text you?"
+        }
+      ],
+      "branches": [
+        {
+          "when": [
+            "positive",
+            "specific"
+          ],
+          "goto": "end1"
+        },
+        {
+          "when": [
+            "soft"
+          ],
+          "goto": "end3"
+        }
+      ],
+      "else": "end2"
+    },
+    "end1": {
+      "end": true,
+      "outro_zh": "你们约了下周末一起去看展。你清楚地表达了想再见面，还给出了具体时间——这是美式约会里最自然的推进方式。"
+    },
+    "end2": {
+      "end": true,
+      "outro_zh": "他笑着说 “Cool, I'll text you.” 你的回应有点模糊，他可能不太确定你的意思。如果想再见面，可以直接说：“I'd love that. How about Saturday?”"
+    },
+    "end3": {
+      "end": true,
+      "outro_zh": "你给自己留了余地，他也很理解：“Totally, no pressure.” 留出时间想清楚，本身就是一种健康的表达。"
+    }
+  }
+}

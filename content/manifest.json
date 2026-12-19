@@ -1,0 +1,10 @@
+{
+  "note": "Built-in content packs. Add a file name here, or import packs from the app's Data page — no code changes needed.",
+  "packs": [
+    "reflex-core.json",
+    "intent-core.json",
+    "ear-core.json",
+    "scene-travel-eu-demo.json",
+    "scene-love-demo.json"
+  ]
+}

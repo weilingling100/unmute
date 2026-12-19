@@ -1,0 +1,459 @@
+{
+  "id": "scene-travel-eu-demo",
+  "type": "scene",
+  "version": 1,
+  "title": "巴塞罗那：青旅超订",
+  "season": "旅游 · 第一季 欧洲 · Demo",
+  "domain": "travel",
+  "intro_zh": "你从雅西飞到巴塞罗那，拖着行李走进预订好的青旅 Casa Sol。一路很顺利——直到前台查不到你的床位。",
+  "characters": {
+    "marta": {
+      "name": "Marta",
+      "role_zh": "青旅前台",
+      "voice": "B"
+    },
+    "priya": {
+      "name": "Priya",
+      "role_zh": "美国背包客",
+      "voice": "A"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "marta",
+      "line": "Hi! Welcome to Casa Sol. Can I get your name?",
+      "task_zh": "告诉她你的名字，并说明你订了三晚的床位。",
+      "must": [
+        {
+          "key": "booking",
+          "label_zh": "说明你有预订",
+          "any": [
+            "reservation",
+            "booked",
+            "booking",
+            "reserved",
+            "i have a bed"
+          ]
+        },
+        {
+          "key": "nights",
+          "label_zh": "说出住几晚",
+          "any": [
+            "three nights",
+            "3 nights",
+            "three night",
+            "for three",
+            "for 3"
+          ]
+        }
+      ],
+      "hints": [
+        "I have a reservation under…",
+        "I booked a bed for three nights."
+      ],
+      "versions": [
+        {
+          "tone": "自然",
+          "text": "Hi! It's Nana. I have a reservation for three nights."
+        }
+      ],
+      "else": "n2"
+    },
+    "n2": {
+      "speaker": "marta",
+      "line": "Hmm... I'm so sorry, it looks like we're fully booked tonight. There must have been a mix-up.",
+      "task_zh": "礼貌但坚定：说明你有确认邮件，并问她能怎么解决。",
+      "must": [
+        {
+          "key": "fact",
+          "label_zh": "提到确认邮件或已付款",
+          "any": [
+            "confirmation",
+            "confirmed",
+            "email",
+            "paid",
+            "booked it"
+          ]
+        },
+        {
+          "key": "solution",
+          "label_zh": "请她给出解决办法",
+          "any": [
+            "what can you do",
+            "what are my options",
+            "options",
+            "is there any way",
+            "could you",
+            "can you",
+            "would it be possible",
+            "solution",
+            "sort this out",
+            "fix this",
+            "anything you can do"
+          ]
+        }
+      ],
+      "hints": [
+        "I have the confirmation email right here.",
+        "Is there any way you could…?"
+      ],
+      "versions": [
+        {
+          "tone": "礼貌坚定",
+          "text": "Oh no. I actually have the confirmation email right here. Is there anything you can do?"
+        },
+        {
+          "tone": "更坚定",
+          "text": "I understand mix-ups happen, but I booked and paid weeks ago. What are my options?"
+        }
+      ],
+      "branches": [
+        {
+          "when": [
+            "fact",
+            "solution"
+          ],
+          "goto": "n3a"
+        }
+      ],
+      "else": "n3b"
+    },
+    "n3b": {
+      "speaker": "marta",
+      "line": "I understand, but honestly, there's really nothing I can do tonight.",
+      "task_zh": "不要放弃：给出事实（确认邮件 / 已付款），再提一个具体请求（换房间，或帮你在附近找住处）。保持礼貌。",
+      "must": [
+        {
+          "key": "fact",
+          "label_zh": "给出事实",
+          "any": [
+            "confirmation",
+            "email",
+            "booked",
+            "paid",
+            "reservation",
+            "pay for",
+            "paid for"
+          ]
+        },
+        {
+          "key": "request",
+          "label_zh": "提出具体请求",
+          "any": [
+            "could you",
+            "would it be possible",
+            "is there any way",
+            "can you",
+            "private room",
+            "another room",
+            "another hostel",
+            "nearby",
+            "call",
+            "manager"
+          ]
+        }
+      ],
+      "hints": [
+        "Would it be possible to…",
+        "Could you call another hostel nearby?"
+      ],
+      "versions": [
+        {
+          "tone": "礼貌坚定",
+          "text": "I get that it's not your fault, but I did pay for this. Would it be possible to check if there's a private room, or call a hostel nearby?"
+        },
+        {
+          "tone": "升级",
+          "text": "I really need a place tonight. Is there a manager I could talk to?"
+        }
+      ],
+      "branches": [
+        {
+          "when": [
+            "fact",
+            "request"
+          ],
+          "goto": "n3c"
+        }
+      ],
+      "else": "n3d"
+    },
+    "n3a": {
+      "speaker": "marta",
+      "line": "You're right, I see your confirmation here. I can put you in a private room tonight at no extra charge, and move you to the dorm tomorrow. Would that work?",
+      "task_zh": "接受方案，并确认一个细节：价格不变，或者明天要不要重新办理入住。",
+      "must": [
+        {
+          "key": "accept",
+          "label_zh": "接受方案",
+          "any": [
+            "works",
+            "sounds good",
+            "great",
+            "perfect",
+            "that's fine",
+            "okay",
+            "ok",
+            "sure",
+            "amazing",
+            "thank you"
+          ]
+        },
+        {
+          "key": "confirm",
+          "label_zh": "确认一个细节",
+          "any": [
+            "no extra",
+            "same price",
+            "free",
+            "charge",
+            "tomorrow",
+            "check in again",
+            "what time",
+            "move"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "tone": "自然",
+          "text": "That works, thank you! So it's the same price, and I just move my stuff tomorrow?"
+        }
+      ],
+      "else": "n4"
+    },
+    "n3c": {
+      "speaker": "marta",
+      "line": "Okay, let me check with my manager... Good news. She says you can have our private room tonight, no extra charge.",
+      "task_zh": "表示感谢，再问一个实用问题（房间在哪、早餐几点、Wi-Fi 密码）。",
+      "must": [
+        {
+          "key": "thanks",
+          "label_zh": "表示感谢",
+          "any": [
+            "thank",
+            "thanks",
+            "appreciate",
+            "lifesaver"
+          ]
+        },
+        {
+          "key": "question",
+          "label_zh": "问一个实用问题",
+          "any": [
+            "where",
+            "what time",
+            "breakfast",
+            "wifi",
+            "wi-fi",
+            "password",
+            "key",
+            "when"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "tone": "自然",
+          "text": "Thank you so much, I really appreciate it! What time is breakfast, by the way?"
+        }
+      ],
+      "else": "n4"
+    },
+    "n3d": {
+      "speaker": "marta",
+      "line": "I'm sorry. I can give you a list of hostels nearby, though.",
+      "task_zh": "接受这个方案，但要求她帮你打电话确认有空床，并说明你希望退回这晚的费用。",
+      "must": [
+        {
+          "key": "call",
+          "label_zh": "请她帮忙打电话确认",
+          "any": [
+            "call",
+            "check",
+            "make sure",
+            "confirm"
+          ]
+        },
+        {
+          "key": "refund",
+          "label_zh": "要求退款",
+          "any": [
+            "refund",
+            "money back",
+            "charge",
+            "pay back",
+            "reimburse"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "tone": "礼貌坚定",
+          "text": "Okay. Could you call one of them to make sure they have a bed? And I'd like a refund for tonight."
+        }
+      ],
+      "else": "n4"
+    },
+    "n4": {
+      "speaker": "priya",
+      "line": "Hey! Are you new here? I'm Priya. I just got in from Lisbon.",
+      "task_zh": "（晚上在公共区）和她打招呼、介绍自己，再问她一个问题，让对话继续下去。",
+      "must": [
+        {
+          "key": "intro",
+          "label_zh": "介绍自己",
+          "any": [
+            "i'm",
+            "my name",
+            "i am",
+            "nice to meet"
+          ]
+        },
+        {
+          "key": "question",
+          "label_zh": "问她一个问题",
+          "any": [
+            "how was",
+            "how long",
+            "what",
+            "where",
+            "have you",
+            "are you",
+            "do you",
+            "how's"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "tone": "友好",
+          "text": "Hi! I'm Nana, I just got here today. How was Lisbon? I've always wanted to go."
+        }
+      ],
+      "branches": [
+        {
+          "when": [
+            "intro",
+            "question"
+          ],
+          "goto": "n5a"
+        }
+      ],
+      "else": "n5b"
+    },
+    "n5a": {
+      "speaker": "priya",
+      "line": "Oh, it was amazing! Hey, a bunch of us are grabbing tapas later. Wanna come?",
+      "task_zh": "接受邀请，并问几点出发或在哪里见。",
+      "must": [
+        {
+          "key": "accept",
+          "label_zh": "接受邀请",
+          "any": [
+            "i'd love",
+            "love to",
+            "sure",
+            "yes",
+            "count me in",
+            "sounds fun",
+            "sounds great",
+            "definitely",
+            "i'm in"
+          ]
+        },
+        {
+          "key": "when",
+          "label_zh": "问时间或地点",
+          "any": [
+            "what time",
+            "when",
+            "where",
+            "meet"
+          ]
+        }
+      ],
+      "subtext": {
+        "question_zh": "她这句邀请是真心的，还是客套？",
+        "readings": [
+          {
+            "reading_zh": "真心邀请",
+            "cue_zh": "有具体活动（tapas）和时间（later），语气热情"
+          },
+          {
+            "reading_zh": "顺口一问",
+            "cue_zh": "如果她说完就转身、没有细节，可能只是客气"
+          },
+          {
+            "reading_zh": "青旅里常见的社交方式",
+            "cue_zh": "背包客之间约饭很平常，热情回应通常没问题"
+          }
+        ],
+        "note_zh": "这里的线索更偏向真心邀请，但并没有唯一正确的答案。"
+      },
+      "versions": [
+        {
+          "tone": "热情",
+          "text": "I'd love to! What time are you guys heading out?"
+        }
+      ],
+      "else": "end1"
+    },
+    "n5b": {
+      "speaker": "priya",
+      "line": "Cool. Well, I'm kind of beat. Maybe catch you later!",
+      "task_zh": "友好地结束这段对话。",
+      "must": [
+        {
+          "key": "close",
+          "label_zh": "友好道别",
+          "any": [
+            "see you",
+            "catch you",
+            "later",
+            "nice to meet",
+            "have a good",
+            "night",
+            "sure",
+            "sleep well",
+            "get some rest"
+          ]
+        }
+      ],
+      "subtext": {
+        "question_zh": "她为什么这么快就结束对话？",
+        "readings": [
+          {
+            "reading_zh": "她真的很累",
+            "cue_zh": "刚坐完长途车，beat = 累坏了"
+          },
+          {
+            "reading_zh": "对话没有接话的点",
+            "cue_zh": "你的回应里没有问题，她不知道怎么接下去"
+          },
+          {
+            "reading_zh": "她想一个人待会儿",
+            "cue_zh": "和你无关，很多旅行者需要独处"
+          }
+        ],
+        "note_zh": "无法确定是哪一种。下次多问一个问题，就能给对方接话的机会。"
+      },
+      "versions": [
+        {
+          "tone": "友好",
+          "text": "Totally, get some rest! Nice to meet you."
+        }
+      ],
+      "else": "end2"
+    },
+    "end1": {
+      "end": true,
+      "outro_zh": "你们约好晚上 8 点在门口集合。第一晚，你不仅解决了住宿问题，还交到了旅途中的第一个朋友。"
+    },
+    "end2": {
+      "end": true,
+      "outro_zh": "这一晚你早早休息了。下次在公共区，试着多问对方一个问题，让对话有接下去的机会。"
+    }
+  }
+}

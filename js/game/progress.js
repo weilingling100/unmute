@@ -8,8 +8,13 @@ const LEVEL_XP = [0, 2, 6, 12, 22];
 export function derivePhrasebook(events) {
   const st = {};
   const bump = (id, level, e) => {
-    const s = st[id] || (st[id] = { level: 0, count: 0, firstTs: e.ts, firstWhere: (e.data && e.data.where) || '', lastTs: e.ts });
+    const s = st[id] || (st[id] = { level: 0, count: 0, firstTs: e.ts, firstWhere: (e.data && e.data.where) || '', lastTs: e.ts, ctx: new Set(), eps: new Set() });
     s.level = Math.max(s.level, level);
+    const d = e.data || {};
+    // Echo: the situations a phrase has been met in ("textme/friend", "office/colleague"); older events only know the world
+    const c = d.ctx || (d.ep ? String(d.ep).split('-')[0] : e.type === 'overheard' ? 'overheard' : '');
+    if (c) s.ctx.add(c);
+    if (d.ep) s.eps.add(d.ep);
     s.count++;
     s.lastTs = Math.max(s.lastTs, e.ts);
     if (e.ts < s.firstTs) { s.firstTs = e.ts; s.firstWhere = (e.data && e.data.where) || s.firstWhere; }
@@ -20,7 +25,35 @@ export function derivePhrasebook(events) {
     if (e.type === 'expr' && Array.isArray(d.gl)) for (const id of d.gl) if (!(d.ids || []).includes(id)) bump(id, Math.max(1, Math.min(4, d.level || 1)), e);
     if (e.type === 'overheard' && d.solved && Array.isArray(d.x)) for (const id of d.x) bump(id, 2, e);
   }
+  for (const s of Object.values(st)) {   // "textme" alone is dropped once "textme/<relation>" is known
+    for (const c of [...s.ctx]) if (!c.includes('/') && [...s.ctx].some(o => o.startsWith(c + '/'))) s.ctx.delete(c);
+  }
   return st;
+}
+
+/** Echo: how much a line that uses phrase `id` is worth showing now, in relation `ctx` ("world/relation").
+ *  5 looked up in Chinese · 4 met, not mastered · 3 mastered but new situation · 2 new · 1 mastered here before.
+ *  Already used in this run → 0; used in the episode played just before this one → capped at 0.5. */
+export function echoScore(id, ctx, { states = {}, review = new Set(), usedHere = new Set(), recent = new Set() } = {}) {
+  if (usedHere.has(id)) return 0;
+  const s = states[id];
+  let v = review.has(id) ? 5 : s && s.level >= 1 && s.level < 4 ? 4 : s && s.level >= 4 && !(s.ctx && s.ctx.has(ctx)) ? 3 : !s ? 2 : 1;
+  if (recent.has(id)) v = Math.min(v, 0.5);
+  return v;
+}
+/** Echo: choose one wording among [main, ...alts]. Alts whose phrases don't fit the speaker's registers are skipped;
+ *  the authored line (index 0) wins ties, so the story never depends on Echo. */
+export function pickAlt(cands, { ctx = '', regs = null, phrases = {}, ...env } = {}) {
+  const idsOf = c => [...new Set([...(c.gl || []).map(g => g[1]), ...(c.x || [])])].filter(id => phrases[id]);
+  let best = 0, bestScore = -1;
+  cands.forEach((c, i) => {
+    const ids = idsOf(c);
+    if (i > 0 && regs && ids.some(id => phrases[id].reg && !regs.includes(phrases[id].reg))) return;
+    const sc = ids.length ? Math.max(...ids.map(id => echoScore(id, ctx, env))) : 0;
+    if (i > 0 && sc < 2) return;   // an alt must bring something worth meeting again
+    if (sc > bestScore) { best = i; bestScore = sc; }
+  });
+  return best;
 }
 
 /** Tap to Understand state, derived from the log (merge-safe).

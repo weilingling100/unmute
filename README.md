@@ -1,4 +1,4 @@
-# Unmute 2.1 · a story game in American English
+# Unmute 2.2 · a story game in American English
 
 Unmute is a story game written in American English. Narak teaches Mandarin in Iași. Her best friend Maya has just quit her job in Chicago, and someone named Ethan is holding her scarf hostage. You play by reading, choosing and sometimes writing your own replies.
 
@@ -38,6 +38,7 @@ Content lives in `content/*.json` and is listed in `content/manifest.json`. You 
 | `episode` | A story graph. `world` is `textme` or `passport`. Nodes: `msg`, `say`, `scene`, `choice`, `read`, `wait`, `gate`, `event`, `end` |
 | `deck` | Event cards for `event` nodes. Each card ends with a `ret` node |
 | `phrases` | Phrasebook entries: `text`, `en` (plain-English meaning), `zh` (optional, collapsed by default), `fn` (function used by slots). Story chunks add `lex: true`, `reg`, `tone`, `ex` |
+| `world` | A world on the home page: `world` id, `title`, `tagline`, `blurb`, `colors` (two), `order`, `ui` (`chat` · `story` · `journey`) |
 | `overheard` | `line`, `ctx`, `q`, `opts`, `answer`, `clues`, `explain`, `zh`, `x` |
 
 The easiest way to write stories is the Python kit in `tools/`. Write a story in `tools/content_*.py`, then run `python3 tools/build_content.py`. The app validates every pack on import: missing nodes, unreachable nodes and broken slots are all reported. To write a new episode with Claude, share `tools/story_kit.py` and one existing episode file as the format reference.
@@ -60,6 +61,18 @@ Node examples:
 {"t": "end", "title": "Rain check", "text": "…", "hidden": false}
 ```
 
+### Versions: structure vs. revision
+
+- `version` = the story **structure** (nodes, choices, flags). Change it only when the graph changes; a saved run of that episode then restarts (endings and the Phrasebook are kept).
+- `rev` = the content **revision** (typos, translations, notes, examples). Bump it for every fix. Saved runs continue and show the corrected text, because each logged line stores its node id and is re-read from the current pack.
+- When two copies of a pack exist, the higher `version` wins, then the higher `rev`; an imported pack beats the built-in copy only if it is at least as new.
+
+### Echo: lines that bring phrases back
+
+Any line or option can carry `alts`: other wordings with the same meaning and the same story effect, each with its own `tr` and `gl`. The engine picks the wording whose phrase is most worth meeting again (looked up in Chinese → met but not mastered → new situation → new), never one outside the speaker's registers (`cast.<id>.reg`), and never the same phrase twice in an episode. With nothing to practise it shows the authored line. Each character also has a relation (`cast.<id>.rel`: friend, boss, student…), which is how the Phrasebook knows the situations you met a phrase in.
+
+In the kit, write lines with their Chinese in one place: `L("English", "中文", ("surface", "chunk-id", "这里的意思"), alts=[L(...)])`. New chunks go in a glossary module (`tools/content_gloss_s2.py`, `tools/content_gloss_office.py`); reuse existing ids whenever possible. `python3 tools/build_content.py` refuses to build if any line lacks Chinese or any chunk isn't found, and prints a report of length, chunks, slang and cross-world recurrence.
+
 ## Data
 
 - All progress lives in IndexedDB in your browser. It is an append-only event log plus saved run states (`run:`, `final:`, `game:` keys).
@@ -70,3 +83,4 @@ Node examples:
 
 - `node tests/logic.test.mjs`: content validation, an exhaustive walk of every Text Me choice path, 12,000 random Passport trips, engine rules, XP parity across difficulties, and backup compatibility.
 - `python3 tests/browser-regress.py http://localhost:8765 [v1-backup.json]`: plays the game end to end in Chromium (needs Python Playwright).
+- `python3 tests/browser-v22.py http://localhost:8765`: worlds, story mode, Office Hours, Season 2, content revisions reaching saved runs, phrase situations.

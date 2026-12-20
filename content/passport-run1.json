@@ -57,15 +57,15 @@
  "nodes": {
   "start": {
    "t": "scene",
-   "text": "Friday, 10:40 PM. Iași train station.",
    "next": "start.2",
+   "text": "Friday, 10:40 PM. Iași train station.",
    "stop": "krakow",
    "tr": "周五晚上10:40，雅西火车站。"
   },
   "start.2": {
    "t": "scene",
-   "text": "You have one backpack, €320, a week off, and absolutely no plan beyond the first ticket.",
    "next": "start.3",
+   "text": "You have one backpack, €320, a week off, and absolutely no plan beyond the first ticket.",
    "tr": "你有一个背包、320欧、一周假期，除了第一张车票之外毫无计划。",
    "gl": [
     [
@@ -77,14 +77,14 @@
   },
   "start.3": {
    "t": "scene",
-   "text": "The night train to Kraków hisses on platform 2.",
    "next": "jake1",
+   "text": "The night train to Kraków hisses on platform 2.",
    "tr": "开往克拉科夫的夜车在2号站台嘶嘶作响。"
   },
   "jake1": {
    "t": "msg",
-   "text": "Hey! Mind if I take the top bunk?",
    "next": "jake1.2",
+   "text": "Hey! Mind if I take the top bunk?",
    "from": "jake",
    "x": [
     "p.mind-if"
@@ -105,8 +105,8 @@
   },
   "jake1.2": {
    "t": "msg",
-   "text": "I'm Jake. Ohio. I talk a lot — sorry in advance.",
    "next": "c1",
+   "text": "I'm Jake. Ohio. I talk a lot — sorry in advance.",
    "from": "jake",
    "tr": "我是 Jake，俄亥俄来的。我话很多——先说声抱歉。",
    "gl": [
@@ -184,8 +184,8 @@
   },
   "jake_friendly": {
    "t": "msg",
-   "text": "Narak! Cool name. Where are you headed after Kraków?",
    "next": "jake_friendly.2",
+   "text": "Narak! Cool name. Where are you headed after Kraków?",
    "from": "jake",
    "x": [
     "p.where-headed"
@@ -206,8 +206,8 @@
   },
   "jake_friendly.2": {
    "t": "say",
-   "text": "Honestly? No idea yet.",
    "next": "jake_friendly.3",
+   "text": "Honestly? No idea yet.",
    "tr": "说实话？还不知道。",
    "gl": [
     [
@@ -224,8 +224,8 @@
   },
   "jake_friendly.3": {
    "t": "msg",
-   "text": "No way. Same. We're basically the same person.",
    "next": "arrive",
+   "text": "No way. Same. We're basically the same person.",
    "from": "jake",
    "x": [
     "p.no-way"
@@ -246,8 +246,8 @@
   },
   "jake_polite": {
    "t": "msg",
-   "text": "Totally. I'll be quiet as a mouse.",
    "next": "jake_polite.2",
+   "text": "Totally. I'll be quiet as a mouse.",
    "from": "jake",
    "tr": "没问题。我会安静得像只老鼠。",
    "gl": [
@@ -260,15 +260,15 @@
   },
   "jake_polite.2": {
    "t": "msg",
-   "text": "…a mouse who has a lot of thoughts about Polish dumplings. But a quiet one.",
    "next": "arrive",
+   "text": "…a mouse who has a lot of thoughts about Polish dumplings. But a quiet one.",
    "from": "jake",
    "tr": "……一只对波兰饺子有很多想法的老鼠。不过是安静的那种。"
   },
   "jake_tease": {
    "t": "msg",
-   "text": "I can't promise that. Nobody has ever told me the truth about my snoring.",
    "next": "jake_tease.2",
+   "text": "I can't promise that. Nobody has ever told me the truth about my snoring.",
    "from": "jake",
    "tr": "这我可保证不了。从来没人跟我说过我打呼噜的实话。",
    "gl": [
@@ -281,15 +281,15 @@
   },
   "jake_tease.2": {
    "t": "msg",
-   "text": "You'll be the first. I trust you.",
    "next": "arrive",
+   "text": "You'll be the first. I trust you.",
    "from": "jake",
    "tr": "那你就是第一个。我相信你。"
   },
   "arrive": {
    "t": "scene",
-   "text": "Saturday, 7:15 AM. Kraków. The old town smells like coffee and fresh pretzels.",
    "next": "ev1",
+   "text": "Saturday, 7:15 AM. Kraków. The old town smells like coffee and fresh pretzels.",
    "tr": "周六早上7:15，克拉科夫。老城弥漫着咖啡和新鲜椒盐卷饼的香味。"
   },
   "ev1": {
@@ -299,8 +299,8 @@
   },
   "tour": {
    "t": "msg",
-   "text": "Hey! A bunch of us are doing the free walking tour at ten.",
    "next": "tour.2",
+   "text": "Hey! A bunch of us are doing the free walking tour at ten.",
    "from": "jake",
    "tr": "嘿！我们一群人十点要参加免费徒步导览。",
    "gl": [
@@ -313,8 +313,8 @@
   },
   "tour.2": {
    "t": "msg",
-   "text": "You down?",
    "next": "c2",
+   "text": "You down?",
    "from": "jake",
    "x": [
     "p.im-down"
@@ -399,8 +399,8 @@
   },
   "tour_yes": {
    "t": "scene",
-   "text": "The guide is hilarious, Jake asks eleven questions, and you learn that the trumpet call from St. Mary's tower stops mid-note on purpose.",
    "next": "train",
+   "text": "The guide is hilarious, Jake asks eleven questions, and you learn that the trumpet call from St. Mary's tower stops mid-note on purpose.",
    "tr": "导游非常搞笑，Jake 问了十一个问题，你还知道了圣玛丽教堂塔楼的号声是故意在中途戛然而止的。",
    "gl": [
     [
@@ -412,8 +412,8 @@
   },
   "tour_solo": {
    "t": "scene",
-   "text": "You get lost in Kazimierz, find a bookshop with a cat asleep on the poetry shelf, and don't regret it at all.",
    "next": "train",
+   "text": "You get lost in Kazimierz, find a bookshop with a cat asleep on the poetry shelf, and don't regret it at all.",
    "tr": "你在卡齐米日区迷了路，发现一家书店，一只猫在诗歌架上睡觉，你一点都不后悔。",
    "gl": [
     [
@@ -425,8 +425,8 @@
   },
   "tour_nap": {
    "t": "scene",
-   "text": "You sleep for two glorious hours. Later, Jake sends you a blurry photo of a dragon statue: 'you missed this. it breathes FIRE.'",
    "next": "train",
+   "text": "You sleep for two glorious hours. Later, Jake sends you a blurry photo of a dragon statue: 'you missed this. it breathes FIRE.'",
    "tr": "你美美地睡了两个小时。后来 Jake 发来一张模糊的龙雕像照片：“你错过了这个。它会喷火！”",
    "gl": [
     [
@@ -443,15 +443,15 @@
   },
   "train": {
    "t": "msg",
-   "text": "Vienna? There's the 9:20 for 79 euros.",
    "next": "train.2",
+   "text": "Vienna? There's the 9:20 for 79 euros.",
    "from": "clerk",
    "tr": "去维也纳？有一班9:20的，79欧。"
   },
   "train.2": {
    "t": "msg",
-   "text": "Or the 6:05 tomorrow morning for 49.",
    "next": "c3",
+   "text": "Or the 6:05 tomorrow morning for 49.",
    "from": "clerk",
    "tr": "或者明早6:05那班，49欧。"
   },
@@ -506,8 +506,8 @@
   },
   "train_ask": {
    "t": "msg",
-   "text": "…There's a saver fare on the 7:40. 55 euros. Last seat.",
    "next": "train_ask.2",
+   "text": "…There's a saver fare on the 7:40. 55 euros. Last seat.",
    "from": "clerk",
    "tr": "……7:40那班有个特价票，55欧。最后一个座位。",
    "gl": [
@@ -520,8 +520,8 @@
   },
   "train_ask.2": {
    "t": "say",
-   "text": "I'll take it. Thank you so much!",
    "next": "vienna_saver",
+   "text": "I'll take it. Thank you so much!",
    "tr": "我要了。太谢谢了！",
    "gl": [
     [
@@ -533,8 +533,8 @@
   },
   "vienna_saver": {
    "t": "scene",
-   "text": "You got a good deal just by asking nicely. Noted.",
    "next": "vienna",
+   "text": "You got a good deal just by asking nicely. Noted.",
    "fx": {
     "budget": -55
    },
@@ -554,8 +554,8 @@
   },
   "vienna": {
    "t": "scene",
-   "text": "Vienna. Grand buildings, serious coffee, and every café table taken by someone writing a novel.",
    "next": "ev2",
+   "text": "Vienna. Grand buildings, serious coffee, and every café table taken by someone writing a novel.",
    "stop": "vienna",
    "tr": "维也纳。宏伟的建筑，讲究的咖啡，每张咖啡桌都坐着一个在写小说的人。"
   },
@@ -566,8 +566,8 @@
   },
   "priya1": {
    "t": "msg",
-   "text": "Sorry — is this seat taken? Every café in this city is full of people writing novels.",
    "next": "priya1.2",
+   "text": "Sorry — is this seat taken? Every café in this city is full of people writing novels.",
    "from": "priya",
    "tr": "抱歉——这里有人坐吗？这城里每家咖啡馆都坐满了写小说的人。",
    "gl": [
@@ -580,8 +580,8 @@
   },
   "priya1.2": {
    "t": "msg",
-   "text": "I'm one of them, technically. I'm Priya. Travel writer, permanently on deadline.",
    "next": "c4",
+   "text": "I'm one of them, technically. I'm Priya. Travel writer, permanently on deadline.",
    "from": "priya",
    "tr": "严格来说我也是其中之一。我是 Priya，旅行作家，永远在赶稿。",
    "gl": [
@@ -649,8 +649,8 @@
   },
   "priya_chat": {
    "t": "msg",
-   "text": "Ten ways to do Vienna on a budget. Which is funny, because this cake was eleven euros.",
    "next": "priya_chat.2",
+   "text": "Ten ways to do Vienna on a budget. Which is funny, because this cake was eleven euros.",
    "from": "priya",
    "tr": "十种低预算游维也纳的方法。挺好笑的，因为这块蛋糕要十一欧。",
    "gl": [
@@ -663,8 +663,8 @@
   },
   "priya_chat.2": {
    "t": "msg",
-   "text": "Hey — random, but I have an extra standing-room ticket for the opera tonight. Five euros. You in?",
    "next": "c5",
+   "text": "Hey — random, but I have an extra standing-room ticket for the opera tonight. Five euros. You in?",
    "from": "priya",
    "tr": "嘿——有点突然，不过我多了一张今晚歌剧的站票。五欧。你来吗？",
    "gl": [
@@ -727,8 +727,8 @@
   },
   "opera": {
    "t": "scene",
-   "text": "Three hours standing in the back row of the Vienna State Opera.",
    "next": "opera.2",
+   "text": "Three hours standing in the back row of the Vienna State Opera.",
    "x": [
     "p.worth-it"
    ],
@@ -736,14 +736,14 @@
   },
   "opera.2": {
    "t": "scene",
-   "text": "Your feet hurt. You almost cry at the end. Priya definitely cries.",
    "next": "opera.3",
+   "text": "Your feet hurt. You almost cry at the end. Priya definitely cries.",
    "tr": "你的脚很疼。结尾你差点哭了。Priya 肯定哭了。"
   },
   "opera.3": {
    "t": "scene",
-   "text": "\"Totally worth it,\" she says on the way out. You agree.",
    "next": "to_lj",
+   "text": "\"Totally worth it,\" she says on the way out. You agree.",
    "tr": "“太值了，”她出门时说。你也同意。",
    "gl": [
     [
@@ -755,8 +755,8 @@
   },
   "no_opera": {
    "t": "scene",
-   "text": "You sleep like a stone. Priya sends a photo of the chandelier with no caption — just a single crying emoji.",
    "next": "to_lj",
+   "text": "You sleep like a stone. Priya sends a photo of the chandelier with no caption — just a single crying emoji.",
    "tr": "你睡得很沉。Priya 发来一张吊灯的照片，没有配文——只有一个哭泣的表情。",
    "gl": [
     [
@@ -768,14 +768,14 @@
   },
   "priya_short": {
    "t": "scene",
-   "text": "You leave her the table and a nod. Somewhere, a novel gets written.",
    "next": "to_lj",
+   "text": "You leave her the table and a nod. Somewhere, a novel gets written.",
    "tr": "你把桌子留给她，点头示意。某处，一部小说正在被写出来。"
   },
   "to_lj": {
    "t": "scene",
-   "text": "Ljubljana. A green river, dragons on the bridges, and the calmest city you've ever seen.",
    "next": "ev3",
+   "text": "Ljubljana. A green river, dragons on the bridges, and the calmest city you've ever seen.",
    "stop": "ljubljana",
    "tr": "卢布尔雅那。碧绿的河，桥上的龙雕，你见过最安静的城市。"
   },
@@ -803,8 +803,8 @@
   },
   "dinner_both": {
    "t": "msg",
-   "text": "Okay this is wild. Priya, you know Narak?",
    "next": "dinner_both.2",
+   "text": "Okay this is wild. Priya, you know Narak?",
    "from": "jake",
    "tr": "好吧这也太离谱了。Priya，你认识 Narak？",
    "gl": [
@@ -817,8 +817,8 @@
   },
   "dinner_both.2": {
    "t": "msg",
-   "text": "Vienna opera crew! Small continent.",
    "next": "dinner_both.3",
+   "text": "Vienna opera crew! Small continent.",
    "from": "priya",
    "tr": "维也纳歌剧小分队！这大陆真小。",
    "gl": [
@@ -831,8 +831,8 @@
   },
   "dinner_both.3": {
    "t": "msg",
-   "text": "We're doing dinner by the river. No arguments.",
    "next": "bill",
+   "text": "We're doing dinner by the river. No arguments.",
    "from": "jake",
    "tr": "我们去河边吃晚饭。不许拒绝。",
    "gl": [
@@ -845,8 +845,8 @@
   },
   "dinner_jake": {
    "t": "msg",
-   "text": "NARAK. You're in Ljubljana too?? Dinner. By the river. I insist.",
    "next": "bill",
+   "text": "NARAK. You're in Ljubljana too?? Dinner. By the river. I insist.",
    "from": "jake",
    "tr": "NARAK！你也在卢布尔雅那？？晚饭。河边。我坚持。",
    "gl": [
@@ -859,15 +859,15 @@
   },
   "bill": {
    "t": "msg",
-   "text": "Here's the bill — 72 euros together.",
    "next": "bill.2",
+   "text": "Here's the bill — 72 euros together.",
    "from": "local",
    "tr": "这是账单——一共72欧。"
   },
   "bill.2": {
    "t": "msg",
-   "text": "So how do we wanna do this?",
    "next": "c6",
+   "text": "So how do we wanna do this?",
    "from": "jake",
    "tr": "那这个我们怎么弄？",
    "gl": [
@@ -955,15 +955,15 @@
   },
   "bill_split": {
    "t": "msg",
-   "text": "Perfect. Easy math. My favorite kind of math.",
    "next": "final",
+   "text": "Perfect. Easy math. My favorite kind of math.",
    "from": "jake",
    "tr": "完美。简单的算术。我最喜欢的那种数学。"
   },
   "bill_treat": {
    "t": "msg",
-   "text": "Wait, seriously?? You're a legend.",
    "next": "bill_treat.2",
+   "text": "Wait, seriously?? You're a legend.",
    "from": "jake",
    "tr": "等等，真的吗？？你太够意思了。",
    "gl": [
@@ -976,8 +976,8 @@
   },
   "bill_treat.2": {
    "t": "msg",
-   "text": "Next one's on us. That's a promise.",
    "next": "final",
+   "text": "Next one's on us. That's a promise.",
    "from": "priya",
    "tr": "下次我们请。说定了。",
    "gl": [
@@ -990,8 +990,8 @@
   },
   "bill_mine": {
    "t": "msg",
-   "text": "Totally fair. I ordered three things, that's on me.",
    "next": "final",
+   "text": "Totally fair. I ordered three things, that's on me.",
    "from": "jake",
    "tr": "完全合理。我点了三样，那算我的。",
    "gl": [
@@ -1009,8 +1009,8 @@
   },
   "solo_end": {
    "t": "scene",
-   "text": "You eat a bowl of soup by the river, alone and perfectly happy, watching the light go gold on the water.",
    "next": "final",
+   "text": "You eat a bowl of soup by the river, alone and perfectly happy, watching the light go gold on the water.",
    "tr": "你在河边喝了一碗汤，一个人，非常快乐，看着水面上的光变成金色。"
   },
   "final": {

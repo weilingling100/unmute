@@ -1,7 +1,7 @@
-// Unmute 2.0 logic tests: node tests/logic.test.mjs
+// Unmute 2.2 logic tests: node tests/logic.test.mjs
 import fs from 'fs';
 import * as S from '../js/store.js';
-import { validatePack } from '../js/schema.js';
+import { validatePack, resolvePacks, newerPack } from '../js/schema.js';
 import { checkBackup } from '../js/backupcheck.js';
 import * as E from '../js/game/engine.js';
 import * as P from '../js/game/progress.js';
@@ -16,7 +16,9 @@ for (const p of packs) { const e = validatePack(p); assert(e.length === 0, `pack
 const phrases = Object.fromEntries(packs.filter(p => p.type === 'phrases').flatMap(p => p.items).map(i => [i.id, i]));
 const decks = packs.filter(p => p.type === 'deck');
 const eps = packs.filter(p => p.type === 'episode');
-assert(eps.filter(e => e.world === 'textme').length === 5, 'Text Me has 5 episodes');
+assert(eps.filter(e => e.world === 'textme' && (e.season || 1) === 1).length === 5, 'Text Me Season 1 has 5 episodes');
+assert(eps.filter(e => e.world === 'textme' && e.season === 2).length === 3, 'Text Me Season 2 has episodes 1–3');
+assert(eps.filter(e => e.world === 'office').length === 2 && packs.some(p => p.type === 'world' && p.world === 'office'), 'Office Hours: world pack + 2 episodes');
 const overheard = packs.find(p => p.type === 'overheard');
 assert(overheard.items.length >= 30, '30+ Overheard lines');
 assert(Object.keys(phrases).length >= 50, '50+ phrases');
@@ -36,7 +38,9 @@ assert(missing.length === 0, 'all expression ids exist: ' + JSON.stringify(missi
 for (const ep of eps) for (const n of Object.values(ep.nodes)) for (const o of n.opts || []) if (o.slot) assert(phrases[o.slot.def].fn === o.slot.fn || (o.slot.any || []).includes(o.slot.def), `slot default fits its function (${ep.id})`);
 
 // ---------- exhaustive play: every choice path ends, every ending is reachable ----------
-const PRESETS = [{}, { ethan_vibe: 'reserved', coffee: 'later' }, { coffee: 'yes', told_maya: 'all', maya_close: true, promise_visit: true, promised_call: true }, { coffee: 'handoff', told_maya: 'none' }];
+const PRESETS = [{}, { ethan_vibe: 'reserved', coffee: 'later' }, { coffee: 'yes', told_maya: 'all', maya_close: true, promise_visit: true, promised_call: true }, { coffee: 'handoff', told_maya: 'none' },
+  // Season 2 starts from each Season 1 ending
+  { rel: 'yes', promise_visit: true, maya_denver: 'out' }, { rel: 'slow', maya_denver: 'plan' }, { rel: 'friends', maya_denver: 'in' }, { rel: 'friends', 'end_textme-s1-e5': 'end_space' }];
 let resBad = 0, loops = 0;
 const rand = E.rng(42);
 function explore(ep) {
@@ -203,6 +207,63 @@ assert(S.migrateBackup(structuredClone(v1)).gameState && S.SCHEMA_VERSION === 2,
   // schema rejects broken annotations in imported packs
   const broken = structuredClone(e1); broken.id = 'x'; broken.nodes.start.gl = [['not in line', 'p.spill', '']];
   assert(validatePack(broken).length > 0, 'a pack whose underlined chunk is not in the line is rejected');
+}
+
+// ---------- 2.2: Echo, revisions, worlds ----------
+{
+  // conditions: dashed keys (end_<episode id>) and either-or values
+  assert(E.condTrue(['end_textme-s1-e5=end_space'], { 'end_textme-s1-e5': 'end_space' }) && E.condTrue(['rel=yes|slow'], { rel: 'slow' }) && !E.condTrue(['rel=yes|slow'], { rel: 'friends' }), 'gates read earlier endings and either-or values');
+  // alts: Echo picks the wording whose phrase needs to come back; cached for resume
+  const node = { t: 'msg', from: 'x', text: 'okay, see you then', tr: '好的', alts: [{ text: 'no worries, see you then', tr: '没关系', gl: [['no worries', 'p.no-worries', '']] }, { text: 'lowkey see you then', tr: '回头见', gl: [['lowkey', 'p.lowkey', '']] }] };
+  const st = E.newRun({ id: 't', version: 1, start: 'a', nodes: {} });
+  const env = { ctx: 'office/boss', phrases, states: { 'p.no-worries': { level: 2, ctx: new Set(['textme/friend']) } }, review: new Set(), usedHere: new Set(), recent: new Set() };
+  const f1 = E.fillText(st, 'n1', node, { phrases, pickAlt: c => P.pickAlt(c, env) });
+  assert(f1.a === 1 && f1.text.startsWith('no worries') && f1.tr === '没关系', 'Echo picks the wording with a met-but-not-mastered phrase, with its own Chinese');
+  const f1b = E.fillText(st, 'n1', node, { phrases, pickAlt: () => 2 });
+  assert(f1b.a === 1, 'the chosen wording is cached for resume');
+  const envReview = { ...env, review: new Set(['p.lowkey']) };
+  assert(P.pickAlt([node, ...node.alts], envReview) === 2, 'a phrase looked up in Chinese comes back first');
+  assert(P.pickAlt([node, ...node.alts], { ...envReview, regs: ['neutral', 'work', 'polite'] }) === 0 || phrases['p.lowkey'].reg === 'work', 'a wording outside the speaker\'s registers is never used');
+  assert(P.pickAlt([node, ...node.alts], { ...env, usedHere: new Set(['p.no-worries']), states: {} }) === 2, 'a phrase already used in this episode is not echoed again; a new one is preferred');
+  assert(P.pickAlt([node, ...node.alts], { ...env, states: { 'p.no-worries': { level: 4, ctx: new Set(['office/boss']) }, 'p.lowkey': { level: 4, ctx: new Set(['office/boss']) } } }) === 0, 'nothing to practise → the authored line stays');
+  assert(P.echoScore('a', 'office/boss', { states: { a: { level: 4, ctx: new Set(['textme/friend']) } } }) > P.echoScore('a', 'office/boss', { states: { a: { level: 4, ctx: new Set(['office/boss']) } } }), 'a mastered phrase still returns in a situation it has not been seen in');
+  assert(P.echoScore('a', 'x', { states: { a: { level: 2 } }, recent: new Set(['a']) }) < 1, 'spacing: phrases from the episode just played wait');
+  // situations
+  const ctxEvs = [{ id: 'o1', ts: 1, type: 'expr', data: { ids: ['p.fair'], level: 1, ep: 'textme-s1-e4' } }, { id: 'o2', ts: 2, type: 'expr', data: { ids: ['p.fair'], level: 1, ep: 'office-s1-e1', ctx: 'office/student' } }, { id: 'o3', ts: 3, type: 'expr', data: { ids: ['p.fair'], level: 1, ep: 'textme-s2-e3', ctx: 'textme/acquaintance' } }];
+  const ps = P.derivePhrasebook(ctxEvs);
+  assert(ps['p.fair'].ctx.size === 2 && ps['p.fair'].ctx.has('office/student') && ps['p.fair'].ctx.has('textme/acquaintance'), 'situations per phrase; older events without a relation fold into the newer ones');
+  // revisions: same structure, fixed text reaches a saved run
+  const ep = structuredClone(eps.find(e => e.id === 'textme-s2-e1'));
+  const run = E.newRun(ep, { worldFlags: { rel: 'yes' } });
+  for (let i = 0; i < 6; i++) { const n = E.settle(ep, decks, run); if (n.t === 'choice') { E.choose(ep, decks, run, 0); continue; } if (n.t === 'read') { E.advance(ep, decks, run, { pick: 0 }); continue; } E.advance(ep, decks, run, E.fillText(run, run.node, n, { phrases })); }
+  const fixed = structuredClone(ep); fixed.rev = 1;
+  fixed.nodes.start.text = 'happy new year from DENVER!! 🏔️'; fixed.nodes.start.tr = '来自丹佛的新年快乐！！🏔️';
+  const saved = structuredClone(run);
+  E.relog(fixed, decks, saved, { phrases });
+  assert(saved.log[0].text === 'happy new year from DENVER!! 🏔️' && saved.log[0].tr === '来自丹佛的新年快乐！！🏔️' && saved.rev === 1 && saved.node === run.node, 'a content revision updates the text of a saved run without moving it');
+  const ownRun = structuredClone(run); const meIdx = ownRun.log.findIndex(e => e.k === 'me'); ownRun.log[meIdx].own = true; ownRun.log[meIdx].text = 'my own words';
+  E.relog(fixed, decks, ownRun, { phrases });
+  assert(ownRun.log[meIdx].text === 'my own words', 'your own words are never rewritten');
+  const a = { id: 'x', version: 1, rev: 2 }, b = { id: 'x', version: 1, rev: 1 }, c = { id: 'x', version: 2, rev: 0 };
+  assert(newerPack(a, b) && !newerPack(b, a) && newerPack(c, a) && newerPack({ ...b }, b), 'pack order: structure version first, then content revision; an equal import wins');
+  const res = resolvePacks([{ ...a, title: 'built-in' }], [{ ...b, title: 'old import' }]);
+  assert(res[0].title === 'built-in', 'an older imported revision does not hide a newer built-in one');
+  // schema
+  assert(validatePack({ id: 'world-x', type: 'world', version: 1, title: 'X', world: 'x', ui: 'story', colors: ['#000', '#fff'] }).length === 0, 'world packs validate');
+  assert(validatePack({ id: 'world-x', type: 'world', version: 1, title: 'X', world: 'X!' }).length > 0, 'bad world id rejected');
+  const badAlt = structuredClone(eps.find(e => e.id === 'office-s1-e1')); badAlt.nodes.start.alts = [{ text: 'hello', gl: [['missing', 'p.fair', '']] }];
+  assert(validatePack(badAlt).length > 0, 'an Echo wording whose chunk is not in the line is rejected');
+  // content: every alt has Chinese; Echo reaches across worlds
+  let altsNoTr = 0, altCount = 0;
+  for (const e of eps) for (const n of Object.values(e.nodes)) for (const o of [n, ...(n.opts || [])]) for (const al of o.alts || []) { altCount++; if (!al.tr) altsNoTr++; }
+  assert(altCount >= 12 && altsNoTr === 0, `${altCount} Echo wordings, each with its own Chinese`);
+  const worldsOf = {};
+  for (const e of eps) for (const n of Object.values(e.nodes)) for (const o of [n, ...(n.opts || []), ...(n.alts || []), ...(n.opts || []).flatMap(x => x.alts || [])]) for (const g of o.gl || []) (worldsOf[g[1]] = worldsOf[g[1]] || new Set()).add(e.world);
+  const cross = Object.entries(worldsOf).filter(([, w]) => w.has('office') && w.has('textme')).map(([id]) => id);
+  assert(cross.length >= 15, `${cross.length} phrases appear in both Text Me and Office Hours`);
+  // office episodes use story mode, Text Me Season 2 reads Season 1
+  assert(eps.filter(e => e.world === 'office').every(e => e.ui === 'story' && Object.values(e.cast).every(c => c.rel && Array.isArray(c.reg))), 'Office Hours: story mode, every character has a relation and registers');
+  assert(Object.values(eps.find(e => e.id === 'textme-s2-e1').nodes).some(n => n.t === 'gate' && n.if.some(c => c.startsWith('end_textme-s1-e5'))), 'Season 2 reads how Season 1 ended');
 }
 
 console.log(`${pass} passed, ${fail} failed`);

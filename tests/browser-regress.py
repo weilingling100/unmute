@@ -41,7 +41,7 @@ async def main():
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(BASE + '#/home'); await pg.wait_for_timeout(800)
-        check('version 2.1.1', await pg.evaluate('window.__unmute.version') == '2.1.1')
+        check('version 2.2.0', await pg.evaluate('window.__unmute.version') == '2.2.0')
         check('home shows worlds, no study-time stats', await pg.locator('.world').count() >= 5 and 'minutes' not in (await pg.inner_text('.view')).lower())
         await setting(pg, 'speed', 'instant')
 

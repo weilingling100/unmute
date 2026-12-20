@@ -6,6 +6,14 @@ wait, gate, scene (narration), event (draw from a deck), ret (return from an eve
 import json, os
 
 
+def L(text, tr, *gl, **extra):
+    """A line written together with its Chinese: L("English", "中文", ("surface", "chunk-id", "这里的意思"), ...).
+    extra: x=[...], alts=[L(...), ...] (Echo: other wordings of the same line)."""
+    d = {"text": text, "tr": tr, "gl": [list(g) for g in gl]}
+    d.update(extra)
+    return d
+
+
 class Story:
     def __init__(self, **meta):
         self.meta = meta
@@ -23,7 +31,8 @@ class Story:
             who, text = ln[0], ln[1]
             extra = ln[2] if len(ln) > 2 else {}
             nx = ids[i + 1] if i + 1 < len(lines) else nxt
-            node = {"t": "say" if who == "me" else "msg", "text": text, "next": nx}
+            node = {"t": "say" if who == "me" else "msg", "next": nx}
+            node.update(text if isinstance(text, dict) else {"text": text})
             if who != "me":
                 node["from"] = who
             if th:
@@ -35,7 +44,8 @@ class Story:
     def scene(self, nid, paragraphs, nxt, extra=None):
         ids = [nid if i == 0 else f"{nid}.{i+1}" for i in range(len(paragraphs))]
         for i, p in enumerate(paragraphs):
-            node = {"t": "scene", "text": p, "next": ids[i + 1] if i + 1 < len(paragraphs) else nxt}
+            node = {"t": "scene", "next": ids[i + 1] if i + 1 < len(paragraphs) else nxt}
+            node.update(p if isinstance(p, dict) else {"text": p})
             if i == 0 and extra:
                 node.update(extra)
             self._add(ids[i], node)
@@ -45,7 +55,8 @@ class Story:
         """opts: [(text, next, {tone, note, zh, x, set, fx, k})]"""
         out = []
         for o in opts:
-            d = {"text": o[0], "next": o[1]}
+            d = dict(o[0]) if isinstance(o[0], dict) else {"text": o[0]}
+            d["next"] = o[1]
             if len(o) > 2:
                 d.update(o[2])
             out.append(d)

@@ -1,0 +1,824 @@
+{
+ "id": "textme-s2-e3",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Before March",
+ "order": 3,
+ "title": "Sister act",
+ "tagline": "An unknown Seattle number. \"So you're the teacher.\"",
+ "when": "Wednesday, 6:15 PM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Just moved from Chicago to Denver for a new job. Says she's fine.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland, in Iași until March. Remote engineer, strong opinions about cheese, bad at saying things in person.",
+   "color": "#3D7EA6",
+   "rel": "romance",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "claire": {
+   "name": "Claire",
+   "bio": "Ethan's older sister. ER nurse in Seattle. Says exactly what she thinks, usually after a night shift.",
+   "color": "#7A5CA8",
+   "rel": "acquaintance",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "Ethan"
+  },
+  "claire": {
+   "title": "+1 (206) •••-••41",
+   "after": {
+    "flag": "claire_saved",
+    "title": "Claire"
+   },
+   "color": "#7A5CA8"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "Hi. This is Claire, Ethan's sister.",
+   "tr": "你好。我是 Claire，Ethan 的姐姐。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "start.3",
+   "text": "He gave me your number. Or I took it from his phone. Unclear.",
+   "tr": "他给了我你的号码。或者是我从他手机上拿的。不好说。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "start.3": {
+   "t": "msg",
+   "next": "c1",
+   "text": "So you're the teacher.",
+   "tr": "所以你就是那位老师。",
+   "gl": [
+    [
+     "So you're the teacher",
+     "g.so-youre",
+     "“所以你就是……”——带着打量的开场。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Hi Claire! Yes, guilty. Nice to meet you — sort of",
+     "tr": "你好 Claire！对，就是我。很高兴认识你——算是吧",
+     "gl": [
+      [
+       "guilty",
+       "g.guilty",
+       "“我承认，就是我”，幽默地认下。"
+      ],
+      [
+       "sort of",
+       "g.sort-of",
+       "算是吧——因为是在短信上“见面”。"
+      ]
+     ],
+     "next": "c1a",
+     "tone": "warm",
+     "set": {
+      "claire_saved": true,
+      "claire_open": "warm"
+     }
+    },
+    {
+     "text": "That depends. What has he told you?",
+     "tr": "那要看情况。他跟你说了什么？",
+     "next": "c1b",
+     "tone": "guarded",
+     "set": {
+      "claire_saved": true,
+      "claire_open": "guarded"
+     }
+    },
+    {
+     "text": "So you're the sister.",
+     "tr": "所以你就是那位姐姐。",
+     "next": "c1c",
+     "tone": "mirror",
+     "set": {
+      "claire_saved": true,
+      "claire_open": "mirror"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Claire",
+   "th": "claire"
+  },
+  "c1a": {
+   "t": "msg",
+   "next": "setup",
+   "text": "He said you'd be nice. Annoying.",
+   "tr": "他说你人很好。真烦人。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "c1b": {
+   "t": "msg",
+   "next": "setup",
+   "text": "Smart. He said you correct his Romanian and he likes it. Which is a first.",
+   "tr": "聪明。他说你纠正他的罗马尼亚语，而且他还挺喜欢。这可是头一回。",
+   "gl": [
+    [
+     "Which is a first",
+     "g.a-first",
+     "“这可是第一次”——暗示他以前不是这样。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "c1c": {
+   "t": "msg",
+   "next": "setup",
+   "text": "Ha. Okay. I like you already. Don't let it go to your head.",
+   "tr": "哈。好吧。我已经开始喜欢你了。别得意。",
+   "gl": [
+    [
+     "let it go to your head",
+     "g.go-to-your-head",
+     "别因为被夸就骄傲。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "setup": {
+   "t": "msg",
+   "next": "setup.2",
+   "text": "I'll be quick. I just got off a twelve-hour shift and I've seen things.",
+   "tr": "我长话短说。我刚下了十二个小时的班，见了不少事。",
+   "gl": [
+    [
+     "I've seen things",
+     "g.seen-things",
+     "夸张的冷幽默：工作里见过太多离谱的事。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "setup.2": {
+   "t": "msg",
+   "next": "setup.3",
+   "text": "I'm getting married. May 15th. Seattle.",
+   "tr": "我要结婚了。5月15日。西雅图。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "setup.3": {
+   "t": "msg",
+   "next": "setup.4",
+   "text": "Ethan hasn't RSVP'd. Every time I ask, he says \"it depends on March.\"",
+   "tr": "Ethan 还没回复出不出席。我每次问，他都说“要看三月的情况”。",
+   "gl": [
+    [
+     "RSVP'd",
+     "g.rsvp",
+     "回复请柬，确认是否出席。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "setup.4": {
+   "t": "msg",
+   "next": "r1",
+   "text": "So. What happens in March, teacher?",
+   "tr": "所以。三月会发生什么，老师？",
+   "from": "claire",
+   "th": "claire"
+  },
+  "r1": {
+   "t": "read",
+   "q": "Why is Claire really texting you?",
+   "opts": [
+    {
+     "text": "She wants to know if Ethan is coming home — and whether you're part of the reason.",
+     "fit": "likely",
+     "why": "She went around her brother to ask you. That means she thinks you matter to his decision."
+    },
+    {
+     "text": "She only wants a wedding headcount.",
+     "fit": "possible",
+     "why": "Weddings need numbers. But she could have asked Ethan again."
+    },
+    {
+     "text": "She wants to scare you off.",
+     "fit": "unlikely",
+     "why": "Blunt isn't the same as hostile. She opened with a joke."
+    }
+   ],
+   "next": "relg",
+   "th": "claire",
+   "zh": "她绕过弟弟直接来问你，说明她觉得你在他的决定里很重要。直接不等于有敌意。"
+  },
+  "relg": {
+   "t": "gate",
+   "if": [
+    "rel=friends"
+   ],
+   "then": "fr_aside",
+   "else": "c2"
+  },
+  "fr_aside": {
+   "t": "msg",
+   "next": "fr_aside.2",
+   "text": "Wait. You two aren't…",
+   "tr": "等等。你们俩不是……",
+   "from": "claire",
+   "th": "claire"
+  },
+  "fr_aside.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Oh. I assumed. He talks about you a lot. Never mind.",
+   "tr": "哦。是我想当然了。他老提起你。当我没说。",
+   "gl": [
+    [
+     "Never mind",
+     "g.never-mind",
+     "发现说错话，赶紧收回。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "That's his news to share, not mine. But I'll tell him you asked",
+     "tr": "这是他的事，该由他来说，不该由我说。不过我会告诉他你问过",
+     "gl": [
+      [
+       "his news to share",
+       "g.news-to-share",
+       "礼貌但坚定的边界：别人的消息由本人来说。"
+      ]
+     ],
+     "next": "c2a",
+     "tone": "boundary",
+     "set": {
+      "claire": "boundary"
+     }
+    },
+    {
+     "text": "Honestly? I don't know either. I don't think he does yet",
+     "tr": "说实话？我也不知道。我觉得他自己也还没想好",
+     "gl": [
+      [
+       "Honestly?",
+       "g.honestly",
+       "坦白。"
+      ]
+     ],
+     "next": "c2b",
+     "tone": "honest",
+     "set": {
+      "claire": "honest"
+     }
+    },
+    {
+     "text": "Why do you think I'd know?",
+     "tr": "你为什么觉得我会知道？",
+     "next": "c2c",
+     "tone": "deflect",
+     "set": {
+      "claire": "deflect"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Claire wants to know about March",
+   "th": "claire"
+  },
+  "c2a": {
+   "t": "msg",
+   "next": "c2a.2",
+   "text": "Fair. Annoyingly fair.",
+   "tr": "有道理。有道理得让人生气。",
+   "gl": [
+    [
+     "Fair",
+     "p.fair",
+     "她接受了你的边界，虽然不太情愿。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "c2a.2": {
+   "t": "msg",
+   "next": "ask",
+   "text": "He's lucky. Don't tell him I said that.",
+   "tr": "他运气不错。别告诉他是我说的。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "c2b": {
+   "t": "msg",
+   "next": "c2b.2",
+   "text": "Great. So there are two of you.",
+   "tr": "好极了。那就是你们俩都不知道。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "c2b.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Okay, different question. Is he happy there?",
+   "tr": "好，换个问题。他在那边开心吗？",
+   "from": "claire",
+   "th": "claire"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's happy. And stressed. Both at once",
+     "tr": "他很开心。也很有压力。两样同时都有",
+     "next": "c3a",
+     "tone": "honest"
+    },
+    {
+     "text": "You should ask him that. He'd tell you",
+     "tr": "这个你应该问他。他会告诉你的",
+     "next": "c3b",
+     "tone": "boundary"
+    }
+   ],
+   "free": true,
+   "prompt": "Is Ethan happy there?",
+   "th": "claire"
+  },
+  "c3a": {
+   "t": "msg",
+   "next": "ask",
+   "text": "That's the most Ethan answer I've ever heard.",
+   "tr": "这是我听过最像 Ethan 的回答了。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "c3b": {
+   "t": "msg",
+   "next": "ask",
+   "text": "He would. Eventually. In three months. By text.",
+   "tr": "他会的。最终会。三个月后。用短信。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "c2c": {
+   "t": "msg",
+   "next": "c2c.2",
+   "text": "Because he says your name like it's the weather report. Every day.",
+   "tr": "因为他提起你，就像报天气预报一样。每天都提。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "c2c.2": {
+   "t": "msg",
+   "next": "ask",
+   "text": "But okay. I'll back off.",
+   "tr": "不过好吧。我不问了。",
+   "gl": [
+    [
+     "back off",
+     "g.back-off",
+     "不再追问、退一步。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "But okay. No pressure. I'll back off.",
+     "tr": "不过好吧。不给你压力。我不问了。",
+     "gl": [
+      [
+       "No pressure",
+       "p.no-pressure",
+       "Claire 也会说这句——只是听起来更像命令。"
+      ],
+      [
+       "back off",
+       "g.back-off",
+       "不再追问、退一步。"
+      ]
+     ]
+    }
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "ask": {
+   "t": "gate",
+   "if": [
+    "rel=yes|slow",
+    "claire=boundary|honest"
+   ],
+   "then": "invite",
+   "else": "maya"
+  },
+  "invite": {
+   "t": "msg",
+   "next": "invite.2",
+   "text": "One more thing.",
+   "tr": "还有一件事。",
+   "from": "claire",
+   "th": "claire"
+  },
+  "invite.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "If he comes in May, you should come too. Plus-one or not. I'm serious.",
+   "tr": "如果他五月回来，你也应该来。不管是不是作为他的伴侣。我是认真的。",
+   "gl": [
+    [
+     "Plus-one",
+     "g.plus-one",
+     "婚礼请柬上“可带一位同伴”。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'd love to. Let's see what March brings",
+     "tr": "我很乐意。看三月会怎么样吧",
+     "gl": [
+      [
+       "Let's see what March brings",
+       "g.see-what-brings",
+       "不急着答应，把决定留给时间。"
+      ]
+     ],
+     "next": "ethangate",
+     "tone": "open",
+     "set": {
+      "wedding": "maybe"
+     }
+    },
+    {
+     "text": "That's really kind. It also feels like a big step. Can I think about it?",
+     "tr": "你真好。不过这一步有点大。我能想想吗？",
+     "gl": [
+      [
+       "a big step",
+       "g.big-step",
+       "关系里重要的一步。"
+      ]
+     ],
+     "next": "ethangate",
+     "tone": "careful",
+     "set": {
+      "wedding": "think"
+     }
+    },
+    {
+     "text": "Ask me again in March",
+     "tr": "三月再问我一次",
+     "next": "maya",
+     "tone": "playful",
+     "set": {
+      "wedding": "march"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "An invitation to Seattle",
+   "th": "claire"
+  },
+  "maya": {
+   "t": "say",
+   "next": "maya.2",
+   "text": "update: Ethan's SISTER just texted me",
+   "tr": "最新进展：Ethan 的姐姐刚给我发消息了",
+   "th": "maya"
+  },
+  "maya.2": {
+   "t": "msg",
+   "next": "maya.3",
+   "text": "WHAT",
+   "tr": "什么",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya.3": {
+   "t": "msg",
+   "next": "cm",
+   "text": "screenshot. now. this is non-negotiable",
+   "tr": "截图。马上。没得商量",
+   "gl": [
+    [
+     "non-negotiable",
+     "g.non-negotiable",
+     "第一季她要“审查” Ethan 时就是这么说的。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "cm": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "no screenshots. but she's an ER nurse and she's terrifying",
+     "tr": "不截图。不过她是急诊护士，特别吓人",
+     "next": "cm_a",
+     "tone": "boundary"
+    },
+    {
+     "text": "she asked about March. I didn't tell her anything",
+     "tr": "她问了三月的事。我什么都没说",
+     "next": "cm_b",
+     "tone": "honest"
+    },
+    {
+     "text": "she might have invited me to her wedding??",
+     "tr": "她好像邀请我参加她的婚礼了？？",
+     "next": "cm_c",
+     "tone": "spill"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Maya",
+   "th": "maya"
+  },
+  "cm_a": {
+   "t": "msg",
+   "next": "cm_a.2",
+   "text": "ok I respect the no screenshots policy",
+   "tr": "好，我尊重“不截图”原则",
+   "from": "maya",
+   "th": "maya"
+  },
+  "cm_a.2": {
+   "t": "msg",
+   "next": "ethangate",
+   "text": "but I'm a little jealous. I wanted to be the scary one",
+   "tr": "不过我有点嫉妒。我本来想当那个吓人的",
+   "gl": [
+    [
+     "a little jealous",
+     "g.jealous",
+     "开玩笑的嫉妒，其实是在表达在乎。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "cm_b": {
+   "t": "msg",
+   "next": "cm_b.2",
+   "text": "good. you're a vault",
+   "tr": "很好。你嘴真严",
+   "gl": [
+    [
+     "you're a vault",
+     "g.a-vault",
+     "夸你守得住秘密。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "cm_b.2": {
+   "t": "msg",
+   "next": "ethangate",
+   "text": "I would have folded in like 4 seconds",
+   "tr": "换我大概4秒就招了",
+   "gl": [
+    [
+     "folded",
+     "g.fold",
+     "扛不住压力，让步了。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "cm_c": {
+   "t": "msg",
+   "next": "cm_c.2",
+   "text": "excuse me??",
+   "tr": "你说什么？？",
+   "from": "maya",
+   "th": "maya"
+  },
+  "cm_c.2": {
+   "t": "msg",
+   "next": "cm_c.3",
+   "text": "she's known you for 20 minutes. I had to vet Ethan for WEEKS",
+   "tr": "她才认识你20分钟。我审查 Ethan 可是花了好几个星期",
+   "gl": [
+    [
+     "vet",
+     "g.vet",
+     "Maya 又用了她的老词。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "cm_c.3": {
+   "t": "msg",
+   "next": "ethangate",
+   "text": "ok fine. I love her already",
+   "tr": "好吧。我已经爱上她了",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ethangate": {
+   "t": "msg",
+   "next": "ethangate.2",
+   "text": "did my sister just text you",
+   "tr": "我姐刚才是不是给你发消息了",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ethangate.2": {
+   "t": "msg",
+   "next": "c5",
+   "text": "I'm so sorry. she's like that. she's like that with everyone",
+   "tr": "真抱歉。她就是那样。她对谁都那样",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "she asked about March. I didn't answer for you",
+     "tr": "她问了三月的事。我没替你回答",
+     "gl": [
+      [
+       "answer for you",
+       "g.answer-for",
+       "替别人做回答。"
+      ]
+     ],
+     "next": "c5a",
+     "tone": "transparent",
+     "set": {
+      "told_ethan": true
+     }
+    },
+    {
+     "text": "she's great. she just wanted to say hi 🙂",
+     "tr": "她很好。她只是想打个招呼 🙂",
+     "next": "c5b",
+     "tone": "cover"
+    },
+    {
+     "text": "she's terrifying. I love her",
+     "tr": "她太吓人了。我很喜欢她",
+     "next": "c5c",
+     "tone": "funny"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Ethan",
+   "th": "ethan"
+  },
+  "c5a": {
+   "t": "msg",
+   "next": "c5a.2",
+   "text": "thank you. seriously",
+   "tr": "谢谢你。真的",
+   "gl": [
+    [
+     "seriously",
+     "g.seriously",
+     "真心感谢。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c5a.2": {
+   "t": "msg",
+   "next": "endg2",
+   "text": "I owe you one. and I owe her an RSVP",
+   "tr": "我欠你一个人情。也欠她一个回复",
+   "gl": [
+    [
+     "I owe you one",
+     "g.owe-you-one",
+     "我欠你个人情。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c5b": {
+   "t": "msg",
+   "next": "c5b.2",
+   "text": "Claire has never once in her life \"just wanted to say hi\"",
+   "tr": "Claire 这辈子就从来没有“只是想打个招呼”过",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c5b.2": {
+   "t": "msg",
+   "next": "endg2",
+   "text": "but ok. I'll pretend I believe you",
+   "tr": "不过好吧。我就假装相信你",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c5c": {
+   "t": "msg",
+   "next": "endg2",
+   "text": "yeah. that's the general consensus",
+   "tr": "是啊。大家都这么觉得",
+   "gl": [
+    [
+     "the general consensus",
+     "g.consensus",
+     "大家的普遍看法。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "wedding"
+   ],
+   "then": "end_invite",
+   "else": "endg3"
+  },
+  "endg3": {
+   "t": "gate",
+   "if": [
+    "claire=deflect"
+   ],
+   "then": "end_distance",
+   "else": "end_allies"
+  },
+  "end_invite": {
+   "t": "end",
+   "title": "Seattle in May",
+   "text": "You have a maybe-invitation to a wedding on another continent and a new number saved as \"Claire 🩺\". March just got more complicated.",
+   "hidden": true,
+   "zh": "你收到了一个在另一个大洲举办的婚礼的“可能邀请”，手机里多了一个联系人“Claire 🩺”。三月变得更复杂了。"
+  },
+  "end_allies": {
+   "t": "end",
+   "title": "Allies",
+   "text": "Claire now texts you memes at 4 AM after night shifts. You didn't ask for this. You're not complaining.",
+   "zh": "Claire 现在会在夜班结束后的凌晨4点给你发表情包。你没要求过。你也没抱怨。"
+  },
+  "end_distance": {
+   "t": "end",
+   "title": "Polite distance",
+   "text": "You kept your cards close. Claire respected it — and noted it. Somewhere in Seattle, there's a mental file with your name on it.",
+   "zh": "你没有亮出底牌。Claire 尊重了这一点——也记住了。西雅图的某个人脑子里，有一个写着你名字的档案。"
+  }
+ }
+}

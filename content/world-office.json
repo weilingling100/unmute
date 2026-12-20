@@ -1,0 +1,15 @@
+{
+ "id": "world-office",
+ "type": "world",
+ "world": "office",
+ "version": 1,
+ "title": "Office Hours",
+ "tagline": "Inquiries, placements, reply-all — and your students.",
+ "blurb": "Fall semester at the language center. Emails, team chat, a projector that only works if you hold the cable.",
+ "colors": [
+  "#5B6C8F",
+  "#2F3E5C"
+ ],
+ "order": 1,
+ "ui": "story"
+}

@@ -1,0 +1,668 @@
+{
+ "id": "phrases-textme-s2",
+ "type": "phrases",
+ "version": 1,
+ "title": "Story chunks · Text Me Season 2",
+ "items": [
+  {
+   "id": "g.very-inspiring",
+   "text": "very inspiring (sarcastic)",
+   "en": "Said flatly about something dull or bad: the opposite of inspiring.",
+   "zh": "非常励志（反话）",
+   "reg": "playful",
+   "tone": "用正面词说反话，是美式自嘲的常见方式。",
+   "ex": "My desk faces a wall. Very inspiring.",
+   "lex": true
+  },
+  {
+   "id": "g.you-did-it",
+   "text": "you did it",
+   "en": "You actually managed it — congratulations.",
+   "zh": "你做到了",
+   "reg": "casual",
+   "tone": "真心的祝贺，朋友之间很常用。",
+   "ex": "You finished the marathon? You did it!",
+   "lex": true
+  },
+  {
+   "id": "g.valid-choice",
+   "text": "a valid (life) choice",
+   "en": "Jokingly approving of something odd.",
+   "zh": "一种正当的选择",
+   "reg": "playful",
+   "tone": "一本正经地认可奇怪的事，带着朋友间的幽默。",
+   "ex": "Pizza for breakfast is a valid life choice.",
+   "lex": true
+  },
+  {
+   "id": "g.really-doing",
+   "text": "how are you really doing?",
+   "en": "How are you, honestly — not the polite answer.",
+   "zh": "你到底过得怎么样？",
+   "reg": "neutral",
+   "tone": "加上 really，表示你想听真实情况，不要客套。",
+   "ex": "I know you said you're fine. How are you really doing?",
+   "lex": true
+  },
+  {
+   "id": "g.been-a-lot",
+   "text": "it's been a lot",
+   "en": "Things have been stressful and overwhelming lately.",
+   "zh": "最近事情有点多",
+   "reg": "casual",
+   "tone": "轻描淡写地承认压力，常常比字面上更严重。",
+   "ex": "Work, moving, my mom's surgery… it's been a lot.",
+   "lex": true
+  },
+  {
+   "id": "g.a-choice",
+   "text": "(that's) a choice",
+   "en": "Polite way to say something is strange or ugly.",
+   "zh": "（这）挺有个性的",
+   "reg": "playful",
+   "tone": "委婉的吐槽：不直接批评，只说“这是一种选择”。",
+   "ex": "Socks with sandals. That's a choice.",
+   "lex": true
+  },
+  {
+   "id": "g.main-character",
+   "text": "main character (energy)",
+   "en": "Acting like the hero of your own movie.",
+   "zh": "主角感",
+   "reg": "slang",
+   "tone": "流行说法，常带自嘲；正式场合不用。",
+   "ex": "Walking through the rain with headphones on — very main character.",
+   "lex": true
+  },
+  {
+   "id": "g.aggressively-nice",
+   "text": "aggressively nice",
+   "en": "So nice it's almost overwhelming.",
+   "zh": "好到有点让人招架不住",
+   "reg": "playful",
+   "tone": "用 aggressively 修饰正面词，夸张又好笑。",
+   "ex": "The new neighbors are aggressively nice. They brought three pies.",
+   "lex": true
+  },
+  {
+   "id": "g.midwest-nice",
+   "text": "Midwest nice",
+   "en": "The polite, friendly, conflict-avoiding style people associate with the US Midwest.",
+   "zh": "中西部式客气",
+   "reg": "casual",
+   "tone": "美国文化梗：热情、客气、不愿起冲突。",
+   "ex": "He hated the food but said 'oh, that's different.' Classic Midwest nice.",
+   "lex": true
+  },
+  {
+   "id": "g.grab-a-bite",
+   "text": "grab a bite",
+   "en": "Get something quick and casual to eat.",
+   "zh": "随便吃点东西",
+   "reg": "casual",
+   "tone": "比 have dinner 更随意，邀请别人时没有压力。",
+   "ex": "Want to grab a bite after class?",
+   "lex": true
+  },
+  {
+   "id": "g.wiped",
+   "text": "wiped (out)",
+   "en": "Extremely tired.",
+   "zh": "累坏了",
+   "reg": "casual",
+   "tone": "很口语；也说 I'm wiped out。",
+   "ex": "I can't go out tonight, I'm wiped.",
+   "lex": true
+  },
+  {
+   "id": "g.allowed-to",
+   "text": "you're allowed to (be tired)",
+   "en": "It's okay to feel or do this.",
+   "zh": "你可以……；……是正常的",
+   "reg": "neutral",
+   "tone": "给对方“许可”，常用来安慰人。",
+   "ex": "You're allowed to take a day off.",
+   "lex": true
+  },
+  {
+   "id": "g.even-if",
+   "text": "even if it's weird",
+   "en": "No matter how strange it is.",
+   "zh": "哪怕很奇怪",
+   "reg": "casual",
+   "tone": "提前堵住对方的借口。",
+   "ex": "Say yes to the next invite, even if it's weird.",
+   "lex": true
+  },
+  {
+   "id": "g.put-yourself-out-there",
+   "text": "put yourself out there",
+   "en": "Be open to meeting people or trying new things, even if it's uncomfortable.",
+   "zh": "主动走出去、多接触人",
+   "reg": "neutral",
+   "tone": "常见的建议说法；被说多了也会让人有点烦。",
+   "ex": "If you want new friends, you have to put yourself out there.",
+   "lex": true
+  },
+  {
+   "id": "g.sound-like",
+   "text": "you sound like my mom",
+   "en": "You're talking like a worried parent.",
+   "zh": "你说话跟我妈一样",
+   "reg": "casual",
+   "tone": "朋友间的抱怨，通常意味着“你说得对，但我不想承认”。",
+   "ex": "Wear a coat? You sound like my mom.",
+   "lex": true
+  },
+  {
+   "id": "g.and-everything",
+   "text": "and everything",
+   "en": "Including all the details — said to stress how complete something was.",
+   "zh": "连……都有",
+   "reg": "casual",
+   "tone": "放在一串描述后面，加强画面感。",
+   "ex": "They had a cake and balloons and everything.",
+   "lex": true
+  },
+  {
+   "id": "g.get-to-someone",
+   "text": "(something) got to you",
+   "en": "Something affected you emotionally.",
+   "zh": "（某事）触动了你",
+   "reg": "casual",
+   "tone": "可以是感动，也可以是让人难受。",
+   "ex": "The ending of that movie really got to me.",
+   "lex": true
+  },
+  {
+   "id": "g.good-company",
+   "text": "you're in good company",
+   "en": "Others (including me) have done the same — don't feel bad.",
+   "zh": "你不孤单（很多人都这样）",
+   "reg": "neutral",
+   "tone": "安慰人时用自己或别人的经历陪伴对方。",
+   "ex": "You failed your driving test? You're in good company.",
+   "lex": true
+  },
+  {
+   "id": "g.less-insane",
+   "text": "slightly less insane",
+   "en": "A little calmer and more normal.",
+   "zh": "稍微没那么疯了",
+   "reg": "playful",
+   "tone": "自嘲式地说心情好了一点。",
+   "ex": "After a nap I feel slightly less insane.",
+   "lex": true
+  },
+  {
+   "id": "g.weirdly",
+   "text": "weirdly",
+   "en": "Surprisingly; strangely (often at the end).",
+   "zh": "说来也怪",
+   "reg": "casual",
+   "tone": "放在句末表示“没想到”。",
+   "ex": "That actually helped. Weirdly.",
+   "lex": true
+  },
+  {
+   "id": "g.im-aware",
+   "text": "I'm aware",
+   "en": "Yes, I know (said dryly about your own flaw).",
+   "zh": "我知道（自嘲）",
+   "reg": "playful",
+   "tone": "冷幽默：先自己承认，别人就不好笑你了。",
+   "ex": "I'm forty minutes late. I'm aware.",
+   "lex": true
+  },
+  {
+   "id": "g.believe-in-you",
+   "text": "I believe in you",
+   "en": "I'm confident you can do it.",
+   "zh": "我相信你",
+   "reg": "casual",
+   "tone": "真心鼓励；也常被用来开玩笑地“鼓励”小事。",
+   "ex": "You can parallel park. I believe in you.",
+   "lex": true
+  },
+  {
+   "id": "g.come-over",
+   "text": "come over",
+   "en": "Come to my place.",
+   "zh": "来我家",
+   "reg": "casual",
+   "tone": "邀请别人到自己家，口语里非常常用。",
+   "ex": "Want to come over and watch a movie?",
+   "lex": true
+  },
+  {
+   "id": "g.having-a-moment",
+   "text": "having a moment",
+   "en": "Going through a short emotional or difficult time.",
+   "zh": "情绪不太好；正难受着",
+   "reg": "casual",
+   "tone": "委婉地说某人此刻情绪不稳，不说细节。",
+   "ex": "Give her a minute, she's having a moment.",
+   "lex": true
+  },
+  {
+   "id": "g.underrated",
+   "text": "underrated / overrated",
+   "en": "Better (or worse) than people think.",
+   "zh": "被低估的 / 被高估的",
+   "reg": "casual",
+   "tone": "评价时很常用的一对词。",
+   "ex": "Honestly, Tuesday is an underrated day.",
+   "lex": true
+  },
+  {
+   "id": "g.for-your-service",
+   "text": "thank you for your service",
+   "en": "Originally said to soldiers; jokingly, thanks for a small 'sacrifice'.",
+   "zh": "感谢你的付出（玩笑）",
+   "reg": "playful",
+   "tone": "把小事说得很隆重，制造幽默。",
+   "ex": "You took out the trash? Thank you for your service.",
+   "lex": true
+  },
+  {
+   "id": "g.talk-whenever",
+   "text": "talk whenever",
+   "en": "We can talk any time you're ready.",
+   "zh": "随时聊",
+   "reg": "casual",
+   "tone": "不施压，把主动权交给对方。",
+   "ex": "No rush. Talk whenever.",
+   "lex": true
+  },
+  {
+   "id": "g.trivia",
+   "text": "trivia (night)",
+   "en": "A quiz game, often at a bar, played in teams.",
+   "zh": "（酒吧）知识竞赛",
+   "reg": "neutral",
+   "tone": "美国很常见的社交活动，常在工作日晚上。",
+   "ex": "We go to trivia every Tuesday.",
+   "lex": true
+  },
+  {
+   "id": "g.and-all",
+   "text": "(pizza pants) and all",
+   "en": "Including that, too — just as you are.",
+   "zh": "连同……一起",
+   "reg": "casual",
+   "tone": "表示“就那样也没关系”。",
+   "ex": "Come as you are, messy hair and all.",
+   "lex": true
+  },
+  {
+   "id": "g.exit-plan",
+   "text": "an exit plan",
+   "en": "A way to leave a situation if you need to.",
+   "zh": "退路；脱身办法",
+   "reg": "casual",
+   "tone": "去不熟悉的聚会前常说的小技巧。",
+   "ex": "First date at a bar? Have an exit plan.",
+   "lex": true
+  },
+  {
+   "id": "g.on-fire",
+   "text": "(the launch) is on fire",
+   "en": "Everything is going wrong and urgent (not a real fire).",
+   "zh": "乱成一团、火烧眉毛",
+   "reg": "work",
+   "tone": "职场口语里形容紧急状况。",
+   "ex": "Can't talk, the server is on fire.",
+   "lex": true
+  },
+  {
+   "id": "g.make-it-up",
+   "text": "make it up to you",
+   "en": "Do something nice to fix a mistake I made.",
+   "zh": "补偿你",
+   "reg": "neutral",
+   "tone": "道歉时的承诺，听的人会记住。",
+   "ex": "Sorry I missed your birthday. Let me make it up to you.",
+   "lex": true
+  },
+  {
+   "id": "g.counting-on",
+   "text": "count on (someone)",
+   "en": "Depend on someone to do something.",
+   "zh": "指望某人",
+   "reg": "neutral",
+   "tone": "说 I was counting on you 会让对方知道你很失望。",
+   "ex": "I'm counting on you to bring the cake.",
+   "lex": true
+  },
+  {
+   "id": "g.you-owe-me",
+   "text": "you owe me (one)",
+   "en": "You need to pay me back for this (often joking).",
+   "zh": "你欠我的",
+   "reg": "casual",
+   "tone": "开玩笑地记账，也是在表达“我记着呢”。",
+   "ex": "I covered your shift. You owe me.",
+   "lex": true
+  },
+  {
+   "id": "g.you-up",
+   "text": "you up?",
+   "en": "Are you awake? (a classic late-night text)",
+   "zh": "睡了吗？",
+   "reg": "casual",
+   "tone": "深夜消息里出了名的暧昧句子，要看语境：可能是想聊天、道歉，也可能是暧昧邀约。",
+   "ex": "you up? I can't stop thinking about what you said.",
+   "lex": true
+  },
+  {
+   "id": "g.was-it-fine",
+   "text": "was it fine, though?",
+   "en": "You said it was fine, but was it really?",
+   "zh": "真的没事吗？",
+   "reg": "neutral",
+   "tone": "听出对方的“没事”不太对，温和地追问。",
+   "ex": "You said dinner was fine. Was it fine, though?",
+   "lex": true
+  },
+  {
+   "id": "g.no-excuses",
+   "text": "no excuses",
+   "en": "I won't try to justify what I did.",
+   "zh": "我不找借口",
+   "reg": "neutral",
+   "tone": "认错时很有担当的说法。",
+   "ex": "I messed up. No excuses.",
+   "lex": true
+  },
+  {
+   "id": "g.froze",
+   "text": "I froze",
+   "en": "I couldn't think or react in the moment.",
+   "zh": "我愣住了",
+   "reg": "neutral",
+   "tone": "紧张、措手不及时脑子一片空白。",
+   "ex": "She asked me a question in Spanish and I just froze.",
+   "lex": true
+  },
+  {
+   "id": "g.coping",
+   "text": "coping mechanism",
+   "en": "A way you deal with stress (healthy or not).",
+   "zh": "应对压力的方式",
+   "reg": "neutral",
+   "tone": "心理学词汇进入日常口语，常被用来自嘲。",
+   "ex": "Online shopping is my coping mechanism.",
+   "lex": true
+  },
+  {
+   "id": "g.dont-get-to",
+   "text": "you don't get to (do that)",
+   "en": "You don't have the right to do that.",
+   "zh": "你不能（这样做）",
+   "reg": "neutral",
+   "tone": "坚定的边界，比 you can't 更强调“没有这个权利”。",
+   "ex": "You don't get to ignore me and then act like nothing happened.",
+   "lex": true
+  },
+  {
+   "id": "g.second-opinion",
+   "text": "a second opinion",
+   "en": "Another person's view, to check your own.",
+   "zh": "别人的意见；再判断一下",
+   "reg": "neutral",
+   "tone": "原本是医学用语，现在日常也常用。",
+   "ex": "Can I get a second opinion on this outfit?",
+   "lex": true
+  },
+  {
+   "id": "g.ask-out",
+   "text": "ask (someone) out",
+   "en": "Invite someone on a date.",
+   "zh": "约某人出去（约会）",
+   "reg": "casual",
+   "tone": "固定说法，宾语放在中间。",
+   "ex": "He finally asked her out.",
+   "lex": true
+  },
+  {
+   "id": "g.karma",
+   "text": "karma",
+   "en": "The idea that what you do comes back to you — often joking.",
+   "zh": "报应；因果",
+   "reg": "casual",
+   "tone": "朋友之间开玩笑说“报应来了”。",
+   "ex": "You laughed when I fell? And now you tripped. Karma.",
+   "lex": true
+  },
+  {
+   "id": "g.lesson-learned",
+   "text": "lesson learned",
+   "en": "I've learned from this mistake.",
+   "zh": "学到了；吃一堑长一智",
+   "reg": "casual",
+   "tone": "简短承认错误并接受教训。",
+   "ex": "Never trust the weather app. Lesson learned.",
+   "lex": true
+  },
+  {
+   "id": "g.were-good",
+   "text": "we're good",
+   "en": "There's no problem between us.",
+   "zh": "我们没事",
+   "reg": "casual",
+   "tone": "吵架或尴尬之后确认关系。",
+   "ex": "Sorry about yesterday. — We're good.",
+   "lex": true
+  },
+  {
+   "id": "g.so-youre",
+   "text": "so you're the (teacher)",
+   "en": "So you're the person I've heard about.",
+   "zh": "所以你就是那位……",
+   "reg": "neutral",
+   "tone": "带着打量的开场，暗示“我听说过你”。",
+   "ex": "So you're the famous Sam.",
+   "lex": true
+  },
+  {
+   "id": "g.guilty",
+   "text": "guilty (as charged)",
+   "en": "Yes, that's me / I admit it (playfully).",
+   "zh": "我承认，就是我",
+   "reg": "playful",
+   "tone": "借用法庭用语，幽默地认下。",
+   "ex": "Who ate the last cookie? — Guilty.",
+   "lex": true
+  },
+  {
+   "id": "g.a-first",
+   "text": "which is a first",
+   "en": "That has never happened before.",
+   "zh": "这可是头一回",
+   "reg": "casual",
+   "tone": "暗示对方以前不是这样。",
+   "ex": "He apologized first, which is a first.",
+   "lex": true
+  },
+  {
+   "id": "g.go-to-your-head",
+   "text": "don't let it go to your head",
+   "en": "Don't become arrogant because of praise.",
+   "zh": "别因为被夸就得意",
+   "reg": "playful",
+   "tone": "夸完人马上补一句，半开玩笑。",
+   "ex": "Great job. Don't let it go to your head.",
+   "lex": true
+  },
+  {
+   "id": "g.seen-things",
+   "text": "I've seen things",
+   "en": "I've witnessed a lot (often strange or awful).",
+   "zh": "我见过不少事",
+   "reg": "playful",
+   "tone": "夸张的冷幽默，常出自医护、服务业的人。",
+   "ex": "I worked retail at Christmas. I've seen things.",
+   "lex": true
+  },
+  {
+   "id": "g.rsvp",
+   "text": "RSVP",
+   "en": "Reply to an invitation saying if you'll come.",
+   "zh": "回复是否出席",
+   "reg": "neutral",
+   "tone": "来自法语，在美国请柬里非常常用，也可当动词。",
+   "ex": "Please RSVP by Friday.",
+   "lex": true
+  },
+  {
+   "id": "g.never-mind",
+   "text": "never mind",
+   "en": "Forget what I said.",
+   "zh": "当我没说",
+   "reg": "casual",
+   "tone": "说错话或觉得不必再说时用。",
+   "ex": "Is that your — never mind.",
+   "lex": true
+  },
+  {
+   "id": "g.news-to-share",
+   "text": "(that's) his news to share",
+   "en": "He should be the one to tell people, not me.",
+   "zh": "这是他的事，该由他来说",
+   "reg": "neutral",
+   "tone": "礼貌而坚定地拒绝透露别人的私事。",
+   "ex": "I can't say. That's her news to share.",
+   "lex": true
+  },
+  {
+   "id": "g.back-off",
+   "text": "back off",
+   "en": "Stop pushing; step back.",
+   "zh": "不再追问；退一步",
+   "reg": "casual",
+   "tone": "说自己 I'll back off 是主动让步。",
+   "ex": "Okay, I'll back off. Just let me know if you need anything.",
+   "lex": true
+  },
+  {
+   "id": "g.plus-one",
+   "text": "a plus-one",
+   "en": "A guest someone can bring to an event.",
+   "zh": "（可带的）同伴",
+   "reg": "neutral",
+   "tone": "婚礼、派对请柬上的常见说法。",
+   "ex": "Are you bringing a plus-one to the wedding?",
+   "lex": true
+  },
+  {
+   "id": "g.see-what-brings",
+   "text": "let's see what (March) brings",
+   "en": "Let's wait and see what happens.",
+   "zh": "看看（三月）会怎样",
+   "reg": "neutral",
+   "tone": "不急着做决定，把答案留给时间。",
+   "ex": "No plans yet. Let's see what the summer brings.",
+   "lex": true
+  },
+  {
+   "id": "g.big-step",
+   "text": "a big step",
+   "en": "An important change, especially in a relationship.",
+   "zh": "（关系中）重要的一步",
+   "reg": "neutral",
+   "tone": "谈论关系进展时常用。",
+   "ex": "Moving in together is a big step.",
+   "lex": true
+  },
+  {
+   "id": "g.answer-for",
+   "text": "answer for (someone)",
+   "en": "Speak or decide on someone else's behalf.",
+   "zh": "替某人回答",
+   "reg": "neutral",
+   "tone": "这里表示你尊重他自己做决定。",
+   "ex": "I can't answer for my boss.",
+   "lex": true
+  },
+  {
+   "id": "g.owe-you-one",
+   "text": "I owe you one",
+   "en": "I'll do a favor for you in return.",
+   "zh": "我欠你一个人情",
+   "reg": "casual",
+   "tone": "被帮忙后的常用感谢。",
+   "ex": "Thanks for the ride. I owe you one.",
+   "lex": true
+  },
+  {
+   "id": "g.consensus",
+   "text": "the general consensus",
+   "en": "What most people think.",
+   "zh": "大家的普遍看法",
+   "reg": "neutral",
+   "tone": "这里带着幽默：大家都怕她，也都喜欢她。",
+   "ex": "The general consensus is that the new café is overpriced.",
+   "lex": true
+  },
+  {
+   "id": "g.jealous",
+   "text": "(a little) jealous",
+   "en": "Wanting what someone else has — often said jokingly.",
+   "zh": "（有点）嫉妒",
+   "reg": "casual",
+   "tone": "朋友之间开玩笑说嫉妒，往往是在表达在乎。",
+   "ex": "You went to Paris without me? I'm a little jealous.",
+   "lex": true
+  },
+  {
+   "id": "g.a-vault",
+   "text": "you're a vault",
+   "en": "You keep secrets perfectly.",
+   "zh": "你嘴真严",
+   "reg": "playful",
+   "tone": "夸人守得住秘密。",
+   "ex": "Tell her anything — she's a vault.",
+   "lex": true
+  },
+  {
+   "id": "g.fold",
+   "text": "fold",
+   "en": "Give in under pressure.",
+   "zh": "扛不住、让步",
+   "reg": "casual",
+   "tone": "原是扑克牌里“弃牌”。",
+   "ex": "He asked three times and I folded.",
+   "lex": true
+  },
+  {
+   "id": "g.pics-or",
+   "text": "pics or it didn't happen",
+   "en": "Show me photos, or I won't believe it.",
+   "zh": "没图没真相",
+   "reg": "slang",
+   "tone": "网络流行语，朋友之间开玩笑用。",
+   "ex": "You met a celebrity? Pics or it didn't happen.",
+   "lex": true
+  },
+  {
+   "id": "g.mental-health",
+   "text": "(I need it) for my mental health",
+   "en": "Jokingly: I really need this to feel better.",
+   "zh": "为了我的心理健康（玩笑）",
+   "reg": "playful",
+   "tone": "夸张的说法，表示非常想要某样东西。",
+   "ex": "Send me puppy photos for my mental health.",
+   "lex": true
+  },
+  {
+   "id": "g.both-true",
+   "text": "both can be true",
+   "en": "Two different feelings or facts can exist at the same time.",
+   "zh": "两样可以同时成立",
+   "reg": "neutral",
+   "tone": "很成熟的安慰方式，不否定任何一种感受。",
+   "ex": "You love your job and you're exhausted. Both can be true.",
+   "lex": true
+  }
+ ]
+}

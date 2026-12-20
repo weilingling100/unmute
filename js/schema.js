@@ -1,6 +1,6 @@
 // Unmute · content-pack validation (pure, testable in Node)
 // v2 game types + v1 legacy types (still accepted so old imported packs and backups stay valid)
-export const PACK_TYPES = ['episode', 'deck', 'phrases', 'overheard', 'reflex', 'intent', 'scene', 'ear'];
+export const PACK_TYPES = ['episode', 'deck', 'phrases', 'overheard', 'world', 'reflex', 'intent', 'scene', 'ear'];
 export const LEGACY_TYPES = ['reflex', 'intent', 'scene', 'ear'];
 import { successors, reachable } from './game/engine.js';
 
@@ -38,6 +38,18 @@ function checkNodes(nodes, start, at, { allowRet = false } = {}) {
     };
     checkHelp(n, '');
     (n.opts || []).forEach((o, i) => checkHelp(o, `opts[${i}].`));
+    // Echo: alternative wordings
+    const checkAlts = (o, where) => {
+      if (o.alts === undefined) return;
+      if (!Array.isArray(o.alts)) return e(`${where}alts 必须是数组`);
+      o.alts.forEach((a, j) => {
+        if (!a || !isStr(a.text)) return e(`${where}alts[${j}] 需要 text`);
+        if (a.text.includes('{slot}')) e(`${where}alts[${j}] 不能含 {slot}`);
+        checkHelp(a, `${where}alts[${j}].`);
+      });
+    };
+    checkAlts(n, '');
+    (n.opts || []).forEach((o, i) => checkAlts(o, `opts[${i}].`));
   }
   if (!errs.length) {
     const seen = reachable(nodes, start);
@@ -64,9 +76,17 @@ export function validatePack(p) {
   if (errs.length) return errs;
 
   if (p.type === 'episode') {
-    if (!['textme', 'passport', 'office', 'maple', 'lines'].includes(p.world)) errs.push('world 未知');
+    if (!isStr(p.world) || !/^[a-z][a-z0-9-]*$/.test(p.world)) errs.push('world 必须是小写英文 id');
+    if (p.rev !== undefined && !(Number.isInteger(p.rev) && p.rev >= 0)) errs.push('rev（内容修订号）必须是非负整数');
+    for (const [cid, c] of Object.entries(p.cast || {})) if (c.reg !== undefined && !(Array.isArray(c.reg) && c.reg.every(isStr))) errs.push(`cast.${cid}.reg 必须是语域列表`);
     errs.push(...checkNodes(p.nodes, p.start, 'nodes'));
     if (!Object.values(p.nodes || {}).some(n => n.t === 'end')) errs.push('至少需要一个 end 结局');
+    return errs;
+  }
+  if (p.type === 'world') {
+    if (!isStr(p.world) || !/^[a-z][a-z0-9-]*$/.test(p.world)) errs.push('world 必须是小写英文 id');
+    if (p.ui !== undefined && !['chat', 'story', 'journey'].includes(p.ui)) errs.push('ui 必须是 chat / story / journey');
+    if (p.colors !== undefined && !(Array.isArray(p.colors) && p.colors.length === 2 && p.colors.every(isStr))) errs.push('colors 应为两个颜色');
     return errs;
   }
   if (p.type === 'deck') {
@@ -151,12 +171,19 @@ export function validatePack(p) {
 }
 
 /** Built-in packs are overridden by a user pack with the same id and a higher version. */
+/** Which copy of a pack wins: higher structure `version`, then higher content revision `rev`.
+ *  An imported pack replaces the built-in one when it is at least as new (same version and rev: yours wins). */
+export function newerPack(a, b) {
+  if (!b) return true;
+  if ((a.version || 0) !== (b.version || 0)) return (a.version || 0) > (b.version || 0);
+  return (a.rev || 0) >= (b.rev || 0);
+}
 export function resolvePacks(builtIn, user) {
   const map = new Map();
   for (const p of builtIn) map.set(p.id, { ...p, _source: 'builtin' });
   for (const p of user) {
     const cur = map.get(p.id);
-    if (!cur || p.version >= cur.version) map.set(p.id, { ...p, _source: 'user' });
+    if (!cur || newerPack(p, cur)) map.set(p.id, { ...p, _source: 'user' });
   }
   return [...map.values()];
 }

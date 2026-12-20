@@ -44,8 +44,8 @@
   },
   "morning": {
    "t": "msg",
-   "text": "ok in the cold light of morning I realize \"hostage\" was a strong word for 11pm",
    "next": "morning.2",
+   "text": "ok in the cold light of morning I realize \"hostage\" was a strong word for 11pm",
    "from": "ethan",
    "th": "ethan",
    "tr": "好吧，早上冷静下来我才意识到，晚上11点用“人质”这个词有点重了",
@@ -64,16 +64,16 @@
   },
   "morning.2": {
    "t": "msg",
-   "text": "the scarf is fine. it's watching Netflix",
    "next": "c1",
+   "text": "the scarf is fine. it's watching Netflix",
    "from": "ethan",
    "th": "ethan",
    "tr": "围巾没事，它在看 Netflix"
   },
   "morning_polite": {
    "t": "msg",
-   "text": "morning! scarf still safe and sound",
    "next": "morning_polite.2",
+   "text": "morning! scarf still safe and sound",
    "from": "ethan",
    "th": "ethan",
    "tr": "早！围巾依然安然无恙",
@@ -87,8 +87,8 @@
   },
   "morning_polite.2": {
    "t": "msg",
-   "text": "no rush on the coffee thing, by the way",
    "next": "c1",
+   "text": "no rush on the coffee thing, by the way",
    "from": "ethan",
    "th": "ethan",
    "tr": "对了，喝咖啡那事不急",
@@ -214,8 +214,8 @@
   },
   "thu": {
    "t": "msg",
-   "text": "Thursday after 5 works",
    "next": "thu.2",
+   "text": "Thursday after 5 works",
    "from": "ethan",
    "th": "ethan",
    "tr": "周四五点以后可以",
@@ -229,8 +229,8 @@
   },
   "thu.2": {
    "t": "msg",
-   "text": "I'll bring the scarf. and an open mind about pastries",
    "next": "maya",
+   "text": "I'll bring the scarf. and an open mind about pastries",
    "from": "ethan",
    "th": "ethan",
    "tr": "我会带上围巾，还有对糕点的开放心态",
@@ -244,8 +244,8 @@
   },
   "pick": {
    "t": "msg",
-   "text": "a woman who negotiates. respect.",
    "next": "pick.2",
+   "text": "a woman who negotiates. respect.",
    "from": "ethan",
    "th": "ethan",
    "tr": "会谈判的女人。佩服。",
@@ -259,8 +259,8 @@
   },
   "pick.2": {
    "t": "msg",
-   "text": "where are we going?",
    "next": "c1b",
+   "text": "where are we going?",
    "from": "ethan",
    "th": "ethan",
    "tr": "我们去哪儿？"
@@ -297,8 +297,8 @@
   },
   "date": {
    "t": "msg",
-   "text": "perfect. Thursday 5:30?",
    "next": "date.2",
+   "text": "perfect. Thursday 5:30?",
    "from": "ethan",
    "th": "ethan",
    "tr": "完美。周四五点半？",
@@ -312,8 +312,8 @@
   },
   "date.2": {
    "t": "msg",
-   "text": "it's a date",
    "next": "date.3",
+   "text": "it's a date",
    "from": "ethan",
    "th": "ethan",
    "x": [
@@ -330,8 +330,8 @@
   },
   "date.3": {
    "t": "msg",
-   "text": "I mean— it's a plan. a scarf exchange plan",
    "next": "r1",
+   "text": "I mean— it's a plan. a scarf exchange plan",
    "from": "ethan",
    "th": "ethan",
    "tr": "我是说——这是个计划。一个围巾交换计划",
@@ -369,8 +369,8 @@
   },
   "handoff": {
    "t": "msg",
-   "text": "totally. no pressure",
    "next": "handoff.2",
+   "text": "totally. no pressure",
    "from": "ethan",
    "th": "ethan",
    "x": [
@@ -392,8 +392,8 @@
   },
   "handoff.2": {
    "t": "msg",
-   "text": "Friday handoff it is. I'll be the guy clutching a green scarf like it owes him money",
    "next": "maya",
+   "text": "Friday handoff it is. I'll be the guy clutching a green scarf like it owes him money",
    "from": "ethan",
    "th": "ethan",
    "tr": "那就周五交接。我会是那个死死攥着绿围巾、好像它欠我钱的家伙",
@@ -412,8 +412,8 @@
   },
   "later": {
    "t": "msg",
-   "text": "no worries at all!",
    "next": "later.2",
+   "text": "no worries at all!",
    "from": "ethan",
    "th": "ethan",
    "x": [
@@ -430,8 +430,8 @@
   },
   "later.2": {
    "t": "msg",
-   "text": "rain check accepted. the scarf will wait patiently",
    "next": "later.3",
+   "text": "rain check accepted. the scarf will wait patiently",
    "from": "ethan",
    "th": "ethan",
    "tr": "改天就改天。围巾会耐心等待",
@@ -445,8 +445,8 @@
   },
   "later.3": {
    "t": "msg",
-   "text": "…might start charging rent though",
    "next": "maya",
+   "text": "…might start charging rent though",
    "from": "ethan",
    "th": "ethan",
    "tr": "……不过可能要开始收房租了",
@@ -472,8 +472,8 @@
   },
   "m1": {
    "t": "msg",
-   "text": "update: I ate the pizza",
    "next": "m1.2",
+   "text": "update: I ate the pizza",
    "from": "maya",
    "th": "maya",
    "tr": "最新进展：我把披萨吃了",
@@ -487,8 +487,8 @@
   },
   "m1.2": {
    "t": "msg",
-   "text": "also I applied to 0 jobs and watched 4 hours of a show where people renovate barns",
    "next": "m1.3",
+   "text": "also I applied to 0 jobs and watched 4 hours of a show where people renovate barns",
    "from": "maya",
    "th": "maya",
    "tr": "另外我投了0份简历，看了4个小时别人翻修谷仓的节目",
@@ -502,16 +502,16 @@
   },
   "m1.3": {
    "t": "msg",
-   "text": "WAIT",
    "next": "m1.4",
+   "text": "WAIT",
    "from": "maya",
    "th": "maya",
    "tr": "等等"
   },
   "m1.4": {
    "t": "msg",
-   "text": "you've been weirdly quiet today. something happened. spill",
    "next": "c2",
+   "text": "you've been weirdly quiet today. something happened. spill",
    "from": "maya",
    "th": "maya",
    "x": [
@@ -587,8 +587,8 @@
   },
   "deflect": {
    "t": "msg",
-   "text": "\"that's it\" she says",
    "next": "deflect.2",
+   "text": "\"that's it\" she says",
    "from": "maya",
    "th": "maya",
    "tr": "她说“就这些”",
@@ -602,16 +602,16 @@
   },
   "deflect.2": {
    "t": "msg",
-   "text": "nar. NAR.",
    "next": "deflect.3",
+   "text": "nar. NAR.",
    "from": "maya",
    "th": "maya",
    "tr": "娜。娜！"
   },
   "deflect.3": {
    "t": "msg",
-   "text": "I'm going to need his last name, his star sign and a photo",
    "next": "real",
+   "text": "I'm going to need his last name, his star sign and a photo",
    "from": "maya",
    "th": "maya",
    "tr": "我需要他的姓、星座和一张照片",
@@ -625,8 +625,8 @@
   },
   "tell": {
    "t": "msg",
-   "text": "I'M SCREAMING",
    "next": "tell.2",
+   "text": "I'M SCREAMING",
    "from": "maya",
    "th": "maya",
    "tr": "啊啊啊我要叫出来了",
@@ -640,8 +640,8 @@
   },
   "tell.2": {
    "t": "msg",
-   "text": "a SCARF HOSTAGE?? this is a rom-com",
    "next": "tell.3",
+   "text": "a SCARF HOSTAGE?? this is a rom-com",
    "from": "maya",
    "th": "maya",
    "tr": "围巾人质？？这简直是浪漫喜剧",
@@ -655,8 +655,8 @@
   },
   "tell.3": {
    "t": "msg",
-   "text": "ok what's he like",
    "next": "c3",
+   "text": "ok what's he like",
    "from": "maya",
    "th": "maya",
    "tr": "好，他是个什么样的人",
@@ -717,8 +717,8 @@
   },
   "tell2": {
    "t": "msg",
-   "text": "noted. filed. I'm invested",
    "next": "tell2.2",
+   "text": "noted. filed. I'm invested",
    "from": "maya",
    "th": "maya",
    "tr": "记下了。存档了。我已经入戏了",
@@ -737,8 +737,8 @@
   },
   "tell2.2": {
    "t": "msg",
-   "text": "keep me posted or I riot",
    "next": "real",
+   "text": "keep me posted or I riot",
    "from": "maya",
    "th": "maya",
    "tr": "有进展随时告诉我，不然我就闹",
@@ -757,8 +757,8 @@
   },
   "dodge": {
    "t": "msg",
-   "text": "nice try",
    "next": "dodge.2",
+   "text": "nice try",
    "from": "maya",
    "th": "maya",
    "tr": "想得美",
@@ -772,8 +772,8 @@
   },
   "dodge.2": {
    "t": "msg",
-   "text": "the barn show is incredible btw. but nice try",
    "next": "dodge.3",
+   "text": "the barn show is incredible btw. but nice try",
    "from": "maya",
    "th": "maya",
    "tr": "顺便说一句谷仓节目超好看。不过想得美",
@@ -792,8 +792,8 @@
   },
   "dodge.3": {
    "t": "msg",
-   "text": "I'll get it out of you eventually",
    "next": "real",
+   "text": "I'll get it out of you eventually",
    "from": "maya",
    "th": "maya",
    "tr": "我早晚会让你招的",
@@ -807,8 +807,8 @@
   },
   "real": {
    "t": "msg",
-   "text": "anyway. real talk for a sec",
    "next": "real.2",
+   "text": "anyway. real talk for a sec",
    "from": "maya",
    "th": "maya",
    "tr": "总之。说点正经的",
@@ -827,8 +827,8 @@
   },
   "real.2": {
    "t": "msg",
-   "text": "my mom called. she thinks I'm having a breakdown",
    "next": "real.3",
+   "text": "my mom called. she thinks I'm having a breakdown",
    "from": "maya",
    "th": "maya",
    "tr": "我妈打电话来了。她觉得我精神崩溃了",
@@ -842,8 +842,8 @@
   },
   "real.3": {
    "t": "msg",
-   "text": "am I having a breakdown? 😅",
    "next": "c4",
+   "text": "am I having a breakdown? 😅",
    "from": "maya",
    "th": "maya",
    "tr": "我是不是崩溃了？😅",
@@ -922,8 +922,8 @@
   },
   "pivot": {
    "t": "msg",
-   "text": "\"a pivot.\" ok I'm stealing that",
    "next": "pivot.2",
+   "text": "\"a pivot.\" ok I'm stealing that",
    "from": "maya",
    "th": "maya",
    "tr": "“转型”。好，这词我借走了",
@@ -937,8 +937,8 @@
   },
   "pivot.2": {
    "t": "msg",
-   "text": "thank you. seriously",
    "next": "endgate",
+   "text": "thank you. seriously",
    "from": "maya",
    "th": "maya",
    "tr": "谢谢你。真的",
@@ -952,8 +952,8 @@
   },
   "pivot_list": {
    "t": "msg",
-   "text": "a LIST. you're so you",
    "next": "pivot_list.2",
+   "text": "a LIST. you're so you",
    "from": "maya",
    "th": "maya",
    "tr": "一张清单。你真是太“你”了",
@@ -967,16 +967,16 @@
   },
   "pivot_list.2": {
    "t": "msg",
-   "text": "yes. tomorrow. thank you",
    "next": "endgate",
+   "text": "yes. tomorrow. thank you",
    "from": "maya",
    "th": "maya",
    "tr": "好。明天。谢谢你"
   },
   "honest": {
    "t": "msg",
-   "text": "ugh. I know.",
    "next": "honest.2",
+   "text": "ugh. I know.",
    "from": "maya",
    "th": "maya",
    "tr": "唉，我知道。",
@@ -990,8 +990,8 @@
   },
   "honest.2": {
    "t": "msg",
-   "text": "it's just weird hearing it",
    "next": "honest.3",
+   "text": "it's just weird hearing it",
    "from": "maya",
    "th": "maya",
    "tr": "就是听到这话感觉怪怪的",
@@ -1005,8 +1005,8 @@
   },
   "honest.3": {
    "t": "msg",
-   "text": "ok. pivot season. we'll figure it out",
    "next": "endgate",
+   "text": "ok. pivot season. we'll figure it out",
    "from": "maya",
    "th": "maya",
    "tr": "好。转型季。我们会想到办法的",

@@ -2,22 +2,25 @@
 import { h, icon, mount } from '../ui.js';
 import * as help from './help.js';
 
-export function journeyRenderer(el, pack) {
+export function journeyRenderer(el, pack, { label = 'Passport' } = {}) {
   const cast = pack.cast || {};
   const handlers = {};
   const back = h('button', { class: 'icon-btn ghost', 'aria-label': 'Back', onclick: () => handlers.back && handlers.back() }, icon('back'));
   const diffBtn = h('button', { class: 'diff-pill' });
   const route = h('div', { class: 'route' });
   const budget = h('div', { class: 'res' }), energy = h('div', { class: 'res' });
+  // Story mode (2.2): no route / budget / energy unless the pack has them
+  const hasHud = !!((pack.stops && pack.stops.length) || (pack.resources && Object.keys(pack.resources).length));
   const story = h('div', { class: 'journal', onclick: () => handlers.tapAhead && handlers.tapAhead() });
   const composer = h('div', { class: 'composer' });
   mount(el, h('div', { class: 'journey-app' },
-    h('header', { class: 'journey-head' }, back, h('div', { class: 'grow' }, h('div', { class: 'ep-when' }, 'Passport'), h('div', { class: 'ep-title' }, pack.title)), diffBtn),
-    h('div', { class: 'hud' }, route, h('div', { class: 'res-row' }, budget, energy)),
+    h('header', { class: 'journey-head' }, back, h('div', { class: 'grow' }, h('div', { class: 'ep-when' }, pack.when ? label + ' · ' + pack.when : label), h('div', { class: 'ep-title' }, pack.title)), diffBtn),
+    hasHud ? h('div', { class: 'hud' }, route, h('div', { class: 'res-row' }, budget, energy)) : null,
     story, composer));
   const end = () => requestAnimationFrame(() => { story.scrollTop = story.scrollHeight; });
 
   function paintHud(st) {
+    if (!hasHud) return;
     const stops = pack.stops || [];
     const cur = stops.findIndex(s => s.id === st.stop);
     route.replaceChildren(...stops.flatMap((s, i) => [
@@ -43,6 +46,10 @@ export function journeyRenderer(el, pack) {
     if (e.k === 'scene') return h('div', { class: 'narr' }, para(e), chips(help.chipIds(e.x, help.helpFor(e).gl)));
     if (e.k === 'msg') {
       const c = cast[e.from] || { name: e.from, color: '#888' };
+      const mail = e.n && pack.nodes && pack.nodes[e.n] && pack.nodes[e.n].mail;
+      if (mail) return h('div', { class: 'mail' },   // an email: sender, subject, body
+        h('div', { class: 'mail-head' }, h('span', { class: 'av', style: { background: c.color } }, c.name[0]), h('div', { class: 'grow' }, h('b', {}, c.name), mail.subject ? h('div', { class: 'mail-subj' }, mail.subject) : null), h('span', { class: 'mail-tag' }, mail.via || 'Email')),
+        para(e), chips(help.chipIds(e.x, help.helpFor(e).gl)));
       return h('div', { class: 'line them' }, h('span', { class: 'who', style: { color: c.color } }, c.name), para(e), chips(help.chipIds(e.x, help.helpFor(e).gl)));
     }
     if (e.k === 'me') return h('div', { class: 'line me' }, h('span', { class: 'who' }, 'Narak'), para(e, e.own ? 'own' : ''), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
@@ -74,7 +81,7 @@ export function journeyRenderer(el, pack) {
     composer(content) { mount(composer, content); end(); },
     ending(n, actions) {
       mount(composer, h('div', { class: 'ending' + (n.hidden ? ' hidden-end' : '') },
-        h('div', { class: 'end-kicker' }, n.hidden ? 'Hidden ending unlocked' : 'Trip complete'),
+        h('div', { class: 'end-kicker' }, n.hidden ? 'Hidden ending unlocked' : hasHud ? 'Trip complete' : 'Ending unlocked'),
         h('h2', {}, n.title), h('p', {}, n.text),
         h('div', { class: 'end-actions' }, actions.map(a => h('a', { class: 'btn ' + (a.primary ? 'primary' : 'ghost'), href: a.go }, a.label)))));
       end();

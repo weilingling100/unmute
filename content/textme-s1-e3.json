@@ -44,8 +44,8 @@
   },
   "met": {
    "t": "msg",
-   "text": "so… on a scale of 1 to 10",
    "next": "met.2",
+   "text": "so… on a scale of 1 to 10",
    "from": "ethan",
    "th": "ethan",
    "tr": "那个……按1到10打分的话",
@@ -59,8 +59,8 @@
   },
   "met.2": {
    "t": "msg",
-   "text": "how weird was it when I knocked over the entire sugar thing",
    "next": "c1",
+   "text": "how weird was it when I knocked over the entire sugar thing",
    "from": "ethan",
    "th": "ethan",
    "tr": "我把整个糖罐撞翻的时候有多尴尬",
@@ -139,8 +139,8 @@
   },
   "m_tease": {
    "t": "msg",
-   "text": "a 7 is generous. I'll take it",
    "next": "m_tease.2",
+   "text": "a 7 is generous. I'll take it",
    "from": "ethan",
    "th": "ethan",
    "tr": "7分已经很仁慈了。我收下了",
@@ -159,8 +159,8 @@
   },
   "m_tease.2": {
    "t": "msg",
-   "text": "I had a really good time tho",
    "next": "invite",
+   "text": "I had a really good time tho",
    "from": "ethan",
    "th": "ethan",
    "tr": "不过我玩得真的很开心",
@@ -179,8 +179,8 @@
   },
   "m_flirt": {
    "t": "msg",
-   "text": "cute. ok. I'm choosing to only hear that word",
    "next": "m_flirt.2",
+   "text": "cute. ok. I'm choosing to only hear that word",
    "from": "ethan",
    "th": "ethan",
    "tr": "可爱。好。我决定只听见这个词",
@@ -194,8 +194,8 @@
   },
   "m_flirt.2": {
    "t": "msg",
-   "text": "for the record it was a deliberate move. very smooth",
    "next": "invite",
+   "text": "for the record it was a deliberate move. very smooth",
    "from": "ethan",
    "th": "ethan",
    "x": [
@@ -222,8 +222,8 @@
   },
   "m_warm": {
    "t": "msg",
-   "text": "glad my sugar crimes didn't scare you off",
    "next": "m_warm.2",
+   "text": "glad my sugar crimes didn't scare you off",
    "from": "ethan",
    "th": "ethan",
    "tr": "还好我的“糖罐罪行”没把你吓跑",
@@ -237,16 +237,16 @@
   },
   "m_warm.2": {
    "t": "msg",
-   "text": "I had a great time too",
    "next": "invite",
+   "text": "I had a great time too",
    "from": "ethan",
    "th": "ethan",
    "tr": "我也玩得很开心"
   },
   "nomeet": {
    "t": "msg",
-   "text": "hey! scarf report: still safe, slightly judgmental",
    "next": "nomeet.2",
+   "text": "hey! scarf report: still safe, slightly judgmental",
    "from": "ethan",
    "th": "ethan",
    "tr": "嘿！围巾汇报：依然安全，略显挑剔",
@@ -265,8 +265,8 @@
   },
   "nomeet.2": {
    "t": "msg",
-   "text": "I know this week was crazy for you, so no pressure on anything",
    "next": "invite",
+   "text": "I know this week was crazy for you, so no pressure on anything",
    "from": "ethan",
    "th": "ethan",
    "tr": "我知道你这周很忙，所以什么都别有压力",
@@ -280,8 +280,8 @@
   },
   "invite": {
    "t": "msg",
-   "text": "random question",
    "next": "invite.2",
+   "text": "random question",
    "from": "ethan",
    "th": "ethan",
    "tr": "突然想问一下",
@@ -295,16 +295,16 @@
   },
   "invite.2": {
    "t": "msg",
-   "text": "you said you've never been to Brașov??",
    "next": "invite.3",
+   "text": "you said you've never been to Brașov??",
    "from": "ethan",
    "th": "ethan",
    "tr": "你说你从没去过布拉索夫？？"
   },
   "invite.3": {
    "t": "msg",
-   "text": "there's a Christmas market thing next weekend. a few of us are taking the train up. you should come",
    "next": "c2",
+   "text": "there's a Christmas market thing next weekend. a few of us are taking the train up. you should come",
    "from": "ethan",
    "th": "ethan",
    "tr": "下周末有个圣诞市集。我们几个人要坐火车上去。你也来吧",
@@ -397,8 +397,8 @@
   },
   "haha": {
    "t": "msg",
-   "text": "haha",
    "next": "r1",
+   "text": "haha",
    "from": "ethan",
    "th": "ethan",
    "tr": "哈哈"
@@ -469,30 +469,30 @@
   },
   "selfaware": {
    "t": "msg",
-   "text": "no!! I love the questions",
    "next": "answers",
+   "text": "no!! I love the questions",
    "from": "ethan",
    "th": "ethan",
    "tr": "没有！！我喜欢这些问题"
   },
   "maya_panic": {
    "t": "say",
-   "text": "he said \"haha\"",
    "next": "maya_panic.2",
+   "text": "he said \"haha\"",
    "th": "maya",
    "tr": "他回了“哈哈”"
   },
   "maya_panic.2": {
    "t": "say",
-   "text": "just \"haha\"",
    "next": "maya_panic.3",
+   "text": "just \"haha\"",
    "th": "maya",
    "tr": "就一个“哈哈”"
   },
   "maya_panic.3": {
    "t": "msg",
-   "text": "ok don't panic",
    "next": "maya_panic.4",
+   "text": "ok don't panic",
    "from": "maya",
    "th": "maya",
    "tr": "好，别慌",
@@ -506,8 +506,8 @@
   },
   "maya_panic.4": {
    "t": "msg",
-   "text": "men text like they're paying per letter",
    "next": "maya_panic.5",
+   "text": "men text like they're paying per letter",
    "from": "maya",
    "th": "maya",
    "tr": "男人发消息就像按字母收费一样",
@@ -521,8 +521,8 @@
   },
   "maya_panic.5": {
    "t": "msg",
-   "text": "give it an hour. I'm on standby",
    "next": "wait2",
+   "text": "give it an hour. I'm on standby",
    "from": "maya",
    "th": "maya",
    "tr": "等一个小时。我随时待命",
@@ -548,8 +548,8 @@
   },
   "answers": {
    "t": "msg",
-   "text": "sorry!! was on a call with my sister",
    "next": "answers.2",
+   "text": "sorry!! was on a call with my sister",
    "from": "ethan",
    "th": "ethan",
    "tr": "抱歉！！刚才在跟我姐姐打电话",
@@ -563,8 +563,8 @@
   },
   "answers.2": {
    "t": "msg",
-   "text": "ok answers: 4 of us. train friday after work. bring warm socks. that's the whole list",
    "next": "answers.3",
+   "text": "ok answers: 4 of us. train friday after work. bring warm socks. that's the whole list",
    "from": "ethan",
    "th": "ethan",
    "tr": "好，回答：我们四个人。周五下班后坐火车。带厚袜子。清单就这些",
@@ -578,8 +578,8 @@
   },
   "answers.3": {
    "t": "msg",
-   "text": "really glad you want to come",
    "next": "maya2",
+   "text": "really glad you want to come",
    "from": "ethan",
    "th": "ethan",
    "tr": "真高兴你想来",
@@ -593,8 +593,8 @@
   },
   "maybe": {
    "t": "msg",
-   "text": "of course! no pressure",
    "next": "maybe.2",
+   "text": "of course! no pressure",
    "from": "ethan",
    "th": "ethan",
    "x": [
@@ -611,8 +611,8 @@
   },
   "maybe.2": {
    "t": "msg",
-   "text": "just let me know by Wednesday-ish so I can book tickets?",
    "next": "maya2",
+   "text": "just let me know by Wednesday-ish so I can book tickets?",
    "from": "ethan",
    "th": "ethan",
    "tr": "周三左右告诉我就行，我好订票？",
@@ -636,8 +636,8 @@
   },
   "slow": {
    "t": "msg",
-   "text": "totally fair",
    "next": "slow.2",
+   "text": "totally fair",
    "from": "ethan",
    "th": "ethan",
    "x": [
@@ -654,8 +654,8 @@
   },
   "slow.2": {
    "t": "msg",
-   "text": "coffee again first. I'll even try not to destroy the sugar",
    "next": "maya2",
+   "text": "coffee again first. I'll even try not to destroy the sugar",
    "from": "ethan",
    "th": "ethan",
    "tr": "那先再喝次咖啡。我甚至会尽量不毁掉糖罐",
@@ -669,8 +669,8 @@
   },
   "maya2": {
    "t": "msg",
-   "text": "ok I need a debrief but first MY news",
    "next": "maya2.2",
+   "text": "ok I need a debrief but first MY news",
    "from": "maya",
    "th": "maya",
    "tr": "好，我要听完整汇报，但先说我的消息",
@@ -684,16 +684,16 @@
   },
   "maya2.2": {
    "t": "msg",
-   "text": "I have an interview. in Denver. thursday",
    "next": "maya2.3",
+   "text": "I have an interview. in Denver. thursday",
    "from": "maya",
    "th": "maya",
    "tr": "我有个面试。在丹佛。周四"
   },
   "maya2.3": {
    "t": "msg",
-   "text": "so if I go silent it's because I'm practicing my \"greatest weakness\" answer in the mirror",
    "next": "c4",
+   "text": "so if I go silent it's because I'm practicing my \"greatest weakness\" answer in the mirror",
    "from": "maya",
    "th": "maya",
    "tr": "所以如果我没消息了，是因为在对着镜子练“你最大的缺点”怎么回答",
@@ -770,8 +770,8 @@
   },
   "m_practice": {
    "t": "msg",
-   "text": "\"I care too much\" 🙄",
    "next": "m_practice.2",
+   "text": "\"I care too much\" 🙄",
    "from": "maya",
    "th": "maya",
    "tr": "“我太在乎了” 🙄",
@@ -785,24 +785,24 @@
   },
   "m_practice.2": {
    "t": "msg",
-   "text": "kidding. I'll send you my real answer later",
    "next": "endgate",
+   "text": "kidding. I'll send you my real answer later",
    "from": "maya",
    "th": "maya",
    "tr": "开玩笑的。待会儿发你我的真实答案"
   },
   "m_denver": {
    "t": "msg",
-   "text": "since… last week?",
    "next": "m_denver.2",
+   "text": "since… last week?",
    "from": "maya",
    "th": "maya",
    "tr": "从……上周开始？"
   },
   "m_denver.2": {
    "t": "msg",
-   "text": "it's not a big deal",
    "next": "m_denver.3",
+   "text": "it's not a big deal",
    "from": "maya",
    "th": "maya",
    "x": [
@@ -819,8 +819,8 @@
   },
   "m_denver.3": {
    "t": "msg",
-   "text": "anyway gtg",
    "next": "r2",
+   "text": "anyway gtg",
    "from": "maya",
    "th": "maya",
    "tr": "总之我得走了",
@@ -862,8 +862,8 @@
   },
   "m_call": {
    "t": "msg",
-   "text": "WILL DO 💛",
    "next": "m_call.2",
+   "text": "WILL DO 💛",
    "from": "maya",
    "th": "maya",
    "tr": "一定 💛",
@@ -877,8 +877,8 @@
   },
   "m_call.2": {
    "t": "msg",
-   "text": "ok. mirror time",
    "next": "endgate",
+   "text": "ok. mirror time",
    "from": "maya",
    "th": "maya",
    "tr": "好，对镜练习时间",

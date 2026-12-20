@@ -1,0 +1,832 @@
+{
+ "id": "office-s1-e1",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 1,
+ "title": "Syllabus day",
+ "tagline": "Nine new sign-ups, one ladder of questions, and a student who wants an easy A.",
+ "when": "Monday, 8:10 AM",
+ "cast": {
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  },
+  "tyler": {
+   "name": "Tyler",
+   "bio": "Exchange student from Texas. Polite to a fault, confident to a fault, looking for an easy A.",
+   "color": "#B5523B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "polite",
+    "neutral",
+    "slang"
+   ]
+  },
+  "amara": {
+   "name": "Amara",
+   "bio": "Pre-med exchange student from Maryland. Brilliant, anxious, apologizes in every sentence.",
+   "color": "#5E8C61",
+   "rel": "student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "daniel": {
+   "name": "Daniel",
+   "bio": "41, works full-time, knows zero Chinese. Wants to sign up for the beginner course.",
+   "color": "#7B6FA6",
+   "rel": "prospective student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "d1",
+   "text": "Monday, 8:10 AM. Fourteen new emails. The first one is from someone you've never met.",
+   "tr": "周一早上8:10。十四封新邮件。第一封来自一个你从没见过的人。"
+  },
+  "d1": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Hi! I saw the flyer for the beginner Mandarin course. I'm 41, I work full-time, and I know literally zero Chinese. Is that okay, or is the class for people who already know some? Also, is it too late to sign up? Thanks so much, Daniel",
+   "tr": "你好！我看到了零基础普通话课程的传单。我41岁，全职上班，一句中文都不会。这样可以吗，还是这门课是给有基础的人上的？另外，现在报名还来得及吗？非常感谢，Daniel",
+   "gl": [
+    [
+     "know literally zero Chinese",
+     "g.zero-plan",
+     "用 zero 强调“完全不会”，很口语。"
+    ],
+    [
+     "is it too late to",
+     "g.too-late-to",
+     "问“现在还来得及吗”，报名咨询里最常见的问题。"
+    ]
+   ],
+   "from": "daniel",
+   "mail": {
+    "subject": "Quick question about Chinese classes",
+    "via": "Email"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Hi Daniel, absolutely — the course is designed for total beginners, and registration is open until Friday. I'll send you the form!",
+     "tr": "你好 Daniel，当然可以——这门课就是为零基础学员设计的，报名到周五截止。我把报名表发给你！",
+     "gl": [
+      [
+       "designed for total beginners",
+       "g.designed-for",
+       "说明课程定位，让对方安心。"
+      ]
+     ],
+     "next": "d_a",
+     "tone": "welcoming",
+     "set": {
+      "daniel": "welcome"
+     }
+    },
+    {
+     "text": "Hi Daniel, great question! No Chinese needed at all. Before I send the form — can I ask what made you want to learn?",
+     "tr": "你好 Daniel，问得好！完全不需要中文基础。发表格之前——我能问问你为什么想学吗？",
+     "gl": [
+      [
+       "great question",
+       "g.great-question",
+       "回答前先肯定对方的问题，很常见的礼貌开场。"
+      ],
+      [
+       "what made you want to",
+       "g.what-made-you",
+       "问动机的自然说法，比 why 柔和。"
+      ]
+     ],
+     "next": "d_b",
+     "tone": "curious",
+     "set": {
+      "daniel": "why"
+     }
+    },
+    {
+     "text": "Hi Daniel! Zero Chinese is the perfect amount. Our oldest beginner last year was 67 😊 Form attached!",
+     "tr": "你好 Daniel！零基础正合适。我们去年年纪最大的零基础学员67岁 😊 报名表在附件里！",
+     "gl": [
+      [
+       "the perfect amount",
+       "g.perfect-amount",
+       "幽默地把“零基础”说成优点。"
+      ]
+     ],
+     "next": "d_c",
+     "tone": "warm",
+     "set": {
+      "daniel": "funny"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Daniel"
+  },
+  "d_a": {
+   "t": "msg",
+   "next": "d_a2",
+   "text": "Amazing, thank you! One more thing — I travel for work sometimes. Is it a problem if I miss a class here and there?",
+   "tr": "太好了，谢谢！还有一件事——我有时要出差。偶尔缺一两次课会有问题吗？",
+   "gl": [
+    [
+     "here and there",
+     "g.here-and-there",
+     "偶尔、零星地。"
+    ]
+   ],
+   "from": "daniel",
+   "mail": {
+    "subject": "Re: Quick question about Chinese classes",
+    "via": "Email"
+   }
+  },
+  "d_a2": {
+   "t": "say",
+   "next": "linda",
+   "text": "Not a problem — I post the slides after every class, and you can catch up in office hours.",
+   "tr": "没问题——我每节课后都会上传课件，你也可以来答疑时间补课。",
+   "gl": [
+    [
+     "catch up",
+     "g.catch-up",
+     "把落下的进度补上。"
+    ],
+    [
+     "office hours",
+     "g.office-hours",
+     "老师固定的答疑时间——也是这个世界的名字。"
+    ]
+   ]
+  },
+  "d_b": {
+   "t": "msg",
+   "next": "d_b2",
+   "text": "Honestly? My daughter started Chinese at school and I want to be able to help with her homework. Is that silly?",
+   "tr": "说实话？我女儿在学校开始学中文了，我想能帮她做作业。这很傻吗？",
+   "gl": [
+    [
+     "Honestly?",
+     "g.honestly",
+     "他在坦白真正的原因。"
+    ]
+   ],
+   "from": "daniel",
+   "mail": {
+    "subject": "Re: Quick question about Chinese classes",
+    "via": "Email"
+   }
+  },
+  "d_b2": {
+   "t": "say",
+   "next": "linda",
+   "text": "Not silly at all. That's one of the best reasons I've heard. Form attached!",
+   "tr": "一点都不傻。这是我听过最好的理由之一。报名表在附件里！",
+   "gl": [
+    [
+     "Not silly at all",
+     "g.not-at-all",
+     "完全否定对方的担心。"
+    ]
+   ]
+  },
+  "d_c": {
+   "t": "msg",
+   "next": "linda",
+   "text": "67! Okay, now I have no excuse 😄 Signing up tonight.",
+   "tr": "67岁！好吧，我没借口了 😄 今晚就报名。",
+   "gl": [
+    [
+     "I have no excuse",
+     "g.no-excuse",
+     "被说服了，带着幽默。"
+    ]
+   ],
+   "from": "daniel",
+   "mail": {
+    "subject": "Re: Quick question about Chinese classes",
+    "via": "Email"
+   }
+  },
+  "linda": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Morning! Quick ask — we got nine more beginner sign-ups over the weekend. Any chance you could take a second section on Thursdays, 5 to 6:30? Totally fine if not, I know your plate is full.",
+   "tr": "早！有个小请求——周末又有九个零基础学员报名了。你有没有可能周四5点到6点半再开一个班？不行也完全没关系，我知道你手上事情很多。",
+   "gl": [
+    [
+     "Quick ask",
+     "g.quick-ask",
+     "职场里提出小请求的开场，显得不给压力。"
+    ],
+    [
+     "Any chance you could",
+     "g.any-chance",
+     "非常礼貌的请求方式，给对方留余地。"
+    ],
+    [
+     "your plate is full",
+     "p.on-my-plate",
+     "“你手上事情很多”，同一个比喻换了说法。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "Morning! Got a sec? We got nine more beginner sign-ups over the weekend. Any chance you could take a second section on Thursdays, 5 to 6:30? Totally fine if not, I know your plate is full.",
+     "tr": "早！有空吗？周末又有九个零基础学员报名了。你有没有可能周四5点到6点半再开一个班？不行也完全没关系，我知道你手上事情很多。",
+     "gl": [
+      [
+       "Got a sec?",
+       "p.got-a-sec",
+       "职场里开口前先问“有空吗”。"
+      ],
+      [
+       "Any chance you could",
+       "g.any-chance",
+       "非常礼貌的请求方式，给对方留余地。"
+      ],
+      [
+       "your plate is full",
+       "p.on-my-plate",
+       "“你手上事情很多”，同一个比喻换了说法。"
+      ]
+     ]
+    }
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "r1": {
+   "t": "read",
+   "q": "Linda says \"Totally fine if not.\" What does she mean?",
+   "opts": [
+    {
+     "text": "She really needs a yes — and she's also giving you a real, polite way out.",
+     "fit": "likely",
+     "why": "Nine sign-ups and no teacher is a real problem. \"Totally fine if not\" is genuine politeness, not a trick: you can say no, but the need doesn't go away."
+    },
+    {
+     "text": "She doesn't care either way.",
+     "fit": "unlikely",
+     "why": "She wouldn't message you at 8 AM on a Monday about something she doesn't care about."
+    },
+    {
+     "text": "It's a test of how committed you are.",
+     "fit": "unlikely",
+     "why": "American workplace requests often come with an exit. Taking it is normal."
+    }
+   ],
+   "next": "c2",
+   "zh": "美式职场的请求常常留一个“可以拒绝”的台阶。这是真的礼貌，但需求也是真的。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Happy to! Thursdays work. Can we cap it at 15?",
+     "tr": "乐意！周四可以。能把人数上限定在15个吗？",
+     "gl": [
+      [
+       "Happy to!",
+       "g.happy-to",
+       "职场里爽快答应的常用说法。"
+      ],
+      [
+       "cap it at 15",
+       "g.cap-at",
+       "设定上限。"
+      ]
+     ],
+     "next": "l_a",
+     "tone": "yes, with a limit",
+     "set": {
+      "thursday": "yes"
+     }
+    },
+    {
+     "text": "I'd love to help, but I can't do Thursdays this term. Could I do Saturday mornings instead?",
+     "tr": "我很想帮忙，但这学期周四我真的不行。改成周六上午可以吗？",
+     "gl": [
+      [
+       "I'd love to help, but",
+       "g.love-to-but",
+       "先表达意愿再拒绝，是礼貌拒绝的标准结构。"
+      ]
+     ],
+     "next": "l_b",
+     "tone": "counteroffer",
+     "set": {
+      "thursday": "counter"
+     }
+    },
+    {
+     "text": "Let me check my schedule and get back to you by noon?",
+     "tr": "我查一下日程，中午前回复你？",
+     "gl": [
+      [
+       "check my schedule",
+       "g.check-my-schedule",
+       "第一季你也这么说过——这次是在工作里。"
+      ],
+      [
+       "get back to you",
+       "g.get-back-to-you",
+       "给出明确的回复时间。"
+      ]
+     ],
+     "next": "l_c",
+     "tone": "take time",
+     "set": {
+      "thursday": "later"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Linda"
+  },
+  "l_a": {
+   "t": "msg",
+   "next": "class",
+   "text": "You're a lifesaver. Fifteen is perfect.",
+   "tr": "你真是救星。15个正好。",
+   "gl": [
+    [
+     "You're a lifesaver",
+     "g.lifesaver",
+     "强烈的感谢。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "l_b": {
+   "t": "msg",
+   "next": "class",
+   "text": "Ooh, Saturday might actually work better for the working adults. Let me look into rooms.",
+   "tr": "哦，周六说不定对上班族更合适。我去看看有没有教室。",
+   "gl": [
+    [
+     "look into",
+     "g.look-into",
+     "调查、了解一下。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "l_c": {
+   "t": "msg",
+   "next": "class",
+   "text": "Of course! Noon is great 🙏",
+   "tr": "当然！中午很好 🙏",
+   "alts": [
+    {
+     "text": "No worries! Noon is great 🙏",
+     "tr": "没问题！中午很好 🙏",
+     "gl": [
+      [
+       "No worries",
+       "p.no-worries",
+       "同一个表达，从朋友之间换到了上司口中。"
+      ]
+     ]
+    }
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "class": {
+   "t": "scene",
+   "next": "class.2",
+   "text": "10:00 AM. Room 204. Twenty-two students and a projector that only works if someone holds the cable.",
+   "tr": "上午10点。204教室。二十二个学生，还有一台必须有人扶着线才能用的投影仪。"
+  },
+  "class.2": {
+   "t": "scene",
+   "next": "t1",
+   "text": "You write 你好 on the board. A hand goes up before you've put the marker down.",
+   "tr": "你在白板上写下“你好”。马克笔还没放下，就有人举手了。"
+  },
+  "t1": {
+   "t": "msg",
+   "next": "t1s",
+   "text": "Hi! Yes ma'am. Quick question. Is this class, like, easy? My advisor said it was an easy A.",
+   "tr": "嗨！老师好。问个问题。这门课是不是，那个，很简单？我的导师说这门课很容易拿A。",
+   "gl": [
+    [
+     "Yes ma'am",
+     "g.yes-maam",
+     "美国南方的礼貌称呼，有时听起来客气得过头。"
+    ],
+    [
+     "like,",
+     "g.like-really",
+     "填充词 like，让问题听起来随意——在课堂上有点太随意了。"
+    ],
+    [
+     "an easy A",
+     "g.easy-a",
+     "轻松拿A的课。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "t1s": {
+   "t": "scene",
+   "next": "c3",
+   "text": "Twenty-one people turn to look at you. In the front row, a student named Amara looks horrified on your behalf.",
+   "tr": "二十一个人转头看你。前排一个叫 Amara 的学生替你露出了惊恐的表情。",
+   "gl": [
+    [
+     "on your behalf",
+     "g.on-behalf",
+     "替你（感到尴尬）。"
+    ]
+   ]
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "It's easy to start and hard to fake. Ask me again after the tones.",
+     "tr": "入门很容易，糊弄很难。学完声调再来问我。",
+     "gl": [
+      [
+       "hard to fake",
+       "g.hard-to-fake",
+       "装不出来——你得真学。"
+      ]
+     ],
+     "next": "t_a",
+     "tone": "witty",
+     "set": {
+      "tyler": "witty"
+     }
+    },
+    {
+     "text": "Here's the deal: practice ten minutes a day and you'll do great. Skip that and it gets hard, fast.",
+     "tr": "是这样的：每天练十分钟，你会学得很好。不练的话，很快就会变难。",
+     "gl": [
+      [
+       "Here's the deal",
+       "g.heres-the-deal",
+       "开门见山讲规则的口语开场。"
+      ]
+     ],
+     "next": "t_b",
+     "tone": "clear",
+     "set": {
+      "tyler": "clear"
+     }
+    },
+    {
+     "text": "Let's talk after class, Tyler.",
+     "tr": "下课后我们聊聊，Tyler。",
+     "next": "t_c",
+     "tone": "private",
+     "set": {
+      "tyler": "private"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The whole class is watching"
+  },
+  "t_a": {
+   "t": "msg",
+   "next": "tones",
+   "text": "Okay, fair. Respect.",
+   "tr": "好吧，有道理。佩服。",
+   "gl": [
+    [
+     "fair",
+     "p.fair",
+     "他接受了你的回答。"
+    ],
+    [
+     "Respect.",
+     "g.respect",
+     "第一季 Ethan 也这么说过。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "t_b": {
+   "t": "msg",
+   "next": "tones",
+   "text": "Ten minutes. Got it. That's like one TikTok. Okay, several TikToks.",
+   "tr": "十分钟。明白了。差不多就一个短视频。好吧，好几个短视频。",
+   "gl": [
+    [
+     "Got it",
+     "g.got-it",
+     "明白了。"
+    ],
+    [
+     "like one TikTok",
+     "g.like",
+     "like 表示“差不多”。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "t_c": {
+   "t": "msg",
+   "next": "tones",
+   "text": "Yes ma'am. Sorry.",
+   "tr": "好的老师。抱歉。",
+   "gl": [
+    [
+     "Yes ma'am",
+     "g.yes-maam",
+     "这次带着一点尴尬。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "My bad. Yes ma'am.",
+     "tr": "是我不对。好的老师。",
+     "gl": [
+      [
+       "My bad",
+       "p.my-bad",
+       "学生对老师用 my bad，轻松但有点随便。"
+      ],
+      [
+       "Yes ma'am",
+       "g.yes-maam",
+       "这次带着一点尴尬。"
+      ]
+     ]
+    }
+   ],
+   "from": "tyler"
+  },
+  "tones": {
+   "t": "scene",
+   "next": "tones.2",
+   "text": "For the next fifty minutes, twenty-two people try to say mā, má, mǎ, mà without sounding like a car alarm.",
+   "tr": "接下来的五十分钟，二十二个人努力念出 mā、má、mǎ、mà，尽量不像汽车警报。"
+  },
+  "tones.2": {
+   "t": "scene",
+   "next": "amara",
+   "text": "Tyler, annoyingly, is good at it.",
+   "tr": "让人有点不爽的是，Tyler 念得挺好。"
+  },
+  "amara": {
+   "t": "msg",
+   "next": "c4",
+   "text": "Sorry, sorry — I know you're busy. Is it okay if I record the tones on my phone? I just want to make sure I'm practicing them right.",
+   "tr": "抱歉抱歉——我知道您很忙。我可以用手机录一下声调吗？我只是想确保自己练得对。",
+   "gl": [
+    [
+     "make sure",
+     "g.make-sure",
+     "确保。"
+    ]
+   ],
+   "from": "amara"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Of course. And you don't need to apologize for asking.",
+     "tr": "当然可以。而且你问问题不用道歉。",
+     "gl": [
+      [
+       "you don't need to apologize",
+       "g.no-need-apologize",
+       "温和地点出她的习惯。"
+      ]
+     ],
+     "next": "a_a",
+     "tone": "kind",
+     "set": {
+      "amara1": "kind"
+     }
+    },
+    {
+     "text": "Sure! And come to office hours on Wednesday if you want me to listen.",
+     "tr": "当然！周三答疑时间来吧，我帮你听听。",
+     "gl": [
+      [
+       "office hours",
+       "g.office-hours",
+       "老师固定的答疑时间。"
+      ]
+     ],
+     "next": "a_b",
+     "tone": "practical",
+     "set": {
+      "amara1": "hours"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Amara"
+  },
+  "a_a": {
+   "t": "msg",
+   "next": "tylergate",
+   "text": "Okay. Thank you. Sorry — I mean, thank you!",
+   "tr": "好的。谢谢您。抱歉——我是说，谢谢！",
+   "from": "amara"
+  },
+  "a_b": {
+   "t": "msg",
+   "next": "tylergate",
+   "text": "I'll be there. Thank you so much. Sorry!",
+   "tr": "我会去的。非常感谢。抱歉！",
+   "from": "amara"
+  },
+  "tylergate": {
+   "t": "gate",
+   "if": [
+    "tyler=private"
+   ],
+   "then": "talk",
+   "else": "door"
+  },
+  "talk": {
+   "t": "msg",
+   "next": "talk.2",
+   "text": "So, about the easy A thing.",
+   "tr": "那个，关于“容易拿A”的事。",
+   "from": "tyler"
+  },
+  "talk.2": {
+   "t": "msg",
+   "next": "c5",
+   "text": "My dad kind of expects me to pull my GPA up this semester. That's all. I wasn't trying to be a jerk.",
+   "tr": "我爸有点指望我这学期把绩点拉上去。就这样。我不是故意找茬。",
+   "gl": [
+    [
+     "kind of",
+     "g.kind-of",
+     "轻描淡写——其实压力不小。"
+    ],
+    [
+     "pull my GPA up",
+     "g.pull-up",
+     "把平均绩点提上去。"
+    ],
+    [
+     "be a jerk",
+     "g.jerk",
+     "做个讨厌鬼、找茬。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I didn't think you were. Show up and practice, and you'll be fine.",
+     "tr": "我没觉得你是。来上课、好好练，你会没问题的。",
+     "next": "end_gate",
+     "tone": "reassuring",
+     "set": {
+      "tyler_talk": true
+     }
+    },
+    {
+     "text": "Thanks for telling me. That's a lot of pressure — let's make a plan.",
+     "tr": "谢谢你告诉我。压力挺大的——我们来做个计划吧。",
+     "gl": [
+      [
+       "make a plan",
+       "g.make-a-plan",
+       "把压力变成具体步骤。"
+      ]
+     ],
+     "next": "end_gate",
+     "tone": "supportive",
+     "set": {
+      "tyler_talk": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Tyler stayed behind"
+  },
+  "door": {
+   "t": "msg",
+   "next": "end_gate",
+   "text": "Hey — for real, that was a good class.",
+   "tr": "嘿——说真的，这节课挺好的。",
+   "gl": [
+    [
+     "for real",
+     "g.for-real",
+     "强调是真心的。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "end_gate": {
+   "t": "gate",
+   "if": [
+    "thursday=counter",
+    "daniel=why"
+   ],
+   "then": "end_helper",
+   "else": "end_gate2"
+  },
+  "end_gate2": {
+   "t": "gate",
+   "if": [
+    "thursday=yes"
+   ],
+   "then": "end_lifesaver",
+   "else": "end_gate3"
+  },
+  "end_gate3": {
+   "t": "gate",
+   "if": [
+    "thursday=counter"
+   ],
+   "then": "end_saturday",
+   "else": "end_noon"
+  },
+  "end_lifesaver": {
+   "t": "end",
+   "title": "Lifesaver",
+   "text": "Two sections, forty-one beginners, one projector cable. By the afternoon there's a coffee on your desk with a sticky note: \"You're a lifesaver. —L\"",
+   "zh": "两个班，四十一个零基础学员，一根投影仪线。到了下午，你桌上多了一杯咖啡，便利贴上写着：“你是救星。——L”"
+  },
+  "end_saturday": {
+   "t": "end",
+   "title": "Saturday mornings",
+   "text": "A new section for people who work all week, Saturdays at 10. Linda found a room with a projector that works without anyone holding the cable.",
+   "zh": "给工作日上班的人新开的班，每周六上午10点。Linda 找到了一间投影仪不用人扶也能用的教室。"
+  },
+  "end_noon": {
+   "t": "end",
+   "title": "A better yes",
+   "text": "At 11:58 you said yes — with a cap of fifteen and a room with working outlets. Taking two hours to think made it a better yes.",
+   "zh": "11:58，你答应了——人数上限15人，还要一间插座能用的教室。花两个小时想一想，让这个“好”说得更好。"
+  },
+  "end_helper": {
+   "t": "end",
+   "title": "Homework helper",
+   "text": "Saturday, 10 AM, first class: Daniel sits in the front row with a brand-new notebook. On the first page, in careful pinyin: wǒ shì bàba.",
+   "hidden": true,
+   "zh": "周六上午10点，第一节课：Daniel 坐在第一排，拿着一个全新的笔记本。第一页上，他用工整的拼音写着：wǒ shì bàba（我是爸爸）。"
+  }
+ }
+}

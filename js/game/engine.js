@@ -20,8 +20,8 @@ export function condTrue(cond, flags = {}, res = {}) {
       const v = Number(m[1] in res ? res[m[1]] : flags[m[1]] || 0), n = Number(m[3]);
       return m[2] === '<' ? v < n : m[2] === '<=' ? v <= n : m[2] === '>' ? v > n : v >= n;
     }
-    if ((m = c.match(/^!(\w+)$/))) return !flags[m[1]];
-    if ((m = c.match(/^(\w+)=(.+)$/))) return String(flags[m[1]]) === m[2];
+    if ((m = c.match(/^!([\w.-]+)$/))) return !flags[m[1]];
+    if ((m = c.match(/^([\w.-]+)=(.+)$/))) return m[2].split('|').includes(String(flags[m[1]]));
     return !!flags[c];
   });
 }
@@ -29,8 +29,8 @@ export function condTrue(cond, flags = {}, res = {}) {
 // ---------- runs ----------
 export function newRun(pack, { worldFlags = {}, seed = Date.now() } = {}) {
   return {
-    ep: pack.id, v: pack.version, node: pack.start, flags: {}, world: { ...worldFlags },
-    res: { ...(pack.resources || {}) }, log: [], stack: [], used: [], slots: {},
+    ep: pack.id, v: pack.version, rev: pack.rev || 0, node: pack.start, flags: {}, world: { ...worldFlags },
+    res: { ...(pack.resources || {}) }, log: [], stack: [], used: [], slots: {}, alts: {},
     seed: seed >>> 0, stop: null, ending: null, startedAt: Date.now(), updatedAt: Date.now(), waitUntil: null,
   };
 }
@@ -96,23 +96,56 @@ function applyEffects(st, src) {
   if (src.stop) st.stop = src.stop;
 }
 
-/** Text for a node or option, with any expression slot filled. The pick is cached in st.slots so a resumed run reads the same. */
-export function fillText(st, key, obj, { pick, phrases = {} } = {}) {
-  const base = { text: obj.text, x: obj.x || [], tr: obj.tr || null, gl: obj.gl || [] };
-  if (!obj.slot || !obj.text.includes('{slot}')) return base;
+/** Text for a node or option.
+ *  Echo: a line may carry `alts` (other wordings with the same meaning); pickAlt chooses one and the
+ *  choice is cached in st.alts so a resumed run reads the same. Then any {slot} is filled (cached in st.slots). */
+export function fillText(st, key, obj, { pick, phrases = {}, pickAlt } = {}) {
+  let a = 0;
+  if (Array.isArray(obj.alts) && obj.alts.length) {
+    st.alts = st.alts || {};
+    a = st.alts[key];
+    if (!(Number.isInteger(a) && a >= 0 && a <= obj.alts.length)) {
+      a = pickAlt ? pickAlt([obj, ...obj.alts], obj) : 0;
+      if (!(Number.isInteger(a) && a >= 0 && a <= obj.alts.length)) a = 0;
+      st.alts[key] = a;
+    }
+  }
+  const src = a ? { ...obj, text: obj.alts[a - 1].text, tr: obj.alts[a - 1].tr || null, gl: obj.alts[a - 1].gl || [], x: obj.alts[a - 1].x || [], slot: null } : obj;
+  const base = { text: src.text, x: src.x || [], tr: src.tr || null, gl: src.gl || [], a };
+  if (!src.slot || !src.text.includes('{slot}')) return base;
   let pid = st.slots[key];
-  if (!pid || !phrases[pid]) { pid = (pick && pick(obj.slot)) || obj.slot.def; st.slots[key] = pid; }
+  if (!pid || !phrases[pid]) { pid = (pick && pick(src.slot)) || src.slot.def; st.slots[key] = pid; }
   const ph = phrases[pid];
   let fill = ph ? ph.text : '';
-  const at = obj.text.indexOf('{slot}');
-  if (at === 0 || /[.!?—]\s*$/.test(obj.text.slice(0, at))) fill = fill.charAt(0).toUpperCase() + fill.slice(1);
+  const at = src.text.indexOf('{slot}');
+  if (at === 0 || /[.!?—]\s*$/.test(src.text.slice(0, at))) fill = fill.charAt(0).toUpperCase() + fill.slice(1);
   const zh = ph && ph.zh ? ph.zh.replace(/（.*?）|\(.*?\)/g, '').trim() : '';
   return {
-    text: obj.text.replace('{slot}', fill).replace(/\s+([,.!?])/g, '$1'),
-    x: [...(obj.x || []), pid],
+    text: src.text.replace('{slot}', fill).replace(/\s+([,.!?])/g, '$1'),
+    x: [...(src.x || []), pid],
     tr: base.tr ? base.tr.replace('{slot}', zh) : null,
     gl: ph ? [[fill, pid, ''], ...base.gl] : base.gl,
+    a,
   };
+}
+
+/** Content revisions: re-read every logged line from the current pack (same structure version),
+ *  so fixed typos, translations and notes reach runs that were saved before the fix. */
+export function relog(pack, decks, st, { phrases = {} } = {}) {
+  for (const e of st.log || []) {
+    if (!e.n || e.own) continue;
+    const n = nodeById(pack, decks, e.n);
+    if (!n) continue;
+    let f = null;
+    if (e.k === 'me' && Number.isInteger(e.picked) && n.opts && n.opts[e.picked]) f = fillText(st, e.n + '#' + e.picked, n.opts[e.picked], { phrases });
+    else if (n.text && (n.t === 'msg' || n.t === 'say' || n.t === 'scene')) f = fillText(st, e.n, n, { phrases });
+    if (!f) continue;
+    e.text = f.text; e.x = f.x;
+    if (f.tr) e.tr = f.tr; else delete e.tr;
+    if (f.gl && f.gl.length) e.gl = f.gl; else delete e.gl;
+  }
+  st.rev = pack.rev || 0;
+  return st;
 }
 
 /** Tap to Understand: Split a line into plain text and tappable chunks. Chunks never overlap; first match wins. */
@@ -144,8 +177,9 @@ export function segments(text, gl) {
 export function advance(pack, decks, st, extra = {}) {
   const n = nodeById(pack, decks, st.node);
   if (!n) return;
-  const entry = { k: n.t, th: n.th || null };
+  const entry = { k: n.t, th: n.th || null, n: st.node };
   const line = { text: extra.text || n.text, x: extra.x || n.x || [] };
+  if (extra.a) entry.a = extra.a;
   const help = { tr: extra.tr !== undefined ? extra.tr : (n.tr || null), gl: extra.gl || n.gl || [] };
   if (help.tr) line.tr = help.tr;
   if (help.gl.length) line.gl = help.gl;
@@ -165,7 +199,7 @@ export function advance(pack, decks, st, extra = {}) {
 export function choose(pack, decks, st, idx, { own = null, text = null, x = null, tr, gl } = {}) {
   const n = nodeById(pack, decks, st.node);
   const o = n.opts[idx];
-  const entry = { k: 'me', th: n.th || null, text: own || text || o.text, own: !!own, picked: idx, x: x || o.x || [] };
+  const entry = { k: 'me', th: n.th || null, n: st.node, text: own || text || o.text, own: !!own, picked: idx, x: x || o.x || [] };
   if (!own) { const t = tr !== undefined ? tr : o.tr; const g = gl || o.gl; if (t) entry.tr = t; if (g && g.length) entry.gl = g; }
   st.log.push(entry);
   applyEffects(st, o);

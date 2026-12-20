@@ -3,7 +3,7 @@
 // Modes: 'english' (no help shown), 'tap' (default: quiet underlines, help on tap), 'full' (Chinese shown right away).
 import { h } from '../ui.js';
 import * as data from '../data.js';
-import { phrases as getPhrases, episodes, decks } from '../content.js';
+import { phrases as getPhrases, episodes, decks, worldInfo } from '../content.js';
 import { deriveHelp } from './progress.js';
 import { segments } from './engine.js';
 import { levelDots } from './phrasebook.js';
@@ -106,6 +106,15 @@ export function trLine(tr) {
 /** Kept for compatibility: translation now has its own button, so tapping the bubble does nothing extra. */
 export function tapToTranslate() {}
 
+const WORLD_NAMES = { textme: 'Text Me', passport: 'Passport', overheard: 'Overheard' };
+/** Echo: where you've met this phrase — "Seen in 3 situations: Text Me · friend, Office Hours · colleague". */
+export function situations(pstate) {
+  const ctx = pstate && pstate.ctx ? [...pstate.ctx] : [];
+  if (!ctx.length) return null;
+  const label = c => { const [w, r] = c.split('/'); const name = WORLD_NAMES[w] || (worldInfo(w) || {}).title || w; return r && r !== 'other' ? `${name} · ${r}` : name; };
+  return h('p', { class: 'gl-ctx' }, h('span', { class: 'k' }, ctx.length === 1 ? 'Seen in 1 situation' : `Seen in ${ctx.length} situations`), ctx.map(label).join(' · '));
+}
+
 /** The phrase card. ctx = what it means in this line (optional). */
 export function openCard(id, { ctx = '', surface = '', where = '', state: pstate = null, closeLabel = 'Back to the story' } = {}) {
   const p = getPhrases()[id];
@@ -156,6 +165,7 @@ export function openCard(id, { ctx = '', surface = '', where = '', state: pstate
       p.ex ? h('p', { class: 'gl-ex' }, h('span', { class: 'k' }, 'Another way to use it'), '“' + p.ex + '”') : null,
       pstate ? h('div', { class: 'p-meta' }, levelDots(level), h('span', {}, PHRASE_LEVELS[level])) : null,
       pstate && pstate.firstWhere ? h('p', { class: 'muted sm' }, 'First met in: ' + pstate.firstWhere) : null,
+      situations(pstate),
       mode === 'english' ? null : zhBtn,
       mode === 'english' ? null : zhBox,
       reviewNote,

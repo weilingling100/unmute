@@ -1,0 +1,1165 @@
+{
+ "id": "textme-s2-e1",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Before March",
+ "order": 1,
+ "title": "New year, new zip code",
+ "tagline": "Maya made it to Denver. She says she likes the quiet.",
+ "when": "Saturday, 8:04 AM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Just moved from Chicago to Denver for a new job. Says she's fine.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland, in Iași until March. Remote engineer, strong opinions about cheese, bad at saying things in person.",
+   "color": "#3D7EA6",
+   "rel": "romance",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "claire": {
+   "name": "Claire",
+   "bio": "Ethan's older sister. ER nurse in Seattle. Says exactly what she thinks, usually after a night shift.",
+   "color": "#7A5CA8",
+   "rel": "acquaintance",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "Ethan"
+  },
+  "claire": {
+   "title": "+1 (206) •••-••41",
+   "after": {
+    "flag": "claire_saved",
+    "title": "Claire"
+   },
+   "color": "#7A5CA8"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "happy new year from DENVER 🏔️",
+   "tr": "来自丹佛的新年快乐 🏔️",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "start.3",
+   "text": "it's 11pm here and I'm sitting on an air mattress eating cereal out of a mug",
+   "tr": "这边晚上11点，我坐在充气床垫上，用马克杯吃麦片",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.3": {
+   "t": "msg",
+   "next": "start.4",
+   "text": "the bowls are in a box. somewhere",
+   "tr": "碗在某个箱子里。也不知道哪个",
+   "from": "maya",
+   "th": "maya"
+  },
+  "start.4": {
+   "t": "msg",
+   "next": "c1",
+   "text": "also my view is a parking garage. very inspiring. 10/10",
+   "tr": "还有，我窗外是个停车楼。非常励志。满分",
+   "gl": [
+    [
+     "very inspiring",
+     "g.very-inspiring",
+     "反话：一点都不励志，她在自嘲。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "MAYA. you did it. you actually moved 🎉",
+     "tr": "MAYA！你做到了！你真的搬过去了 🎉",
+     "gl": [
+      [
+       "you did it",
+       "g.you-did-it",
+       "为她迈出这一步真心高兴。"
+      ]
+     ],
+     "next": "move",
+     "tone": "hype",
+     "set": {
+      "s2_open": "hype"
+     }
+    },
+    {
+     "text": "cereal out of a mug is a valid life choice",
+     "tr": "用马克杯吃麦片也是一种正当的人生选择",
+     "gl": [
+      [
+       "a valid life choice",
+       "g.valid-choice",
+       "一本正经地支持她的狼狈，是朋友间的幽默。"
+      ]
+     ],
+     "next": "move",
+     "tone": "deadpan",
+     "set": {
+      "s2_open": "deadpan"
+     }
+    },
+    {
+     "text": "wait. 11pm, alone, on an air mattress? how are you really doing?",
+     "tr": "等等。晚上11点，一个人，睡充气床垫？你到底过得怎么样？",
+     "gl": [
+      [
+       "how are you really doing?",
+       "g.really-doing",
+       "加了 really，表示你不想听客套话。"
+      ]
+     ],
+     "alts": [
+      {
+       "text": "just checking in — 11pm, alone, on an air mattress? how are you really doing?",
+       "tr": "就想问问——晚上11点，一个人，睡充气床垫？你到底过得怎么样？",
+       "gl": [
+        [
+         "just checking in",
+         "p.check-in",
+         "轻轻地表示关心，不显得紧张。"
+        ],
+        [
+         "how are you really doing?",
+         "g.really-doing",
+         "加了 really，表示你不想听客套话。"
+        ]
+       ]
+      }
+     ],
+     "next": "move",
+     "tone": "caring",
+     "set": {
+      "s2_open": "caring"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Maya",
+   "th": "maya"
+  },
+  "move": {
+   "t": "msg",
+   "next": "move.2",
+   "text": "thank you. it's been a lot",
+   "tr": "谢谢。这阵子事情有点多",
+   "gl": [
+    [
+     "it's been a lot",
+     "g.been-a-lot",
+     "轻描淡写地承认：最近压力不小。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "move.2": {
+   "t": "msg",
+   "next": "move.3",
+   "text": "the movers were 4 hours late and one of them called my couch \"a choice\"",
+   "tr": "搬家工人晚到了4个小时，其中一个人说我的沙发“挺有个性”",
+   "gl": [
+    [
+     "\"a choice\"",
+     "g.a-choice",
+     "委婉的嘲讽：不说难看，说“是一种选择”。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "move.3": {
+   "t": "msg",
+   "next": "move.4",
+   "text": "I start Monday. new job, new city, new zip code. very main character of me",
+   "tr": "我周一入职。新工作、新城市、新邮编。我真是很有主角感",
+   "gl": [
+    [
+     "very main character of me",
+     "g.main-character",
+     "自嘲：觉得自己像电影主角一样在开启新篇章。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "move.4": {
+   "t": "msg",
+   "next": "r1",
+   "text": "honestly I'm good though. I like the quiet",
+   "tr": "说真的，我挺好的。我喜欢安静",
+   "gl": [
+    [
+     "honestly",
+     "g.honestly",
+     "她想让这句话听起来很真诚。"
+    ],
+    [
+     "though",
+     "g.though",
+     "句末的“不过”，暗示前面说的事其实不轻松。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "ngl I'm good though. I like the quiet",
+     "tr": "说实话，我挺好的。我喜欢安静",
+     "gl": [
+      [
+       "ngl",
+       "p.ngl",
+       "“说实话”——她想显得坦诚。"
+      ],
+      [
+       "though",
+       "g.though",
+       "句末的“不过”，暗示前面说的事其实不轻松。"
+      ]
+     ]
+    }
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "r1": {
+   "t": "read",
+   "q": "Maya says she likes the quiet. What do you hear?",
+   "opts": [
+    {
+     "text": "She really enjoys some peace after a stressful move.",
+     "fit": "possible",
+     "why": "Moving is exhausting. Wanting quiet is normal, and she may mean it."
+    },
+    {
+     "text": "She's lonely and isn't ready to say it.",
+     "fit": "likely",
+     "why": "11 PM, air mattress, cereal in a mug — and she's texting you. \"I like the quiet\" sounds like a brave face."
+    },
+    {
+     "text": "She's annoyed you haven't visited yet.",
+     "fit": "unlikely",
+     "why": "Nothing she wrote points at you."
+    }
+   ],
+   "next": "visitgate",
+   "th": "maya",
+   "zh": "“我喜欢安静”可能是真心话，也可能在掩饰孤单。看看她是在什么时间、什么状态下说的。"
+  },
+  "visitgate": {
+   "t": "gate",
+   "if": [
+    "promise_visit"
+   ],
+   "then": "visit",
+   "else": "jordan"
+  },
+  "visit": {
+   "t": "msg",
+   "next": "jordan",
+   "text": "also the spreadsheet for your spring visit has 3 tabs now. one is just restaurants",
+   "tr": "对了，你春天来玩的那张表格现在有3个分页了。其中一页全是餐厅",
+   "from": "maya",
+   "th": "maya"
+  },
+  "jordan": {
+   "t": "msg",
+   "next": "jordan.2",
+   "text": "my roommate jordan keeps inviting me to stuff",
+   "tr": "我室友 Jordan 一直约我出去玩",
+   "gl": [
+    [
+     "keeps inviting me",
+     "g.keeps-asking",
+     "反复邀请，带一点无奈。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "jordan.2": {
+   "t": "msg",
+   "next": "jordan.3",
+   "text": "she's really nice. like, aggressively nice. midwest nice",
+   "tr": "她人特别好。好到有点吓人。典型的中西部式热情",
+   "gl": [
+    [
+     "aggressively nice",
+     "g.aggressively-nice",
+     "好得过头，让人有点招架不住。"
+    ],
+    [
+     "midwest nice",
+     "g.midwest-nice",
+     "美国中西部人出了名的客气热情。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "jordan.3": {
+   "t": "msg",
+   "next": "jordan.4",
+   "text": "today she asked if I wanted to grab a bite with her coworkers and I said I was wiped from the move",
+   "tr": "今天她问我要不要跟她同事一起随便吃点东西，我说搬家累瘫了",
+   "gl": [
+    [
+     "grab a bite",
+     "g.grab-a-bite",
+     "随便吃点东西，很口语。"
+    ],
+    [
+     "wiped",
+     "g.wiped",
+     "累坏了，没力气了。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya",
+   "alts": [
+    {
+     "text": "today she asked if I wanted to grab a bite with her coworkers and I was like \"can I take a rain check? I'm wiped\"",
+     "tr": "今天她问我要不要跟她同事一起随便吃点东西，我说“改天行吗？我累瘫了”",
+     "gl": [
+      [
+       "grab a bite",
+       "g.grab-a-bite",
+       "随便吃点东西，很口语。"
+      ],
+      [
+       "can I take a rain check?",
+       "p.rain-check",
+       "礼貌地改天——但 Maya 可能并不打算真的改天。"
+      ],
+      [
+       "wiped",
+       "g.wiped",
+       "累坏了，没力气了。"
+      ]
+     ]
+    }
+   ]
+  },
+  "jordan.4": {
+   "t": "msg",
+   "next": "c2",
+   "text": "which. I was. kind of",
+   "tr": "确实。我是累了。算是吧",
+   "gl": [
+    [
+     "kind of",
+     "g.kind-of",
+     "她自己也承认这只是一半的理由。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "you're allowed to be tired. you literally just moved across the country",
+     "tr": "你累是正常的。你可是刚搬到了半个美国之外",
+     "gl": [
+      [
+       "you're allowed to",
+       "g.allowed-to",
+       "给她“可以这样”的许可，减轻她的压力。"
+      ],
+      [
+       "literally",
+       "g.literally",
+       "加强语气。"
+      ]
+     ],
+     "next": "rest",
+     "tone": "validating",
+     "set": {
+      "nudge": "rest"
+     }
+    },
+    {
+     "text": "ok but say yes to the next one. even if it's weird",
+     "tr": "好吧，但下一次你得答应。哪怕很奇怪",
+     "gl": [
+      [
+       "even if it's weird",
+       "g.even-if",
+       "提前堵住她的借口。"
+      ]
+     ],
+     "next": "push",
+     "tone": "nudge",
+     "set": {
+      "nudge": "push"
+     }
+    },
+    {
+     "text": "want to video call? it's 8am here, I have coffee and zero plans",
+     "tr": "要不要视频？我这边早上8点，有咖啡，完全没安排",
+     "gl": [
+      [
+       "zero plans",
+       "g.zero-plan",
+       "用 zero 代替 no，更口语，表示“我有的是时间”。"
+      ]
+     ],
+     "next": "call",
+     "tone": "present",
+     "set": {
+      "nudge": "call"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you tell her?",
+   "th": "maya"
+  },
+  "rest": {
+   "t": "msg",
+   "next": "rest.2",
+   "text": "thank you. everyone keeps telling me to \"put myself out there\" like I'm a flyer",
+   "tr": "谢谢你。大家都让我“多出去走走”，好像我是一张传单",
+   "gl": [
+    [
+     "put myself out there",
+     "g.put-yourself-out-there",
+     "主动社交、认识新的人；她拿这个说法开玩笑。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "rest.2": {
+   "t": "msg",
+   "next": "ikea",
+   "text": "but also…",
+   "tr": "不过……",
+   "from": "maya",
+   "th": "maya"
+  },
+  "push": {
+   "t": "msg",
+   "next": "push.2",
+   "text": "ugh. you sound like my mom",
+   "tr": "唉。你说话跟我妈一样",
+   "gl": [
+    [
+     "you sound like my mom",
+     "g.sound-like",
+     "抱怨你太像家长——但其实知道你说得对。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "push.2": {
+   "t": "msg",
+   "next": "push.3",
+   "text": "but correct. fine. next one. even if it's line dancing",
+   "tr": "但你说得对。好吧。下一次。哪怕是跳排舞",
+   "from": "maya",
+   "th": "maya"
+  },
+  "push.3": {
+   "t": "msg",
+   "next": "ikea",
+   "text": "also can I tell you something dumb",
+   "tr": "还有，我能跟你说件蠢事吗",
+   "from": "maya",
+   "th": "maya"
+  },
+  "call": {
+   "t": "msg",
+   "next": "callw",
+   "text": "omg yes. give me 2 min, I need to find my charger. it's in a box",
+   "tr": "天哪好啊。给我两分钟，我得找充电器。在某个箱子里",
+   "from": "maya",
+   "th": "maya"
+  },
+  "callw": {
+   "t": "wait",
+   "label": "📹 Video call · 41 minutes",
+   "hours": 0,
+   "next": "call2",
+   "th": "maya"
+  },
+  "call2": {
+   "t": "msg",
+   "next": "call2.2",
+   "text": "ok that call fixed like 60% of me",
+   "tr": "好，那通电话治好了我大概60%",
+   "gl": [
+    [
+     "like 60%",
+     "g.like",
+     "like 放在数字前表示“大概”。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "call2.2": {
+   "t": "msg",
+   "next": "ikea",
+   "text": "I didn't tell you on the call but",
+   "tr": "电话里我没说，但是",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea": {
+   "t": "msg",
+   "next": "ikea.2",
+   "text": "I cried in IKEA today",
+   "tr": "我今天在宜家哭了",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea.2": {
+   "t": "msg",
+   "next": "ikea.3",
+   "text": "in the kitchen section. there was a fake family dinner set up. fake bread and everything",
+   "tr": "在厨房区。那里摆了一桌假的全家晚餐。连面包都是假的",
+   "gl": [
+    [
+     "and everything",
+     "g.and-everything",
+     "“连……都有”，强调细节齐全。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea.3": {
+   "t": "msg",
+   "next": "ikea.4",
+   "text": "and I just stood there like 🧍‍♀️",
+   "tr": "我就在那儿站着，像这样 🧍‍♀️",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea.4": {
+   "t": "msg",
+   "next": "c3",
+   "text": "anyway. it's whatever",
+   "tr": "总之。无所谓啦",
+   "gl": [
+    [
+     "anyway",
+     "g.anyway",
+     "她想把话题岔开。"
+    ],
+    [
+     "it's whatever",
+     "p.its-whatever",
+     "又是这句——她在装作不在意。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "the fake bread got to you. it gets to all of us",
+     "tr": "假面包戳中你了。谁都扛不住",
+     "gl": [
+      [
+       "got to you",
+       "g.get-to-someone",
+       "某样东西“触动了你”，让你情绪上来。"
+      ]
+     ],
+     "next": "ikea_funny",
+     "tone": "funny"
+    },
+    {
+     "text": "it's not whatever. it's a huge change and it's ok that it's hard",
+     "tr": "这不是无所谓。这是很大的变化，觉得难是正常的",
+     "gl": [
+      [
+       "it's not whatever",
+       "p.its-whatever",
+       "你把她的话原样反驳回去，温柔但直接。"
+      ]
+     ],
+     "next": "ikea_real",
+     "tone": "direct"
+    },
+    {
+     "text": "I cried in a supermarket once because they played a song from home. you're in good company",
+     "tr": "我有一次在超市哭了，因为放了一首家乡的歌。你不孤单",
+     "gl": [
+      [
+       "you're in good company",
+       "g.good-company",
+       "“你不是一个人”，用自己的经历陪她。"
+      ]
+     ],
+     "next": "ikea_share",
+     "tone": "sharing",
+     "set": {
+      "shared_home": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Maya cried in IKEA",
+   "th": "maya"
+  },
+  "ikea_funny": {
+   "t": "msg",
+   "next": "ikea_funny.2",
+   "text": "😂 the bread was SO convincing",
+   "tr": "😂 那面包太逼真了",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea_funny.2": {
+   "t": "msg",
+   "next": "ethangate",
+   "text": "ok. I feel slightly less insane",
+   "tr": "好吧。我感觉自己稍微没那么疯了",
+   "gl": [
+    [
+     "slightly less insane",
+     "g.less-insane",
+     "自嘲式地说心情好一点了。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea_real": {
+   "t": "msg",
+   "next": "ikea_real.2",
+   "text": "…yeah",
+   "tr": "……嗯",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea_real.2": {
+   "t": "msg",
+   "next": "ikea_real.3",
+   "text": "it's hard. I keep waiting for it to feel like home and it just feels like a hotel I pay rent for",
+   "tr": "很难。我一直在等它变得像家，可它只像一个我得交房租的酒店",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea_real.3": {
+   "t": "msg",
+   "next": "ethangate",
+   "text": "ok. said it. thank you for not letting me \"whatever\" my way out of it",
+   "tr": "好。说出来了。谢谢你没让我用一句“无所谓”糊弄过去",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea_share": {
+   "t": "msg",
+   "next": "ikea_share.2",
+   "text": "wait you never told me that",
+   "tr": "等等，你从来没跟我说过这个",
+   "from": "maya",
+   "th": "maya"
+  },
+  "ikea_share.2": {
+   "t": "msg",
+   "next": "ethangate",
+   "text": "ok that actually helps. weirdly",
+   "tr": "好吧，这真的有用。说来奇怪",
+   "gl": [
+    [
+     "weirdly",
+     "g.weirdly",
+     "放在句末：“说来也怪”。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "ethangate": {
+   "t": "gate",
+   "if": [
+    "rel=yes"
+   ],
+   "then": "e_yes",
+   "else": "ethangate2"
+  },
+  "ethangate2": {
+   "t": "gate",
+   "if": [
+    "rel=slow"
+   ],
+   "then": "e_slow",
+   "else": "ethangate3"
+  },
+  "ethangate3": {
+   "t": "gate",
+   "if": [
+    "end_textme-s1-e5=end_space"
+   ],
+   "then": "e_space",
+   "else": "e_friends"
+  },
+  "e_yes": {
+   "t": "msg",
+   "next": "e_yes.2",
+   "text": "good morning. I made my first ever New Year's resolution",
+   "tr": "早上好。我定了人生第一个新年计划",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "e_yes.2": {
+   "t": "msg",
+   "next": "e_yes.3",
+   "text": "\"learn to make sarmale without setting off the smoke alarm\"",
+   "tr": "“学会做罗马尼亚菜卷，而且不触发烟雾报警器”",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "e_yes.3": {
+   "t": "msg",
+   "next": "ce_yes",
+   "text": "very ambitious. I'm aware",
+   "tr": "非常有野心。我知道",
+   "gl": [
+    [
+     "I'm aware",
+     "g.im-aware",
+     "自嘲地承认，带点冷幽默。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_yes": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I believe in you. I'll keep the windows open",
+     "tr": "我相信你。我会把窗户开着",
+     "gl": [
+      [
+       "I believe in you",
+       "g.believe-in-you",
+       "鼓励——这里带着玩笑。"
+      ]
+     ],
+     "next": "ce_yes2",
+     "tone": "teasing"
+    },
+    {
+     "text": "or you could come over tonight and eat mine",
+     "tr": "或者你今晚过来吃我做的",
+     "gl": [
+      [
+       "come over",
+       "g.come-over",
+       "到我家来。"
+      ]
+     ],
+     "next": "ce_yes3",
+     "tone": "flirty",
+     "set": {
+      "sarmale": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Ethan",
+   "th": "ethan"
+  },
+  "ce_yes2": {
+   "t": "msg",
+   "next": "knock",
+   "text": "the smoke alarm and I have an understanding now",
+   "tr": "我和烟雾报警器现在已经达成了默契",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_yes3": {
+   "t": "msg",
+   "next": "ce_yes3.2",
+   "text": "that is a much better resolution. 7?",
+   "tr": "这个计划好多了。7点？",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_yes3.2": {
+   "t": "msg",
+   "next": "knock",
+   "text": "I'll bring wine and zero cooking skills",
+   "tr": "我带酒，以及零厨艺",
+   "gl": [
+    [
+     "zero cooking skills",
+     "g.zero-plan",
+     "用 zero 自嘲。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "e_slow": {
+   "t": "msg",
+   "next": "ce_slow",
+   "text": "happy new year 🙂 walk in Copou later? it's freezing but the sun is out",
+   "tr": "新年快乐 🙂 晚点去 Copou 公园散步吗？冷死了，不过出太阳了",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_slow": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm down. 3pm?",
+     "tr": "好啊。下午3点？",
+     "gl": [
+      [
+       "I'm down",
+       "p.im-down",
+       "爽快地答应。"
+      ]
+     ],
+     "next": "ce_slow2",
+     "tone": "yes",
+     "set": {
+      "walk": true
+     }
+    },
+    {
+     "text": "can't today — Maya's having a moment. tomorrow?",
+     "tr": "今天不行——Maya 心情不太好。明天？",
+     "gl": [
+      [
+       "having a moment",
+       "g.having-a-moment",
+       "委婉地说某人情绪不好。"
+      ]
+     ],
+     "next": "ce_slow3",
+     "tone": "rain check"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Ethan",
+   "th": "ethan"
+  },
+  "ce_slow2": {
+   "t": "msg",
+   "next": "knock",
+   "text": "3pm. I'll bring the good gloves",
+   "tr": "3点。我带上好手套",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_slow3": {
+   "t": "msg",
+   "next": "knock",
+   "text": "of course. tell her the scarf guy says hi",
+   "tr": "当然。替“围巾哥”跟她问好",
+   "alts": [
+    {
+     "text": "no worries. tell her the scarf guy says hi",
+     "tr": "没关系。替“围巾哥”跟她问好",
+     "gl": [
+      [
+       "no worries",
+       "p.no-worries",
+       "很自然地接受你改期。"
+      ]
+     ]
+    }
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "e_friends": {
+   "t": "msg",
+   "next": "ce_fr",
+   "text": "happy new year! unsolicited cheese opinion #47: gouda is underrated",
+   "tr": "新年快乐！不请自来的奶酪观点第47条：高达奶酪被低估了",
+   "gl": [
+    [
+     "unsolicited",
+     "g.unsolicited",
+     "“没人问我，但我还是要说”——延续你们的玩笑。"
+    ],
+    [
+     "underrated",
+     "g.underrated",
+     "被低估的。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_fr": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "noted. filed.",
+     "tr": "记下了。存档了。",
+     "gl": [
+      [
+       "noted. filed.",
+       "g.noted",
+       "用 Maya 的说法回他，表示“收到”。"
+      ]
+     ],
+     "next": "ce_fr2",
+     "tone": "dry"
+    },
+    {
+     "text": "Ethan. it's 8am",
+     "tr": "Ethan。现在是早上8点",
+     "next": "ce_fr3",
+     "tone": "groggy"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Ethan",
+   "th": "ethan"
+  },
+  "ce_fr2": {
+   "t": "msg",
+   "next": "knock",
+   "text": "thank you for your service",
+   "tr": "感谢你的付出",
+   "gl": [
+    [
+     "thank you for your service",
+     "g.for-your-service",
+     "原本是感谢军人的话，这里是夸张的玩笑。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_fr3": {
+   "t": "msg",
+   "next": "knock",
+   "text": "cheese doesn't sleep",
+   "tr": "奶酪从不睡觉",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "e_space": {
+   "t": "msg",
+   "next": "ce_sp",
+   "text": "hey — happy new year. no need to reply. just wanted to say it 🙂",
+   "tr": "嘿——新年快乐。不用回复。只是想说一声 🙂",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "ce_sp": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "happy new year, Ethan. thanks for giving me space",
+     "tr": "新年快乐，Ethan。谢谢你给我空间",
+     "gl": [
+      [
+       "giving me space",
+       "p.i-need-space",
+       "感谢他尊重了你之前说的“需要空间”。"
+      ]
+     ],
+     "next": "ce_sp2",
+     "tone": "warm",
+     "set": {
+      "ethan_reconnect": true
+     }
+    },
+    {
+     "text": "(leave it for now)",
+     "tr": "（先不回）",
+     "next": "knock",
+     "tone": "space"
+    }
+   ],
+   "free": false,
+   "prompt": "Reply to Ethan?",
+   "th": "ethan"
+  },
+  "ce_sp2": {
+   "t": "msg",
+   "next": "knock",
+   "text": "of course. talk whenever",
+   "tr": "当然。随时聊",
+   "gl": [
+    [
+     "talk whenever",
+     "g.talk-whenever",
+     "不定时间，给你主动权。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "knock": {
+   "t": "msg",
+   "next": "knock.2",
+   "text": "WAIT jordan just knocked",
+   "tr": "等等 Jordan 刚敲门了",
+   "from": "maya",
+   "th": "maya"
+  },
+  "knock.2": {
+   "t": "msg",
+   "next": "knock.3",
+   "text": "she's going to trivia at a brewery with \"the crew\" and she asked if I want to come",
+   "tr": "她要跟“那帮人”去一家精酿酒吧玩知识竞赛，问我要不要去",
+   "gl": [
+    [
+     "trivia",
+     "g.trivia",
+     "酒吧知识竞赛，美国很流行的社交活动。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "knock.3": {
+   "t": "msg",
+   "next": "pushgate",
+   "text": "it starts in 20 min and I'm wearing pajama pants with tiny pizzas on them",
+   "tr": "20分钟后开始，而我穿着印满小披萨的睡裤",
+   "from": "maya",
+   "th": "maya"
+  },
+  "pushgate": {
+   "t": "gate",
+   "if": [
+    "nudge=push"
+   ],
+   "then": "pushrem",
+   "else": "c4"
+  },
+  "pushrem": {
+   "t": "msg",
+   "next": "c4",
+   "text": "and SOMEONE made me promise to say yes to the next one 🙄",
+   "tr": "而且某人让我保证下次要答应 🙄",
+   "from": "maya",
+   "th": "maya"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "go. pizza pants and all. text me the score",
+     "tr": "去吧。穿着披萨睡裤也去。把比分发我",
+     "gl": [
+      [
+       "and all",
+       "g.and-all",
+       "“连同……一起”，就那样去也没关系。"
+      ]
+     ],
+     "next": "end_trivia",
+     "tone": "go",
+     "set": {
+      "maya_denver": "out"
+     }
+    },
+    {
+     "text": "you're allowed to stay in. there'll be a next time",
+     "tr": "你可以待在家。还会有下次的",
+     "gl": [
+      [
+       "you're allowed to",
+       "g.allowed-to",
+       "再次给她许可。"
+      ]
+     ],
+     "next": "end_stay",
+     "tone": "gentle",
+     "set": {
+      "maya_denver": "in"
+     }
+    },
+    {
+     "text": "go, but have an exit plan. text me \"pineapple\" and I'll call with a fake emergency",
+     "tr": "去吧，但准备好退路。给我发“菠萝”，我就打电话假装有急事",
+     "gl": [
+      [
+       "exit plan",
+       "g.exit-plan",
+       "随时可以脱身的办法。"
+      ]
+     ],
+     "next": "end_exit",
+     "tone": "plan",
+     "set": {
+      "maya_denver": "plan"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you say?",
+   "th": "maya"
+  },
+  "end_trivia": {
+   "t": "end",
+   "title": "Les Quizerables",
+   "text": "Maya's team came fourth out of nine. She knew every answer about 2000s pop and nothing else. Jordan has already added her to a group chat called \"Trivia Fam 🧠\".",
+   "zh": "Maya 的队伍九支里排第四。2000年代流行音乐的题她全会，其他一题不会。Jordan 已经把她拉进了一个叫“知识竞赛一家人 🧠”的群。"
+  },
+  "end_stay": {
+   "t": "end",
+   "title": "Parallel movie night",
+   "text": "Maya stayed in. You both pressed play on the same movie at the same second, nine time zones apart. She fell asleep forty minutes in. It still counts.",
+   "zh": "Maya 留在家里。你们隔着九个时区，在同一秒按下播放。她看了四十分钟就睡着了。这也算数。"
+  },
+  "end_exit": {
+   "t": "end",
+   "title": "Code word: pineapple",
+   "text": "She never used the code word. At 1:12 AM her time: \"jordan's friends are SO weird. I love them. going again tuesday.\"",
+   "hidden": true,
+   "zh": "她一直没用暗号。她那边凌晨1:12：“Jordan 的朋友们都好怪。我太喜欢了。周二还去。”"
+  }
+ }
+}

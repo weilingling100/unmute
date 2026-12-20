@@ -385,3 +385,15 @@ details.zh summary { cursor: pointer; font-weight: 600; font-size: 13px; padding
 .opt .tr-wrap { margin: 2px 0 0; }
 .opt .tr-wrap .tr { font-size: 13px; margin: 0; }
 .divider .tr-wrap { align-items: center; margin: 2px auto 0; }
+
+/* ---------- 2.2 · group chats, story mode, email cards, Echo ---------- */
+.row-msg .sender { font-size: 11.5px; font-weight: 700; margin: 0 0 2px 12px; }
+.mail { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 10px; margin: 0 0 16px; }
+.mail-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.mail-head .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; flex: none; }
+.mail-subj { font-size: 13px; color: var(--muted); }
+.mail-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.mail p { font: 400 16px/1.55 var(--sans, inherit); margin: 0; white-space: pre-line; }
+.gl-ctx { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+.gl-ctx .k { display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.world:not(.w-soon) { color: #fff; }

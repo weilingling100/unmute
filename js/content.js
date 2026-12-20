@@ -39,6 +39,9 @@ export function episodes(world) {
 }
 export function episode(id) { return byType('episode').find(p => p.id === id) || null; }
 export function decks() { return byType('deck'); }
+/** World registry (2.2): worlds declared by `world` packs, so a new world needs no code. */
+export function worlds() { return byType('world').sort((a, b) => (a.order || 99) - (b.order || 99)); }
+export function worldInfo(world) { return worlds().find(w => w.world === world) || null; }
 let phraseMap = null, phraseSrc = null;
 export function phrases() {
   if (phraseSrc !== packs) { phraseSrc = packs; phraseMap = Object.fromEntries(itemsOf('phrases').map(p => [p.id, p])); }
@@ -59,7 +62,12 @@ export function parsePacks(text) {
 export function describePack(p) {
   const n = p.nodes ? Object.keys(p.nodes).length + ' 个节点' : p.cards ? p.cards.length + ' 张卡' : (p.items || []).length + ' 条';
   const existing = (packs || []).find(x => x.id === p.id);
-  return { id: p.id, title: p.title, type: p.type, version: p.version, size: n, replaces: existing ? `替换已有版本 v${existing.version}` : '新增' };
+  const rv = x => `v${x.version}${x.rev ? '.' + x.rev : ''}`;
+  const replaces = !existing ? '新增'
+    : (p.version || 0) !== (existing.version || 0) ? `替换 ${rv(existing)}（剧情结构变化：这一集进行中的存档会从头开始）`
+    : (p.rev || 0) >= (existing.rev || 0) ? `更新 ${rv(existing)}（内容修订：存档、结局和收藏都不受影响）`
+    : `比现有的 ${rv(existing)} 旧，导入后不会生效`;
+  return { id: p.id, title: p.title, type: p.type, version: p.version, rev: p.rev || 0, size: n, replaces };
 }
 
 export async function saveUserPacks(list) {

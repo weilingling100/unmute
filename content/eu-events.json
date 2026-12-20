@@ -12,8 +12,8 @@
    "nodes": {
     "start": {
      "t": "msg",
-     "text": "Hmm… I don't see a booking under that name. And we're full tonight.",
      "next": "c",
+     "text": "Hmm… I don't see a booking under that name. And we're full tonight.",
      "from": "host",
      "tr": "嗯……我没看到这个名字的预订。而且我们今晚客满了。",
      "gl": [
@@ -87,15 +87,15 @@
     },
     "a": {
      "t": "msg",
-     "text": "Oh! Found it — it was under 'Narak Narak'. Sorry about that! Here's your key.",
      "next": "end",
+     "text": "Oh! Found it — it was under 'Narak Narak'. Sorry about that! Here's your key.",
      "from": "host",
      "tr": "哦！找到了——登记成了“Narak Narak”。抱歉！这是你的钥匙。"
     },
     "b": {
      "t": "scene",
-     "text": "She sends you to a guesthouse two streets over. Nicer, quieter — and twenty euros more.",
      "next": "end",
+     "text": "She sends you to a guesthouse two streets over. Nicer, quieter — and twenty euros more.",
      "tr": "她把你介绍到隔两条街的一家民宿。更好、更安静——但贵二十欧。",
      "gl": [
       [
@@ -117,8 +117,8 @@
    "nodes": {
     "start": {
      "t": "msg",
-     "text": "Sorry, it says declined. Do you have another card?",
      "next": "c",
+     "text": "Sorry, it says declined. Do you have another card?",
      "from": "local",
      "tr": "抱歉，显示被拒了。你有别的卡吗？",
      "gl": [
@@ -189,8 +189,8 @@
     },
     "a": {
      "t": "scene",
-     "text": "Second try: approved. Your heart rate slowly returns to normal.",
      "next": "end",
+     "text": "Second try: approved. Your heart rate slowly returns to normal.",
      "tr": "第二次：成功了。你的心跳慢慢恢复正常。",
      "gl": [
       [
@@ -202,8 +202,8 @@
     },
     "b": {
      "t": "scene",
-     "text": "You hand over a note. The barista smiles for the first time all day.",
      "next": "end",
+     "text": "You hand over a note. The barista smiles for the first time all day.",
      "tr": "你递过去一张纸币。咖啡师今天第一次笑了。",
      "gl": [
       [
@@ -225,8 +225,8 @@
    "nodes": {
     "start": {
      "t": "msg",
-     "text": "This train? No, no — this one goes to Budapest.",
      "next": "c",
+     "text": "This train? No, no — this one goes to Budapest.",
      "from": "local",
      "tr": "这趟车？不不——这趟去布达佩斯。"
     },
@@ -272,8 +272,8 @@
     },
     "a": {
      "t": "scene",
-     "text": "Platform 7. You make it with forty seconds to spare and a new respect for reading signs.",
      "next": "end",
+     "text": "Platform 7. You make it with forty seconds to spare and a new respect for reading signs.",
      "tr": "7号站台。你在只剩四十秒时赶上了车，并且对看指示牌有了新的敬意。",
      "gl": [
       [
@@ -295,8 +295,8 @@
    "nodes": {
     "start": {
      "t": "scene",
-     "text": "Turning into a courtyard, you find a string quartet playing to twelve people and a pigeon.",
      "next": "c",
+     "text": "Turning into a courtyard, you find a string quartet playing to twelve people and a pigeon.",
      "tr": "拐进一个庭院，你发现一支弦乐四重奏正在为十二个人和一只鸽子演奏。"
     },
     "c": {
@@ -342,8 +342,8 @@
     },
     "a": {
      "t": "msg",
-     "text": "Thank you for staying. Most people walk past. Where are you from?",
      "next": "a2",
+     "text": "Thank you for staying. Most people walk past. Where are you from?",
      "from": "local",
      "tr": "谢谢你留下来。大多数人都直接走过去。你是哪里人？",
      "gl": [
@@ -356,8 +356,8 @@
     },
     "a2": {
      "t": "say",
-     "text": "Romania, by way of China. Long story.",
      "next": "a2.2",
+     "text": "Romania, by way of China. Long story.",
      "x": [
       "p.long-story"
      ],
@@ -377,8 +377,8 @@
     },
     "a2.2": {
      "t": "msg",
-     "text": "The best people always have a long story.",
      "next": "end",
+     "text": "The best people always have a long story.",
      "from": "local",
      "tr": "最好的人总有说来话长的故事。",
      "gl": [
@@ -391,8 +391,8 @@
     },
     "b": {
      "t": "scene",
-     "text": "The music follows you down the street for a whole block.",
      "next": "end",
+     "text": "The music follows you down the street for a whole block.",
      "tr": "音乐跟着你走过了整整一个街区。"
     },
     "end": {
@@ -407,15 +407,15 @@
    "nodes": {
     "start": {
      "t": "msg",
-     "text": "Forty euros.",
      "next": "start.2",
+     "text": "Forty euros.",
      "from": "local",
      "tr": "四十欧。"
     },
     "start.2": {
      "t": "say",
-     "text": "Forty? The app said twelve.",
      "next": "c",
+     "text": "Forty? The app said twelve.",
      "tr": "四十？软件上显示十二。",
      "gl": [
       [
@@ -479,15 +479,15 @@
     },
     "a": {
      "t": "msg",
-     "text": "…Okay, okay. Twelve.",
      "next": "end",
+     "text": "…Okay, okay. Twelve.",
      "from": "local",
      "tr": "……好吧好吧。十二。"
     },
     "b": {
      "t": "scene",
-     "text": "You pay, and spend the next ten minutes composing the perfect comeback in your head.",
      "next": "end",
+     "text": "You pay, and spend the next ten minutes composing the perfect comeback in your head.",
      "tr": "你付了钱，接下来十分钟都在脑子里编写完美的回怼。",
      "gl": [
       [
@@ -509,8 +509,8 @@
    "nodes": {
     "start": {
      "t": "scene",
-     "text": "2:14 AM. The man in bunk 4 snores like a motorcycle going uphill.",
      "next": "c",
+     "text": "2:14 AM. The man in bunk 4 snores like a motorcycle going uphill.",
      "tr": "凌晨2:14。4号床的男人打呼噜像摩托车在爬坡。",
      "gl": [
       [
@@ -567,8 +567,8 @@
     },
     "a": {
      "t": "scene",
-     "text": "You sleep. Sort of. In twenty-minute pieces.",
      "next": "end",
+     "text": "You sleep. Sort of. In twenty-minute pieces.",
      "tr": "你睡了。算是吧。二十分钟一段。",
      "gl": [
       [
@@ -580,8 +580,8 @@
     },
     "b": {
      "t": "msg",
-     "text": "Of course — there's a free bed in room 2. Here's the key. Sorry about him!",
      "next": "end",
+     "text": "Of course — there's a free bed in room 2. Here's the key. Sorry about him!",
      "from": "host",
      "tr": "当然——2号房有空床。这是钥匙。抱歉让你被他吵了！"
     },
@@ -597,8 +597,8 @@
    "nodes": {
     "start": {
      "t": "scene",
-     "text": "The sky opens. Not rain — a wall of water. Everyone runs for doorways.",
      "next": "c",
+     "text": "The sky opens. Not rain — a wall of water. Everyone runs for doorways.",
      "tr": "天空裂开了。不是雨——是一堵水墙。大家都往门口跑。"
     },
     "c": {
@@ -645,8 +645,8 @@
     },
     "a": {
      "t": "scene",
-     "text": "Forty minutes, one hot chocolate and one secondhand paperback later, the sun is back.",
      "next": "end",
+     "text": "Forty minutes, one hot chocolate and one secondhand paperback later, the sun is back.",
      "tr": "四十分钟、一杯热巧克力和一本二手平装书之后，太阳回来了。",
      "gl": [
       [
@@ -658,8 +658,8 @@
     },
     "b": {
      "t": "scene",
-     "text": "You arrive soaked and laughing. When someone asks why your hair is wet: \"Long story.\"",
      "next": "end",
+     "text": "You arrive soaked and laughing. When someone asks why your hair is wet: \"Long story.\"",
      "x": [
       "p.long-story"
      ],
@@ -689,8 +689,8 @@
    "nodes": {
     "start": {
      "t": "msg",
-     "text": "Excuse me — is this your phone? It was on the bench by the museum.",
      "next": "c",
+     "text": "Excuse me — is this your phone? It was on the bench by the museum.",
      "from": "local",
      "tr": "打扰一下——这是你的手机吗？在博物馆旁的长椅上。"
     },
@@ -741,8 +741,8 @@
     },
     "a": {
      "t": "msg",
-     "text": "Nothing! But I'll never say no to coffee.",
      "next": "end",
+     "text": "Nothing! But I'll never say no to coffee.",
      "from": "local",
      "tr": "不用！不过我从不拒绝咖啡。",
      "gl": [
@@ -755,8 +755,8 @@
     },
     "b": {
      "t": "msg",
-     "text": "Happens to everyone. Enjoy the city!",
      "next": "end",
+     "text": "Happens to everyone. Enjoy the city!",
      "from": "local",
      "tr": "谁都会这样。好好玩！",
      "gl": [

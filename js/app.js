@@ -2,7 +2,7 @@
 import { h, $, mount, icon, toast, modal, fmtDate } from './ui.js';
 import { db, requestPersistence, storageEstimate, memoryOnly } from './db.js';
 import * as data from './data.js';
-import { loadPacks, episodes, episode, decks, phrases as getPhrases, overheardItems, parsePacks, describePack, saveUserPacks, removeUserPack } from './content.js';
+import { loadPacks, episodes, episode, decks, phrases as getPhrases, overheardItems, worlds, worldInfo, parsePacks, describePack, saveUserPacks, removeUserPack } from './content.js';
 import { downloadBackup, buildBackup, previewImport, applyImport, listSnapshots, restoreSnapshot } from './backup.js';
 import { stopAll } from './lifecycle.js';
 import { runEpisode, loadRun } from './game/runner.js';
@@ -11,7 +11,7 @@ import * as help from './game/help.js';
 import { phrasebookPage } from './game/phrasebook.js';
 import { overheardState, playOverheard } from './game/overheard.js';
 
-export const APP_VERSION = '2.1.1';
+export const APP_VERSION = '2.2.0';
 window.__unmute = { version: APP_VERSION };
 const view = () => $('#view');
 
@@ -30,9 +30,9 @@ async function route() {
   const [path, arg, arg2] = parts;
   document.body.classList.toggle('in-play', path === 'play');
   window.scrollTo(0, 0);
-  const tab = { home: 'home', textme: 'home', passport: 'home', overheard: 'home', play: 'home', phrasebook: 'phrasebook', me: 'me', settings: 'settings', data: 'settings' }[path] || 'home';
+  const tab = { home: 'home', world: 'home', textme: 'home', passport: 'home', overheard: 'home', play: 'home', phrasebook: 'phrasebook', me: 'me', settings: 'settings', data: 'settings' }[path] || 'home';
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
-  const pages = { home, textme, passport, overheard, phrasebook, me, settings, data: dataPage, play };
+  const pages = { home, textme, passport, overheard, phrasebook, me, settings, data: dataPage, play, world: worldPage };
   try { await (pages[path] || home)(arg, arg2); }
   catch (e) { console.error(e); mount(view(), h('div', { class: 'card' }, h('h2', {}, 'Something went wrong'), h('p', { class: 'muted' }, String(e.message || e)), h('a', { class: 'btn primary', href: '#/home' }, 'Home'))); }
 }
@@ -79,17 +79,24 @@ async function home() {
       h('div', { class: 'cont-line' }, cont.who ? h('b', {}, cont.who + ': ') : null, cont.text),
       h('span', { class: 'cont-go' }, icon('play'))) :
       h('a', { class: 'continue', href: '#/play/' + nextTm.id },
-        h('div', { class: 'cont-kicker' }, (found[nextTm.id] ? 'Replay' : 'Up next') + ' · Text Me · Episode ' + (tm.indexOf(nextTm) + 1)),
+        h('div', { class: 'cont-kicker' }, (found[nextTm.id] ? 'Replay' : 'Up next') + ' · Text Me · ' + ((nextTm.season || 1) > 1 ? 'Season ' + nextTm.season + ' · ' : '') + 'Episode ' + (nextTm.order || tm.indexOf(nextTm) + 1)),
         h('div', { class: 'cont-line' }, h('b', {}, nextTm.title + ' '), nextTm.tagline), h('span', { class: 'cont-go' }, icon('play'))),
     h('div', { class: 'worlds' },
       h('a', { class: 'world w-textme', href: '#/textme' }, art('textme'), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, 'Text Me'), h('div', { class: 'w-tag' }, 'Your phone. Their drama. Your replies.'), h('div', { class: 'w-stat' }, `${tm.filter(e => found[e.id]).length}/${tm.length} episodes`))),
       h('a', { class: 'world w-passport', href: '#/passport' }, art('passport'), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, 'Passport'), h('div', { class: 'w-tag' }, 'Three cities, one backpack, random chaos.'), h('div', { class: 'w-stat' }, found['passport-run1'] ? `${found['passport-run1'].size} ending${found['passport-run1'].size > 1 ? 's' : ''} found` : 'New trip'))),
       h('a', { class: 'world w-overheard', href: '#/overheard' }, art('overheard'), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, 'Overheard'), h('div', { class: 'w-tag' }, 'One line. What\'s really going on?'), h('div', { class: 'w-stat' }, oh ? (oh.played.has(oh.today.id) ? 'Today\'s line: done' : 'Today\'s line is waiting') : ''))),
-      ...[['Office Hours', 'Teaching, deans and reply-all disasters.'], ['Maple Street', 'Neighbors, parties and small talk.'], ['Between the Lines', 'Sarcasm, jokes and what people really mean.']]
-        .map(([n, t]) => h('div', { class: 'world w-soon' }, h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, n), h('div', { class: 'w-tag' }, t), h('div', { class: 'w-stat' }, icon('lock'), ' Coming soon'))))),
+      ...worlds().filter(w => episodes(w.world).length).map(w => {
+        const eps = episodes(w.world);
+        return h('a', { class: 'world', href: '#/world/' + w.world, style: worldStyle(w) }, art(w.world), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, w.title), h('div', { class: 'w-tag' }, w.tagline || ''), h('div', { class: 'w-stat' }, `${eps.filter(e => found[e.id]).length}/${eps.length} episodes`)));
+      }),
+      ...SOON.filter(([id]) => !worldInfo(id) || !episodes(id).length)
+        .map(([, n, t]) => h('div', { class: 'world w-soon' }, h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, n), h('div', { class: 'w-tag' }, t), h('div', { class: 'w-stat' }, icon('lock'), ' Coming soon'))))),
     h('a', { class: 'pb-link', href: '#/phrasebook' }, h('span', { class: 'pb-ico' }, '✦'), h('div', {}, h('b', {}, 'Phrasebook'), h('span', {}, 'Everything you\'ve picked up along the way')), icon('back')),
     memoryOnly ? h('p', { class: 'note warn' }, 'Preview mode: this browser isn\'t saving progress. Install from your own address to keep your game.') : null);
 }
+
+const SOON = [['office', 'Office Hours', 'Teaching, deans and reply-all disasters.'], ['maple', 'Maple Street', 'A year in Denver: neighbors, potlucks and small talk.'], ['lines', 'Between the Lines', 'Sarcasm, jokes and what people really mean.']];
+const worldStyle = w => (w.colors ? { background: `linear-gradient(135deg, ${w.colors[0]}, ${w.colors[1]})` } : {});
 
 function art(kind) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -97,34 +104,48 @@ function art(kind) {
   s.innerHTML = {
     textme: '<rect x="18" y="22" width="96" height="30" rx="15" fill="rgba(255,255,255,.92)"/><rect x="74" y="60" width="104" height="30" rx="15" fill="rgba(255,255,255,.35)"/><circle cx="104" cy="75" r="3.5" fill="#fff"/><circle cx="118" cy="75" r="3.5" fill="#fff"/><circle cx="132" cy="75" r="3.5" fill="#fff"/><rect x="30" y="33" width="58" height="8" rx="4" fill="rgba(0,0,0,.18)"/>',
     passport: '<path d="M14 96 C 50 40, 90 100, 120 50 S 176 30, 188 22" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle cx="14" cy="96" r="7" fill="#fff"/><circle cx="120" cy="50" r="6" fill="rgba(255,255,255,.7)"/><circle cx="188" cy="22" r="8" fill="none" stroke="#fff" stroke-width="3"/>',
+    office: '<rect x="20" y="30" width="92" height="62" rx="8" fill="rgba(255,255,255,.9)"/><path d="M20 38 L66 66 L112 38" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="4"/><rect x="124" y="46" width="58" height="8" rx="4" fill="rgba(255,255,255,.7)"/><rect x="124" y="64" width="40" height="8" rx="4" fill="rgba(255,255,255,.45)"/>',
+    maple: '<path d="M100 18 L112 46 L140 40 L122 62 L146 78 L114 80 L112 104 L100 88 L88 104 L86 80 L54 78 L78 62 L60 40 L88 46 Z" fill="rgba(255,255,255,.88)"/>',
+    lines: '<rect x="18" y="34" width="120" height="10" rx="5" fill="rgba(255,255,255,.85)"/><rect x="18" y="58" width="90" height="10" rx="5" fill="rgba(255,255,255,.5)"/><circle cx="150" cy="70" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M166 86 L186 106" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
     overheard: '<text x="16" y="88" font-family="Georgia,serif" font-size="96" fill="rgba(255,255,255,.9)">“</text><rect x="80" y="40" width="100" height="8" rx="4" fill="rgba(255,255,255,.7)"/><rect x="80" y="58" width="72" height="8" rx="4" fill="rgba(255,255,255,.45)"/><rect x="80" y="76" width="88" height="8" rx="4" fill="rgba(255,255,255,.3)"/>',
   }[kind] || '';
   return s;
 }
 
 // ---------- worlds ----------
-async function textme() {
+async function textme() { return worldPage('textme'); }
+
+const BUILTIN_WORLDS = { textme: { title: 'Text Me', blurb: 'Narak, Maya, Ethan — and one green scarf.' } };
+async function worldPage(worldId) {
   const { found } = await snapshot();
-  const list = episodes('textme');
-  const first = list[0];
-  const rows = await Promise.all(list.map(async (ep, i) => {
+  const info = worldInfo(worldId) || BUILTIN_WORLDS[worldId] || { title: worldId };
+  const list = episodes(worldId);
+  const row = async (ep, i) => {
     const ends = endsOf(ep), f = found[ep.id] || new Set();
     const open = unlocked(ep, list, found);
     const run = await loadRun(ep);
     const status = !open ? 'Locked' : run ? 'In progress' : f.size ? `${[...f].length}/${ends.length} endings` : 'New';
     return h(open ? 'a' : 'div', { class: 'ep-row' + (open ? '' : ' locked'), href: open ? '#/play/' + ep.id : null },
-      h('div', { class: 'ep-no' }, String(i + 1)),
+      h('div', { class: 'ep-no' }, String(ep.order || i + 1)),
       h('div', { class: 'grow' }, h('div', { class: 'ep-name' }, ep.title), h('div', { class: 'ep-tag' }, ep.tagline),
         f.size ? h('div', { class: 'ep-ends' }, ends.map(e => h('span', { class: 'end-pip' + (f.has(e.id) ? ' got' : '') + (e.hidden ? ' hid' : ''), title: f.has(e.id) ? e.title : (e.hidden ? 'Hidden ending' : '???') }))) : null),
       h('span', { class: 'ep-status' }, open ? status : h('span', {}, icon('lock'))));
-  }));
+  };
+  const seasons = [...new Set(list.map(e => e.season || 1))];
+  const blocks = [];
+  for (const sn of seasons) {
+    const eps = list.filter(e => (e.season || 1) === sn);
+    blocks.push(h('h2', { class: 'section-title' }, `Season ${sn}` + (eps[0].seasonTitle ? ` · ${eps[0].seasonTitle}` : '')));
+    blocks.push(h('div', { class: 'ep-list' }, await Promise.all(eps.map(ep => row(ep, list.indexOf(ep))))));
+  }
+  const cast = {};
+  for (const ep of list) for (const [id, c] of Object.entries(ep.cast || {})) if (!cast[id] && unlocked(ep, list, found)) cast[id] = c;
   mount(view(),
     h('a', { class: 'back-link', href: '#/home' }, icon('back'), 'Home'),
-    h('header', { class: 'world-hero w-textme' }, art('textme'), h('div', { class: 'kicker light' }, 'World'), h('h1', {}, 'Text Me'), h('p', {}, 'Season 1 · Narak, Maya, Ethan — and one green scarf.')),
-    h('h2', { class: 'section-title' }, 'Season 1'),
-    h('div', { class: 'ep-list' }, rows),
+    h('header', { class: 'world-hero' + (worldId === 'textme' ? ' w-textme' : ''), style: worldId === 'textme' ? null : worldStyle(info) }, art(worldId), h('div', { class: 'kicker light' }, 'World'), h('h1', {}, info.title), h('p', {}, info.blurb || info.tagline || '')),
+    ...blocks,
     h('h2', { class: 'section-title' }, 'Cast'),
-    h('div', { class: 'cast' }, Object.entries(first ? first.cast : {}).map(([id, c]) => h('div', { class: 'cast-card' }, h('span', { class: 'av big', style: { background: c.color } }, c.name[0]), h('div', {}, h('b', {}, c.name), h('p', {}, c.bio))))),
+    h('div', { class: 'cast' }, Object.entries(cast).map(([id, c]) => h('div', { class: 'cast-card' }, h('span', { class: 'av big', style: { background: c.color } }, c.name[0]), h('div', {}, h('b', {}, c.name), h('p', {}, c.bio))))),
     h('p', { class: 'muted sm' }, 'Every reply is a real option — warm, blunt, funny, careful. The story remembers what you chose, not a score.'));
 }
 
@@ -222,7 +243,7 @@ async function play(id, mode) {
   if (!pack) { location.hash = '#/home'; return; }
   const stage = h('div', { class: 'play-stage' });
   mount(view(), stage);
-  await runEpisode(stage, { pack, fresh: mode === 'fresh', onExit: () => { location.hash = pack.world === 'passport' ? '#/passport' : '#/textme'; } });
+  await runEpisode(stage, { pack, fresh: mode === 'fresh', onExit: () => { location.hash = pack.world === 'passport' ? '#/passport' : pack.world === 'textme' ? '#/textme' : '#/world/' + pack.world; } });
 }
 
 // ---------- settings ----------
@@ -286,7 +307,7 @@ async function dataPage() {
           } } }, '恢复')))) : h('p', { class: 'muted' }, '每完成一集会自动保存一份快照（保留最近 7 份）。')),
     h('section', { class: 'card' }, h('h2', { class: 'section-title' }, '内容包'),
       h('div', { class: 'list' }, allPacks.map(p => h('div', { class: 'list-item' },
-        h('div', {}, h('b', {}, p.title), h('div', { class: 'muted sm' }, `${p.type} · v${p.version} · ${p._source === 'user' ? '我导入的' : '内置'}${['reflex', 'intent', 'scene', 'ear'].includes(p.type) ? ' · v1 旧版，2.0 不使用' : ''}`)),
+        h('div', {}, h('b', {}, p.title), h('div', { class: 'muted sm' }, `${p.type} · v${p.version}${p.rev ? '.' + p.rev : ''} · ${p._source === 'user' ? '我导入的' : '内置'}${['reflex', 'intent', 'scene', 'ear'].includes(p.type) ? ' · v1 旧版，2.0 不使用' : ''}`)),
         p._source === 'user' ? h('button', { class: 'icon-btn', 'aria-label': '移除', onclick: async () => { await removeUserPack(p.id); toast('已移除，进度保留'); dataPage(); } }, icon('trash')) : null))),
       h('div', { class: 'row gap wrap' }, h('button', { class: 'btn ghost', onclick: () => packIn.click() }, '导入内容包文件'), packIn),
       paste, h('button', { class: 'btn ghost sm', onclick: () => importPackText(paste.value) }, '校验并导入粘贴的内容'),
@@ -323,7 +344,7 @@ async function importPackText(text) {
   const res = parsePacks(text);
   if (!res.ok) return modal({ title: '内容包格式有误', body: h('ul', { class: 'errors' }, res.errors.slice(0, 12).map(e => h('li', {}, e))) });
   const desc = res.packs.map(describePack);
-  if (!(await modal({ title: '导入内容包', body: h('ul', {}, desc.map(d => h('li', {}, `${d.title}（${d.type} · v${d.version} · ${d.size}）· ${d.replaces}`))), buttons: [{ label: '取消', value: false }, { label: '导入', value: true, primary: true }] }))) return;
+  if (!(await modal({ title: '导入内容包', body: h('ul', {}, desc.map(d => h('li', {}, `${d.title}（${d.type} · v${d.version}${d.rev ? '.' + d.rev : ''} · ${d.size}）· ${d.replaces}`))), buttons: [{ label: '取消', value: false }, { label: '导入', value: true, primary: true }] }))) return;
   await saveUserPacks(res.packs);
   toast('已导入');
   dataPage();

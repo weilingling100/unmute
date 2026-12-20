@@ -36,8 +36,8 @@
  "nodes": {
   "start": {
    "t": "msg",
-   "text": "ok I've been thinking",
    "next": "start.2",
+   "text": "ok I've been thinking",
    "from": "ethan",
    "th": "ethan",
    "tr": "好，我一直在想",
@@ -51,8 +51,8 @@
   },
   "start.2": {
    "t": "msg",
-   "text": "and maybe this is too much for a text",
    "next": "start.3",
+   "text": "and maybe this is too much for a text",
    "from": "ethan",
    "th": "ethan",
    "tr": "也许这事发短信说太重了",
@@ -66,8 +66,8 @@
   },
   "start.3": {
    "t": "msg",
-   "text": "but I'm terrible at saying things in person, as proven by the sugar incident",
    "next": "start.4",
+   "text": "but I'm terrible at saying things in person, as proven by the sugar incident",
    "from": "ethan",
    "th": "ethan",
    "tr": "但我当面说话很不在行，糖罐事件就是证据",
@@ -91,8 +91,8 @@
   },
   "start.4": {
    "t": "msg",
-   "text": "I really like spending time with you. like, a lot",
    "next": "start.5",
+   "text": "I really like spending time with you. like, a lot",
    "from": "ethan",
    "th": "ethan",
    "tr": "我真的很喜欢和你在一起。我是说，非常",
@@ -106,8 +106,8 @@
   },
   "start.5": {
    "t": "msg",
-   "text": "I'm here till March, and after that I honestly don't know. which is part of why I'm saying it now",
    "next": "r1",
+   "text": "I'm here till March, and after that I honestly don't know. which is part of why I'm saying it now",
    "from": "ethan",
    "th": "ethan",
    "tr": "我在这儿待到三月，之后说实话我也不知道。这也是我现在说出来的原因之一",
@@ -224,8 +224,8 @@
   },
   "think": {
    "t": "msg",
-   "text": "of course. take your time",
    "next": "think.2",
+   "text": "of course. take your time",
    "from": "ethan",
    "th": "ethan",
    "tr": "当然。慢慢来",
@@ -239,8 +239,8 @@
   },
   "think.2": {
    "t": "msg",
-   "text": "{slot}. I mean it",
    "next": "w1",
+   "text": "{slot}. I mean it",
    "from": "ethan",
    "th": "ethan",
    "slot": {
@@ -332,8 +332,8 @@
   },
   "yes": {
    "t": "msg",
-   "text": "ok wow. I was fully prepared to throw my phone in the river",
    "next": "yes.2",
+   "text": "ok wow. I was fully prepared to throw my phone in the river",
    "from": "ethan",
    "th": "ethan",
    "tr": "哇。我都准备好把手机扔河里了",
@@ -347,8 +347,8 @@
   },
   "yes.2": {
    "t": "msg",
-   "text": "I'd like that a lot",
    "next": "yes.3",
+   "text": "I'd like that a lot",
    "from": "ethan",
    "th": "ethan",
    "tr": "我非常乐意",
@@ -362,8 +362,8 @@
   },
   "yes.3": {
    "t": "msg",
-   "text": "one more thing, and you can absolutely say no",
    "next": "yes.4",
+   "text": "one more thing, and you can absolutely say no",
    "from": "ethan",
    "th": "ethan",
    "tr": "还有一件事，你完全可以拒绝",
@@ -377,8 +377,8 @@
   },
   "yes.4": {
    "t": "msg",
-   "text": "I'm video calling my parents for Christmas and my mom keeps asking about \"the teacher\"",
    "next": "yes.5",
+   "text": "I'm video calling my parents for Christmas and my mom keeps asking about \"the teacher\"",
    "from": "ethan",
    "th": "ethan",
    "tr": "圣诞节我要和爸妈视频，我妈一直问起“那个老师”",
@@ -392,8 +392,8 @@
   },
   "yes.5": {
    "t": "msg",
-   "text": "would you want to say hi?",
    "next": "c2",
+   "text": "would you want to say hi?",
    "from": "ethan",
    "th": "ethan",
    "tr": "你想打个招呼吗？",
@@ -463,8 +463,8 @@
   },
   "parents_tease": {
    "t": "msg",
-   "text": "only good things. mostly about the scarf",
    "next": "parents_tease.2",
+   "text": "only good things. mostly about the scarf",
    "from": "ethan",
    "th": "ethan",
    "tr": "都是好话。主要是关于围巾的",
@@ -478,8 +478,8 @@
   },
   "parents_tease.2": {
    "t": "msg",
-   "text": "so is that a yes or a \"let me hide from your mother\" 😅",
    "next": "c3",
+   "text": "so is that a yes or a \"let me hide from your mother\" 😅",
    "from": "ethan",
    "th": "ethan",
    "tr": "所以这是答应了，还是“让我躲着你妈”😅"
@@ -526,8 +526,8 @@
   },
   "parents_yes": {
    "t": "msg",
-   "text": "she's going to ask you 40 questions about China. I apologize in advance",
    "next": "realgate",
+   "text": "she's going to ask you 40 questions about China. I apologize in advance",
    "from": "ethan",
    "th": "ethan",
    "tr": "她会问你40个关于中国的问题。先道个歉",
@@ -541,8 +541,8 @@
   },
   "parents_later": {
    "t": "msg",
-   "text": "totally. that's completely fair",
    "next": "parents_later.2",
+   "text": "totally. that's completely fair",
    "from": "ethan",
    "th": "ethan",
    "tr": "当然。完全可以理解",
@@ -556,8 +556,8 @@
   },
   "parents_later.2": {
    "t": "msg",
-   "text": "thanks for telling me instead of just going quiet",
    "next": "parents_later.3",
+   "text": "thanks for telling me instead of just going quiet",
    "from": "ethan",
    "th": "ethan",
    "tr": "谢谢你直接告诉我，而不是一声不吭",
@@ -571,8 +571,8 @@
   },
   "parents_later.3": {
    "t": "msg",
-   "text": "I'll tell my mom \"the teacher\" is busy being mysterious",
    "next": "realgate",
+   "text": "I'll tell my mom \"the teacher\" is busy being mysterious",
    "from": "ethan",
    "th": "ethan",
    "tr": "我会告诉我妈“那个老师”正忙着保持神秘",
@@ -595,8 +595,8 @@
   },
   "maya_vet": {
    "t": "msg",
-   "text": "ok I can FEEL that something happened",
    "next": "maya_vet.2",
+   "text": "ok I can FEEL that something happened",
    "from": "maya",
    "th": "maya",
    "tr": "好，我能感觉到发生了什么",
@@ -610,8 +610,8 @@
   },
   "maya_vet.2": {
    "t": "msg",
-   "text": "did he say the thing",
    "next": "maya_vet.3",
+   "text": "did he say the thing",
    "from": "maya",
    "th": "maya",
    "tr": "他说那件事了吗",
@@ -625,8 +625,8 @@
   },
   "maya_vet.3": {
    "t": "msg",
-   "text": "I'm making a group chat. I need to vet him. this is non-negotiable",
    "next": "c4",
+   "text": "I'm making a group chat. I need to vet him. this is non-negotiable",
    "from": "maya",
    "th": "maya",
    "tr": "我要建个群。我得审查一下他。这没得商量",
@@ -679,16 +679,16 @@
   },
   "slow": {
    "t": "msg",
-   "text": "slow is good. slow is great",
    "next": "slow.2",
+   "text": "slow is good. slow is great",
    "from": "ethan",
    "th": "ethan",
    "tr": "慢点好。慢点很好"
   },
   "slow.2": {
    "t": "msg",
-   "text": "honestly that takes some pressure off me too",
    "next": "slow.3",
+   "text": "honestly that takes some pressure off me too",
    "from": "ethan",
    "th": "ethan",
    "tr": "说实话，这也让我压力小了点",
@@ -707,24 +707,24 @@
   },
   "slow.3": {
    "t": "msg",
-   "text": "same café next week? I'll bring my own sugar",
    "next": "end_slow",
+   "text": "same café next week? I'll bring my own sugar",
    "from": "ethan",
    "th": "ethan",
    "tr": "下周还是那家咖啡馆？我自带糖"
   },
   "friends": {
    "t": "msg",
-   "text": "ah. ok",
    "next": "friends.2",
+   "text": "ah. ok",
    "from": "ethan",
    "th": "ethan",
    "tr": "啊。好吧"
   },
   "friends.2": {
    "t": "msg",
-   "text": "honestly, thank you for being straight with me",
    "next": "friends.3",
+   "text": "honestly, thank you for being straight with me",
    "from": "ethan",
    "th": "ethan",
    "tr": "说真的，谢谢你对我坦诚",
@@ -738,8 +738,8 @@
   },
   "friends.3": {
    "t": "msg",
-   "text": "I'd still really like to be friends. if that's not weird",
    "next": "c5",
+   "text": "I'd still really like to be friends. if that's not weird",
    "from": "ethan",
    "th": "ethan",
    "tr": "我还是很想做朋友。如果这不奇怪的话"
@@ -788,8 +788,8 @@
   },
   "friends_yes": {
    "t": "msg",
-   "text": "deal. I'll still send you cheese opinions",
    "next": "friends_yes.2",
+   "text": "deal. I'll still send you cheese opinions",
    "from": "ethan",
    "th": "ethan",
    "tr": "说定了。我还是会给你发奶酪观点",
@@ -803,8 +803,8 @@
   },
   "friends_yes.2": {
    "t": "msg",
-   "text": "unsolicited. daily",
    "next": "end_friends",
+   "text": "unsolicited. daily",
    "from": "ethan",
    "th": "ethan",
    "tr": "不请自来。每天",
@@ -818,8 +818,8 @@
   },
   "friends_space": {
    "t": "msg",
-   "text": "of course. take all the time you need",
    "next": "friends_space.2",
+   "text": "of course. take all the time you need",
    "from": "ethan",
    "th": "ethan",
    "tr": "当然。需要多久都行",
@@ -833,8 +833,8 @@
   },
   "friends_space.2": {
    "t": "msg",
-   "text": "the scarf and I will be fine",
    "next": "end_space",
+   "text": "the scarf and I will be fine",
    "from": "ethan",
    "th": "ethan",
    "tr": "围巾和我都会没事的"

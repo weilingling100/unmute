@@ -1,0 +1,558 @@
+{
+ "id": "phrases-office-s1",
+ "type": "phrases",
+ "version": 1,
+ "title": "Story chunks · Office Hours Season 1",
+ "items": [
+  {
+   "id": "g.too-late-to",
+   "text": "is it too late to (sign up)?",
+   "en": "Can I still do this, or have I missed the chance?",
+   "zh": "现在（报名）还来得及吗？",
+   "reg": "neutral",
+   "tone": "咨询课程、活动时最常见的问题之一。",
+   "ex": "Is it too late to join the trip?",
+   "lex": true
+  },
+  {
+   "id": "g.designed-for",
+   "text": "(be) designed for",
+   "en": "Made with a particular group in mind.",
+   "zh": "专为……设计",
+   "reg": "neutral",
+   "tone": "介绍课程或产品定位时常用。",
+   "ex": "This course is designed for working adults.",
+   "lex": true
+  },
+  {
+   "id": "g.great-question",
+   "text": "great question",
+   "en": "Said before answering — it encourages the person who asked.",
+   "zh": "问得好",
+   "reg": "neutral",
+   "tone": "老师和职场里的高频开场，有时也是在争取思考时间。",
+   "ex": "Great question. Let me check and get back to you.",
+   "lex": true
+  },
+  {
+   "id": "g.what-made-you",
+   "text": "what made you want to (learn)?",
+   "en": "Why did you decide to…? (softer than 'why')",
+   "zh": "你为什么想（学）？",
+   "reg": "neutral",
+   "tone": "问动机的自然说法，不像 why 那样像在质问。",
+   "ex": "What made you want to move to Iași?",
+   "lex": true
+  },
+  {
+   "id": "g.perfect-amount",
+   "text": "the perfect amount",
+   "en": "Exactly the right quantity (here: a joke about 'zero').",
+   "zh": "正合适的量",
+   "reg": "playful",
+   "tone": "把对方担心的“零基础”说成优点，很会安慰人。",
+   "ex": "Two coffees is the perfect amount. Three is a problem.",
+   "lex": true
+  },
+  {
+   "id": "g.here-and-there",
+   "text": "here and there",
+   "en": "Occasionally; now and then.",
+   "zh": "偶尔；零零星星",
+   "reg": "casual",
+   "tone": "说缺勤、出差等不规律的事情时很常用。",
+   "ex": "I miss a class here and there because of work.",
+   "lex": true
+  },
+  {
+   "id": "g.catch-up",
+   "text": "catch up",
+   "en": "Get back to where everyone else is after missing something.",
+   "zh": "补上（进度）",
+   "reg": "neutral",
+   "tone": "也可以指“叙旧”：Let's catch up over coffee.",
+   "ex": "I was sick last week. How can I catch up?",
+   "lex": true
+  },
+  {
+   "id": "g.office-hours",
+   "text": "office hours",
+   "en": "Set times when a teacher is available to meet students.",
+   "zh": "（老师的）答疑时间",
+   "reg": "neutral",
+   "tone": "美国大学里人人都知道的说法——也是这个世界的名字。",
+   "ex": "Come to my office hours if you have questions.",
+   "lex": true
+  },
+  {
+   "id": "g.not-at-all",
+   "text": "not (silly) at all",
+   "en": "Not even a little.",
+   "zh": "一点也不（傻）",
+   "reg": "neutral",
+   "tone": "完全否定对方的担心，语气温暖。",
+   "ex": "Not a problem at all.",
+   "lex": true
+  },
+  {
+   "id": "g.no-excuse",
+   "text": "I have no excuse (now)",
+   "en": "Now I can't say I can't do it.",
+   "zh": "（现在）我没借口了",
+   "reg": "casual",
+   "tone": "被说服时的幽默回答。和 no excuses（我不找借口）不同。",
+   "ex": "The gym is next to my office. I have no excuse now.",
+   "lex": true
+  },
+  {
+   "id": "g.quick-ask",
+   "text": "quick ask",
+   "en": "A small request (said to keep it low-pressure).",
+   "zh": "有个小请求",
+   "reg": "work",
+   "tone": "美式职场口语，把 ask 当名词用。",
+   "ex": "Quick ask — could you look over my slides?",
+   "lex": true
+  },
+  {
+   "id": "g.any-chance",
+   "text": "any chance you could…?",
+   "en": "Would it be possible for you to…?",
+   "zh": "有没有可能请你……？",
+   "reg": "polite",
+   "tone": "非常礼貌、给对方留退路的请求方式。",
+   "ex": "Any chance you could cover my class on Friday?",
+   "lex": true
+  },
+  {
+   "id": "g.happy-to",
+   "text": "happy to!",
+   "en": "Yes, I'm glad to do it.",
+   "zh": "乐意！",
+   "reg": "work",
+   "tone": "职场里爽快答应的高频说法，比 OK 热情。",
+   "ex": "Could you send me the file? — Happy to!",
+   "lex": true
+  },
+  {
+   "id": "g.cap-at",
+   "text": "cap (it) at (15)",
+   "en": "Set a maximum number.",
+   "zh": "把上限定在（15）",
+   "reg": "work",
+   "tone": "谈条件时常用。",
+   "ex": "Let's cap the group at twelve people.",
+   "lex": true
+  },
+  {
+   "id": "g.love-to-but",
+   "text": "I'd love to (help), but…",
+   "en": "I want to, but I can't.",
+   "zh": "我很想（帮忙），但是……",
+   "reg": "polite",
+   "tone": "先表达意愿再拒绝，是礼貌拒绝的标准结构；后面最好给个替代方案。",
+   "ex": "I'd love to come, but I'm teaching that night.",
+   "lex": true
+  },
+  {
+   "id": "g.lifesaver",
+   "text": "you're a lifesaver",
+   "en": "You helped me enormously.",
+   "zh": "你真是救星",
+   "reg": "casual",
+   "tone": "强烈但轻松的感谢，职场和生活都常用。",
+   "ex": "You brought extra pens? You're a lifesaver.",
+   "lex": true
+  },
+  {
+   "id": "g.look-into",
+   "text": "look into (something)",
+   "en": "Find out more about it; investigate.",
+   "zh": "调查一下；了解一下",
+   "reg": "work",
+   "tone": "答应去查一查时的标准说法。",
+   "ex": "I'll look into it and let you know.",
+   "lex": true
+  },
+  {
+   "id": "g.yes-maam",
+   "text": "yes ma'am",
+   "en": "Polite way to answer a woman, common in the US South.",
+   "zh": "好的，女士（南方式礼貌）",
+   "reg": "polite",
+   "tone": "美国南方的礼貌习惯；在其他地方有时显得太正式。",
+   "ex": "Yes ma'am, I'll be there at nine.",
+   "lex": true
+  },
+  {
+   "id": "g.easy-a",
+   "text": "an easy A",
+   "en": "A class where it's easy to get top marks.",
+   "zh": "容易拿A的课",
+   "reg": "casual",
+   "tone": "学生之间的说法；当着老师说就有点冒失了。",
+   "ex": "I took Intro to Film because I heard it's an easy A.",
+   "lex": true
+  },
+  {
+   "id": "g.on-behalf",
+   "text": "on your behalf",
+   "en": "For you; in your place.",
+   "zh": "替你（感到……）",
+   "reg": "neutral",
+   "tone": "embarrassed on your behalf = 替你尴尬。",
+   "ex": "I was embarrassed on his behalf.",
+   "lex": true
+  },
+  {
+   "id": "g.hard-to-fake",
+   "text": "hard to fake",
+   "en": "You can't pretend — you have to really do it.",
+   "zh": "装不出来",
+   "reg": "casual",
+   "tone": "幽默地设定期望：入门不难，糊弄很难。",
+   "ex": "Confidence is hard to fake.",
+   "lex": true
+  },
+  {
+   "id": "g.heres-the-deal",
+   "text": "here's the deal",
+   "en": "Here's how it works / here are the facts.",
+   "zh": "是这样的",
+   "reg": "casual",
+   "tone": "开门见山讲规则或条件的口语开场。",
+   "ex": "Here's the deal: you cook, I clean.",
+   "lex": true
+  },
+  {
+   "id": "g.got-it",
+   "text": "got it",
+   "en": "I understand.",
+   "zh": "明白了",
+   "reg": "casual",
+   "tone": "简短确认，口语和职场聊天都常用。",
+   "ex": "Meet at 6 by the station. — Got it.",
+   "lex": true
+  },
+  {
+   "id": "g.make-sure",
+   "text": "make sure",
+   "en": "Check that something is right or happens.",
+   "zh": "确保",
+   "reg": "neutral",
+   "tone": "高频动词短语。",
+   "ex": "Make sure you bring your ID.",
+   "lex": true
+  },
+  {
+   "id": "g.no-need-apologize",
+   "text": "you don't need to apologize",
+   "en": "There's nothing to be sorry for.",
+   "zh": "你不用道歉",
+   "reg": "neutral",
+   "tone": "温和地点出对方过度道歉的习惯。",
+   "ex": "You don't need to apologize for asking questions.",
+   "lex": true
+  },
+  {
+   "id": "g.pull-up",
+   "text": "pull (my GPA) up",
+   "en": "Raise a grade or score.",
+   "zh": "把（绩点）拉上去",
+   "reg": "casual",
+   "tone": "GPA 是美国大学的平均绩点。",
+   "ex": "I need to pull my grades up before finals.",
+   "lex": true
+  },
+  {
+   "id": "g.jerk",
+   "text": "(be) a jerk",
+   "en": "Be rude or unkind.",
+   "zh": "（做）讨厌鬼；找茬",
+   "reg": "casual",
+   "tone": "口语，比较常见，不算脏话。",
+   "ex": "Sorry, I was a jerk yesterday.",
+   "lex": true
+  },
+  {
+   "id": "g.make-a-plan",
+   "text": "make a plan",
+   "en": "Decide on concrete steps.",
+   "zh": "做个计划",
+   "reg": "neutral",
+   "tone": "把压力变成可以执行的步骤。",
+   "ex": "Let's make a plan for the next two weeks.",
+   "lex": true
+  },
+  {
+   "id": "g.sorry-to-bother",
+   "text": "sorry to bother you",
+   "en": "Polite opening when asking someone for something.",
+   "zh": "抱歉打扰您",
+   "reg": "polite",
+   "tone": "很礼貌；用得太多会显得不自信。",
+   "ex": "Sorry to bother you — do you have a minute?",
+   "lex": true
+  },
+  {
+   "id": "g.quick-question",
+   "text": "quick question",
+   "en": "A short question (often not that short).",
+   "zh": "问个小问题",
+   "reg": "casual",
+   "tone": "常见开场；后面经常跟着不止一个问题。",
+   "ex": "Quick question: is the meeting at 2 or 3?",
+   "lex": true
+  },
+  {
+   "id": "g.running-out",
+   "text": "running out of (time)",
+   "en": "Having almost none left.",
+   "zh": "（时间）快不够了",
+   "reg": "neutral",
+   "tone": "也可以说 running out of money / ideas。",
+   "ex": "We're running out of time, so let's wrap up.",
+   "lex": true
+  },
+  {
+   "id": "g.pre-med",
+   "text": "pre-med",
+   "en": "A US student preparing to apply to medical school.",
+   "zh": "医学预科生",
+   "reg": "neutral",
+   "tone": "美国大学的说法，压力出了名的大。",
+   "ex": "She's pre-med, so she's always studying.",
+   "lex": true
+  },
+  {
+   "id": "g.got-long",
+   "text": "that got long",
+   "en": "I wrote more than I meant to.",
+   "zh": "写着写着就长了",
+   "reg": "casual",
+   "tone": "邮件或消息结尾的自嘲。",
+   "ex": "Sorry, that got long! TL;DR: I'm in.",
+   "lex": true
+  },
+  {
+   "id": "g.ignore-last",
+   "text": "please ignore the last part",
+   "en": "Forget what I just wrote (but I wrote it).",
+   "zh": "请忽略最后那部分",
+   "reg": "neutral",
+   "tone": "让你“忽略”的内容，往往正是对方最在意的。",
+   "ex": "Please ignore my last message — wrong chat!",
+   "lex": true
+  },
+  {
+   "id": "g.short-on-time",
+   "text": "short on time",
+   "en": "Not having much time.",
+   "zh": "时间不够",
+   "reg": "neutral",
+   "tone": "比 don't have time 更委婉。",
+   "ex": "If you're short on time, just read page one.",
+   "lex": true
+  },
+  {
+   "id": "g.doing-fine",
+   "text": "you're doing fine",
+   "en": "You're doing well enough — don't worry.",
+   "zh": "你做得挺好的",
+   "reg": "neutral",
+   "tone": "简单直接的安慰。",
+   "ex": "It's your first week. You're doing fine.",
+   "lex": true
+  },
+  {
+   "id": "g.trip-up",
+   "text": "trip (someone) up",
+   "en": "Cause someone to make a mistake.",
+   "zh": "难倒；让人出错",
+   "reg": "neutral",
+   "tone": "原意是绊倒。",
+   "ex": "The third tone trips up a lot of learners.",
+   "lex": true
+  },
+  {
+   "id": "g.work-on-it",
+   "text": "work on it (together)",
+   "en": "Practice or improve something.",
+   "zh": "（一起）练、改进",
+   "reg": "neutral",
+   "tone": "让对方知道问题可以解决，而且不是一个人扛。",
+   "ex": "Your pronunciation is good. Let's work on the tones.",
+   "lex": true
+  },
+  {
+   "id": "g.best",
+   "text": "Best, / Best regards,",
+   "en": "Standard friendly-professional email sign-off.",
+   "zh": "祝好（邮件落款）",
+   "reg": "work",
+   "tone": "美式邮件最常见的结尾之一，简洁不冷淡。",
+   "ex": "Thanks for your help! Best, Ana",
+   "lex": true
+  },
+  {
+   "id": "g.due",
+   "text": "(be) due",
+   "en": "Must be handed in by a certain time.",
+   "zh": "截止；到期",
+   "reg": "neutral",
+   "tone": "学校和职场里最常见的词之一。",
+   "ex": "The essay is due Monday at 9.",
+   "lex": true
+  },
+  {
+   "id": "g.friendly-reminder",
+   "text": "a friendly reminder",
+   "en": "A polite nudge about something someone should do.",
+   "zh": "友好提醒",
+   "reg": "work",
+   "tone": "催人时最常用的客气说法；被说多了也会让人紧张。",
+   "ex": "Just a friendly reminder that rent is due Friday.",
+   "lex": true
+  },
+  {
+   "id": "g.individually",
+   "text": "individually",
+   "en": "One by one, separately.",
+   "zh": "一个一个地；单独地",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I'll talk to each student individually.",
+   "lex": true
+  },
+  {
+   "id": "g.anything-unclear",
+   "text": "if anything's unclear",
+   "en": "If you have questions, ask.",
+   "zh": "如果有不清楚的地方",
+   "reg": "work",
+   "tone": "邀请对方提问，降低催促的压力。",
+   "ex": "If anything's unclear, just let me know.",
+   "lex": true
+  },
+  {
+   "id": "g.another-copy",
+   "text": "need another copy?",
+   "en": "Do you want me to give you the document again?",
+   "zh": "需要再给你一份吗？",
+   "reg": "neutral",
+   "tone": "主动提供帮助，让催促不那么生硬。",
+   "ex": "Lost the form? Need another copy?",
+   "lex": true
+  },
+  {
+   "id": "g.know-who",
+   "text": "you know who you are",
+   "en": "I won't name you, but you know it's you.",
+   "zh": "你们自己知道是谁",
+   "reg": "playful",
+   "tone": "不点名的提醒，带点幽默。",
+   "ex": "Someone ate my yogurt. You know who you are.",
+   "lex": true
+  },
+  {
+   "id": "g.your-x",
+   "text": "your (Tyler)",
+   "en": "Said by a colleague: 'the one you're responsible for' — teasing.",
+   "zh": "你那个（Tyler）",
+   "reg": "casual",
+   "tone": "同事之间的打趣，不是真的“属于你”。",
+   "ex": "Your printer is jammed again.",
+   "lex": true
+  },
+  {
+   "id": "g.love-the",
+   "text": "love the (enthusiasm)!",
+   "en": "I appreciate that — said before a 'but'.",
+   "zh": "（热情）可嘉！",
+   "reg": "casual",
+   "tone": "先肯定再提要求，是给反馈的常用方式。",
+   "ex": "Love the energy! Let's just slow down a little.",
+   "lex": true
+  },
+  {
+   "id": "g.get-it-to",
+   "text": "get (it) to me",
+   "en": "Send or bring it to me.",
+   "zh": "交给我",
+   "reg": "neutral",
+   "tone": "催交东西时很自然的说法。",
+   "ex": "Can you get the report to me by Thursday?",
+   "lex": true
+  },
+  {
+   "id": "g.comes-first",
+   "text": "(X) comes first",
+   "en": "X has priority.",
+   "zh": "……优先",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Homework comes first, then video games.",
+   "lex": true
+  },
+  {
+   "id": "g.oh-shoot",
+   "text": "oh shoot",
+   "en": "Oh no (a mild, clean version of a swear word).",
+   "zh": "哎呀；糟了",
+   "reg": "casual",
+   "tone": "比骂人话温和得多，美国人很常用。",
+   "ex": "Oh shoot, I left my keys inside.",
+   "lex": true
+  },
+  {
+   "id": "g.on-it",
+   "text": "on it",
+   "en": "I'll do it right now.",
+   "zh": "马上办",
+   "reg": "casual",
+   "tone": "简短、积极，职场聊天里很常见。",
+   "ex": "Can you call the client? — On it.",
+   "lex": true
+  },
+  {
+   "id": "g.flat",
+   "text": "(in four minutes) flat",
+   "en": "Exactly that time — stresses how fast.",
+   "zh": "整整（四分钟），一点不多",
+   "reg": "casual",
+   "tone": "",
+   "ex": "She finished the test in ten minutes flat.",
+   "lex": true
+  },
+  {
+   "id": "g.fair-is-fair",
+   "text": "fair is fair",
+   "en": "The same rule for everyone; no complaining.",
+   "zh": "公平就是公平",
+   "reg": "casual",
+   "tone": "",
+   "ex": "You cooked last night, so I'll do it tonight. Fair is fair.",
+   "lex": true
+  },
+  {
+   "id": "g.actually",
+   "text": "I actually (heard it)",
+   "en": "Really — to my own surprise.",
+   "zh": "真的（听出来了）",
+   "reg": "casual",
+   "tone": "actually 在口语里常表示“没想到，真的”。",
+   "ex": "I actually liked the movie.",
+   "lex": true
+  },
+  {
+   "id": "g.cross-out",
+   "text": "cross out",
+   "en": "Draw a line through something written.",
+   "zh": "划掉",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Cross out the wrong answer and write the new one.",
+   "lex": true
+  }
+ ]
+}

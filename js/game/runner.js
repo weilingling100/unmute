@@ -2,9 +2,9 @@
 import { h, icon, mount, modal, toast } from '../ui.js';
 import { db } from '../db.js';
 import * as data from '../data.js';
-import { decks as getDecks, phrases as getPhrases, episodes } from '../content.js';
-import { settle, advance, choose, finish, newRun, fillText, rankOptions, phrasesUsed } from './engine.js';
-import { derivePhrasebook, pickSlotPhrase } from './progress.js';
+import { decks as getDecks, phrases as getPhrases, episodes, worldInfo } from '../content.js';
+import { settle, advance, choose, finish, newRun, fillText, rankOptions, phrasesUsed, relog } from './engine.js';
+import { derivePhrasebook, pickSlotPhrase, pickAlt as pickAltFor } from './progress.js';
 import { generation, isCurrent, track } from '../lifecycle.js';
 import { chatRenderer } from './chat.js';
 import { journeyRenderer } from './journey.js';
@@ -22,6 +22,7 @@ export async function worldFlags(pack) {
     if (ep.id === pack.id) continue;
     const f = await db.getKV('final:' + ep.id);
     if (f && f.flags) Object.assign(out, f.flags);
+    if (f && f.ending) out['end_' + ep.id] = f.ending;   // gates can read how an earlier episode ended
   }
   return out;
 }
@@ -43,12 +44,25 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
   await help.refresh(evs0);
   let st = fresh ? null : await loadRun(pack);
   const resumed = !!st;
+  if (st) relog(pack, decks, st, { phrases });   // content revisions reach saved runs
   if (!st) {
     st = newRun(pack, { worldFlags: await worldFlags(pack) });
     await data.log('episode-start', pack.id, { diff: settings.difficulty });
   }
   const pick = slot => pickSlotPhrase(slot, pstates, phrases, help.reviewSet());
-  const R = pack.world === 'passport' ? journeyRenderer(el, pack) : chatRenderer(el, pack);
+  // Echo: which relation a line belongs to, and which wording to show
+  const cast = pack.cast || {};
+  const relOf = node => { const who = node.t === 'msg' ? node.from : node.th; return (cast[who] && cast[who].rel) || pack.rel || 'other'; };
+  const ctxOf = node => `${pack.world}/${relOf(node)}`;
+  const recentIds = (() => {   // phrases met in the episode played just before this one
+    const starts = evs0.filter(e => e.type === 'episode-start' && e.itemId && e.itemId !== pack.id).sort((a, b) => b.ts - a.ts);
+    const prev = starts[0] && starts[0].itemId;
+    return new Set(prev ? evs0.filter(e => e.type === 'expr' && e.data && e.data.ep === prev).flatMap(e => [...(e.data.ids || []), ...(e.data.gl || [])]) : []);
+  })();
+  const usedHere = () => new Set(st.log.flatMap(e => [...(e.x || []), ...(e.gl || []).map(g => g[1])]));
+  const pickAlt = (cands, node) => pickAltFor(cands, { ctx: ctxOf(node), regs: node.t === 'msg' && cast[node.from] ? cast[node.from].reg || null : null, phrases, states: pstates, review: help.reviewSet(), usedHere: usedHere(), recent: recentIds });
+  const ui = pack.ui || (worldInfo(pack.world) || {}).ui || (pack.world === 'passport' ? 'journey' : 'chat');
+  const R = ui === 'chat' ? chatRenderer(el, pack) : journeyRenderer(el, pack, { label: (worldInfo(pack.world) || {}).title || 'Passport' });
   let fast = false;
 
   R.onBack(() => { onExit && onExit(); });
@@ -77,7 +91,7 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
   }).then(() => help.idle());   // the story waits while a phrase card is open
   const where = () => `${pack.title}`;
   const glIds = gl => [...new Set((gl || []).map(g => g[1]).filter(id => phrases[id]))];
-  const logExpr = async (ids, level, gl = []) => { ids = ids || []; if (ids.length || gl.length) await data.log('expr', null, { ids, gl, level, ep: pack.id, where: where() }); };
+  const logExpr = async (ids, level, gl = [], node = null) => { ids = ids || []; if (ids.length || gl.length) await data.log('expr', null, { ids, gl, level, ep: pack.id, where: where(), ctx: node ? ctxOf(node) : pack.world }); };
 
   if (resumed && st.log.length) R.note('Picking up where you left off.');
   if (help.getMode() === 'tap' && !(await db.getKV('game:hint-tap'))) {
@@ -92,7 +106,7 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
     R.update(st);
 
     if (n.t === 'msg' || n.t === 'say' || n.t === 'scene') {
-      const { text, x, tr, gl } = fillText(st, st.node, n, { pick, phrases });
+      const { text, x, tr, gl, a } = fillText(st, st.node, n, { pick, phrases, pickAlt });
       if (n.t === 'msg') {
         const stopTyping = R.typing(n.from, n.th);
         await sleep(Math.min(1700, 450 + text.length * 20) * SPEED[settings.speed || 'normal']);
@@ -101,9 +115,9 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
         await sleep((n.t === 'scene' ? 900 : 350) * SPEED[settings.speed || 'normal']);
       }
       if (!isCurrent(gen)) return;
-      advance(pack, decks, st, { text, x, tr, gl });
+      advance(pack, decks, st, { text, x, tr, gl, a });
       flush();
-      await logExpr(x, 1, glIds(gl));
+      await logExpr(x, 1, glIds(gl), n);
       await save();
       continue;
     }
@@ -111,15 +125,15 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
     fast = false;
 
     if (n.t === 'choice') {
-      const opts = n.opts.map((o, i) => ({ ...o, ...fillText(st, st.node + '#' + i, o, { pick, phrases }) }));
+      const opts = n.opts.map((o, i) => ({ ...o, ...fillText(st, st.node + '#' + i, o, { pick, phrases, pickAlt: c => pickAlt(c, n) }) }));
       const res = await composeChoice(R, n, opts, settings, gen);
       if (!res || !isCurrent(gen)) return;
       const nodeId = st.node;
       const o = choose(pack, decks, st, res.idx, { own: res.own, text: opts[res.idx].text, x: opts[res.idx].x, tr: opts[res.idx].tr, gl: opts[res.idx].gl });
       flush();
       await data.log('choice', pack.id, { node: nodeId, opt: res.idx, own: !!res.own, diff: settings.difficulty, tone: o.tone || null });
-      await logExpr(opts[res.idx].x, 3, res.own ? [] : glIds(opts[res.idx].gl));
-      if (res.own) await logExpr(phrasesUsed(res.own, Object.values(phrases).filter(p => !p.lex)), 4);
+      await logExpr(opts[res.idx].x, 3, res.own ? [] : glIds(opts[res.idx].gl), n);
+      if (res.own) await logExpr(phrasesUsed(res.own, Object.values(phrases).filter(p => !p.lex)), 4, [], n);
       const evs = await data.events();
       pstates = derivePhrasebook(evs);
       await help.refresh(evs);
@@ -137,7 +151,7 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
       advance(pack, decks, st, { pick: pickIdx });
       flush();
       await data.log('read', pack.id, { node: nodeId, pick: pickIdx, fit: n.opts[pickIdx].fit });
-      await logExpr([...new Set(recent)], 2, [...new Set(recentGl)]);
+      await logExpr([...new Set(recent)], 2, [...new Set(recentGl)], n.th ? { t: 'say', th: n.th } : null);
       await save();
       continue;
     }
@@ -173,11 +187,11 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
   function endActions(p, exit) {
     const list = episodes(p.world);
     const i = list.findIndex(e => e.id === p.id);
-    const nextEp = p.world === 'textme' ? list[i + 1] : null;
+    const nextEp = p.world !== 'passport' ? list[i + 1] : null;
     return [
       nextEp ? { label: `Next: ${nextEp.title}`, primary: true, go: '#/play/' + nextEp.id } : null,
       { label: p.world === 'passport' ? 'New trip (new events)' : 'Replay — try another path', go: '#/play/' + p.id + '/fresh', primary: !nextEp },
-      { label: 'Back', go: p.world === 'passport' ? '#/passport' : '#/textme' },
+      { label: 'Back', go: p.world === 'passport' ? '#/passport' : p.world === 'textme' ? '#/textme' : '#/world/' + p.world },
     ].filter(Boolean);
   }
 }

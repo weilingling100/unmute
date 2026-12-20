@@ -28,7 +28,7 @@ export function chatRenderer(el, pack) {
     const f = st ? { ...st.world, ...st.flags } : {};
     return t.after && f[t.after.flag] ? t.after.title : t.title;
   };
-  const colorOf = id => (cast[id] && cast[id].color) || '#888';
+  const colorOf = id => (threads[id] && threads[id].color) || (cast[id] && cast[id].color) || '#888';
 
   function ensure(th) {
     th = th || Object.keys(threads)[0] || 'main';
@@ -67,7 +67,9 @@ export function chatRenderer(el, pack) {
   function entryEl(e) {
     if (e.k === 'msg') {
       const who = cast[e.from] ? cast[e.from].name : e.from;
-      return h('div', { class: 'row-msg them' }, bubble(e), chips(help.chipIds(e.x, help.helpFor(e).gl)), h('span', { class: 'sr' }, who));
+      const group = threads[e.th] && threads[e.th].group;   // group chats show who is talking
+      return h('div', { class: 'row-msg them' }, group ? h('span', { class: 'sender', style: { color: colorOf(e.from) } }, who) : null,
+        bubble(e), chips(help.chipIds(e.x, help.helpFor(e).gl)), group ? null : h('span', { class: 'sr' }, who));
     }
     if (e.k === 'me') return h('div', { class: 'row-msg me' }, bubble(e, e.own ? ' own' : ''), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
     if (e.k === 'wait') return h('div', { class: 'divider' }, e.label);

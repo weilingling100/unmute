@@ -5,6 +5,12 @@ from content_gloss_ex import EX
 from content_phrases import P
 from content_zh_textme import L as L1
 from content_zh_passport import L as L2
+from content_gloss_s2 import G as G2
+from content_gloss_office import G as G3
+
+# glossary modules -> their own phrase packs (one per content batch)
+GLOSSARIES = [("phrases-story", "Story chunks · Season 1", G, EX), ("phrases-textme-s2", "Story chunks · Text Me Season 2", G2, {}), ("phrases-office-s1", "Story chunks · Office Hours Season 1", G3, {})]
+ALL_G = {**G, **G2, **G3}
 
 LINES = {**L1, **L2}
 CORE = {p[0] for p in P}
@@ -14,7 +20,32 @@ def cid(i):
     return i if i.startswith("p.") else "g." + i
 
 
+def _check_inline(obj, where, problems, used):
+    """Lines written with L(...): Chinese is already on the line; normalise chunk ids and check them."""
+    if not obj.get("tr"):
+        problems.append(f"{where}: no Chinese for {obj.get('text')!r}")
+    gl = []
+    for surface, i, ctx in obj.get("gl", []):
+        full = cid(i)
+        if full not in CORE and i not in ALL_G:
+            problems.append(f"{where}: unknown chunk {i}")
+        if surface not in obj["text"] and "{slot}" not in obj["text"]:
+            problems.append(f"{where}: {surface!r} not found in {obj['text']!r}")
+        if not ctx:
+            problems.append(f"{where}: chunk {i} has no context note")
+        gl.append([surface, full, ctx])
+        used.add(full)
+    if gl:
+        obj["gl"] = gl
+    else:
+        obj.pop("gl", None)
+    for k, a in enumerate(obj.get("alts", [])):
+        _check_inline(a, f"{where}~alt{k + 1}", problems, used)
+
+
 def _apply(obj, text, where, problems, used):
+    if "tr" in obj:
+        return _check_inline(obj, where, problems, used)
     if text not in LINES:
         problems.append(f"{where}: no Chinese for {text!r}")
         return
@@ -23,7 +54,7 @@ def _apply(obj, text, where, problems, used):
     gl = []
     for surface, i, ctx in chunks:
         full = cid(i)
-        if full not in CORE and i not in G:
+        if full not in CORE and i not in ALL_G:
             problems.append(f"{where}: unknown chunk {i}")
         if surface not in text:
             problems.append(f"{where}: {surface!r} not found in {text!r}")
@@ -49,13 +80,23 @@ def annotate(pack, problems, used):
     return pack
 
 
+def glossary_packs(used, problems):
+    out = []
+    for pid, title, table, ex_extra in GLOSSARIES:
+        items = []
+        for i, (text, en, zh, reg, tone, ex) in table.items():
+            if "g." + i not in used:
+                problems.append(f"glossary {i} is never used in a story line")
+            ex = ex or ex_extra.get(i, "")
+            if not ex:
+                problems.append(f"glossary {i} has no example")
+            items.append({"id": "g." + i, "text": text, "en": en, "zh": zh, "reg": reg, "tone": tone, "ex": ex, "lex": True})
+        out.append({"id": pid, "type": "phrases", "version": 1, "title": title, "items": items})
+    dup = set(G) & set(G2) | set(G) & set(G3) | set(G2) & set(G3)
+    if dup:
+        problems.append(f"glossary ids defined twice: {sorted(dup)} (reuse the existing entry instead)")
+    return out
+
+
 def glossary_pack(used, problems):
-    items = []
-    for i, (text, en, zh, reg, tone, ex) in G.items():
-        if "g." + i not in used:
-            problems.append(f"glossary {i} is never used in a story line")
-        ex = ex or EX.get(i, "")
-        if not ex:
-            problems.append(f"glossary {i} has no example")
-        items.append({"id": "g." + i, "text": text, "en": en, "zh": zh, "reg": reg, "tone": tone, "ex": ex, "lex": True})
-    return {"id": "phrases-story", "type": "phrases", "version": 1, "title": "Story chunks · Tap to Understand", "items": items}
+    return glossary_packs(used, problems)[0]

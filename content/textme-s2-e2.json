@@ -1,0 +1,1106 @@
+{
+ "id": "textme-s2-e2",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Before March",
+ "order": 2,
+ "title": "You up?",
+ "tagline": "Lantern Night. Sixty lanterns, one ladder — and Ethan.",
+ "when": "Friday, 3:52 PM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Just moved from Chicago to Denver for a new job. Says she's fine.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland, in Iași until March. Remote engineer, strong opinions about cheese, bad at saying things in person.",
+   "color": "#3D7EA6",
+   "rel": "romance",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "claire": {
+   "name": "Claire",
+   "bio": "Ethan's older sister. ER nurse in Seattle. Says exactly what she thinks, usually after a night shift.",
+   "color": "#7A5CA8",
+   "rel": "acquaintance",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "Ethan"
+  },
+  "claire": {
+   "title": "+1 (206) •••-••41",
+   "after": {
+    "flag": "claire_saved",
+    "title": "Claire"
+   },
+   "color": "#7A5CA8"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "gate",
+   "if": [
+    "rel=friends"
+   ],
+   "then": "f_start",
+   "else": "r_start"
+  },
+  "r_start": {
+   "t": "say",
+   "next": "r_start.2",
+   "text": "lanterns are here. sixty of them. you still coming at 4?",
+   "tr": "灯笼到了。六十个。你4点还来吗？",
+   "th": "ethan"
+  },
+  "r_start.2": {
+   "t": "msg",
+   "next": "r_w1",
+   "text": "yes!! leaving in 10",
+   "tr": "来！！10分钟后出发",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_w1": {
+   "t": "wait",
+   "label": "4:40 PM",
+   "hours": 0,
+   "next": "r_bail",
+   "th": "ethan"
+  },
+  "r_bail": {
+   "t": "msg",
+   "next": "r_bail.2",
+   "text": "I'm so sorry. the launch is on fire 🔥",
+   "tr": "真的对不起。产品上线出大问题了 🔥",
+   "gl": [
+    [
+     "on fire",
+     "g.on-fire",
+     "这里不是真着火，是“乱成一团、急得要命”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_bail.2": {
+   "t": "msg",
+   "next": "r_bail.3",
+   "text": "I literally can't leave my desk. my bad",
+   "tr": "我真的离不开电脑。是我的错",
+   "gl": [
+    [
+     "literally",
+     "g.literally",
+     "强调“真的”。"
+    ],
+    [
+     "my bad",
+     "p.my-bad",
+     "很轻的道歉——对放鸽子来说有点太轻了。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan",
+   "alts": [
+    {
+     "text": "I'm swamped and I literally can't leave my desk. so sorry",
+     "tr": "我忙得要命，真的离不开电脑。对不起",
+     "gl": [
+      [
+       "I'm swamped",
+       "p.swamped",
+       "忙得喘不过气——这次是他的理由。"
+      ],
+      [
+       "literally",
+       "g.literally",
+       "强调“真的”。"
+      ]
+     ]
+    }
+   ]
+  },
+  "r_bail.3": {
+   "t": "msg",
+   "next": "r_c1",
+   "text": "I'll make it up to you. promise",
+   "tr": "我会补偿你的。我保证",
+   "gl": [
+    [
+     "make it up to you",
+     "g.make-it-up",
+     "答应以后弥补。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "it's fine! good luck with the launch 🙂",
+     "tr": "没关系！上线顺利 🙂",
+     "next": "mi",
+     "tone": "it's fine",
+     "set": {
+      "reaction": "fine"
+     }
+    },
+    {
+     "text": "ok. honestly I'm disappointed. I was counting on you",
+     "tr": "好吧。说实话我挺失望的。我本来指望你的",
+     "gl": [
+      [
+       "honestly",
+       "g.honestly",
+       "引出真话。"
+      ],
+      [
+       "counting on you",
+       "g.counting-on",
+       "指望、依靠某人。"
+      ]
+     ],
+     "next": "mi",
+     "tone": "honest",
+     "set": {
+      "reaction": "honest"
+     }
+    },
+    {
+     "text": "go save the launch. but you owe me sixty lanterns",
+     "tr": "去救你的上线吧。不过你欠我六十个灯笼",
+     "gl": [
+      [
+       "you owe me",
+       "g.you-owe-me",
+       "开玩笑地“记账”，同时让他知道这事你记着。"
+      ]
+     ],
+     "next": "mi",
+     "tone": "joke",
+     "set": {
+      "reaction": "joke"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Ethan bailed. What do you send?",
+   "th": "ethan"
+  },
+  "mi": {
+   "t": "wait",
+   "label": "Lantern Night · 7:30 PM",
+   "hours": 0,
+   "next": "mi1",
+   "th": "maya"
+  },
+  "mi1": {
+   "t": "msg",
+   "next": "mig",
+   "text": "how's lantern night?? pics or it didn't happen",
+   "tr": "灯笼之夜怎么样？？没图没真相",
+   "gl": [
+    [
+     "pics or it didn't happen",
+     "g.pics-or",
+     "网络流行语：没有照片就不算数。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "mig": {
+   "t": "gate",
+   "if": [
+    "maya_denver=out"
+   ],
+   "then": "mi_out",
+   "else": "mig2"
+  },
+  "mig2": {
+   "t": "gate",
+   "if": [
+    "maya_denver=plan"
+   ],
+   "then": "mi_plan",
+   "else": "mi_in"
+  },
+  "mi_out": {
+   "t": "msg",
+   "next": "mic",
+   "text": "also trivia fam won last night. I answered ONE question. it was about cheese. ethan would be proud",
+   "tr": "另外，知识竞赛一家人昨晚赢了。我只答对了一题。是关于奶酪的。Ethan 会为我骄傲的",
+   "from": "maya",
+   "th": "maya"
+  },
+  "mi_plan": {
+   "t": "msg",
+   "next": "mic",
+   "text": "also I went to trivia again. no pineapple needed 🍍",
+   "tr": "另外我又去知识竞赛了。完全用不上菠萝暗号 🍍",
+   "from": "maya",
+   "th": "maya"
+  },
+  "mi_in": {
+   "t": "msg",
+   "next": "mic",
+   "text": "also I said yes to trivia this week. jordan literally cried",
+   "tr": "另外我这周答应去知识竞赛了。Jordan 真的哭了",
+   "gl": [
+    [
+     "literally",
+     "g.literally",
+     "这里大概是夸张，也可能是真的。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "mic": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "(send a photo: sixty red lanterns, one wobbly ladder)",
+     "tr": "（发一张照片：六十个红灯笼，一架摇摇晃晃的梯子）",
+     "next": "mi_a",
+     "tone": "photo"
+    },
+    {
+     "text": "it's chaos. a student just did a lion dance with a mop",
+     "tr": "一片混乱。一个学生刚拿拖把跳了舞狮",
+     "next": "mi_b",
+     "tone": "funny"
+    },
+    {
+     "text": "honestly I'm exhausted. but it's beautiful",
+     "tr": "说实话我累坏了。不过很美",
+     "gl": [
+      [
+       "honestly",
+       "g.honestly",
+       "对 Maya 说真话。"
+      ]
+     ],
+     "next": "mi_c",
+     "tone": "honest"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Maya",
+   "th": "maya"
+  },
+  "mi_a": {
+   "t": "msg",
+   "next": "mig3",
+   "text": "STOP. it looks like a movie",
+   "tr": "天哪。这看起来像电影一样",
+   "from": "maya",
+   "th": "maya"
+  },
+  "mi_b": {
+   "t": "msg",
+   "next": "mig3",
+   "text": "I need that video for my mental health",
+   "tr": "为了我的心理健康，我需要那个视频",
+   "gl": [
+    [
+     "for my mental health",
+     "g.mental-health",
+     "夸张的玩笑：我太需要这个了。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "mi_c": {
+   "t": "msg",
+   "next": "mig3",
+   "text": "both can be true. go drink water. proud of you",
+   "tr": "两样可以同时成立。去喝点水。为你骄傲",
+   "gl": [
+    [
+     "both can be true",
+     "g.both-true",
+     "承认复杂的感受：累和美可以同时存在。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "mig3": {
+   "t": "gate",
+   "if": [
+    "rel=friends"
+   ],
+   "then": "f_w",
+   "else": "r_w2"
+  },
+  "r_w2": {
+   "t": "wait",
+   "label": "Lantern Night · 11:48 PM",
+   "hours": 0,
+   "next": "r_up",
+   "th": "ethan"
+  },
+  "r_up": {
+   "t": "msg",
+   "next": "r_read",
+   "text": "you up?",
+   "tr": "睡了吗？",
+   "gl": [
+    [
+     "you up?",
+     "g.you-up",
+     "深夜经典开场白。今晚他是想道歉。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_read": {
+   "t": "read",
+   "q": "Ethan texts \"you up?\" at 11:48 PM. What's going on?",
+   "opts": [
+    {
+     "text": "He wants to apologize properly while it's still today.",
+     "fit": "likely",
+     "why": "He bailed at 4:40 and the launch just ended. After a day like that, a late \"you up?\" is usually a door: he wants to talk."
+    },
+    {
+     "text": "He just wants to vent about work.",
+     "fit": "possible",
+     "why": "Maybe — but he knows he owes you first."
+    },
+    {
+     "text": "It's a casual late-night hookup text.",
+     "fit": "unlikely",
+     "why": "\"you up?\" can mean that. Tonight, with what happened at 4:40, it doesn't."
+    }
+   ],
+   "next": "r_g",
+   "th": "ethan",
+   "zh": "you up? 是深夜消息里出了名的暧昧句子，但要结合语境判断：他今天放了你鸽子。"
+  },
+  "r_g": {
+   "t": "gate",
+   "if": [
+    "reaction=fine"
+   ],
+   "then": "r_fine",
+   "else": "r_g2"
+  },
+  "r_g2": {
+   "t": "gate",
+   "if": [
+    "reaction=honest"
+   ],
+   "then": "r_honest",
+   "else": "r_joke"
+  },
+  "r_fine": {
+   "t": "msg",
+   "next": "r_fine.2",
+   "text": "how did it go?",
+   "tr": "活动怎么样？",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_fine.2": {
+   "t": "msg",
+   "next": "r_fc",
+   "text": "you said it was fine but… was it fine?",
+   "tr": "你说没关系，可是……真的没关系吗？",
+   "gl": [
+    [
+     "was it fine?",
+     "g.was-it-fine",
+     "他听出了你那句“没关系”不太对。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_fc": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "honestly? no. I hung sixty lanterns with Sofia and a ladder that wobbled the whole time",
+     "tr": "说实话？不好。我和 Sofia 挂了六十个灯笼，梯子一直在晃",
+     "gl": [
+      [
+       "honestly?",
+       "g.honestly",
+       "终于说出真话。"
+      ],
+      [
+       "the whole time",
+       "g.the-whole-way",
+       "从头到尾。"
+      ]
+     ],
+     "next": "r_talk",
+     "tone": "honest now"
+    },
+    {
+     "text": "it was fine. really. go to sleep",
+     "tr": "真的没事。去睡吧",
+     "next": "end_cool",
+     "tone": "closed"
+    }
+   ],
+   "free": true,
+   "prompt": "Was it fine?",
+   "th": "ethan"
+  },
+  "r_honest": {
+   "t": "msg",
+   "next": "r_honest.2",
+   "text": "you were right to be disappointed. I'm sorry. no excuses",
+   "tr": "你失望是应该的。对不起。我不找借口",
+   "gl": [
+    [
+     "no excuses",
+     "g.no-excuses",
+     "认错时说“我不找借口”，显得有担当。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_honest.2": {
+   "t": "msg",
+   "next": "r_hc",
+   "text": "can I explain anyway? short version",
+   "tr": "不过我能解释一下吗？简短版",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_hc": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "go ahead",
+     "tr": "说吧",
+     "gl": [
+      [
+       "go ahead",
+       "g.go-ahead",
+       "允许他说下去。"
+      ]
+     ],
+     "next": "r_talk",
+     "tone": "open"
+    },
+    {
+     "text": "tomorrow. I'm tired",
+     "tr": "明天吧。我累了",
+     "next": "end_tomorrow",
+     "tone": "tired"
+    }
+   ],
+   "free": true,
+   "prompt": "Let him explain?",
+   "th": "ethan"
+  },
+  "r_joke": {
+   "t": "msg",
+   "next": "r_joke.2",
+   "text": "sixty lanterns. I did the math. I'm in debt",
+   "tr": "六十个灯笼。我算过了。我负债了",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_joke.2": {
+   "t": "msg",
+   "next": "r_talk",
+   "text": "but seriously. I hate that I bailed on you",
+   "tr": "说正经的。我真讨厌自己放了你鸽子",
+   "gl": [
+    [
+     "bailed on you",
+     "p.bail",
+     "他用了 bail on someone，正式承认自己“放鸽子”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_talk": {
+   "t": "msg",
+   "next": "r_talk.2",
+   "text": "real talk for a sec",
+   "tr": "说点正经的",
+   "gl": [
+    [
+     "real talk for a sec",
+     "g.real-talk",
+     "从道歉转到更深的话题。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_talk.2": {
+   "t": "msg",
+   "next": "r_talk.3",
+   "text": "it wasn't just the launch",
+   "tr": "不只是因为上线",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_talk.3": {
+   "t": "msg",
+   "next": "r_talk.4",
+   "text": "my manager asked me today if I'm extending in Europe or going back to Portland in March",
+   "tr": "我经理今天问我，三月是继续留在欧洲，还是回波特兰",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_talk.4": {
+   "t": "msg",
+   "next": "r_talk.5",
+   "text": "and I froze. so I worked until midnight instead of thinking about it",
+   "tr": "我当场愣住了。所以我一直工作到半夜，好不用去想这件事",
+   "gl": [
+    [
+     "I froze",
+     "g.froze",
+     "愣住了，脑子一片空白。"
+    ],
+    [
+     "instead of",
+     "g.instead-of",
+     "用一件事逃避另一件事。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_talk.5": {
+   "t": "msg",
+   "next": "r_c3",
+   "text": "very healthy coping mechanism. I'm aware",
+   "tr": "非常健康的应对方式。我知道",
+   "gl": [
+    [
+     "coping mechanism",
+     "g.coping",
+     "应对压力的方式；他在自嘲。"
+    ],
+    [
+     "I'm aware",
+     "g.im-aware",
+     "自嘲地承认。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "you don't have to answer tonight. but you don't get to bail on me to avoid it",
+     "tr": "你今晚不用回答。但你不能为了逃避这件事放我鸽子",
+     "gl": [
+      [
+       "you don't get to",
+       "g.dont-get-to",
+       "温和但坚定的边界：你没有这个权利。"
+      ],
+      [
+       "bail on me",
+       "p.bail",
+       "点名这次的事。"
+      ]
+     ],
+     "next": "r_bound",
+     "tone": "boundary",
+     "set": {
+      "s2_talk": "boundary"
+     }
+    },
+    {
+     "text": "what do you want? not your manager. you",
+     "tr": "你想要什么？不是你经理想要的。是你",
+     "next": "r_direct",
+     "tone": "direct",
+     "set": {
+      "s2_talk": "direct"
+     }
+    },
+    {
+     "text": "that's a lot. want to talk about something stupid for ten minutes?",
+     "tr": "这事挺沉重的。要不要聊十分钟没营养的话题？",
+     "gl": [
+      [
+       "that's a lot",
+       "g.a-lot",
+       "承认这件事不轻松。"
+      ]
+     ],
+     "next": "r_soft",
+     "tone": "gentle",
+     "set": {
+      "s2_talk": "gentle"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Ethan's March question",
+   "th": "ethan"
+  },
+  "r_bound": {
+   "t": "msg",
+   "next": "r_bound.2",
+   "text": "…that's fair",
+   "tr": "……这很公平",
+   "gl": [
+    [
+     "that's fair",
+     "p.fair",
+     "他接受了你的边界。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_bound.2": {
+   "t": "msg",
+   "next": "end_repair",
+   "text": "no more bailing. I mean it",
+   "tr": "不会再放你鸽子了。我是认真的",
+   "gl": [
+    [
+     "I mean it",
+     "g.i-mean-it",
+     "强调这是承诺。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "I hear you. no more bailing. I mean it",
+     "tr": "我明白。不会再放你鸽子了。我是认真的",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "先接住你的话，再做承诺。"
+      ],
+      [
+       "I mean it",
+       "g.i-mean-it",
+       "强调这是承诺。"
+      ]
+     ]
+    }
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_direct": {
+   "t": "msg",
+   "next": "r_direct.2",
+   "text": "honestly? I don't know yet",
+   "tr": "说实话？我还不知道",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_direct.2": {
+   "t": "msg",
+   "next": "end_admit",
+   "text": "and the part that scares me is that you're part of why I don't know",
+   "tr": "让我害怕的是，你就是我拿不定主意的原因之一",
+   "gl": [
+    [
+     "part of why",
+     "g.part-of-why",
+     "第一季他说过同样的结构——这次说得更重。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_soft": {
+   "t": "msg",
+   "next": "r_soft.2",
+   "text": "yes please",
+   "tr": "好啊，求之不得",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_soft.2": {
+   "t": "msg",
+   "next": "end_soft",
+   "text": "ok. most overrated holiday. go",
+   "tr": "好。最被高估的节日。说",
+   "gl": [
+    [
+     "overrated",
+     "g.underrated",
+     "“被高估的”，和 underrated 相反。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "end_repair": {
+   "t": "end",
+   "title": "Make it up to me",
+   "text": "Saturday, 10 AM: Ethan is at your door with dumplings from the only Chinese restaurant in Iași and a ladder borrowed from his landlord. The event is over. He hangs a lantern in your kitchen anyway.",
+   "zh": "周六上午10点：Ethan 站在你门口，拿着雅西唯一一家中餐馆的饺子，还有从房东那儿借来的梯子。活动已经结束了。他还是在你厨房挂了一个灯笼。"
+  },
+  "end_admit": {
+   "t": "end",
+   "title": "Part of why",
+   "text": "March isn't a date on a calendar anymore. It's a conversation — and you're in it.",
+   "zh": "三月不再只是日历上的一个日子。它是一场对话——而你在其中。"
+  },
+  "end_soft": {
+   "t": "end",
+   "title": "Ten stupid minutes",
+   "text": "It turned into forty. Valentine's Day lost, narrowly, to New Year's Eve. Nobody said March again, and that was okay for one night.",
+   "zh": "十分钟变成了四十分钟。情人节以微弱劣势输给了跨年夜。谁也没再提三月，至少今晚这样也好。"
+  },
+  "end_cool": {
+   "t": "end",
+   "title": "It was fine",
+   "text": "You both said goodnight. Neither of you said the real thing. It'll keep — for now.",
+   "zh": "你们互道了晚安。谁都没说出真正想说的话。这事可以先放一放——暂时。"
+  },
+  "end_tomorrow": {
+   "t": "end",
+   "title": "Tomorrow",
+   "text": "He sent one more line: \"tomorrow. I'll be there in person, and on time.\" He was. Four minutes early, actually.",
+   "zh": "他又发了一句：“明天。我会当面来，而且准时。”他做到了。其实还早到了四分钟。"
+  },
+  "f_start": {
+   "t": "say",
+   "next": "f_start.2",
+   "text": "lanterns are here. sixty of them. you still coming at 4?",
+   "tr": "灯笼到了。六十个。你4点还来吗？",
+   "th": "ethan"
+  },
+  "f_start.2": {
+   "t": "msg",
+   "next": "mi",
+   "text": "on my way. I'm bringing a drill. I don't know why. it felt right",
+   "tr": "在路上了。我带了个电钻。不知道为什么。感觉该带",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_w": {
+   "t": "wait",
+   "label": "Lantern Night · 11:48 PM",
+   "hours": 0,
+   "next": "f_up",
+   "th": "ethan"
+  },
+  "f_up": {
+   "t": "msg",
+   "next": "f_up.2",
+   "text": "you up?",
+   "tr": "睡了吗？",
+   "gl": [
+    [
+     "you up?",
+     "g.you-up",
+     "深夜开场白。这次他是有事要问你。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_up.2": {
+   "t": "msg",
+   "next": "f_up.3",
+   "text": "tonight was amazing btw. your students did a lion dance with a mop",
+   "tr": "顺便说，今晚太棒了。你的学生拿拖把跳了舞狮",
+   "gl": [
+    [
+     "btw",
+     "g.btw",
+     "顺便。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_up.3": {
+   "t": "msg",
+   "next": "f_up.4",
+   "text": "ok, unrelated. I need a second opinion",
+   "tr": "好，换个话题。我需要听听别人的意见",
+   "gl": [
+    [
+     "a second opinion",
+     "g.second-opinion",
+     "原指再找一个医生看看，这里是“帮我判断一下”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_up.4": {
+   "t": "msg",
+   "next": "f_up.5",
+   "text": "I asked Andreea from the climbing gym out. she said yes. then I sent her the place and time and she just said \"haha\"",
+   "tr": "我约了攀岩馆的 Andreea。她答应了。然后我发了地点和时间，她只回了个“哈哈”",
+   "gl": [
+    [
+     "asked Andreea from the climbing gym out",
+     "g.ask-out",
+     "ask someone out：约某人出去（约会）。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_up.5": {
+   "t": "msg",
+   "next": "f_read",
+   "text": "is \"haha\" bad?? you're a language expert",
+   "tr": "“哈哈”是不好的意思吗？？你可是语言专家",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_read": {
+   "t": "read",
+   "q": "What does Andreea's \"haha\" probably mean?",
+   "opts": [
+    {
+     "text": "She saw it, she's busy, and \"haha\" is a quick acknowledgment.",
+     "fit": "likely",
+     "why": "She already said yes. \"haha\" after logistics usually just means \"got it.\""
+    },
+    {
+     "text": "Something he wrote was genuinely funny.",
+     "fit": "possible",
+     "why": "Ethan does write funny texts."
+    },
+    {
+     "text": "She's changed her mind.",
+     "fit": "unlikely",
+     "why": "People who change their mind usually say so — or say nothing."
+    }
+   ],
+   "next": "f_c",
+   "th": "ethan",
+   "zh": "只回“haha”通常只是随手回应，不代表冷淡。你在第一季经历过一模一样的事。"
+  },
+  "f_c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "she said yes. \"haha\" means she saw it. you're fine",
+     "tr": "她答应了。“哈哈”就是说她看到了。你没事的",
+     "next": "f_reassure",
+     "tone": "reassuring"
+    },
+    {
+     "text": "omg. this is my \"haha\" situation from October. karma",
+     "tr": "天哪。这就是我十月那次的“哈哈”事件。报应",
+     "gl": [
+      [
+       "karma",
+       "g.karma",
+       "开玩笑地说“报应来了”。"
+      ]
+     ],
+     "next": "f_karma",
+     "tone": "teasing"
+    },
+    {
+     "text": "honestly it's a little weird giving you dating advice. but she's lucky",
+     "tr": "说实话，给你出约会主意有点怪。不过她很幸运",
+     "gl": [
+      [
+       "a little weird",
+       "g.its-just-weird",
+       "坦白自己的感受，但不责怪他。"
+      ]
+     ],
+     "next": "f_honest",
+     "tone": "honest",
+     "set": {
+      "fr_weird": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Help Ethan?",
+   "th": "ethan"
+  },
+  "f_reassure": {
+   "t": "msg",
+   "next": "f_reassure.2",
+   "text": "ok. breathing",
+   "tr": "好。深呼吸",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_reassure.2": {
+   "t": "msg",
+   "next": "end_wing",
+   "text": "thank you. I owe you a lantern",
+   "tr": "谢谢你。我欠你一个灯笼",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_karma": {
+   "t": "msg",
+   "next": "f_karma.2",
+   "text": "I KNEW you'd bring that up",
+   "tr": "我就知道你会提这个",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_karma.2": {
+   "t": "msg",
+   "next": "f_karma.3",
+   "text": "for the record I was on a call with my sister",
+   "tr": "郑重声明，我那时在跟我姐姐打电话",
+   "gl": [
+    [
+     "for the record",
+     "g.for-the-record",
+     "第一季他用过同一句——这次是为自己辩护。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_karma.3": {
+   "t": "msg",
+   "next": "end_karma",
+   "text": "ok fine. lesson learned",
+   "tr": "好吧。学到了",
+   "gl": [
+    [
+     "lesson learned",
+     "g.lesson-learned",
+     "吃一堑长一智。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_honest": {
+   "t": "msg",
+   "next": "f_honest.2",
+   "text": "…yeah. it's a little weird for me too",
+   "tr": "……嗯。我也觉得有点怪",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_honest.2": {
+   "t": "msg",
+   "next": "f_honest.3",
+   "text": "thank you for saying it instead of just going quiet",
+   "tr": "谢谢你直接说出来，而不是一声不吭",
+   "gl": [
+    [
+     "instead of just going quiet",
+     "g.instead-of",
+     "第一季你们都说过这句话。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_honest.3": {
+   "t": "msg",
+   "next": "f_c2",
+   "text": "we're good though?",
+   "tr": "不过我们没事吧？",
+   "gl": [
+    [
+     "we're good",
+     "g.were-good",
+     "确认关系没受影响。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "we're good. go get ready for your date",
+     "tr": "我们没事。去准备你的约会吧",
+     "gl": [
+      [
+       "we're good",
+       "g.were-good",
+       "让他放心。"
+      ]
+     ],
+     "next": "end_honest",
+     "tone": "warm"
+    },
+    {
+     "text": "we're good. give me a few days to get used to it",
+     "tr": "我们没事。给我几天适应一下",
+     "next": "end_honest",
+     "tone": "honest",
+     "set": {
+      "fr_space": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Are you good?",
+   "th": "ethan"
+  },
+  "end_wing": {
+   "t": "end",
+   "title": "Wingwoman",
+   "text": "Saturday, 9:30 PM: \"update: she laughed at my cheese opinions. on purpose this time.\"",
+   "zh": "周六晚上9:30：“最新进展：她被我的奶酪观点逗笑了。这次是真心的。”"
+  },
+  "end_karma": {
+   "t": "end",
+   "title": "Karma",
+   "text": "The universe is fair after all. Ethan has now experienced \"haha\" from the other side.",
+   "zh": "宇宙果然是公平的。Ethan 终于从另一边体验了一次“哈哈”。"
+  },
+  "end_honest": {
+   "t": "end",
+   "title": "A little weird",
+   "text": "You said the true thing, kindly. He said it back. That's what keeps a friendship from getting quiet.",
+   "zh": "你温和地说了真话。他也说了。这样，友谊才不会慢慢变得沉默。"
+  }
+ }
+}

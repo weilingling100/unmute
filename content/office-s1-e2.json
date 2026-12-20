@@ -1,0 +1,758 @@
+{
+ "id": "office-s1-e2",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 2,
+ "title": "Quick question",
+ "tagline": "A 2 AM email, four missing forms and eleven festival volunteers.",
+ "when": "Wednesday, 2:14 AM",
+ "cast": {
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  },
+  "tyler": {
+   "name": "Tyler",
+   "bio": "Exchange student from Texas. Polite to a fault, confident to a fault, looking for an easy A.",
+   "color": "#B5523B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "polite",
+    "neutral",
+    "slang"
+   ]
+  },
+  "amara": {
+   "name": "Amara",
+   "bio": "Pre-med exchange student from Maryland. Brilliant, anxious, apologizes in every sentence.",
+   "color": "#5E8C61",
+   "rel": "student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "daniel": {
+   "name": "Daniel",
+   "bio": "41, works full-time, knows zero Chinese. Wants to sign up for the beginner course.",
+   "color": "#7B6FA6",
+   "rel": "prospective student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "Hi Professor, I'm so sorry to bother you this late. I just have a quick question about Friday's quiz.",
+   "tr": "老师好，这么晚打扰您真的很抱歉。我只是有个关于周五小测的小问题。",
+   "gl": [
+    [
+     "sorry to bother you",
+     "g.sorry-to-bother",
+     "礼貌开场，但她说得太重了。"
+    ],
+    [
+     "quick question",
+     "g.quick-question",
+     "说是“小问题”——往往不止一个。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Quick question (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "start.3",
+   "text": "Will tones be graded separately, or as part of the overall score? And is it okay to write pinyin without tone marks if we're running out of time?",
+   "tr": "声调会单独打分，还是算在总分里？如果时间不够，拼音可以不标声调吗？",
+   "gl": [
+    [
+     "running out of time",
+     "g.running-out",
+     "时间快用完了。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Quick question (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "start.3": {
+   "t": "msg",
+   "next": "start.4",
+   "text": "Also, I've been practicing every day but I still can't hear the difference between the second and third tones, and honestly I'm starting to panic because I've never gotten less than an A and I'm pre-med and I can't",
+   "tr": "还有，我每天都在练，可还是听不出第二声和第三声的区别。说实话我开始慌了，因为我从来没拿过低于A的成绩，我是医学预科，我不能",
+   "gl": [
+    [
+     "honestly",
+     "g.honestly",
+     "她终于说出真正想说的。"
+    ],
+    [
+     "pre-med",
+     "g.pre-med",
+     "美国医学院预科，压力出了名的大。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Quick question (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "start.4": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Sorry. That got long. Please ignore the last part. Thank you!! — Amara",
+   "tr": "抱歉。写长了。请忽略最后那部分。谢谢！！——Amara",
+   "gl": [
+    [
+     "That got long",
+     "g.got-long",
+     "写着写着就长了。"
+    ],
+    [
+     "Please ignore the last part",
+     "g.ignore-last",
+     "让你“忽略”的部分，往往正是重点。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Quick question (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "r1": {
+   "t": "read",
+   "q": "What is Amara's email really about?",
+   "opts": [
+    {
+     "text": "The last paragraph: she's anxious and needs to hear she's okay.",
+     "fit": "likely",
+     "why": "It was sent at 2 AM, labeled \"quick,\" and ends with \"please ignore the last part.\" The part she asks you to ignore is usually the point."
+    },
+    {
+     "text": "The quiz logistics.",
+     "fit": "possible",
+     "why": "The questions are real, and she does want answers."
+    },
+    {
+     "text": "She's hoping for a grade exception.",
+     "fit": "unlikely",
+     "why": "She never asks for one. She asks how it works."
+    }
+   ],
+   "next": "c0",
+   "zh": "写在“小问题”后面、又被要求“请忽略”的那部分，往往才是真正的重点。"
+  },
+  "c0": {
+   "t": "scene",
+   "next": "c1",
+   "text": "8:05 AM. Coffee. You open her email again.",
+   "tr": "早上8:05。咖啡。你又打开了她的邮件。"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Hi Amara, good questions! Tones are part of the overall score, and yes, pinyin without tone marks is fine if you're short on time. About the last part: the second and third tones confuse almost everyone at first. You're doing fine.",
+     "tr": "Amara 你好，问得好！声调算在总分里，时间不够的话拼音不标声调也可以。关于最后那部分：第二声和第三声一开始几乎谁都会搞混。你学得挺好的。",
+     "gl": [
+      [
+       "short on time",
+       "g.short-on-time",
+       "时间不够。"
+      ],
+      [
+       "You're doing fine",
+       "g.doing-fine",
+       "简单直接的安慰。"
+      ]
+     ],
+     "next": "a_a",
+     "tone": "balanced",
+     "set": {
+      "amara": "balanced"
+     }
+    },
+    {
+     "text": "Hi Amara, I'm not ignoring the last part 🙂 Second versus third tone trips up almost everyone. Come to office hours today at 2 and we'll work on it together. (Quick answers: overall score; no tone marks is fine.)",
+     "tr": "Amara 你好，最后那部分我可不会忽略 🙂 第二声和第三声几乎难倒了每个人。今天下午2点来答疑时间，我们一起练。（简单回答：算总分；不标声调可以。）",
+     "gl": [
+      [
+       "trips up",
+       "g.trip-up",
+       "让人犯错、绊住。"
+      ],
+      [
+       "work on it together",
+       "g.work-on-it",
+       "一起解决，不让她一个人扛。"
+      ]
+     ],
+     "next": "a_b",
+     "tone": "caring",
+     "set": {
+      "amara": "care"
+     }
+    },
+    {
+     "text": "Hi Amara, tones are part of the overall score, and pinyin without tone marks is acceptable. Best, Narak",
+     "tr": "Amara 你好，声调算在总分里，拼音不标声调可以接受。祝好，Narak",
+     "gl": [
+      [
+       "Best,",
+       "g.best",
+       "邮件结尾的标准落款，简洁专业。"
+      ]
+     ],
+     "next": "a_c",
+     "tone": "brief",
+     "set": {
+      "amara": "brief"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Amara (8:05 AM)"
+  },
+  "a_a": {
+   "t": "msg",
+   "next": "forms",
+   "text": "Thank you SO much. I read \"you're doing fine\" like six times.",
+   "tr": "太谢谢您了。“你学得挺好的”这句我读了大概六遍。",
+   "gl": [
+    [
+     "like six times",
+     "g.like",
+     "like 放在数字前表示“大概”。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Re: Quick question (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "a_b": {
+   "t": "msg",
+   "next": "hours",
+   "text": "I'll be there. I'm bringing questions. Sorry in advance 😅",
+   "tr": "我会去的。我会带着问题去。先说声抱歉 😅",
+   "gl": [
+    [
+     "Sorry in advance",
+     "g.sorry-in-advance",
+     "Passport 里 Jake 也这么说过——这次带着自嘲。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Re: Quick question (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "hours": {
+   "t": "scene",
+   "next": "hours.2",
+   "text": "2:00 PM. Office hours. Amara arrives at 1:58 with a notebook, two pens and a list titled QUESTIONS (SORRY).",
+   "tr": "下午2点。答疑时间。Amara 1:58就到了，带着一个笔记本、两支笔，和一张标题为“问题（抱歉）”的清单。"
+  },
+  "hours.2": {
+   "t": "scene",
+   "next": "hours.3",
+   "text": "You skip the list. You say two words — mǎi and mài, buy and sell — and ask her to point up or down.",
+   "tr": "你跳过了清单。你只说两个词——mǎi 和 mài，买和卖——让她指出声调是往上还是往下。"
+  },
+  "hours.3": {
+   "t": "scene",
+   "next": "hours2",
+   "text": "She gets it wrong four times. On the fifth, she stops, laughs, and points down.",
+   "tr": "她错了四次。第五次，她停下来，笑了，指向下面。"
+  },
+  "hours2": {
+   "t": "msg",
+   "next": "hours2.2",
+   "text": "Wait. I heard it. I actually heard it.",
+   "tr": "等等。我听出来了。我真的听出来了。",
+   "gl": [
+    [
+     "I actually heard it",
+     "g.actually",
+     "actually 强调“真的、没想到”。"
+    ]
+   ],
+   "from": "amara"
+  },
+  "hours2.2": {
+   "t": "msg",
+   "next": "forms",
+   "text": "Okay. I'm crossing out the rest of the list.",
+   "tr": "好。剩下的清单我划掉了。",
+   "gl": [
+    [
+     "crossing out",
+     "g.cross-out",
+     "划掉。"
+    ]
+   ],
+   "from": "amara"
+  },
+  "a_c": {
+   "t": "msg",
+   "next": "forms",
+   "text": "Thank you, Professor!",
+   "tr": "谢谢老师！",
+   "from": "amara",
+   "mail": {
+    "subject": "Re: Quick question (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "forms": {
+   "t": "msg",
+   "next": "forms.2",
+   "text": "Hi! Just a heads-up — registration forms for all beginners are due to the dean's office Friday at noon. We're still missing four. List below 🙏",
+   "tr": "你好！提前提醒一下——所有零基础学员的报名表周五中午前要交到院长办公室。我们还缺四份。名单在下面 🙏",
+   "gl": [
+    [
+     "Just a heads-up",
+     "p.heads-up",
+     "职场里提前提醒的标准说法。"
+    ],
+    [
+     "due",
+     "g.due",
+     "截止、到期。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "forms.2": {
+   "t": "msg",
+   "next": "forms.3",
+   "text": "Missing: Tyler B., Ioana P., Ravi S., Daniel K.",
+   "tr": "缺：Tyler B.、Ioana P.、Ravi S.、Daniel K.",
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "forms.3": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Totally fine if it takes a couple of reminders. Keep me posted!",
+   "tr": "催几次才交齐也完全没关系。有进展随时告诉我！",
+   "gl": [
+    [
+     "Totally fine",
+     "g.totally",
+     "Linda 的口头禅——真的客气，但截止时间也是真的。"
+    ],
+    [
+     "Keep me posted",
+     "g.keep-me-posted",
+     "Maya 第一季也这么说过——这次是上司在说。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'll send the four of them a friendly reminder right now.",
+     "tr": "我现在就给这四个人发个友好提醒。",
+     "gl": [
+      [
+       "a friendly reminder",
+       "g.friendly-reminder",
+       "催人时最常用的客气说法。"
+      ]
+     ],
+     "next": "f_a",
+     "tone": "group email",
+     "set": {
+      "chase": "email"
+     }
+    },
+    {
+     "text": "I'll message each of them individually — it works better than a group email.",
+     "tr": "我分别给他们发消息——比群发邮件管用。",
+     "gl": [
+      [
+       "individually",
+       "g.individually",
+       "一个一个地。"
+      ]
+     ],
+     "next": "f_b",
+     "tone": "one by one",
+     "set": {
+      "chase": "dm"
+     }
+    },
+    {
+     "text": "I'll remind them in class tomorrow and bring paper copies.",
+     "tr": "我明天上课时提醒他们，再带几份纸质表。",
+     "next": "f_c",
+     "tone": "in person",
+     "set": {
+      "chase": "class"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Four missing forms"
+  },
+  "f_a": {
+   "t": "say",
+   "next": "f_res",
+   "text": "Hi all, friendly reminder: your registration form is due Friday at noon. If anything's unclear, just reply to this email!",
+   "tr": "大家好，友好提醒：报名表周五中午截止。如果有任何不清楚的地方，直接回复这封邮件就好！",
+   "gl": [
+    [
+     "If anything's unclear",
+     "g.anything-unclear",
+     "邀请对方提问，降低催促的压力。"
+    ]
+   ]
+  },
+  "f_b": {
+   "t": "say",
+   "next": "f_res",
+   "text": "Hi Ravi! Quick reminder — your registration form is due Friday at noon. Need another copy?",
+   "tr": "Ravi 你好！提醒一下——你的报名表周五中午截止。需要再给你一份吗？",
+   "gl": [
+    [
+     "Need another copy?",
+     "g.another-copy",
+     "主动提供帮助，催得不那么生硬。"
+    ]
+   ]
+  },
+  "f_c": {
+   "t": "say",
+   "next": "f_res",
+   "text": "Before we start: four of you still owe me a registration form. You know who you are. I have copies 🙂",
+   "tr": "上课前说一下：你们当中有四个人还欠我一份报名表。你们自己知道是谁。我带了纸质表 🙂",
+   "gl": [
+    [
+     "You know who you are",
+     "g.know-who",
+     "不点名的提醒，带点幽默。"
+    ]
+   ]
+  },
+  "f_res": {
+   "t": "scene",
+   "next": "f_res.2",
+   "text": "By Thursday afternoon: Ioana's form is in. Ravi sends a photo of his on the kitchen table, then the real thing. Daniel drops his off in person, apologizing to the furniture.",
+   "tr": "到周四下午：Ioana 的表交了。Ravi 先发了一张放在厨房桌上的表格照片，然后交了原件。Daniel 亲自送来，一路对着家具道歉。",
+   "gl": [
+    [
+     "drops his off",
+     "g.drop-it-off",
+     "顺路送过来。"
+    ]
+   ]
+  },
+  "f_res.2": {
+   "t": "scene",
+   "next": "sofia",
+   "text": "Tyler's is not in.",
+   "tr": "Tyler 的还没交。"
+  },
+  "sofia": {
+   "t": "msg",
+   "next": "sofia.2",
+   "text": "Good news: we have eleven volunteers for the Mid-Autumn Festival on Saturday.",
+   "tr": "好消息：周六的中秋活动我们有十一个志愿者了。",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "sofia.2": {
+   "t": "msg",
+   "next": "sofia.3",
+   "text": "Bad news: eight of them want to do the mooncake tasting and nobody wants to set up chairs.",
+   "tr": "坏消息：其中八个人想负责月饼品尝，没人想摆椅子。",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "sofia.3": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Also, your Tyler signed up for everything. Lanterns, chairs, MC. He's very… enthusiastic.",
+   "tr": "还有，你那个 Tyler 什么都报了。灯笼、椅子、主持人。他非常……热情。",
+   "gl": [
+    [
+     "your Tyler",
+     "g.your-x",
+     "“你那个 Tyler”——同事之间的打趣。"
+    ]
+   ],
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Text Tyler: love the enthusiasm! One thing first — your form is due tomorrow at noon. Can you get it to me by 10?",
+     "tr": "给 Tyler 发消息：热情可嘉！不过先办一件事——你的表明天中午截止。10点前能交给我吗？",
+     "gl": [
+      [
+       "love the enthusiasm",
+       "g.love-the",
+       "先肯定，再提要求。"
+      ],
+      [
+       "get it to me",
+       "g.get-it-to",
+       "把东西交到我手上。"
+      ]
+     ],
+     "next": "ty_a",
+     "tone": "direct",
+     "set": {
+      "tyler_form": "direct"
+     }
+    },
+    {
+     "text": "Ask Sofia: can he start volunteering once his form is in? Tell him the form comes first.",
+     "tr": "问 Sofia：能不能让他交了表再开始当志愿者？告诉他表格优先。",
+     "gl": [
+      [
+       "comes first",
+       "g.comes-first",
+       "优先。"
+      ]
+     ],
+     "next": "ty_b",
+     "tone": "leverage",
+     "set": {
+      "tyler_form": "leverage"
+     }
+    },
+    {
+     "text": "Find Tyler after class and ask him in person.",
+     "tr": "下课后找 Tyler 当面问。",
+     "gl": [
+      [
+       "in person",
+       "g.in-person",
+       "当面。"
+      ]
+     ],
+     "next": "ty_c",
+     "tone": "in person",
+     "set": {
+      "tyler_form": "person"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Tyler still hasn't sent his form"
+  },
+  "ty_a": {
+   "t": "msg",
+   "next": "chairs",
+   "text": "Oh shoot, I totally forgot! On it. You'll have it by 9.",
+   "tr": "哎呀，我完全忘了！马上办。9点前给你。",
+   "gl": [
+    [
+     "Oh shoot",
+     "g.oh-shoot",
+     "“哎呀”，比骂人话温和的版本。"
+    ],
+    [
+     "On it",
+     "g.on-it",
+     "马上去办。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "Sorry, just saw this! Oh shoot, I totally forgot. On it — you'll have it by 9.",
+     "tr": "抱歉，刚看到！哎呀，我完全忘了。马上办——9点前给你。",
+     "gl": [
+      [
+       "Sorry, just saw this!",
+       "p.sorry-late",
+       "回复晚了时的标准开场——学生对老师也常用。"
+      ],
+      [
+       "Oh shoot",
+       "g.oh-shoot",
+       "“哎呀”，比骂人话温和的版本。"
+      ],
+      [
+       "On it",
+       "g.on-it",
+       "马上去办。"
+      ]
+     ]
+    }
+   ],
+   "from": "tyler"
+  },
+  "ty_b": {
+   "t": "msg",
+   "next": "chairs",
+   "text": "Done. He filled it out in four minutes flat. Leverage is beautiful.",
+   "tr": "搞定。他四分钟就填完了。筹码真是个好东西。",
+   "gl": [
+    [
+     "in four minutes flat",
+     "g.flat",
+     "整整四分钟——强调很快。"
+    ]
+   ],
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "ty_c": {
+   "t": "scene",
+   "next": "chairs",
+   "text": "In the hallway, Tyler blinks at you. \"Wait, that was due? Okay. Okay. Can I do it right now?\" He fills it out leaning against the wall.",
+   "tr": "走廊里，Tyler 冲你眨眨眼。“等等，那个要交了？好吧，好吧。我能现在填吗？”他靠着墙就填完了。"
+  },
+  "chairs": {
+   "t": "msg",
+   "next": "c4",
+   "text": "So. Who sets up the chairs?",
+   "tr": "所以。谁来摆椅子？",
+   "alts": [
+    {
+     "text": "Okay, circling back to the real problem: who sets up the chairs?",
+     "tr": "好，回到真正的问题：谁来摆椅子？",
+     "gl": [
+      [
+       "circling back",
+       "p.circle-back",
+       "职场用语；Sofia 用它带点自嘲。"
+      ]
+     ]
+    }
+   ],
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Put Tyler on chairs. He signed up for everything — chairs are part of everything.",
+     "tr": "让 Tyler 摆椅子。他什么都报了——椅子也在“什么都”里面。",
+     "next": "end_tyler",
+     "tone": "funny"
+    },
+    {
+     "text": "Everyone does one shift of chairs, then mooncakes. Fair is fair.",
+     "tr": "每个人先摆一轮椅子，再去吃月饼。公平就是公平。",
+     "gl": [
+      [
+       "Fair is fair",
+       "g.fair-is-fair",
+       "人人一样，谁也别抱怨。"
+      ]
+     ],
+     "next": "end_fair",
+     "tone": "fair"
+    },
+    {
+     "text": "I'll do chairs with you. We can talk while we work.",
+     "tr": "我跟你一起摆椅子。边干边聊。",
+     "next": "end_sofia",
+     "tone": "teamwork",
+     "set": {
+      "sofia_chairs": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Sofia needs a plan"
+  },
+  "end_tyler": {
+   "t": "end",
+   "title": "Part of everything",
+   "text": "Tyler set up 140 chairs in 25 minutes and then MC'd the whole festival in surprisingly good Mandarin. You will never tell him the class isn't easy. He's figuring it out.",
+   "zh": "Tyler 二十五分钟摆好了140把椅子，然后用好得出乎意料的普通话主持了整场活动。你永远不会告诉他这门课不简单。他自己正在明白。"
+  },
+  "end_fair": {
+   "t": "end",
+   "title": "Fair is fair",
+   "text": "Everyone grumbled for exactly one shift. Then everyone ate mooncakes. Sofia says it's the first festival in three years without a volunteer meltdown.",
+   "zh": "每个人都只抱怨了一轮。然后大家都吃上了月饼。Sofia 说，这是三年来第一次没有志愿者崩溃的活动。"
+  },
+  "end_sofia": {
+   "t": "end",
+   "title": "Chairs and a conversation",
+   "text": "Two hours, ninety chairs, one long talk about her thesis and your first year in Iași. Sofia's verdict: \"We should set up chairs more often.\"",
+   "zh": "两个小时，九十把椅子，一场关于她的论文和你在雅西第一年的长谈。Sofia 的结论：“我们应该多摆摆椅子。”"
+  }
+ }
+}

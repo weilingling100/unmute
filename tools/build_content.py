@@ -12,6 +12,13 @@ from content_textme import packs as textme
 from content_textme_s2 import packs as textme_s2
 from content_office import packs as office, world as office_world
 from content_passport import run1, deck
+from content_office2 import packs as office2
+from content_passport2 import packs as passport2
+from content_textme_s2b import packs as textme_s2b
+from content_office3 import packs as office3
+from content_passport3 import packs as passport3
+import post24
+import content_maple, content_lines, post25
 from content_sicily import packs as sicily
 import json
 from content_overheard import overheard_pack
@@ -26,7 +33,15 @@ def out(name, obj):
     files.append(name)
 
 problems, used = [], set()
-stories = [*textme(), *textme_s2(), *office(), run1(), deck(), *sicily()]
+stories = [*textme(), *textme_s2(), *office(), *office2(), *textme_s2b(), *office3(), run1(), deck(), *sicily(), *passport2(), *passport3()]
+stories = post24.apply(stories)
+new_worlds = [content_maple.world(), content_lines.world()]
+_new = post25.apply([p for p in content_maple.packs() + content_lines.packs() if p.get('type') != 'world'])
+from content_phrases import P as _P
+from annotate import ALL_G as _ALL
+post25.core_zh.update({row[0]: row[3] for row in _P})
+print("auto-tagged", post25.auto_tag(_new, _ALL, [(row[0], row[1]) for row in _P]), "recurring phrases in Maple Street / Between the Lines")
+stories += _new
 for p in stories:
     annotate(p, problems, used)
 glosses = glossary_packs(used, problems)
@@ -37,6 +52,8 @@ out("phrases-core.json", phrase_pack())
 for g in glosses:
     out(g["id"] + ".json", g)
 out("world-office.json", office_world())
+for w in new_worlds:
+    out(w["id"] + ".json", w)
 for p in stories:
     out(p["id"] + ".json", p)
 out("overheard-core.json", overheard_pack())

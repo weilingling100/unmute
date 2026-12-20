@@ -34,18 +34,18 @@ async def main():
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(BASE + '#/home'); await pg.wait_for_timeout(900)
-        check('version 2.2.1', await pg.evaluate('window.__unmute.version') == '2.2.1')
+        check('version 2.5.0', await pg.evaluate('window.__unmute.version') == '2.5.0')
         office = pg.locator('a.world[href="#/world/office"]')
         check('Office Hours is a playable world on the home page', await office.count() == 1 and 'Office Hours' in await office.inner_text())
         soon = await pg.locator('.w-soon').all_inner_texts()
-        check('Maple Street and Between the Lines still say Coming soon', any('Maple Street' in t for t in soon) and any('Between the Lines' in t for t in soon) and not any('Office Hours' in t for t in soon))
+        check('no world says Coming soon any more (2.5 opens Maple Street and Between the Lines)', len(soon) == 0)
         await pg.goto(BASE + '#/settings'); await pg.wait_for_timeout(400)
         await pg.click('input[name=speed][value=instant]'); await pg.wait_for_timeout(200)
 
         # Office Hours: world page + story mode
         await pg.goto(BASE + '#/world/office'); await pg.wait_for_timeout(600)
         txt = await pg.inner_text('.view')
-        check('world page lists Season 1 · Fall Semester with 2 episodes', 'Fall Semester' in txt and await pg.locator('.ep-row').count() == 2, ' '.join(txt.split())[:120])
+        check('world page lists Season 1 · Fall Semester with Season 1 (8) + Season 2 (2)', 'Fall Semester' in txt and 'Spring Semester' in txt and await pg.locator('.ep-row').count() == 10, ' '.join(txt.split())[:120])
         check('cast shows only characters you can already meet', 'Linda' in txt and 'Tyler' in txt)
         await pg.goto(BASE + '#/play/office-s1-e1'); await pg.wait_for_timeout(1500)
         check('story mode: no route, budget or energy bar', await pg.locator('.hud').count() == 0 and await pg.locator('.journal').count() == 1)
@@ -81,7 +81,7 @@ async def main():
         heads = await pg.locator('.section-title').all_inner_texts()
         check('Text Me groups episodes by season', any('Season 2' in h and 'Before March' in h for h in heads), heads)
         rows = await pg.locator('.ep-row').all_inner_texts()
-        check('Season 2 is locked until Season 1 is finished', len(rows) == 8 and await pg.locator('.ep-row.locked').count() >= 3)
+        check('Season 2 is locked until Season 1 is finished', len(rows) == 10 and await pg.locator('.ep-row.locked').count() >= 5)
 
         # Season 2 episode 1 plays; then a content revision reaches the saved run
         await pg.goto(BASE + '#/play/textme-s2-e1'); await pg.wait_for_timeout(1500)

@@ -178,10 +178,18 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
       await db.setKV('final:' + pack.id, { flags: st.flags, ending: st.node, updatedAt: Date.now() });
       await data.log('ending', pack.id, { ending: st.node, title: n.title, hidden: !!n.hidden, diff: settings.difficulty });
       R.update(st);
-      R.ending(n, endActions(pack, onExit));
+      R.ending(n, endActions(pack, onExit), takesRecap(pack, st));
       saveSnapshot('一集结束后自动快照').catch(() => {});
       return;
     }
+  }
+
+  // 2.5 · Between the Lines: how you took each key line, and what was meant — shown only when the story is over
+  function takesRecap(p, st) {
+    return st.log.filter(e => e.k === 'me' && e.n && p.nodes[e.n] && p.nodes[e.n].take).map(e => {
+      const t = p.nodes[e.n], o = t.opts[e.picked] || {};
+      return { said: t.said || '', saidTr: t.saidTr || '', took: o.text || e.text, tookTr: o.tr || '', meant: t.meant || '', meantTr: t.meantZh || '', hit: !!o.hit };
+    });
   }
 
   function endActions(p, exit) {
@@ -199,7 +207,7 @@ export async function runEpisode(el, { pack, fresh = false, onExit }) {
 // ---------- composer: choices ----------
 function composeChoice(R, n, opts, settings, gen) {
   return new Promise(resolve => {
-    const canWrite = n.free !== false;
+    const canWrite = n.free !== false && !n.take;
     const untrack = track(() => { rerender = null; resolve(null); });
     const done = v => { rerender = null; untrack(); resolve(v); };
     let diff = settings.difficulty || 'normal';
@@ -237,8 +245,9 @@ function composeChoice(R, n, opts, settings, gen) {
       if (!isCurrent(gen)) return;
       diff = settings.difficulty || 'normal';
       if (writing === undefined) writing = diff === 'challenge' && canWrite;
-      R.composer(h('div', { class: 'choice' },
-        h('div', { class: 'prompt' }, h('span', {}, n.prompt || 'Your reply')),
+      R.composer(h('div', { class: 'choice' + (n.take ? ' take' : '') },
+        n.take ? h('div', { class: 'take-q' }, h('span', { class: 'think' }, 'How do you take it?'), n.said ? h('p', { class: 'said' }, '“' + n.said + '”') : null) : null,
+        n.take ? null : h('div', { class: 'prompt' }, h('span', {}, n.prompt || 'Your reply')),
         writing ? writeBox() : optList(),
         canWrite ? h('button', { class: 'link', onclick: () => render(!writing) }, writing ? 'Show reply options' : 'Write my own reply') : null));
     };

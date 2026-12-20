@@ -17,8 +17,23 @@ const phrases = Object.fromEntries(packs.filter(p => p.type === 'phrases').flatM
 const decks = packs.filter(p => p.type === 'deck');
 const eps = packs.filter(p => p.type === 'episode');
 assert(eps.filter(e => e.world === 'textme' && (e.season || 1) === 1).length === 5, 'Text Me Season 1 has 5 episodes');
-assert(eps.filter(e => e.world === 'textme' && e.season === 2).length === 3, 'Text Me Season 2 has episodes 1–3');
-assert(eps.filter(e => e.world === 'office').length === 2 && packs.some(p => p.type === 'world' && p.world === 'office'), 'Office Hours: world pack + 2 episodes');
+assert(eps.filter(e => e.world === 'textme' && e.season === 2).length === 5, 'Text Me Season 2 has 5 episodes');
+assert(eps.filter(e => e.world === 'textme').length === 10 && eps.filter(e => e.world === 'office').length === 10 && eps.filter(e => e.world === 'passport').length === 10, 'Text Me, Office Hours and Passport have 10 stories each');
+assert(eps.filter(e => e.world === 'office').length === 10 && packs.some(p => p.type === 'world' && p.world === 'office'), 'Office Hours: world pack + 10 episodes');
+{ const o = eps.filter(e => e.world === 'office' && e.season === 1).map(e => e.order).sort((a, b) => a - b);
+  assert(o.join() === '1,2,3,4,5,6,7,8', 'Office Hours Season 1 is ordered 1–8');
+  const o2 = eps.filter(e => e.world === 'office' && e.season === 2).map(e => e.order).sort((a, b) => a - b);
+  assert(o2.join() === '1,2' && eps.filter(e => e.season === 2 && e.world === 'office').every(e => e.seasonTitle === 'Spring Semester'), 'Office Hours Season 2 · Spring Semester has episodes 1–2'); }
+{ const trips = eps.filter(e => e.world === 'passport');
+  assert(trips.length === 10 && new Set(trips.map(t => t.order)).size === 10, 'Passport: 10 trips with distinct order');
+  assert(trips.find(t => t.id === 'passport-sakura').currency === '¥' && packs.some(p => p.id === 'jp-events' && p.cards.length >= 4), 'Sakura Forecast: yen and a Japan event deck');
+  assert(trips.every(t => t.stops && t.stops.length === 3 && t.resources.budget > 0 && t.resources.energy > 0), 'Passport: every trip has three stops, budget and energy');
+  const us = packs.find(p => p.id === 'us-events');
+  assert(us && us.type === 'deck' && us.cards.length >= 5, 'USA event deck has 5+ cards');
+  for (const id of ['passport-nyc', 'passport-west']) {
+    const t = trips.find(x => x.id === id), dk = Object.values(t.nodes).filter(n => n.t === 'event').map(n => n.deck);
+    assert(t.currency === '$' && dk.length && dk.every(d => d === 'us-events'), id + ': dollars and US event cards'); }
+  assert(trips.find(t => t.id === 'passport-home').currency === 'lei', 'Home Turf is budgeted in lei'); }
 const overheard = packs.find(p => p.type === 'overheard');
 assert(overheard.items.length >= 30, '30+ Overheard lines');
 assert(Object.keys(phrases).length >= 50, '50+ phrases');
@@ -42,7 +57,13 @@ const PRESETS = [{}, { ethan_vibe: 'reserved', coffee: 'later' }, { coffee: 'yes
   // Season 2 starts from each Season 1 ending
   { rel: 'yes', promise_visit: true, maya_denver: 'out' }, { rel: 'slow', maya_denver: 'plan' }, { rel: 'friends', maya_denver: 'in' }, { rel: 'friends', 'end_textme-s1-e5': 'end_space' },
   // Passport specials remember earlier trips
-  { priya: 'friend', jake: 'friend', opera: true }];
+  { priya: 'friend', jake: 'friend', opera: true },
+  // Office Hours finale remembers the semester
+  { greg: 'ally', amara_fb: 'honest', mei: 'partner', tyler_call: true },
+  // Text Me Season 2 finale remembers the season
+  { rel: 'yes', 'end_textme-s2-e2': 'end_admit', claire_saved: true, claire: 'boundary', visit: 'yes', e4_talk: 'say' }, { rel: 'friends', claire_saved: true, claire: 'honest', promise_visit: true, ff: 'you' },
+  // Maple Street and Between the Lines finales remember the year
+  { 'end_maple-e1': 'end_porch', 'end_maple-e3': 'end_nihao', 'end_maple-e4': 'end_table', sofi: 'yes', gary: true }, { 'end_lines-e3': 'end_wok', 'end_lines-e9': 'end_voice' }];
 let resBad = 0, loops = 0;
 const rand = E.rng(42);
 function explore(ep) {
@@ -289,6 +310,73 @@ assert(S.migrateBackup(structuredClone(v1)).gameState && S.SCHEMA_VERSION === 2,
   const draw = seed => { const st = E.newRun(sic, { seed }); const titles = []; for (let i = 0; i < 400; i++) { const n = E.settle(sic, decks, st); if (!n || n.t === 'end') break; if (n.t === 'choice') { E.choose(sic, decks, st, 0); continue; } E.advance(sic, decks, st, n.t === 'read' ? { pick: 0 } : {}); } return st.log.filter(e => e.k === 'event').map(e => e.title).join('|'); };
   assert(draw(7) === draw(7), 'a saved trip replays the same events');
   assert(new Set([1, 2, 3, 4, 5, 6, 7, 8].map(draw)).size >= 4, 'different trips draw different events');
+}
+
+// ---------- v2.3: six new trips, six new Office Hours episodes ----------
+{
+  const play = (ep, flags, pick) => { const st = E.newRun(ep, { worldFlags: flags, seed: 3 }); const seen = [];
+    for (let i = 0; i < 600; i++) { const n = E.settle(ep, decks, st); if (!n || n.t === 'end') break; seen.push(st.node);
+      if (n.t === 'choice') { E.choose(ep, decks, st, pick(st.node, n)); continue; } E.advance(ep, decks, st, n.t === 'read' ? { pick: 0 } : {}); }
+    return { st, seen }; };
+  const first = () => 0;
+  // familiar faces only come back if you met them
+  const north = eps.find(e => e.id === 'passport-north');
+  assert(play(north, { jake: 'friend' }, first).seen.includes('j_old') && play(north, {}, first).seen.includes('j_new'), 'Night Trains: Jake remembers you only if you were friends');
+  const home = eps.find(e => e.id === 'passport-home');
+  assert(play(home, { 'end_passport-north': 'end_fika' }, first).seen.includes('a_astrid') && !play(home, {}, first).seen.includes('a_astrid'), 'Home Turf: a Stockholm callback only after that ending');
+  const atl = eps.find(e => e.id === 'passport-atlantic');
+  assert(play(atl, { priya: 'friend' }, first).seen.includes('p_old') && play(atl, {}, first).seen.includes('p_new'), 'Atlantic Edge: Priya remembers you only if you met');
+  // hidden endings never sit on the always-first-option path
+  const hidden = ep => Object.entries(ep.nodes).filter(([, n]) => n.t === 'end' && n.hidden).map(([id]) => id);
+  for (const ep of eps.filter(e => ['passport-north', 'passport-adriatic', 'passport-atlantic', 'passport-nyc', 'passport-west', 'passport-home', 'passport-layover', 'passport-sakura'].includes(e.id) || /^office-s1-e[3-8]$|^office-s2-|^textme-s2-e[45]$/.test(e.id))) {
+    const h = hidden(ep); if (ep.world === 'passport') assert(h.length >= 1, ep.id + ': has a hidden ending');
+    assert(!h.includes(play(ep, {}, first).st.node), ep.id + ': the hidden ending is not on the first-option path'); }
+  // the semester finale needs the whole semester
+  const e8 = eps.find(e => e.id === 'office-s1-e8');
+  assert(play(e8, {}, first).st.node !== 'end_all', 'Holiday party: the best ending needs earlier episodes');
+  // all new phrases resolve and every line has Chinese
+  let noTr = 0; const chk = o => { if (o.text && typeof o.text === 'string' && !o.tr) noTr++; for (const a of o.alts || []) chk(a); };
+  for (const ep of eps.filter(e => /^(passport-(north|adriatic|atlantic|nyc|west|home|layover|sakura)|office-s1-e[3-8]|office-s2-e[12]|textme-s2-e[45])$/.test(e.id)))
+    for (const n of Object.values(ep.nodes)) if (['msg', 'say', 'scene'].includes(n.t)) { chk(n); } else if (n.t === 'choice') n.opts.forEach(chk);
+  for (const c of ['us-events', 'jp-events'].flatMap(id => packs.find(p => p.id === id).cards)) for (const n of Object.values(c.nodes)) if (['msg', 'say', 'scene'].includes(n.t)) chk(n); else if (n.t === 'choice') n.opts.forEach(chk);
+  assert(noTr === 0, `every new line and option has a Chinese translation (${noTr} missing)`);
+}
+
+// ---------- v2.5: Maple Street and Between the Lines ----------
+{
+  const W = ['textme', 'passport', 'office', 'maple', 'lines'];
+  assert(W.every(w => eps.filter(e => e.world === w).length === 10) && eps.length === 50, 'five worlds, 50 interactive stories');
+  assert(['maple', 'lines'].every(w => packs.some(p => p.type === 'world' && p.world === w && p.ui === 'story')), 'Maple Street and Between the Lines are registered worlds');
+  for (const w of ['maple', 'lines']) {
+    const s = eps.filter(e => e.world === w);
+    assert(s.filter(e => e.season === 1).length === 5 && s.filter(e => e.season === 2).length === 5, w + ': two seasons of five');
+  }
+  const takes = eps.filter(e => e.world === 'lines').flatMap(e => Object.entries(e.nodes).filter(([, n]) => n.take).map(([id, n]) => ({ ep: e.id, id, n })));
+  assert(takes.length >= 25, `Between the Lines has ${takes.length} "take" moments`);
+  assert(takes.every(t => t.n.said && t.n.meant && t.n.meantZh && t.n.free === false && t.n.opts.some(o => o.hit) && t.n.opts.every(o => o.tr)), 'every take has the line, what was meant (with Chinese), one intended reading, and Chinese for every reading');
+  assert(eps.filter(e => e.world === 'lines').every(e => Object.values(e.nodes).filter(n => n.take).length >= 2), 'every Between the Lines episode has at least two takes');
+  // a take changes the story: different readings lead to different places
+  assert(takes.filter(t => new Set(t.n.opts.map(o => o.next)).size > 1).length === takes.length, 'every take branches the story');
+  // the recap after an ending lists each take you met, with what was meant
+  const e1 = eps.find(e => e.id === 'lines-e1');
+  const st = E.newRun(e1, { seed: 1 });
+  for (let i = 0; i < 300; i++) { const n = E.settle(e1, decks, st); if (!n || n.t === 'end') break; if (n.t === 'choice') { E.choose(e1, decks, st, n.take ? 1 : 0); continue; } E.advance(e1, decks, st, n.t === 'read' ? { pick: 0 } : {}); }
+  const met = st.log.filter(x => x.k === 'me' && e1.nodes[x.n] && e1.nodes[x.n].take);
+  assert(met.length === 3 && met.every(x => e1.nodes[x.n].meant), 'a playthrough records each take you made, ready for the end-of-episode recap');
+  // Maple Street: no takes (different mechanic), plenty of small talk
+  assert(eps.filter(e => e.world === 'maple').every(e => !Object.values(e.nodes).some(n => n.take)), 'takes belong to Between the Lines only');
+  // Echo reaches the new worlds
+  const ids = new Set(); for (const e of eps.filter(e => ['maple', 'lines'].includes(e.world))) for (const n of Object.values(e.nodes)) for (const o of [n, ...(n.opts || []), ...(n.alts || [])]) for (const g of o.gl || []) ids.add(g[1]);
+  const shared = [...ids].filter(id => eps.some(e => !['maple', 'lines'].includes(e.world) && Object.values(e.nodes).some(n => [n, ...(n.opts || []), ...(n.alts || [])].some(o => (o.gl || []).some(g => g[1] === id)))));
+  assert(shared.length >= 40, `${shared.length} phrases from the first three worlds come back in Maple Street / Between the Lines`);
+  // every line has Chinese; hidden endings are off the first-option path
+  let noTr = 0; for (const e of eps.filter(e => ['maple', 'lines'].includes(e.world))) for (const n of Object.values(e.nodes)) { if (['msg', 'say', 'scene'].includes(n.t) && !n.tr) noTr++; if (n.t !== 'read') for (const o of n.opts || []) if (!o.tr) noTr++; if (n.t === 'read' && !n.zh) noTr++; for (const a of n.alts || []) if (!a.tr) noTr++; if (n.t === 'end' && !n.zh) noTr++; }
+  assert(noTr === 0, `every new line, option, Echo wording and ending has Chinese (${noTr} missing)`);
+  for (const e of eps.filter(e => ['maple', 'lines'].includes(e.world))) {
+    const st2 = E.newRun(e, { seed: 2 });
+    for (let i = 0; i < 300; i++) { const n = E.settle(e, decks, st2); if (!n || n.t === 'end') break; if (n.t === 'choice') { E.choose(e, decks, st2, 0); continue; } E.advance(e, decks, st2, n.t === 'read' ? { pick: 0 } : {}); }
+    assert(!(e.nodes[st2.node] && e.nodes[st2.node].hidden), e.id + ': the hidden ending is not on the first-option path');
+  }
 }
 
 console.log(`${pass} passed, ${fail} failed`);

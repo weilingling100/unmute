@@ -29,10 +29,10 @@ async def main():
         await pg.goto(BASE + '#/settings'); await pg.wait_for_timeout(700)
         await pg.click('input[name=speed][value=instant]'); await pg.wait_for_timeout(200)
         await pg.goto(BASE + '#/home'); await pg.wait_for_timeout(500)
-        check('home Passport card counts both trips', '2 trips' in await pg.locator('a.world[href="#/passport"]').inner_text())
+        check('home Passport card counts all 10 trips', '10 trips' in await pg.locator('a.world[href="#/passport"]').inner_text())
         await pg.goto(BASE + '#/passport'); await pg.wait_for_timeout(600)
         cards = await pg.locator('.trip-card').all_inner_texts()
-        check('Passport page lists One Backpack and Sicily in Winter', len(cards) == 2 and 'Sicily in Winter' in cards[1] and 'Palermo' in cards[1], [c.split('\n')[0:3] for c in cards])
+        check('Passport page lists all 10 trips, Sicily second', len(cards) == 10 and 'Sicily in Winter' in cards[1] and 'Palermo' in cards[1], [c.split('\n')[0:3] for c in cards])
         check('Sicily is labelled a Passport special with its own event cards', 'PASSPORT SPECIAL' in cards[1].upper() and '10 event cards' in cards[1])
         endings = []
         for pick in (0, 1, 2):
@@ -60,7 +60,7 @@ async def main():
         check('the bundle validates: 5 packs in the import preview', dlg.count('·') >= 5 and 'Sicily in Winter' in dlg and '格式有误' not in dlg, ' '.join(dlg.split())[:180])
         await pg.get_by_role('button', name='导入', exact=True).click(); await pg.wait_for_timeout(600)
         await pg.goto(BASE + '#/passport'); await pg.wait_for_timeout(500)
-        check('after import the trip is still listed once and endings are kept', await pg.locator('.trip-card').count() == 2 and await pg.locator('.end-item.got').count() >= 2)
+        check('after import the trip is still listed once and endings are kept', await pg.locator('.trip-card').count() == 10 and await pg.locator('.end-item.got').count() >= 2)
         check('no page errors', not errs, errs[:3])
         await b.close()
     print(f"\n{sum(1 for r in results if r[1])}/{len(results)} passed")

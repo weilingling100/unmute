@@ -1,6 +1,6 @@
 // Unmute service worker: caches program files and content for offline play.
 // It never touches IndexedDB, so updating the app cannot erase game progress.
-const VERSION = 'unmute-v2.2.1';
+const VERSION = 'unmute-v2.5.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/ui.js', 'js/db.js', 'js/data.js', 'js/store.js', 'js/schema.js', 'js/content.js', 'js/backup.js', 'js/backupcheck.js', 'js/lifecycle.js',

@@ -27,7 +27,7 @@ export function journeyRenderer(el, pack, { label = 'Passport' } = {}) {
       i ? h('span', { class: 'leg' + (i <= cur ? ' done' : '') }) : null,
       h('span', { class: 'stop' + (i < cur ? ' done' : i === cur ? ' here' : '') }, h('i'), h('b', {}, s.name)),
     ]).filter(Boolean));
-    budget.replaceChildren(h('span', { class: 'lbl' }, 'Budget'), h('b', {}, '€' + (st.res.budget ?? 0)));
+    budget.replaceChildren(h('span', { class: 'lbl' }, 'Budget'), h('b', {}, ((c, n) => c.length > 1 ? n + ' ' + c : c + n)(pack.currency || '€', st.res.budget ?? 0)));
     const e = st.res.energy ?? 0;
     energy.replaceChildren(h('span', { class: 'lbl' }, 'Energy'), h('span', { class: 'pips' }, [0, 1, 2, 3, 4].map(i => h('i', { class: i < e ? 'on' : '' }))));
   }
@@ -52,6 +52,7 @@ export function journeyRenderer(el, pack, { label = 'Passport' } = {}) {
         para(e), chips(help.chipIds(e.x, help.helpFor(e).gl)));
       return h('div', { class: 'line them' }, h('span', { class: 'who', style: { color: c.color } }, c.name), para(e), chips(help.chipIds(e.x, help.helpFor(e).gl)));
     }
+    if (e.k === 'me' && e.n && pack.nodes && pack.nodes[e.n] && pack.nodes[e.n].take) return h('div', { class: 'narr soft take-log' }, h('span', { class: 'think' }, 'You take it as'), para(e));
     if (e.k === 'me') return h('div', { class: 'line me' }, h('span', { class: 'who' }, 'Narak'), para(e, e.own ? 'own' : ''), e.own ? h('span', { class: 'own-tag' }, 'your own words') : null);
     if (e.k === 'event') return h('div', { class: 'event-card' }, h('span', {}, 'Event card'), h('b', {}, e.title));
     if (e.k === 'read') return h('div', { class: 'narr soft' }, h('p', {}, '✎ You read it as: ' + (e.opts[e.pick] ? e.opts[e.pick].text : '')));
@@ -79,10 +80,15 @@ export function journeyRenderer(el, pack, { label = 'Passport' } = {}) {
     },
     note(text) { story.append(h('div', { class: 'narr soft' }, h('p', {}, text))); },
     composer(content) { mount(composer, content); end(); },
-    ending(n, actions) {
+    ending(n, actions, takes) {
+      const recap = takes && takes.length ? h('div', { class: 'takes' }, h('div', { class: 'takes-head' }, 'Between the lines'),
+        takes.map(t => h('div', { class: 'take-item' + (t.hit ? ' hit' : '') },
+          t.said ? h('p', { class: 'said' }, '“' + t.said + '”') : null,
+          h('div', { class: 'take-row' }, h('span', { class: 'lbl' }, 'You took it as'), h('span', {}, t.took), help.trLine(t.tookTr)),
+          h('div', { class: 'take-row' }, h('span', { class: 'lbl' }, t.hit ? 'Spot on — they meant' : 'What they meant'), h('span', {}, t.meant), help.trLine(t.meantTr))))) : null;
       mount(composer, h('div', { class: 'ending' + (n.hidden ? ' hidden-end' : '') },
         h('div', { class: 'end-kicker' }, n.hidden ? 'Hidden ending unlocked' : hasHud ? 'Trip complete' : 'Ending unlocked'),
-        h('h2', {}, n.title), h('p', {}, n.text),
+        h('h2', {}, n.title), h('p', {}, n.text), recap,
         h('div', { class: 'end-actions' }, actions.map(a => h('a', { class: 'btn ' + (a.primary ? 'primary' : 'ghost'), href: a.go }, a.label)))));
       end();
     },

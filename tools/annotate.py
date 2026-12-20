@@ -8,10 +8,14 @@ from content_zh_passport import L as L2
 from content_gloss_s2 import G as G2
 from content_gloss_office import G as G3
 from content_gloss_sicily import G as G4
+from content_gloss_office2 import G as G5
+from content_gloss_passport2 import G as G6
+from content_gloss_v24 import G as G7
+from content_gloss_v25 import G as G8
 
 # glossary modules -> their own phrase packs (one per content batch)
-GLOSSARIES = [("phrases-story", "Story chunks · Season 1", G, EX), ("phrases-textme-s2", "Story chunks · Text Me Season 2", G2, {}), ("phrases-office-s1", "Story chunks · Office Hours Season 1", G3, {}), ("phrases-sicily", "Story chunks · Sicily in Winter", G4, {})]
-ALL_G = {**G, **G2, **G3, **G4}
+GLOSSARIES = [("phrases-story", "Story chunks · Season 1", G, EX), ("phrases-textme-s2", "Story chunks · Text Me Season 2", G2, {}), ("phrases-office-s1", "Story chunks · Office Hours Season 1", G3, {}), ("phrases-sicily", "Story chunks · Sicily in Winter", G4, {}), ("phrases-office-s1b", "Story chunks · Office Hours Season 1 (3–8)", G5, {}), ("phrases-passport2", "Story chunks · Passport trips 3–8", G6, {}), ("phrases-v24", "Story chunks · 2.4 (Text Me, Office Hours, Passport)", G7, {}), ("phrases-v25", "Story chunks · Maple Street & Between the Lines", G8, {})]
+ALL_G = {**G, **G2, **G3, **G4, **G5, **G6, **G7, **G8}
 
 LINES = {**L1, **L2}
 CORE = {p[0] for p in P}
@@ -93,7 +97,7 @@ def glossary_packs(used, problems):
                 problems.append(f"glossary {i} has no example")
             items.append({"id": "g." + i, "text": text, "en": en, "zh": zh, "reg": reg, "tone": tone, "ex": ex, "lex": True})
         out.append({"id": pid, "type": "phrases", "version": 1, "title": title, "items": items})
-    tables = [G, G2, G3, G4]
+    tables = [G, G2, G3, G4, G5, G6, G7, G8]
     dup = {k for i, a in enumerate(tables) for b in tables[i + 1:] for k in set(a) & set(b)}
     if dup:
         problems.append(f"glossary ids defined twice: {sorted(dup)} (reuse the existing entry instead)")

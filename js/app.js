@@ -11,7 +11,7 @@ import * as help from './game/help.js';
 import { phrasebookPage } from './game/phrasebook.js';
 import { overheardState, playOverheard } from './game/overheard.js';
 
-export const APP_VERSION = '2.2.1';
+export const APP_VERSION = '2.5.0';
 window.__unmute = { version: APP_VERSION };
 const view = () => $('#view');
 
@@ -153,6 +153,7 @@ async function passport() {
   const { found } = await snapshot();
   const trips = episodes('passport');
   if (!trips.length) return mount(view(), h('p', {}, 'No Passport content found.'));
+  const money = (cur, n) => { cur = cur || '€'; return cur.length > 1 ? n + ' ' + cur : cur + n; };
   const deckCards = ep => {   // how many different event cards this trip can draw
     const ids = new Set(Object.values(ep.nodes || {}).filter(n => n.t === 'event').map(n => n.deck));
     return decks().filter(d => ids.has(d.id)).reduce((n, d) => n + (d.cards || []).length, 0);
@@ -165,7 +166,7 @@ async function passport() {
         ep.special ? h('div', { class: 'trip-badge' }, ep.special) : null,
         h('div', { class: 'trip-route' }, (ep.stops || []).map(s => s.name).join('  →  ')),
         h('h2', {}, ep.title), h('p', { class: 'muted' }, ep.tagline),
-        h('div', { class: 'trip-res' }, h('span', {}, 'Start with €' + ep.resources.budget), h('span', {}, 'Energy ' + ep.resources.energy + '/5'), h('span', {}, deckCards(ep) + ' event cards')),
+        h('div', { class: 'trip-res' }, h('span', {}, 'Start with ' + money(ep.currency, ep.resources.budget)), h('span', {}, 'Energy ' + ep.resources.energy + '/5'), deckCards(ep) ? h('span', {}, deckCards(ep) + ' event cards') : null),
         h('div', { class: 'row gap wrap' },
           run ? h('a', { class: 'btn primary', href: '#/play/' + ep.id }, 'Continue trip') : null,
           h('a', { class: 'btn ' + (run ? 'ghost' : 'primary'), href: '#/play/' + ep.id + '/fresh' }, run ? 'Start a new trip' : 'Start the trip'))),

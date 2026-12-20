@@ -1,4 +1,4 @@
-# Unmute 2.2 · a story game in American English
+# Unmute 2.5 · a story game in American English
 
 Unmute is a story game written in American English. Narak teaches Mandarin in Iași. Her best friend Maya has just quit her job in Chicago, and someone named Ethan is holding her scarf hostage. You play by reading, choosing and sometimes writing your own replies.
 
@@ -6,8 +6,11 @@ The first playable version contains:
 
 | World | What's in it |
 | --- | --- |
-| Text Me | Season 1: 5 episodes, 2 conversation threads, 16 endings (2 hidden). Binge Mode by default, Real-Time Mode optional. |
-| Passport | Run 1, "One Backpack": Kraków → Vienna → Ljubljana, budget and energy, 8 random event cards, 4 endings (1 hidden) |
+| Text Me | 10 episodes: Season 1 (5) and Season 2 "Before March" (5), which starts from how Season 1 ended. Binge Mode by default, Real-Time Mode optional. |
+| Passport | 10 trips across Europe, the US, Turkey, Japan and Romania, each with three stops, budget and energy, random event cards (Europe, USA and Japan decks) and several endings, at least one hidden. Familiar faces come back only if you met them. |
+| Maple Street | 10 episodes (two seasons): a parallel life as a visiting teacher in Denver — neighbors, potlucks, small talk, American everyday life. |
+| Between the Lines | 10 episodes (two seasons): a parallel life in a Los Angeles sitcom writers' room. At key lines you choose how you *take* what someone said; the story follows your reading, and what they really meant is revealed only when the episode ends. |
+| Office Hours | 10 episodes in story mode: Season 1 "Fall Semester" (8) and Season 2 "Spring Semester" (2) — a new university partnership, program coordination, events and finance. All people and institutions are fictional. |
 | Overheard | 30 lines; one new line unlocks per day. Nothing expires and there are no streaks. |
 | Phrasebook | 56 expressions with four levels: seen → understood → chosen → used it myself |
 
@@ -84,3 +87,7 @@ In the kit, write lines with their Chinese in one place: `L("English", "中文",
 - `node tests/logic.test.mjs`: content validation, an exhaustive walk of every Text Me choice path, 12,000 random Passport trips, engine rules, XP parity across difficulties, and backup compatibility.
 - `python3 tests/browser-regress.py http://localhost:8765 [v1-backup.json]`: plays the game end to end in Chromium (needs Python Playwright).
 - `python3 tests/browser-v22.py http://localhost:8765`: worlds, story mode, Office Hours, Season 2, content revisions reaching saved runs, phrase situations.
+- `python3 tests/browser-sicily.py http://localhost:8765`: the Sicily in Winter special and its standalone import file.
+- `python3 tests/browser-v23.py http://localhost:8765`: the six 2.3 trips (two playthroughs each, money shown in €, $ or lei) and Office Hours Season 1.
+- `python3 tests/browser-v25.py http://localhost:8765`: Maple Street and Between the Lines, the take mechanic and its end-of-episode recap.
+- `python3 tests/browser-v24.py http://localhost:8765`: the 2.4 stories — Passport trips 9–10 (three playthroughs each, € and ¥), Office Hours Season 2, Text Me Season 2 episodes 4–5.

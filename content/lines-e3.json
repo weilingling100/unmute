@@ -1,0 +1,388 @@
+{
+ "id": "lines-e3",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Pilot Season",
+ "order": 3,
+ "title": "Interesting choice",
+ "tagline": "The actress playing Grandma has read your notes. She'd like a word.",
+ "when": "Friday, 11:15 AM",
+ "cast": {
+  "meilin": {
+   "name": "Mei-Lin",
+   "bio": "71. Plays the grandmother. Forty years in Hollywood. Has opinions about your opinions.",
+   "color": "#B5838D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "ruth": {
+   "name": "Ruth",
+   "bio": "64. Has written for eleven sitcoms. Roasts everyone. Brings soup when you're sick.",
+   "color": "#9D4EDD",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "m1",
+   "text": "Stage 9. A fake restaurant kitchen, a real wok and Mei-Lin, seventy-one, holding your script notes with two fingers like they're a dead fish.",
+   "tr": "9号摄影棚。一个假的餐馆厨房、一口真的炒锅，还有71岁的 Mei-Lin，她用两根手指捏着你的剧本修改意见，像捏着一条死鱼。"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "m1.2",
+   "text": "So you're the consultant. I've been playing grandmothers since before you were born. I've played eleven of them. Three were fortune tellers.",
+   "tr": "所以你就是那个顾问。在你出生之前我就开始演奶奶了。我演过十一个奶奶。其中三个是算命的。",
+   "from": "meilin"
+  },
+  "m1.2": {
+   "t": "msg",
+   "next": "t1",
+   "text": "You changed my line \"Ancient wisdom says…\" to \"My mother always said…\". Interesting choice.",
+   "tr": "你把我的台词“古老的智慧说……”改成了“我妈妈以前常说……”。有意思的选择。",
+   "gl": [
+    [
+     "Interesting choice",
+     "g.its-a-choice",
+     "“有意思的选择”——通常是批评，但要看下文。"
+    ]
+   ],
+   "from": "meilin"
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "She hates the change.",
+     "tr": "她讨厌这个改动。",
+     "next": "m_hate",
+     "set": {
+      "t1": "hate"
+     }
+    },
+    {
+     "text": "She's testing you — she wants to hear why.",
+     "tr": "她在考你——她想听你说为什么。",
+     "next": "m_test",
+     "set": {
+      "t1": "test"
+     },
+     "hit": true
+    },
+    {
+     "text": "She loves it.",
+     "tr": "她很喜欢。",
+     "next": "m_love",
+     "set": {
+      "t1": "love"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Interesting choice.",
+   "saidTr": "有意思的选择。",
+   "meant": "Usually \"interesting choice\" is criticism. But Mei-Lin followed it with silence and eye contact — she was waiting for you to defend it. She'd spent forty years asking for exactly this change.",
+   "meantZh": "通常“有意思的选择”是一种批评。但 Mei-Lin 说完之后沉默地看着你——她在等你为它辩护。这个改动，她已经要求了四十年。",
+   "prompt": "How do you take it?"
+  },
+  "m_hate": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'm sorry — I'll change it back.\"",
+     "tr": "“对不起——我改回去。”",
+     "next": "m_back",
+     "tone": "back down",
+     "set": {
+      "defend": false
+     }
+    },
+    {
+     "text": "\"I'm happy to talk about it. Can I tell you why I changed it?\"",
+     "tr": "“我很乐意聊聊。我能告诉您我为什么改吗？”",
+     "next": "m_why",
+     "tone": "stay open",
+     "set": {
+      "defend": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Mei-Lin"
+  },
+  "m_test": {
+   "t": "say",
+   "next": "m_why2",
+   "text": "Nobody's grandmother talks about \"ancient wisdom.\" They talk about their mother. That's where the wisdom actually comes from.",
+   "tr": "没有哪个奶奶会说“古老的智慧”。她们会说自己的妈妈。智慧真正就是从那儿来的。",
+   "set": {
+    "defend": true
+   }
+  },
+  "m_love": {
+   "t": "say",
+   "next": "m_love.2",
+   "text": "Thank you! I'm so glad you like it.",
+   "tr": "谢谢您！很高兴您喜欢。"
+  },
+  "m_love.2": {
+   "t": "msg",
+   "next": "m_why",
+   "text": "I didn't say I liked it. I said it was interesting. Explain.",
+   "tr": "我没说我喜欢。我说的是有意思。解释一下。",
+   "from": "meilin"
+  },
+  "m_back": {
+   "t": "msg",
+   "next": "m_why",
+   "text": "Don't. Never apologize for a good note. Tell me why you made it.",
+   "tr": "别改。永远不要为一个好意见道歉。告诉我你为什么这么改。",
+   "from": "meilin"
+  },
+  "m_why": {
+   "t": "say",
+   "next": "m_why2",
+   "text": "Because nobody's grandmother talks about \"ancient wisdom.\" They talk about their mother.",
+   "tr": "因为没有哪个奶奶会说“古老的智慧”。她们会说自己的妈妈。"
+  },
+  "m_why2": {
+   "t": "msg",
+   "next": "m_why2.2",
+   "text": "…",
+   "tr": "……",
+   "from": "meilin"
+  },
+  "m_why2.2": {
+   "t": "msg",
+   "next": "ruth",
+   "text": "In 1986 I asked a director to change that exact line. He said audiences \"expect\" it. I've been waiting thirty-nine years for someone to say what you just said.",
+   "tr": "1986年，我请一位导演改的就是这句台词。他说观众“期待”这个。我等了三十九年，等一个人说出你刚才说的话。",
+   "from": "meilin"
+  },
+  "ruth": {
+   "t": "msg",
+   "next": "ruth.2",
+   "text": "(arriving with coffee) Oh good, you two met. Mei-Lin, be nice. She's new.",
+   "tr": "（端着咖啡走过来）哦太好了，你们俩见过面了。Mei-Lin，对她好点。她是新来的。",
+   "gl": [
+    [
+     "be nice",
+     "g.be-nice",
+     "对他好点"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "ruth.2": {
+   "t": "msg",
+   "next": "t2",
+   "text": "I'm always nice. Ruth, your blouse is very brave.",
+   "tr": "我一向很好。Ruth，你这件衬衫真勇敢。",
+   "gl": [
+    [
+     "very brave",
+     "g.brave",
+     "说衣服“勇敢”= 我可不敢穿。"
+    ]
+   ],
+   "from": "meilin"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A compliment on Ruth's style.",
+     "tr": "是在夸 Ruth 的穿衣风格。",
+     "next": "b_compl",
+     "set": {
+      "t2": "compliment"
+     }
+    },
+    {
+     "text": "A playful insult between old friends.",
+     "tr": "老朋友之间开玩笑的损话。",
+     "next": "b_roast",
+     "set": {
+      "t2": "roast"
+     },
+     "hit": true
+    },
+    {
+     "text": "They're fighting.",
+     "tr": "她们在吵架。",
+     "next": "b_fight",
+     "set": {
+      "t2": "fight"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Your blouse is very brave.",
+   "saidTr": "你这件衬衫真勇敢。",
+   "meant": "\"Brave\" about clothes means \"I would never wear that.\" Between two women who've known each other since 1991, it's affection.",
+   "meantZh": "说衣服“勇敢”意思是“我绝对不会穿”。可在两个从1991年就认识的女人之间，这是亲昵。",
+   "prompt": "How do you take it?"
+  },
+  "b_compl": {
+   "t": "msg",
+   "next": "lunch",
+   "text": "Thank you, Mei-Lin. Your eyebrows are very confident.",
+   "tr": "谢谢你，Mei-Lin。你的眉毛很自信。",
+   "from": "ruth"
+  },
+  "b_roast": {
+   "t": "msg",
+   "next": "lunch",
+   "text": "Thank you. Your eyebrows are very confident. — We did a show together in '91. She threw a wok at a producer.",
+   "tr": "谢谢。你的眉毛很自信。——我们91年一起拍过一部剧。她朝一个制片人扔了口炒锅。",
+   "from": "ruth"
+  },
+  "b_fight": {
+   "t": "msg",
+   "next": "lunch",
+   "text": "Oh, we're not fighting. If we were fighting, you'd know. Things would be on fire.",
+   "tr": "哦，我们没吵架。要是吵架，你会知道的。东西会着火的。",
+   "from": "ruth"
+  },
+  "lunch": {
+   "t": "msg",
+   "next": "c3",
+   "text": "You. Consultant. Have lunch with me on Monday. I'll tell you which of my lines are garbage.",
+   "tr": "你。顾问。周一跟我吃午饭。我告诉你我哪些台词是垃圾。",
+   "from": "meilin"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'd love that. Bring the list.\"",
+     "tr": "“好啊。把清单带来。”",
+     "gl": [
+      [
+       "love that",
+       "g.love-that",
+       "很喜欢（真喜欢还是客气，看下文）"
+      ]
+     ],
+     "next": "l_yes",
+     "tone": "yes",
+     "set": {
+      "ml": "lunch"
+     }
+    },
+    {
+     "text": "\"Only if you tell me about the wok.\"",
+     "tr": "“前提是您给我讲讲那口炒锅的事。”",
+     "next": "l_wok",
+     "tone": "tease back",
+     "set": {
+      "ml": "lunch",
+      "wok": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Lunch with Mei-Lin"
+  },
+  "l_yes": {
+   "t": "msg",
+   "next": "endg",
+   "text": "It's a long list. Wear comfortable shoes.",
+   "tr": "清单很长。穿双舒服的鞋。",
+   "from": "meilin"
+  },
+  "l_wok": {
+   "t": "msg",
+   "next": "endg",
+   "text": "(to Ruth) She teases back. Finally, someone with a spine.",
+   "tr": "（对 Ruth）她会回嘴。总算来了个有骨气的。",
+   "gl": [
+    [
+     "with a spine",
+     "g.spine",
+     "有骨气、有主见。"
+    ]
+   ],
+   "from": "meilin"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "t1=test",
+    "t2=roast",
+    "wok"
+   ],
+   "then": "end_wok",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "defend"
+   ],
+   "then": "end_mother",
+   "else": "end_garbage"
+  },
+  "end_wok": {
+   "t": "end",
+   "title": "The wok story",
+   "text": "Monday's lunch lasts three hours. The wok story is true, and better than you imagined. At the end, Mei-Lin writes a line on a napkin in Chinese and pushes it across the table: 我妈妈以前常说. \"For the script,\" she says. \"In my handwriting. So nobody changes it back.\"",
+   "hidden": true,
+   "zh": "周一的午饭吃了三个小时。炒锅的故事是真的，而且比你想象的还精彩。最后，Mei-Lin 用中文在餐巾纸上写了一行字，推到你面前：我妈妈以前常说。“给剧本用的，”她说，“用我的笔迹。这样就没人能改回去了。”"
+  },
+  "end_mother": {
+   "t": "end",
+   "title": "My mother always said",
+   "text": "The line stays. On Friday's shoot, Mei-Lin adds something nobody wrote: a small pause before \"my mother,\" and the whole crew goes quiet.",
+   "zh": "这句台词留下了。周五拍摄时，Mei-Lin 加了一个谁都没写的细节：在说“我妈妈”之前停顿了一下，整个剧组都安静了。"
+  },
+  "end_garbage": {
+   "t": "end",
+   "title": "The garbage list",
+   "text": "Mei-Lin's list has nineteen lines on it. Fourteen are, in fact, garbage. You fix them one at a time. She approves two.",
+   "zh": "Mei-Lin 的清单上有十九句台词。其中十四句确实是垃圾。你一句一句地改。她批准了两句。"
+  }
+ }
+}

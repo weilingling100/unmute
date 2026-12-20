@@ -1,0 +1,471 @@
+{
+ "id": "maple-e2",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall on Maple",
+ "order": 2,
+ "title": "Paper or plastic",
+ "tagline": "A supermarket, a warehouse store and a cashier who wants to know about your weekend.",
+ "when": "Sunday, August 17, 10:05 AM",
+ "cast": {
+  "jess": {
+   "name": "Jess",
+   "bio": "Teaches Spanish down the hall at Westridge High. Brutally honest, terrible at dating apps, your favorite person in Denver.",
+   "color": "#3D7EA6",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "work"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "j1",
+   "text": "King Soopers, 10:05 AM. The cereal aisle is longer than your street in Iași. There are forty-one kinds of peanut butter. Jess is filming your face.",
+   "tr": "King Soopers 超市，上午10:05。麦片货架比你在雅西住的那条街还长。有四十一种花生酱。Jess 在拍你的表情。"
+  },
+  "j1": {
+   "t": "msg",
+   "next": "j1.2",
+   "text": "Okay, rules of American grocery shopping. One: everything is on sale, nothing is cheap. Two: never shop hungry. Three: the cashier is going to talk to you.",
+   "tr": "好，美国超市购物规则。第一：什么都在打折，没有东西便宜。第二：千万别饿着肚子来。第三：收银员会跟你聊天。",
+   "from": "jess"
+  },
+  "j1.2": {
+   "t": "msg",
+   "next": "check",
+   "text": "Like, actually talk. About your day. Just roll with it.",
+   "tr": "我是说，真的聊。聊你的一天。顺着聊就行。",
+   "gl": [
+    [
+     "roll with it",
+     "g.roll-with",
+     "顺其自然、跟着节奏走。"
+    ]
+   ],
+   "from": "jess"
+  },
+  "check": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Hi there! Did you find everything okay?",
+   "tr": "你好！东西都找到了吗？",
+   "gl": [
+    [
+     "Did you find everything okay?",
+     "g.find-everything",
+     "收银员的标准开场——不是真要你汇报。"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I did, thanks!",
+     "tr": "找到了，谢谢！",
+     "next": "k_a",
+     "tone": "short & sweet",
+     "set": {
+      "cashier": "short"
+     }
+    },
+    {
+     "text": "Mostly! I couldn't find soy sauce. Or, I found eleven, and I couldn't choose.",
+     "tr": "基本上找到了！我没找到酱油。或者说，我找到了十一种，选不出来。",
+     "next": "k_b",
+     "tone": "chatty",
+     "set": {
+      "cashier": "chatty"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Small talk at the register"
+  },
+  "k_a": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Awesome. Any fun plans today?",
+   "tr": "太好了。今天有什么好玩的安排吗？",
+   "from": "clerk"
+  },
+  "k_b": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Ha! Aisle nine is a lot. Get the one with the red cap. My mom swears by it. Any fun plans today?",
+   "tr": "哈！九号货架确实挺多的。买红盖子那种。我妈说那种最好。今天有什么好玩的安排吗？",
+   "gl": [
+    [
+     "swears by it",
+     "g.swear-by",
+     "非常信赖、强烈推荐。"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Just getting settled in. I just moved here!",
+     "tr": "就是安顿下来。我刚搬来！",
+     "gl": [
+      [
+       "settled in",
+       "g.settled-in",
+       "安顿好了"
+      ]
+     ],
+     "next": "k_moved",
+     "tone": "share"
+    },
+    {
+     "text": "This is the fun plan, honestly.",
+     "tr": "说实话，这就是我好玩的安排。",
+     "next": "k_fun",
+     "tone": "joke"
+    }
+   ],
+   "free": true,
+   "prompt": "\"Any fun plans today?\""
+  },
+  "k_moved": {
+   "t": "msg",
+   "next": "c3",
+   "text": "No way, welcome! Paper or plastic? — Also, do you have a King Soopers card? You'll save like six bucks.",
+   "tr": "不会吧，欢迎！要纸袋还是塑料袋？——另外，你有 King Soopers 会员卡吗？能省大概六块钱。",
+   "gl": [
+    [
+     "bucks",
+     "g.bucks",
+     "美元的口语说法。"
+    ],
+    [
+     "No way",
+     "p.no-way",
+     "不会吧！/ 绝对不行"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "k_fun": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Honestly, same. Paper or plastic? Do you have our card? You'll save like six bucks.",
+   "tr": "说实话，我也是。要纸袋还是塑料袋？有我们的会员卡吗？能省大概六块钱。",
+   "from": "clerk"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Paper, please. And I'd love the card.",
+     "tr": "纸袋，谢谢。我想办张卡。",
+     "next": "k_card",
+     "tone": "yes"
+    },
+    {
+     "text": "I brought my own bag, actually.",
+     "tr": "其实我自带了购物袋。",
+     "next": "k_bag",
+     "tone": "eco",
+     "set": {
+      "bag": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Paper or plastic?"
+  },
+  "k_card": {
+   "t": "scene",
+   "next": "costco",
+   "text": "The card takes four minutes and your phone number. The receipt is the length of your arm and says YOU SAVED $6.12 in capital letters, like a compliment.",
+   "tr": "办卡花了四分钟，还要了你的电话号码。小票有你手臂那么长，上面用大写字母写着“您节省了6.12美元”，像是在夸你。"
+  },
+  "k_bag": {
+   "t": "scene",
+   "next": "costco",
+   "text": "The cashier looks at your canvas bag with something like respect. \"Look at you,\" she says. Jess whispers, \"That's a compliment. I think.\"",
+   "tr": "收银员带着某种敬意看着你的帆布袋。“瞧你，”她说。Jess 小声说：“这是夸你。我觉得是。”",
+   "gl": [
+    [
+     "Look at you",
+     "g.look-at-you",
+     "“瞧你（多厉害）”——夸奖，带点调侃。"
+    ]
+   ]
+  },
+  "costco": {
+   "t": "scene",
+   "next": "j2",
+   "text": "Then Costco. The ceilings are three stories high. The ketchup comes in a size meant for a restaurant, or a small war. There are free samples on every corner.",
+   "tr": "然后是 Costco。天花板有三层楼高。番茄酱的分量是给餐馆用的，或者给一场小型战争。每个角落都有免费试吃。"
+  },
+  "j2": {
+   "t": "msg",
+   "next": "j2.2",
+   "text": "Okay, I need a favor. I have a date tonight. App date. His name is Brandon and his profile says \"looking for my partner in crime.\"",
+   "tr": "好，我需要你帮个忙。我今晚有个约会。App 上认识的。他叫 Brandon，他的简介写着“寻找我的犯罪搭档”。",
+   "gl": [
+    [
+     "partner in crime",
+     "g.partner-crime",
+     "“犯罪搭档”——指一起玩的好伙伴，交友软件上的老套说法。"
+    ]
+   ],
+   "from": "jess"
+  },
+  "j2.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "Can you text me at 8:15? If I say \"ugh, my cat\" it means come rescue me. If I say \"all good!\" it means all good.",
+   "tr": "你能在8点15分给我发消息吗？如果我回“唉，我的猫”，就是来救我。如果我说“一切都好！”就是一切都好。",
+   "from": "jess"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Deal. Do you even have a cat?",
+     "tr": "成交。你真的有猫吗？",
+     "next": "jd_a",
+     "tone": "deal",
+     "set": {
+      "jess": 2
+     }
+    },
+    {
+     "text": "I'm in. I'll send a very convincing emergency.",
+     "tr": "我加入。我会发一个非常逼真的紧急情况。",
+     "gl": [
+      [
+       "I'm in",
+       "g.im-in",
+       "算我一个；我愿意"
+      ]
+     ],
+     "next": "jd_b",
+     "tone": "all in",
+     "set": {
+      "jess": 2
+     }
+    },
+    {
+     "text": "Or… just tell him if you're not feeling it?",
+     "tr": "或者……如果你没感觉，就直接告诉他？",
+     "gl": [
+      [
+       "not feeling it",
+       "g.not-feeling",
+       "没感觉、不来电。"
+      ]
+     ],
+     "next": "jd_c",
+     "tone": "honest",
+     "set": {
+      "jess": 1,
+      "direct": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The rescue text"
+  },
+  "jd_a": {
+   "t": "msg",
+   "next": "wait",
+   "text": "No. That's what makes it a perfect code.",
+   "tr": "没有。所以这才是完美的暗号。",
+   "from": "jess"
+  },
+  "jd_b": {
+   "t": "msg",
+   "next": "wait",
+   "text": "Not too convincing. Last time my friend said my apartment flooded and he offered to come help. It was a whole thing.",
+   "tr": "别太逼真。上次我朋友说我家淹水了，他还说要来帮忙。闹得一发不可收拾。",
+   "gl": [
+    [
+     "It was a whole thing",
+     "g.whole-thing",
+     "“那可闹大了”。"
+    ]
+   ],
+   "from": "jess"
+  },
+  "jd_c": {
+   "t": "msg",
+   "next": "wait",
+   "text": "Wow. Okay. Healthy. Disgusting. …You're right, but I'm still doing the code.",
+   "tr": "哇。好吧。健康。恶心。……你说得对，但我还是要用暗号。",
+   "from": "jess"
+  },
+  "wait": {
+   "t": "wait",
+   "label": "8:15 PM",
+   "hours": 0,
+   "next": "date"
+  },
+  "date": {
+   "t": "say",
+   "next": "date.2",
+   "text": "hey!! how's it going?",
+   "tr": "嘿！！怎么样？",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "date.2": {
+   "t": "msg",
+   "next": "date.3",
+   "text": "ugh, my cat",
+   "tr": "唉，我的猫",
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "date.3": {
+   "t": "msg",
+   "next": "c5",
+   "text": "wait no. all good! actually all good?? he's funny. he brought up his mom only once",
+   "tr": "等等，不对。一切都好！真的一切都好？？他挺有意思的。他只提了一次他妈妈",
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "look at you!! have fun. text me when you get home",
+     "tr": "瞧你！！玩得开心。到家给我发个消息",
+     "gl": [
+      [
+       "text me when you get home",
+       "p.text-me-when",
+       "朋友之间的关心。"
+      ]
+     ],
+     "next": "e_a",
+     "tone": "support",
+     "set": {
+      "jess": 3
+     }
+    },
+    {
+     "text": "\"only once\" is a high bar. proud of you",
+     "tr": "“只提了一次”，标准真高啊。为你骄傲",
+     "gl": [
+      [
+       "a high bar",
+       "g.high-bar",
+       "很高的标准——这里是反话。"
+      ]
+     ],
+     "next": "e_b",
+     "tone": "tease",
+     "set": {
+      "jess": 3
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Jess"
+  },
+  "e_a": {
+   "t": "msg",
+   "next": "endg",
+   "text": "I will, mom 🙄❤️",
+   "tr": "知道了，妈 🙄❤️",
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "e_b": {
+   "t": "msg",
+   "next": "endg",
+   "text": "the bar is on the floor and I am thriving",
+   "tr": "标准低到地板了，而我活得很好",
+   "gl": [
+    [
+     "the bar is on the floor",
+     "g.bar-floor",
+     "“标准低到地上”——自嘲。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "bag",
+    "direct"
+   ],
+   "then": "end_respect",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "cashier=chatty"
+   ],
+   "then": "end_redcap",
+   "else": "end_bulk"
+  },
+  "end_respect": {
+   "t": "end",
+   "title": "Look at you",
+   "text": "Two compliments in one day: the cashier liked your bag and Jess said you're \"annoyingly healthy.\" You decide both count.",
+   "hidden": true,
+   "zh": "一天两次被夸：收银员喜欢你的袋子，Jess 说你“健康得让人讨厌”。你决定两个都算数。"
+  },
+  "end_redcap": {
+   "t": "end",
+   "title": "The red cap",
+   "text": "The soy sauce with the red cap is, in fact, the best one. The cashier's mom was right. You now trust a stranger's mom more than the internet.",
+   "zh": "红盖子的酱油确实是最好的。收银员的妈妈说得对。你现在信任一个陌生人的妈妈，胜过信任网络。"
+  },
+  "end_bulk": {
+   "t": "end",
+   "title": "Bulk",
+   "text": "You own forty-eight rolls of toilet paper and a ketchup the size of a toddler. You live alone. America has happened to you.",
+   "zh": "你拥有了四十八卷卫生纸和一瓶有幼儿那么大的番茄酱。你一个人住。你被美国“改造”了。"
+  }
+ }
+}

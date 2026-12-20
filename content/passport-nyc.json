@@ -1,0 +1,754 @@
+{
+ "id": "passport-nyc",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 6,
+ "replayable": true,
+ "title": "New York Minute",
+ "tagline": "Five days, three boroughs, zero chill.",
+ "when": "October",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "dev": {
+   "name": "Dev",
+   "bio": "Your Airbnb host's roommate. Comedian. Also a barista. Also a dog walker. It's New York.",
+   "color": "#D1495B",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral"
+   ]
+  },
+  "lin": {
+   "name": "Mrs. Lin",
+   "bio": "Runs a dumpling shop in Flushing. Has opinions about your Chinese. Has opinions about everything.",
+   "color": "#B5651D",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "deli": {
+   "name": "Deli guy",
+   "bio": "Has been making sandwiches since 1991. Does not have time.",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "$",
+ "resources": {
+  "budget": 175,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "manhattan",
+   "name": "Manhattan"
+  },
+  {
+   "id": "brooklyn",
+   "name": "Brooklyn"
+  },
+  {
+   "id": "queens",
+   "name": "Queens"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "deli",
+   "text": "October. JFK, 7:20 AM. You've been awake for twenty-two hours. New York is loud, gray, gorgeous, and already annoyed with you.",
+   "tr": "十月。肯尼迪机场，早上7:20。你已经二十二个小时没睡了。纽约吵闹、灰蒙蒙、美极了，而且已经对你不耐烦了。",
+   "stop": "manhattan"
+  },
+  "deli": {
+   "t": "msg",
+   "next": "deli.2",
+   "text": "Next! What can I get you?",
+   "tr": "下一位！要点什么？",
+   "from": "deli"
+  },
+  "deli.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "C'mon, c'mon, I got a line here.",
+   "tr": "快点快点，我这儿排着队呢。",
+   "gl": [
+    [
+     "I got a line here",
+     "g.got-a-line",
+     "“后面排着队”，纽约式催促。"
+    ]
+   ],
+   "from": "deli"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Bacon, egg and cheese on a roll, please.",
+     "tr": "请给我一个培根鸡蛋芝士面包卷。",
+     "gl": [
+      [
+       "Bacon, egg and cheese",
+       "g.bec",
+       "纽约早餐标配，简称 BEC。"
+      ]
+     ],
+     "next": "d_a",
+     "tone": "local order",
+     "fx": {
+      "budget": -7
+     },
+     "set": {
+      "bec": true
+     },
+     "note": "−$7"
+    },
+    {
+     "text": "Um, sorry — what's good here?",
+     "tr": "嗯，抱歉——这儿什么好吃？",
+     "gl": [
+      [
+       "what's good here?",
+       "g.whats-good",
+       "让店员推荐的自然问法。"
+      ]
+     ],
+     "next": "d_b",
+     "tone": "ask",
+     "fx": {
+      "budget": -9
+     },
+     "note": "−$9"
+    },
+    {
+     "text": "Could I please possibly have a small coffee, if it's not too much trouble?",
+     "tr": "请问我能不能要一小杯咖啡，如果不太麻烦的话？",
+     "next": "d_c",
+     "tone": "very polite",
+     "fx": {
+      "budget": -3
+     },
+     "note": "−$3"
+    }
+   ],
+   "free": true,
+   "prompt": "The deli line"
+  },
+  "d_a": {
+   "t": "msg",
+   "next": "d_end",
+   "text": "Salt pepper ketchup? — There you go, sweetheart. Next!",
+   "tr": "盐、胡椒、番茄酱？——给你，亲爱的。下一位！",
+   "gl": [
+    [
+     "Salt pepper ketchup?",
+     "g.spk",
+     "纽约熟食店连珠炮式的标准问题。"
+    ]
+   ],
+   "from": "deli"
+  },
+  "d_b": {
+   "t": "msg",
+   "next": "d_end",
+   "text": "Everything's good. I'm making you a BEC. Trust me. Next!",
+   "tr": "什么都好吃。给你做个培根鸡蛋芝士。相信我。下一位！",
+   "from": "deli"
+  },
+  "d_c": {
+   "t": "msg",
+   "next": "d_end",
+   "text": "(already pouring) Too polite for this city. Here. On me. Next!",
+   "tr": "（已经在倒了）你对这座城市来说太客气了。拿着。我请。下一位！",
+   "gl": [
+    [
+     "On me",
+     "g.on-me",
+     "我请客。"
+    ],
+    [
+     "Too polite for this city",
+     "g.too-polite",
+     "“对这座城市来说太客气了”，纽约人的自嘲。"
+    ]
+   ],
+   "from": "deli",
+   "fx": {
+    "budget": 3
+   },
+   "alts": [
+    {
+     "text": "(already pouring) Too polite for this city. Here. My treat. Next!",
+     "tr": "（已经在倒了）你对这座城市来说太客气了。拿着。我请。下一位！",
+     "gl": [
+      [
+       "My treat",
+       "p.my-treat",
+       "店员请客也可以这样说。"
+      ]
+     ]
+    }
+   ]
+  },
+  "d_end": {
+   "t": "scene",
+   "next": "ev1",
+   "text": "You eat it on a fire hydrant on Eighth Avenue. It's the best thing you've ever tasted. You are not sure if that's the sandwich or the jet lag.",
+   "tr": "你坐在第八大道的消防栓上吃完了它。这是你吃过最好吃的东西。你不确定那是因为三明治还是因为时差。"
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "us-events",
+   "next": "dev1"
+  },
+  "dev1": {
+   "t": "msg",
+   "next": "dev1.2",
+   "text": "Yo, you're Narak? The Airbnb? Cool. Keys are under the plant. The plant is dead. Don't ask.",
+   "tr": "哟，你是 Narak？住民宿的？好。钥匙在花盆下面。那盆花死了。别问。",
+   "gl": [
+    [
+     "Don't ask",
+     "g.dont-ask",
+     "别问了，说来话长。"
+    ]
+   ],
+   "from": "dev"
+  },
+  "dev1.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Hey, random, but I have an open mic Thursday. In Brooklyn. Nobody comes. You should come.",
+   "tr": "嘿，有点突然，不过我周四有个开放麦。在布鲁克林。没人来。你应该来。",
+   "gl": [
+    [
+     "random",
+     "g.random",
+     "“有点突然/随口一提”。"
+    ],
+    [
+     "open mic",
+     "g.open-mic",
+     "开放麦：任何人都可以上台表演。"
+    ]
+   ],
+   "from": "dev"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm so there. Do I have to laugh even if it's bad?",
+     "tr": "我一定去。就算不好笑我也得笑吗？",
+     "gl": [
+      [
+       "I'm so there",
+       "g.so-there",
+       "“我一定去”。"
+      ]
+     ],
+     "next": "dv_a",
+     "tone": "in",
+     "set": {
+      "mic": true
+     }
+    },
+    {
+     "text": "Maybe! What's your comedy about?",
+     "tr": "也许吧！你讲什么样的喜剧？",
+     "next": "dv_b",
+     "tone": "curious",
+     "set": {
+      "mic": true
+     }
+    },
+    {
+     "text": "I'll see how jet-lagged I am. No promises.",
+     "tr": "看我时差倒得怎么样吧。不保证。",
+     "gl": [
+      [
+       "No promises",
+       "g.no-promises",
+       "“不保证哦”。"
+      ]
+     ],
+     "next": "dv_c",
+     "tone": "honest"
+    }
+   ],
+   "free": true,
+   "prompt": "Dev"
+  },
+  "dv_a": {
+   "t": "msg",
+   "next": "manh",
+   "text": "Yes. Especially if it's bad. That's the whole deal.",
+   "tr": "要。尤其是不好笑的时候。这就是整个约定。",
+   "from": "dev"
+  },
+  "dv_b": {
+   "t": "msg",
+   "next": "manh",
+   "text": "My mom. Being Indian in Jersey. Being a barista with a philosophy degree. Mostly my mom.",
+   "tr": "我妈。在新泽西当印度裔。拿着哲学学位当咖啡师。主要是我妈。",
+   "from": "dev"
+  },
+  "dv_c": {
+   "t": "msg",
+   "next": "manh",
+   "text": "Respect. Address is in your messages. If you come, sit in the front so I have a face.",
+   "tr": "理解。地址发你了。如果来，坐前排，这样我能看到一张脸。",
+   "from": "dev",
+   "alts": [
+    {
+     "text": "No pressure. Address is in your messages. If you come, sit in the front so I have a face.",
+     "tr": "不勉强。地址发你了。如果来，坐前排，这样我能看到一张脸。",
+     "gl": [
+      [
+       "No pressure",
+       "p.no-pressure",
+       "邀请时给对方留余地。"
+      ]
+     ]
+    }
+   ]
+  },
+  "manh": {
+   "t": "scene",
+   "next": "c3",
+   "text": "Manhattan. You walk sixty blocks because the subway map looks like a bowl of spaghetti. Central Park in October is unfair. Times Square is a migraine with billboards.",
+   "tr": "曼哈顿。你走了六十个街区，因为地铁图看起来像一碗意大利面。十月的中央公园美得不讲道理。时代广场是一场带广告牌的偏头痛。",
+   "fx": {
+    "energy": -1
+   }
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Broadway tonight. Rush tickets, if I'm lucky.",
+     "tr": "今晚看百老汇。运气好能买到当日折扣票。",
+     "gl": [
+      [
+       "Rush tickets",
+       "g.rush",
+       "剧院开演当天的低价票。"
+      ]
+     ],
+     "next": "bway",
+     "tone": "splurge",
+     "fx": {
+      "budget": -89,
+      "energy": -1
+     },
+     "set": {
+      "broadway": true
+     },
+     "note": "−$89 · −1 energy"
+    },
+    {
+     "text": "A dollar slice and the Staten Island Ferry at sunset. It's free.",
+     "tr": "一美元披萨片，再坐日落时的史坦顿岛渡轮。免费的。",
+     "next": "ferry",
+     "tone": "classic & cheap",
+     "fx": {
+      "budget": -2
+     },
+     "note": "−$2"
+    },
+    {
+     "text": "Go back and sleep. New York will still be here.",
+     "tr": "回去睡觉。纽约又跑不了。",
+     "next": "sleep",
+     "tone": "rest",
+     "fx": {
+      "energy": 2
+     },
+     "note": "+2 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "First night"
+  },
+  "bway": {
+   "t": "scene",
+   "next": "bk",
+   "text": "Two seats left, far right, behind a pole. You cry anyway. The woman next to you hands you a tissue without looking. That's New York: rude, kind, at the same time.",
+   "tr": "只剩两个座位，最右边，被柱子挡着。你还是哭了。旁边的女士看都没看就递给你一张纸巾。这就是纽约：粗鲁又善良，同时进行。"
+  },
+  "ferry": {
+   "t": "scene",
+   "next": "bk",
+   "text": "The Statue of Liberty goes by, tiny and green. A man next to you is eating a whole rotisserie chicken out of the bag. Neither of you mentions it.",
+   "tr": "自由女神像从旁边经过，小小的，绿色的。你旁边的男人从袋子里掏着一整只烤鸡在吃。你们谁都没提这件事。"
+  },
+  "sleep": {
+   "t": "scene",
+   "next": "bk",
+   "text": "You sleep fourteen hours. Sirens, a dog, a man yelling \"I'M WALKING HERE\" — none of it wakes you.",
+   "tr": "你睡了十四个小时。警笛、狗叫、有人大喊“我在这儿走路呢”——都没能吵醒你。"
+  },
+  "bk": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "Brooklyn, Thursday. Brownstones, tote bags, a coffee that costs $7.50 and tastes like a forest. A bodega cat sleeps on the bread.",
+   "tr": "布鲁克林，周四。褐石公寓、帆布袋、一杯7.5美元、尝起来像森林的咖啡。一只小卖部的猫睡在面包上。",
+   "gl": [
+    [
+     "bodega cat",
+     "g.bodega-cat",
+     "纽约街角小店里养的猫，城市的非官方吉祥物。"
+    ]
+   ],
+   "stop": "brooklyn"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "us-events",
+   "next": "mic_g"
+  },
+  "mic_g": {
+   "t": "gate",
+   "if": [
+    "mic"
+   ],
+   "then": "mic",
+   "else": "mic_skip"
+  },
+  "mic_skip": {
+   "t": "scene",
+   "next": "qns",
+   "text": "Thursday night, Dev texts a photo of an empty room: \"full house lol.\" You send a heart. You kind of wish you'd gone.",
+   "tr": "周四晚上，Dev 发来一张空房间的照片：“座无虚席哈哈。”你回了一颗心。你有点后悔没去。",
+   "gl": [
+    [
+     "full house",
+     "g.full-house",
+     "满座——这里是反话。"
+    ]
+   ]
+  },
+  "mic": {
+   "t": "scene",
+   "next": "mic2",
+   "text": "The open mic: a basement bar, nine people, seven of them comedians waiting to go on. Dev is fourth. He's sweating through his shirt.",
+   "tr": "开放麦：一个地下室酒吧，九个人，其中七个是等着上台的喜剧演员。Dev 第四个上。他的衬衫已经被汗湿透了。"
+  },
+  "mic2": {
+   "t": "msg",
+   "next": "mic2.2",
+   "text": "(on stage) So my mom calls me every day to ask if I've \"found a real job.\" Mom, I have four jobs. That's four fake jobs. That's one real job, in installments.",
+   "tr": "（台上）我妈每天给我打电话问我“找到正经工作了吗”。妈，我有四份工作。那是四份假工作。那等于一份真工作，分期付款。",
+   "gl": [
+    [
+     "in installments",
+     "g.installments",
+     "分期付款。"
+    ]
+   ],
+   "from": "dev"
+  },
+  "mic2.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "(dying a little) …Is this thing on? Lady in the front, help me out. Where are you from?",
+   "tr": "（快撑不住了）……这麦是开着的吗？前排那位女士，帮帮我。你从哪儿来？",
+   "gl": [
+    [
+     "help me out",
+     "g.help-out",
+     "帮我一把。"
+    ]
+   ],
+   "from": "dev"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Romania. By way of China. Long story.",
+     "tr": "罗马尼亚。中间还经过了中国。说来话长。",
+     "gl": [
+      [
+       "Long story",
+       "p.long-story",
+       "被问到复杂背景时的万能回答。"
+      ]
+     ],
+     "next": "m_a",
+     "tone": "play along",
+     "set": {
+      "crowd": true
+     }
+    },
+    {
+     "text": "Your mom's right. Get a real job.",
+     "tr": "你妈说得对。找份正经工作吧。",
+     "next": "m_b",
+     "tone": "heckle (lovingly)",
+     "set": {
+      "crowd": true,
+      "heckle": true
+     }
+    },
+    {
+     "text": "(just smile and give a tiny wave)",
+     "tr": "（只是笑笑，轻轻挥了挥手）",
+     "next": "m_c",
+     "tone": "shy"
+    }
+   ],
+   "free": true,
+   "prompt": "Crowd work"
+  },
+  "m_a": {
+   "t": "msg",
+   "next": "m_end",
+   "text": "Romania by way of China! See, THAT'S a real job — immigration. My mom would love you.",
+   "tr": "经中国到罗马尼亚！看，那才是正经工作——移民。我妈会爱死你的。",
+   "from": "dev"
+  },
+  "m_b": {
+   "t": "msg",
+   "next": "m_end",
+   "text": "WOW. She's working with my mom. Ladies and gentlemen, my mom planted someone in the audience!",
+   "tr": "哇。她跟我妈是一伙的。女士们先生们，我妈在观众里安排了托儿！",
+   "from": "dev"
+  },
+  "m_c": {
+   "t": "msg",
+   "next": "m_end",
+   "text": "A wave! We have a wave! That's the most love this room has given anybody since 2019.",
+   "tr": "挥手了！有人挥手了！这是2019年以来这个房间给过任何人的最多的爱。",
+   "from": "dev"
+  },
+  "m_end": {
+   "t": "scene",
+   "next": "qns",
+   "text": "The room — all nine people — laughs. Dev finishes his set and almost falls off the tiny stage. Afterward, he hugs you like you saved his life.",
+   "tr": "整个房间——全部九个人——笑了。Dev 讲完了他的段子，差点从小舞台上摔下来。之后他抱住你，好像你救了他一命。",
+   "fx": {
+    "energy": -1
+   }
+  },
+  "qns": {
+   "t": "scene",
+   "next": "lin1",
+   "text": "Queens. The 7 train rattles above the street. In Flushing, you hear more Mandarin in ten minutes than you have in a year. A sign: 林家饺子. A line out the door.",
+   "tr": "皇后区。7号线在街道上方哐当作响。在法拉盛，你十分钟里听到的普通话比你一年听到的还多。一块招牌：林家饺子。门口排着长队。",
+   "stop": "queens"
+  },
+  "lin1": {
+   "t": "msg",
+   "next": "c5",
+   "text": "Next! What you want? Fast, fast.",
+   "tr": "下一位！要什么？快点快点。",
+   "from": "lin"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "(in English) Twelve pork and chive, please. And a scallion pancake.",
+     "tr": "（用英语）十二个猪肉韭菜饺子，谢谢。再来一个葱油饼。",
+     "next": "l_en",
+     "tone": "English",
+     "fx": {
+      "budget": -11
+     },
+     "note": "−$11"
+    },
+    {
+     "text": "(in Chinese) 阿姨，来十二个猪肉韭菜的，再来个葱油饼。",
+     "tr": "（用中文）阿姨，来十二个猪肉韭菜的，再来个葱油饼。",
+     "next": "l_zh",
+     "tone": "中文",
+     "fx": {
+      "budget": -11
+     },
+     "set": {
+      "ayi": true
+     },
+     "note": "−$11"
+    }
+   ],
+   "free": true,
+   "prompt": "林家饺子"
+  },
+  "l_en": {
+   "t": "msg",
+   "next": "l_end",
+   "text": "Twelve pork chive, one pancake. Eleven dollar. Cash better. Next!",
+   "tr": "十二个猪肉韭菜，一个饼。十一块。最好现金。下一位！",
+   "from": "lin"
+  },
+  "l_zh": {
+   "t": "msg",
+   "next": "l_zh.2",
+   "text": "Oh! You speak Chinese? Where you from? — Romania? Teaching Chinese in Romania? Aiya, so far.",
+   "tr": "哦！你会说中文？你哪儿的？——罗马尼亚？在罗马尼亚教中文？哎呀，那么远。",
+   "from": "lin"
+  },
+  "l_zh.2": {
+   "t": "msg",
+   "next": "c6",
+   "text": "Sit, sit. I give you extra. You look skinny. New York makes everybody skinny and sad.",
+   "tr": "坐，坐。我多给你几个。你看着太瘦了。纽约让每个人都又瘦又难过。",
+   "from": "lin"
+  },
+  "c6": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Thank you, 阿姨. Can I ask — how long have you been here?",
+     "tr": "谢谢阿姨。我能问一下——您在这儿多久了？",
+     "next": "l_story",
+     "tone": "ask her story",
+     "set": {
+      "lin_story": true
+     }
+    },
+    {
+     "text": "You're too kind. I'll take the extra and run before you change your mind.",
+     "tr": "您太好了。我拿了多的就跑，趁您还没改主意。",
+     "gl": [
+      [
+       "change your mind",
+       "g.change-mind",
+       "改变主意。"
+      ]
+     ],
+     "next": "l_end",
+     "tone": "funny"
+    }
+   ],
+   "free": true,
+   "prompt": "Mrs. Lin"
+  },
+  "l_story": {
+   "t": "msg",
+   "next": "l_story.2",
+   "text": "Thirty-one years. Came with nothing. One suitcase, one rolling pin. My daughter is a lawyer now. In Manhattan. She never eats.",
+   "tr": "三十一年了。来的时候什么都没有。一个箱子，一根擀面杖。我女儿现在是律师了。在曼哈顿。她从来不吃饭。",
+   "from": "lin"
+  },
+  "l_story.2": {
+   "t": "msg",
+   "next": "l_end",
+   "text": "You go home, you tell your students: New York is hard. But you can make a life. One dumpling at a time.",
+   "tr": "你回去，告诉你的学生：纽约很难。但你可以过出一种生活。一个饺子一个饺子地来。",
+   "gl": [
+    [
+     "One dumpling at a time",
+     "g.one-at-a-time",
+     "改编自 one step at a time（一步一步来）。"
+    ]
+   ],
+   "from": "lin"
+  },
+  "l_end": {
+   "t": "scene",
+   "next": "final",
+   "text": "The dumplings are perfect: thin skin, too hot, worth the burned tongue. Outside, the 7 train goes by, full of people going home.",
+   "tr": "饺子完美极了：皮薄，烫嘴，烫了舌头也值。外面，7号线开过，满载着回家的人。"
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "crowd",
+    "lin_story"
+   ],
+   "then": "end_borough",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<60"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_borough": {
+   "t": "end",
+   "title": "Five boroughs, three friends",
+   "text": "On your last night, Dev brings his mom's leftovers, Mrs. Lin sends you off with a bag of frozen dumplings \"for the plane,\" and you realize you made two New Yorkers out of strangers in five days. The city that never sleeps, it turns out, also never forgets a face.",
+   "hidden": true,
+   "zh": "最后一晚，Dev 带来了他妈妈做的剩菜，林阿姨塞给你一袋速冻饺子“路上吃”。你意识到，五天里你让两个陌生的纽约人变成了朋友。原来这座不夜城，也从不忘记一张脸。"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "$7.50 coffee",
+   "text": "New York took your money with a smile, a shrug and a 22% suggested tip. You'd let it do it again.",
+   "zh": "纽约带着微笑、耸耸肩和22%的建议小费，拿走了你的钱。你还愿意让它再拿一次。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Thirty thousand steps",
+   "text": "Your phone says you walked 31,000 steps a day. Your feet say you walked to Ohio.",
+   "zh": "手机说你每天走了31000步。你的脚说你走到了俄亥俄。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Concrete jungle",
+   "text": "Three boroughs, a perfect sandwich, a subway acrobat and the best dumplings outside of China. New York didn't care about you at all. That was the best part.",
+   "zh": "三个区，一个完美的三明治，一个地铁杂技演员，还有中国以外最好吃的饺子。纽约一点都不在乎你。这正是最棒的部分。"
+  }
+ }
+}

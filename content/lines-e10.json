@@ -1,0 +1,472 @@
+{
+ "id": "lines-e10",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Picked Up",
+ "order": 5,
+ "title": "That's a wrap",
+ "tagline": "Taping night. A live audience. Everything you learned, all at once.",
+ "when": "Friday, 6:30 PM",
+ "cast": {
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "ruth": {
+   "name": "Ruth",
+   "bio": "64. Has written for eleven sitcoms. Roasts everyone. Brings soup when you're sick.",
+   "color": "#9D4EDD",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "gabe": {
+   "name": "Gabe",
+   "bio": "26. Staff writer. First TV job. Says \"no worries!\" while visibly worrying.",
+   "color": "#E76F51",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "playful"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  },
+  "meilin": {
+   "name": "Mei-Lin",
+   "bio": "71. Plays the grandmother. Forty years in Hollywood. Has opinions about your opinions.",
+   "color": "#B5838D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "brad": {
+   "name": "Brad",
+   "bio": "From the network. Loves everything. Wants to change all of it.",
+   "color": "#F4A261",
+   "rel": "work",
+   "reg": [
+    "work",
+    "neutral",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "b1",
+   "text": "Stage 9, taping night. Two hundred people in the bleachers, a warm-up comedian throwing candy, and Mei-Lin backstage doing vocal exercises that sound like a kettle.",
+   "tr": "9号摄影棚，录制之夜。看台上坐着两百个观众，一个暖场演员在往下扔糖果，Mei-Lin 在后台做着听起来像烧水壶的发声练习。"
+  },
+  "b1": {
+   "t": "msg",
+   "next": "t1",
+   "text": "Narak! Big night! Hey, quick thing — the network wants to cut the subtitle scene. Just for time. It's not personal. You get it.",
+   "tr": "Narak！大日子！嘿，小事一件——电视网想剪掉字幕那场戏。只是为了时长。不是针对谁。你懂的。",
+   "gl": [
+    [
+     "It's not personal",
+     "g.not-personal",
+     "“不是针对你”——常在做出伤人的决定时说。"
+    ],
+    [
+     "Big night",
+     "g.big-night",
+     "大日子。"
+    ]
+   ],
+   "from": "brad"
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "It's really just about time. He's being reasonable.",
+     "tr": "真的只是因为时长。他很讲道理。",
+     "next": "cut_time",
+     "set": {
+      "t1": "time"
+     }
+    },
+    {
+     "text": "It's not about time. Someone at the network doesn't like the scene.",
+     "tr": "跟时长无关。电视网有人不喜欢这场戏。",
+     "next": "cut_real",
+     "set": {
+      "t1": "real"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Just for time. It's not personal. You get it.",
+   "saidTr": "只是为了时长。不是针对谁。你懂的。",
+   "meant": "\"Just for time\" plus \"it's not personal\" plus \"you get it\" — three softeners in one breath. The episode was two minutes short, not long. Someone upstairs was nervous about subtitles.",
+   "meantZh": "“只是为了时长”加上“不是针对谁”再加上“你懂的”——一口气用了三个软化词。而这一集其实短了两分钟，不是长了。是楼上有人对字幕感到紧张。",
+   "prompt": "How do you take it?"
+  },
+  "cut_time": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Okay. I understand.\"",
+     "tr": "“好的。我理解。”",
+     "next": "brad_ok",
+     "tone": "accept",
+     "set": {
+      "scene": "cut"
+     }
+    },
+    {
+     "text": "\"Can we check the timing with Kenji first? I thought we were short.\"",
+     "tr": "“能先跟 Kenji 核对一下时长吗？我以为我们是短了。”",
+     "next": "kenji",
+     "tone": "check the facts",
+     "set": {
+      "scene": "check"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Brad"
+  },
+  "cut_real": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I get it. Before we cut it — could we let the audience decide? Tape it tonight, and if it doesn't land, it goes.\"",
+     "tr": "“我理解。在剪之前——能不能让观众来决定？今晚先录，如果效果不好，就剪掉。”",
+     "gl": [
+      [
+       "land",
+       "g.land",
+       "（笑话）奏效、引起反响。"
+      ]
+     ],
+     "next": "brad_deal",
+     "tone": "propose a test",
+     "set": {
+      "scene": "test"
+     }
+    },
+    {
+     "text": "\"Can we check the timing with Kenji first? I thought we were short.\"",
+     "tr": "“能先跟 Kenji 核对一下时长吗？我以为我们是短了。”",
+     "next": "kenji",
+     "tone": "check the facts",
+     "set": {
+      "scene": "check"
+     }
+    },
+    {
+     "text": "\"With respect, Brad, that's not a time problem.\"",
+     "tr": "“恕我直言，Brad，这不是时长的问题。”",
+     "gl": [
+      [
+       "With respect",
+       "g.with-respect",
+       "“恕我直言”——后面通常是反对意见。"
+      ]
+     ],
+     "next": "brad_direct",
+     "tone": "say it",
+     "set": {
+      "scene": "direct"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Brad"
+  },
+  "brad_ok": {
+   "t": "msg",
+   "next": "show",
+   "text": "You're the best! Easy.",
+   "tr": "你最棒了！简单。",
+   "from": "brad"
+  },
+  "kenji": {
+   "t": "msg",
+   "next": "brad_deal",
+   "text": "We're two minutes and ten seconds short. If we cut that scene, we're four minutes short. I have a spreadsheet.",
+   "tr": "我们短了两分十秒。如果剪掉那场戏，就短了四分钟。我有表格。",
+   "gl": [
+    [
+     "I have a spreadsheet",
+     "g.spreadsheet",
+     "“我有表格（为证）”——用数据说话。"
+    ]
+   ],
+   "from": "kenji"
+  },
+  "brad_deal": {
+   "t": "msg",
+   "next": "show",
+   "text": "…Okay. Audience decides. If it dies, it's gone. Deal?",
+   "tr": "……好吧。观众决定。如果冷场，就剪。成交？",
+   "from": "brad",
+   "set": {
+    "scene": "test"
+   }
+  },
+  "brad_direct": {
+   "t": "msg",
+   "next": "show",
+   "text": "Wow. Okay. Noted. Let's… see how it plays.",
+   "tr": "哇。好吧。记下了。我们……看看效果吧。",
+   "gl": [
+    [
+     "Noted",
+     "g.noted",
+     "“记下了”——有时是冷淡的结束语。"
+    ]
+   ],
+   "from": "brad"
+  },
+  "show": {
+   "t": "scene",
+   "next": "sg",
+   "text": "8:40 PM. The subtitle scene. Mei-Lin answers her grandson in perfect Mandarin; the subtitles on the monitors say something completely different from his face. Two hundred people laugh so hard the warm-up comedian sits down.",
+   "tr": "晚上8:40。字幕那场戏。Mei-Lin 用标准的普通话回答孙子；监视器上的字幕和他脸上的表情完全对不上。两百个人笑得前仰后合，暖场演员都坐下了。"
+  },
+  "sg": {
+   "t": "gate",
+   "if": [
+    "scene=cut"
+   ],
+   "then": "show_cut",
+   "else": "show2"
+  },
+  "show_cut": {
+   "t": "scene",
+   "next": "after",
+   "text": "— or they would have, if it hadn't been cut. Instead, the episode runs four minutes short, and the editors fill it with a long, silent shot of a wok.",
+   "tr": "——如果没被剪掉的话，本该是这样的。结果，这一集短了四分钟，剪辑师用一个长长的、无声的炒锅镜头把它填满了。"
+  },
+  "show2": {
+   "t": "scene",
+   "next": "after",
+   "text": "Brad, at the back, is laughing too. Then he's typing on his phone. Then he's laughing again.",
+   "tr": "后排的 Brad 也在笑。然后他在手机上打字。然后他又笑了。"
+  },
+  "after": {
+   "t": "msg",
+   "next": "after.2",
+   "text": "(on the empty stage, after) So. Not bad for a rookie.",
+   "tr": "（散场后，在空荡荡的舞台上）所以。对新人来说还不错。",
+   "gl": [
+    [
+     "Not bad for a rookie",
+     "g.rookie",
+     "对新手来说还不错"
+    ]
+   ],
+   "from": "dana"
+  },
+  "after.2": {
+   "t": "msg",
+   "next": "t2",
+   "text": "Hey. That's my line.",
+   "tr": "嘿。那是我的台词。",
+   "from": "ruth"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Dana is being lukewarm. It was just okay.",
+     "tr": "Dana 态度平平。表现只是还行。",
+     "next": "dn_meh",
+     "set": {
+      "t2": "meh"
+     }
+    },
+    {
+     "text": "Dana is borrowing Ruth's highest compliment — on purpose.",
+     "tr": "Dana 故意借用了 Ruth 的最高赞美。",
+     "gl": [
+      [
+       "on purpose",
+       "g.on-purpose",
+       "故意地"
+      ]
+     ],
+     "next": "dn_high",
+     "set": {
+      "t2": "high"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "So. Not bad for a rookie.",
+   "saidTr": "所以。对新人来说还不错。",
+   "meant": "Dana knew exactly whose line that was. Using Ruth's words in front of Ruth turned a small phrase into the biggest compliment in the room.",
+   "meantZh": "Dana 很清楚那是谁的台词。当着 Ruth 的面用她的话，把一句小小的话变成了全场最大的夸奖。",
+   "prompt": "How do you take it?"
+  },
+  "dn_meh": {
+   "t": "scene",
+   "next": "after2",
+   "text": "You nod politely. Ruth rolls her eyes so hard it's audible: \"Oh, honey. That was a parade.\"",
+   "tr": "你礼貌地点点头。Ruth 翻了一个白眼，用力到几乎能听见：“哦，亲爱的。那可是一场游行。”"
+  },
+  "dn_high": {
+   "t": "scene",
+   "next": "after2",
+   "text": "You look at Ruth. Ruth looks at Dana. Dana looks at the ceiling, which is what Dana does instead of smiling.",
+   "tr": "你看着 Ruth。Ruth 看着 Dana。Dana 看着天花板——那是 Dana 代替微笑的方式。"
+  },
+  "after2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Speech! Sorry. No. Speech, though?",
+   "tr": "讲几句！抱歉。不用了。不过，讲几句？",
+   "from": "theo"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I came here to make Grandma sound real. You taught me that nobody here says what they mean, and somehow everybody understands each other anyway. Love that.\"",
+     "tr": "“我来这儿是为了让奶奶听起来真实。你们教会了我：这里没人直说自己的意思，但不知怎么的，大家还是都懂彼此。Love that。”",
+     "gl": [
+      [
+       "Love that.",
+       "g.love-that",
+       "这一次是真心的那种。"
+      ]
+     ],
+     "next": "sp_love",
+     "tone": "love that",
+     "set": {
+      "speech": "love"
+     }
+    },
+    {
+     "text": "\"Well. That happened.\"",
+     "tr": "“好吧。这事发生了。”",
+     "next": "sp_happened",
+     "tone": "deadpan",
+     "set": {
+      "speech": "dry"
+     }
+    },
+    {
+     "text": "\"Thank you. Really. No joke.\"",
+     "tr": "“谢谢你们。真的。不开玩笑。”",
+     "next": "sp_plain",
+     "tone": "plain & sincere",
+     "set": {
+      "speech": "plain"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your speech"
+  },
+  "sp_love": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Dana raises an eyebrow. \"Which kind of 'love that'?\" \"The real one,\" you say. She nods. She writes it on the whiteboard.",
+   "tr": "Dana 挑了挑眉。“哪一种 love that？”“真的那种，”你说。她点了点头。她把它写到了白板上。"
+  },
+  "sp_happened": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Ruth laughs so hard she has to lean on the fake restaurant counter, which immediately falls over.",
+   "tr": "Ruth 笑得不得不靠在假餐馆的柜台上，柜台立刻倒了。"
+  },
+  "sp_plain": {
+   "t": "scene",
+   "next": "endg",
+   "text": "It's quiet for a second. In a room full of jokes, the plain sentence is the one that lands hardest.",
+   "tr": "安静了一秒钟。在一屋子的笑话里，最朴素的那句话最有分量。"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "scene=test|check",
+    "end_lines-e3=end_wok|end_mother",
+    "end_lines-e9=end_voice",
+    "speech=love|plain"
+   ],
+   "then": "end_wrap",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "scene=cut"
+   ],
+   "then": "end_wok_shot",
+   "else": "end_taped"
+  },
+  "end_wrap": {
+   "t": "end",
+   "title": "That's a wrap",
+   "text": "Three weeks later, the episode airs. The subtitle scene goes viral. In the end credits, under CONSULTANT, there's your name — and under it, one line nobody approved, which Kenji swears he didn't add: 我妈妈以前常说. Somewhere in the building, Mei-Lin is laughing.",
+   "hidden": true,
+   "zh": "三周后，这一集播出了。字幕那场戏火遍全网。片尾字幕里，“顾问”下面是你的名字——再下面还有一行谁都没批准过、Kenji 发誓不是他加的字：我妈妈以前常说。大楼里的某个地方，Mei-Lin 在笑。"
+  },
+  "end_wok_shot": {
+   "t": "end",
+   "title": "The wok shot",
+   "text": "The silent wok shot becomes, against all odds, the most talked-about moment of the episode. Nobody knows why. Ruth calls it \"accidental art.\" Brad takes credit.",
+   "zh": "那个无声的炒锅镜头，出乎所有人意料，成了这一集最受热议的时刻。没人知道为什么。Ruth 称它为“意外的艺术”。Brad 把功劳揽到了自己头上。"
+  },
+  "end_taped": {
+   "t": "end",
+   "title": "Taped",
+   "text": "The scene stays. The audience laughed. Brad says, \"See? I always loved it.\" Everyone, at the same time, says: \"Love that.\"",
+   "zh": "那场戏保留了下来。观众笑了。Brad 说：“看吧？我一直都很喜欢它。”所有人同时说：“Love that。”"
+  }
+ }
+}

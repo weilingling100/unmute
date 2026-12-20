@@ -1,0 +1,806 @@
+{
+ "id": "office-s2-e2",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Spring Semester",
+ "order": 2,
+ "title": "Year of the Goat",
+ "tagline": "Four days to the gala. Three quotes. Two volunteer schedules. One animal — but which one?",
+ "when": "Monday, February 1, 9:00 AM",
+ "cast": {
+  "irina": {
+   "name": "Irina",
+   "bio": "Runs Dr. Ilie's international office. Answers emails in four minutes. Expects the same.",
+   "color": "#6D597A",
+   "rel": "partner",
+   "reg": [
+    "neutral",
+    "work",
+    "polite",
+    "casual"
+   ]
+  },
+  "dobre": {
+   "name": "Mr. Dobre",
+   "bio": "Finance office. Kind, precise, has seen every trick with an invoice.",
+   "color": "#5C6B73",
+   "rel": "admin",
+   "reg": [
+    "neutral",
+    "work",
+    "polite"
+   ]
+  },
+  "nate": {
+   "name": "Nate",
+   "bio": "New part-time program assistant from Ohio. Says yes to everything. Then it gets complicated.",
+   "color": "#E09F3E",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "work",
+    "slang"
+   ]
+  },
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  },
+  "amara": {
+   "name": "Amara",
+   "bio": "Pre-med exchange student from Maryland. Brilliant, anxious, apologizes in every sentence.",
+   "color": "#5E8C61",
+   "rel": "student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "mei": {
+   "name": "Mei",
+   "bio": "Sophomore from Chicago. Speaks Mandarin at home with her grandma. Can't read a single character.",
+   "color": "#D1495B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "polite"
+   ]
+  },
+  "tyler": {
+   "name": "Tyler",
+   "bio": "Exchange student from Texas. Polite to a fault, confident to a fault, looking for an easy A.",
+   "color": "#B5523B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "polite",
+    "neutral",
+    "slang"
+   ]
+  },
+  "ilie": {
+   "name": "Dr. Ilie",
+   "bio": "Vice-Rector for International Relations, Stejar University of Medicine. Formal, warm, always five minutes from his next meeting.",
+   "color": "#2F3E5C",
+   "rel": "partner",
+   "reg": [
+    "neutral",
+    "polite",
+    "work"
+   ]
+  },
+  "parent": {
+   "name": "A parent",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "parent",
+   "reg": [
+    "neutral",
+    "polite"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "s1",
+   "text": "Good morning. Small update to the gala program: the rector will give a speech. Ten minutes. Also, the rector's office prefers that the event ends by 8:00.",
+   "tr": "早上好。晚会节目单小小调整一下：校长会致辞。十分钟。另外，校长办公室希望活动在8点前结束。",
+   "from": "irina",
+   "mail": {
+    "subject": "Gala — program update",
+    "via": "Email"
+   }
+  },
+  "s1": {
+   "t": "scene",
+   "next": "c1",
+   "text": "Your program is already ninety minutes long, starts at 6:30 and has eleven acts, including a dragon that requires nine students and one very tall one.",
+   "tr": "你的节目单本来就有九十分钟，6点半开始，十一个节目，其中包括一条需要九个学生——外加一个特别高的学生——的龙。"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Of course — thank you for letting us know. To end by 8:00, could the rector's speech be five minutes, or could we start at 6:15?\"",
+     "tr": "“当然——谢谢您告知。为了8点前结束，校长致辞能否控制在五分钟，或者我们6点15分开始？”",
+     "gl": [
+      [
+       "thank you for letting us know",
+       "g.letting-know",
+       "感谢告知——礼貌接受变化的开场。"
+      ]
+     ],
+     "next": "p_neg",
+     "tone": "negotiate",
+     "set": {
+      "program": "negotiate"
+     }
+    },
+    {
+     "text": "Cut one student act to make room.",
+     "tr": "砍掉一个学生节目，腾出时间。",
+     "next": "p_cut",
+     "tone": "cut",
+     "set": {
+      "program": "cut"
+     }
+    },
+    {
+     "text": "Say yes and tell every act to be \"a little faster.\"",
+     "tr": "答应下来，然后让每个节目都“快一点”。",
+     "next": "p_squeeze",
+     "tone": "squeeze",
+     "set": {
+      "program": "squeeze"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Ten more minutes"
+  },
+  "p_neg": {
+   "t": "msg",
+   "next": "fin",
+   "text": "Starting at 6:15 is fine. I'll mention five minutes to the rector. No promises — he likes his speeches.",
+   "tr": "6点15分开始可以。我会跟校长提五分钟的事。不保证——他喜欢讲话。",
+   "gl": [
+    [
+     "No promises",
+     "g.no-promises",
+     "不保证。"
+    ]
+   ],
+   "from": "irina",
+   "mail": {
+    "subject": "Re: Gala — program update",
+    "via": "Email"
+   }
+  },
+  "p_cut": {
+   "t": "msg",
+   "next": "fin",
+   "text": "Wait, which act? Please don't say the magic trick. I've been practicing the magic trick since November.",
+   "tr": "等等，砍哪个节目？千万别说是魔术。我从十一月就开始练这个魔术了。",
+   "from": "tyler",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "p_squeeze": {
+   "t": "msg",
+   "next": "fin",
+   "text": "\"A little faster.\" Tell that to the dragon.",
+   "tr": "“快一点。”你去跟那条龙说。",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "fin": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Dear Narak, thank you for the documents. Two small issues. For purchases over 1,000 lei, we need three quotes; the lantern invoice (1,400 lei) has only one. Also, the invoice is in your name, not the university's. We can't reimburse it like this. Kind regards, M. Dobre",
+   "tr": "亲爱的 Narak，谢谢你提交的文件。有两个小问题。1000列伊以上的采购需要三份报价；灯笼发票（1400列伊）只有一份。另外，发票开的是你个人的名字，而不是学校的。这样我们没法报销。此致，M. Dobre",
+   "gl": [
+    [
+     "three quotes",
+     "g.quotes",
+     "三家报价——财务采购的常见规定。"
+    ],
+    [
+     "in your name",
+     "g.in-name",
+     "以你的名义（开发票）。"
+    ]
+   ],
+   "from": "dobre",
+   "mail": {
+    "subject": "Lantern invoice — 2 small issues",
+    "via": "Email"
+   }
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Is an exception possible, given the deadline? I'm happy to write a short justification.\"",
+     "tr": "“鉴于时间紧，有没有可能破例？我很乐意写一份简短的说明。”",
+     "gl": [
+      [
+       "a short justification",
+       "g.justification",
+       "简短的理由说明。"
+      ]
+     ],
+     "next": "f_exc",
+     "tone": "ask for an exception",
+     "set": {
+      "quotes": "exception"
+     }
+    },
+    {
+     "text": "Get two more quotes today and ask the shop to reissue the invoice to the university.",
+     "tr": "今天再拿两份报价，并请店家把发票重新开给学校。",
+     "gl": [
+      [
+       "reissue",
+       "g.reissue",
+       "重新开具（发票）。"
+      ]
+     ],
+     "next": "f_get",
+     "tone": "do it properly",
+     "set": {
+      "quotes": "get"
+     }
+    },
+    {
+     "text": "Ask the shop to split it into two invoices of 700 lei each.",
+     "tr": "请店家拆成两张各700列伊的发票。",
+     "next": "f_split",
+     "tone": "split it",
+     "set": {
+      "quotes": "split"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to finance"
+  },
+  "f_get": {
+   "t": "msg",
+   "next": "vol",
+   "text": "Thank you. This is exactly right. I wish everyone did this. I'm not allowed to say that, but I wish it.",
+   "tr": "谢谢。这样完全正确。我希望每个人都这样做。我不该这么说，但我真这么希望。",
+   "from": "dobre",
+   "mail": {
+    "subject": "Re: Lantern invoice",
+    "via": "Email"
+   },
+   "alts": [
+    {
+     "text": "Thank you. This is exactly right — and I appreciate the heads-up about the shop. I wish everyone did this.",
+     "tr": "谢谢。这样完全正确——也谢谢你提前告诉我店家的情况。我希望每个人都这样做。",
+     "gl": [
+      [
+       "heads-up",
+       "p.heads-up",
+       "提前告知。"
+      ]
+     ]
+    }
+   ]
+  },
+  "f_exc": {
+   "t": "msg",
+   "next": "vol",
+   "text": "Exceptions are possible with the director's signature. It takes about a week. The gala is Friday. I'm just saying.",
+   "tr": "有主任签字可以破例。大概需要一个星期。晚会在周五。我只是说说。",
+   "gl": [
+    [
+     "I'm just saying",
+     "g.just-saying",
+     "我只是说说。"
+    ]
+   ],
+   "from": "dobre",
+   "mail": {
+    "subject": "Re: Lantern invoice",
+    "via": "Email"
+   }
+  },
+  "f_split": {
+   "t": "msg",
+   "next": "f_split.2",
+   "text": "Hey — just saw your note to the shop. Please don't split invoices. I know it's tempting. Auditors call that \"splitting to avoid a threshold,\" and it's the one thing they always find.",
+   "tr": "嘿——刚看到你给店家的留言。请不要拆发票。我知道这很诱人。审计把这叫作“为规避限额而拆单”，而且这是他们每次都能查出来的事。",
+   "gl": [
+    [
+     "splitting to avoid a threshold",
+     "g.threshold",
+     "为规避金额限制而拆分采购——财务红线。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   },
+   "set": {
+    "quotes": "split"
+   }
+  },
+  "f_split.2": {
+   "t": "msg",
+   "next": "vol",
+   "text": "Let's just get the quotes. I'll help. Not mad! Just saving future-you.",
+   "tr": "我们还是去拿报价吧。我来帮忙。没生气！只是在拯救未来的你。",
+   "gl": [
+    [
+     "future-you",
+     "g.future-you",
+     "“未来的你”，提醒以后的后果。"
+    ],
+    [
+     "Not mad",
+     "g.not-mad",
+     "“没生气”——让对方放心。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "vol": {
+   "t": "msg",
+   "next": "vol.2",
+   "text": "Hi all, sorry, I'm confused — Nate told the twelve volunteers to come at 4, and Sofia told them 5? Also two people got different T-shirt sizes than they asked for. Sorry!!",
+   "tr": "大家好，抱歉，我有点糊涂——Nate 让十二个志愿者4点来，Sofia 让他们5点来？还有两个人收到的T恤尺码和他们要的不一样。抱歉！！",
+   "from": "amara",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "vol.2": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Honestly, volunteer stuff isn't really in my job description. I was just trying to help.",
+   "tr": "说实话，志愿者的事其实不在我的工作职责里。我只是想帮忙。",
+   "gl": [
+    [
+     "isn't really in my job description",
+     "g.job-description",
+     "“这不在我的职责范围内”——在职场里听起来很刺耳。"
+    ]
+   ],
+   "from": "nate",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "r1": {
+   "t": "read",
+   "q": "What's really going on with Nate?",
+   "opts": [
+    {
+     "text": "Nobody told him clearly what he owns, so he said yes to everything and now feels blamed.",
+     "fit": "likely",
+     "why": "New people often overpromise. \"I was just trying to help\" is defensive — he feels attacked in a group chat."
+    },
+    {
+     "text": "He doesn't care about the event.",
+     "fit": "unlikely",
+     "why": "He messaged twelve volunteers on his own. That's not someone who doesn't care."
+    },
+    {
+     "text": "He's trying to get out of work.",
+     "fit": "possible",
+     "why": "Some people use the job description as a shield. But he volunteered for this."
+    }
+   ],
+   "next": "c3",
+   "zh": "新人常常什么都答应。“我只是想帮忙”是一种防御——他在群里觉得被指责了。"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Message Nate privately: \"Thanks for jumping in. Let's split this cleanly so nobody gets double messages: you own T-shirts and the photo booth, Sofia owns volunteer times. Sound good?\"",
+     "tr": "私下给 Nate 发消息：“谢谢你主动帮忙。我们把分工理清楚，免得大家收到重复消息：T恤和拍照区归你，志愿者时间归 Sofia。这样可以吗？”",
+     "gl": [
+      [
+       "Thanks for jumping in",
+       "g.jump-in",
+       "谢谢你主动帮忙。"
+      ],
+      [
+       "you own",
+       "g.own-task",
+       "职场里 own 当动词：负责到底。"
+      ]
+     ],
+     "next": "n_dm",
+     "tone": "private & clear",
+     "set": {
+      "nate": "talk"
+     }
+    },
+    {
+     "text": "Ask Linda to clarify everyone's roles in writing.",
+     "tr": "请 Linda 把每个人的分工写成书面说明。",
+     "next": "n_linda",
+     "tone": "escalate kindly",
+     "set": {
+      "nate": "linda"
+     }
+    },
+    {
+     "text": "Fix it yourself tonight. Faster than a conversation.",
+     "tr": "今晚自己把事情搞定。比沟通快。",
+     "next": "n_fix",
+     "tone": "fix it alone",
+     "set": {
+      "nate": "fix"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Sort out the volunteers"
+  },
+  "n_dm": {
+   "t": "msg",
+   "next": "n_dm.2",
+   "text": "Yeah. Sorry. I think I said yes to like six things my first week. T-shirts and photo booth — I've got it.",
+   "tr": "嗯。抱歉。我觉得我第一周大概答应了六件事。T恤和拍照区——交给我。",
+   "gl": [
+    [
+     "I've got it",
+     "g.ive-got-it",
+     "“交给我吧”。"
+    ]
+   ],
+   "from": "nate",
+   "alts": [
+    {
+     "text": "Yeah. My bad. I think I said yes to like six things my first week. T-shirts and photo booth — I've got it.",
+     "tr": "嗯。是我不对。我觉得我第一周大概答应了六件事。T恤和拍照区——交给我。",
+     "gl": [
+      [
+       "My bad",
+       "p.my-bad",
+       "新同事轻松认错。"
+      ],
+      [
+       "I've got it",
+       "g.ive-got-it",
+       "交给我吧。"
+      ]
+     ]
+    }
+   ]
+  },
+  "n_dm.2": {
+   "t": "msg",
+   "next": "goat",
+   "text": "Also, real talk, nobody told me what I own. This helps.",
+   "tr": "另外，说实话，之前没人告诉我我负责什么。这很有帮助。",
+   "gl": [
+    [
+     "real talk",
+     "g.real-talk",
+     "说句实在话。"
+    ]
+   ],
+   "from": "nate"
+  },
+  "n_linda": {
+   "t": "msg",
+   "next": "goat",
+   "text": "Great idea. I'll send a who-does-what doc today. I should have done this in January. My bad!",
+   "tr": "好主意。我今天就发一份分工文档。一月就该做的。是我不对！",
+   "gl": [
+    [
+     "who-does-what",
+     "g.who-does-what",
+     "分工表。"
+    ],
+    [
+     "My bad",
+     "p.my-bad",
+     "Linda 轻松地承认疏忽。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "n_fix": {
+   "t": "scene",
+   "next": "goat",
+   "text": "It takes you until 11:40 PM: twelve messages, two T-shirt swaps. Nate never finds out what happened, which means it'll happen again.",
+   "tr": "你一直弄到晚上11:40：十二条消息，换了两件T恤。Nate 永远不知道发生了什么，这意味着这种事还会再发生。"
+  },
+  "goat": {
+   "t": "msg",
+   "next": "goat.2",
+   "text": "um. small problem. the poster says Year of the Sheep. Tyler's slides say Goat. my grandma says it's Ram. who's right",
+   "tr": "嗯。有个小问题。海报上写的是“羊年”（绵羊）。Tyler 的幻灯片写的是山羊。我奶奶说是公羊。谁是对的",
+   "from": "mei",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "goat.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "Goat. Obviously. Goats are cooler.",
+   "tr": "山羊。显然。山羊更酷。",
+   "from": "tyler",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"All three! The Chinese character 羊 covers goat, sheep and ram. Let's put 羊 big on everything and let people argue — it's a great conversation starter.\"",
+     "tr": "“三个都对！汉字‘羊’包括山羊、绵羊和公羊。我们在所有东西上都把‘羊’写大，让大家去争——这是个很好的话题。”",
+     "gl": [
+      [
+       "a great conversation starter",
+       "g.conversation-starter",
+       "能引起聊天的话题。"
+      ]
+     ],
+     "next": "g_all",
+     "tone": "teach it",
+     "set": {
+      "goat": "all"
+     }
+    },
+    {
+     "text": "\"Let's just go with Goat for consistency.\"",
+     "tr": "“为了统一，就用山羊吧。”",
+     "gl": [
+      [
+       "go with",
+       "g.go-with",
+       "选定、决定用……"
+      ]
+     ],
+     "next": "g_one",
+     "tone": "pick one",
+     "set": {
+      "goat": "goat"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Goat, sheep or ram?"
+  },
+  "g_all": {
+   "t": "msg",
+   "next": "night",
+   "text": "my grandma is going to be SO smug",
+   "tr": "我奶奶会得意死的",
+   "gl": [
+    [
+     "smug",
+     "g.smug",
+     "得意洋洋、沾沾自喜。"
+    ]
+   ],
+   "from": "mei",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "g_one": {
+   "t": "msg",
+   "next": "night",
+   "text": "ok. I'm not telling my grandma",
+   "tr": "好。我不告诉我奶奶",
+   "from": "mei",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "night": {
+   "t": "scene",
+   "next": "night2",
+   "text": "Friday, 6:12 PM. The hall is full: students, parents, the rector in the front row, and a guzheng player who is stuck in traffic on the other side of the city.",
+   "tr": "周五下午6:12。礼堂坐满了：学生、家长、坐在第一排的校长，还有一位被堵在城市另一头的古筝演奏者。",
+   "gl": [
+    [
+     "stuck in traffic",
+     "g.stuck-traffic",
+     "堵车了。"
+    ]
+   ]
+  },
+  "night2": {
+   "t": "gate",
+   "if": [
+    "program=negotiate"
+   ],
+   "then": "sp_short",
+   "else": "sp_long"
+  },
+  "sp_short": {
+   "t": "scene",
+   "next": "c5",
+   "text": "The rector speaks for six minutes. Irina gives you a tiny thumbs-up from the side of the stage.",
+   "tr": "校长讲了六分钟。Irina 在舞台侧面给你比了一个小小的大拇指。"
+  },
+  "sp_long": {
+   "t": "scene",
+   "next": "c5",
+   "text": "The rector speaks for seventeen minutes. Somewhere backstage, the dragon sits down.",
+   "tr": "校长讲了十七分钟。后台某处，那条龙坐下了。"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Swap the order: dragon dance now, guzheng at the end.",
+     "tr": "调换顺序：现在上舞龙，古筝放到最后。",
+     "next": "o_swap",
+     "tone": "swap",
+     "set": {
+      "show": "swap"
+     }
+    },
+    {
+     "text": "Grab the mic: three-minute audience game — \"teach the rector one word of Chinese.\"",
+     "tr": "拿起话筒：三分钟观众游戏——“教校长说一个中文词”。",
+     "next": "o_game",
+     "tone": "improvise",
+     "set": {
+      "show": "game"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The guzheng player is late"
+  },
+  "o_swap": {
+   "t": "scene",
+   "next": "after",
+   "text": "The dragon comes out early, slightly uncoordinated and enormously loud. Nobody notices the change. Everybody notices the dragon.",
+   "tr": "龙提前出场了，稍微有点不协调，声势却特别大。没人注意到顺序变了。所有人都注意到了那条龙。"
+  },
+  "o_game": {
+   "t": "scene",
+   "next": "after",
+   "text": "The rector learns 羊. He says it four times, delighted. The audience applauds. The guzheng player arrives during the applause and thinks it's for her.",
+   "tr": "校长学会了“羊”。他高兴地说了四遍。观众鼓掌。古筝演奏者正好在掌声中赶到，以为是给她的。"
+  },
+  "after": {
+   "t": "msg",
+   "next": "after2",
+   "text": "Excellent evening. The rector was very impressed. Now: the summer camp. Irina will send you the call for applications on Monday.",
+   "tr": "非常精彩的晚上。校长印象非常深刻。下一步：夏令营。Irina 周一会把报名通知发给您。",
+   "gl": [
+    [
+     "the call for applications",
+     "g.call-apps",
+     "报名通知、申请征集。"
+    ]
+   ],
+   "from": "ilie"
+  },
+  "after2": {
+   "t": "msg",
+   "next": "eg1",
+   "text": "Hello, my daughter is 17 and a half. Is she eligible for the summer camp in China? She will be 18 in August. Also, her passport expires in September. Thank you!",
+   "tr": "您好，我女儿十七岁半。她有资格参加去中国的夏令营吗？她八月满18岁。另外，她的护照九月到期。谢谢！",
+   "gl": [
+    [
+     "eligible",
+     "g.eligible",
+     "有资格的、符合条件的。"
+    ]
+   ],
+   "from": "parent",
+   "mail": {
+    "subject": "Summer camp question",
+    "via": "Email · 11:48 PM"
+   }
+  },
+  "eg1": {
+   "t": "gate",
+   "if": [
+    "quotes=get",
+    "nate=talk",
+    "program=negotiate"
+   ],
+   "then": "end_goat",
+   "else": "eg2"
+  },
+  "eg2": {
+   "t": "gate",
+   "if": [
+    "quotes=split"
+   ],
+   "then": "end_audit",
+   "else": "eg3"
+  },
+  "eg3": {
+   "t": "gate",
+   "if": [
+    "program=squeeze"
+   ],
+   "then": "end_late",
+   "else": "end_gala"
+  },
+  "end_goat": {
+   "t": "end",
+   "title": "羊",
+   "text": "Monday: Mr. Dobre approves the invoice in four minutes, a record. Nate sends you a photo-booth picture of Linda in a goat hat. Irina's email has a subject line you've been waiting for — and a forty-page attachment.",
+   "hidden": true,
+   "zh": "周一：Dobre 先生四分钟就批了发票，创了纪录。Nate 给你发来一张拍照区的照片：Linda 戴着一顶山羊帽。Irina 的邮件主题正是你等的那个——还附了一份四十页的附件。"
+  },
+  "end_audit": {
+   "t": "end",
+   "title": "Future-you says thanks",
+   "text": "The quotes arrive Thursday. The invoice is reissued Friday morning. Nobody will ever audit this lantern. But if they do, it's clean.",
+   "zh": "报价周四到了。发票周五早上重新开好了。不会有人来审计这批灯笼。但就算有，也干干净净。"
+  },
+  "end_late": {
+   "t": "end",
+   "title": "8:47 PM",
+   "text": "It ends at 8:47. The rector leaves at 8:01, during the magic trick. Tyler says it's \"the most famous he's ever been.\"",
+   "zh": "晚会8:47才结束。校长8:01就走了，正好在魔术表演的时候。Tyler 说这是他“这辈子最出名的时刻”。"
+  },
+  "end_gala": {
+   "t": "end",
+   "title": "Happy New Year",
+   "text": "Red lanterns, a slightly late guzheng, a dragon with ten legs. In the group photo everyone is holding up 羊 cards, and nobody agrees what's on them. 新年快乐.",
+   "zh": "红灯笼、稍微迟到的古筝、一条有十条腿的龙。合影里每个人都举着“羊”字卡片，却没人对卡片上是什么动物达成一致。新年快乐。"
+  }
+ }
+}

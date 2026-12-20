@@ -1,0 +1,868 @@
+{
+ "id": "passport-north",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 3,
+ "replayable": true,
+ "title": "Night Trains North",
+ "tagline": "Berlin to Stockholm by rail, in the dark, with a man in love.",
+ "when": "January",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "jake": {
+   "name": "Jake",
+   "bio": "From Columbus, Ohio. Talks a lot. Means well. Currently in love with someone he's never met.",
+   "color": "#C9822B",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "slang",
+    "intimate"
+   ]
+  },
+  "henrik": {
+   "name": "Henrik",
+   "bio": "82. Retired ship's engineer. Shares your sleeper compartment and his chocolate.",
+   "color": "#3D7EA6",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "playful"
+   ]
+  },
+  "astrid": {
+   "name": "Astrid",
+   "bio": "Stockholm. Plays online chess at 3 AM. Much quieter in person.",
+   "color": "#7A9E7E",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "mormor": {
+   "name": "Mormor",
+   "bio": "Astrid's grandmother. Came along \"to see this American.\"",
+   "color": "#A0522D",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "€",
+ "resources": {
+  "budget": 90,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "berlin",
+   "name": "Berlin"
+  },
+  {
+   "id": "cph",
+   "name": "Copenhagen"
+  },
+  {
+   "id": "sthlm",
+   "name": "Stockholm"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "jg",
+   "text": "January, 3:40 PM. Berlin Hauptbahnhof. It's already getting dark, which in January counts as the afternoon.",
+   "tr": "一月，下午3:40。柏林中央火车站。天已经快黑了——在一月，这还算下午。",
+   "stop": "berlin"
+  },
+  "jg": {
+   "t": "gate",
+   "if": [
+    "jake=friend"
+   ],
+   "then": "j_old",
+   "else": "j_new"
+  },
+  "j_old": {
+   "t": "msg",
+   "next": "j_old.2",
+   "text": "NARAK. Kraków Narak! You came!",
+   "tr": "NARAK！克拉科夫的 Narak！你来了！",
+   "from": "jake"
+  },
+  "j_old.2": {
+   "t": "msg",
+   "next": "j_news",
+   "text": "Okay, I need to tell you something and you can't laugh. Okay, you can laugh a little.",
+   "tr": "好，我要告诉你一件事，你不许笑。好吧，可以笑一点点。",
+   "from": "jake"
+  },
+  "j_new": {
+   "t": "msg",
+   "next": "j_new.2",
+   "text": "Hey — sorry, is this the train to Hamburg? I'm Jake. Ohio. I talk a lot. You'll see.",
+   "tr": "嘿——抱歉，这是去汉堡的车吗？我是 Jake。俄亥俄来的。我话很多。你会知道的。",
+   "from": "jake"
+  },
+  "j_new.2": {
+   "t": "msg",
+   "next": "j_news",
+   "text": "You're going north too? Okay, perfect, because I need to tell someone this and you look trustworthy.",
+   "tr": "你也往北走？好，太好了，因为我得跟人说这件事，而你看起来很靠得住。",
+   "gl": [
+    [
+     "trustworthy",
+     "g.trustworthy",
+     "值得信任的。"
+    ]
+   ],
+   "from": "jake"
+  },
+  "j_news": {
+   "t": "msg",
+   "next": "j_news.2",
+   "text": "There's a girl in Stockholm. Astrid. We've been playing online chess for eight months. We text every day.",
+   "tr": "斯德哥尔摩有个女生。Astrid。我们在网上下了八个月的国际象棋。每天都发消息。",
+   "from": "jake"
+  },
+  "j_news.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "I've never heard her voice. I'm meeting her Saturday. I'm totally calm. I haven't slept since Tuesday.",
+   "tr": "我从没听过她的声音。我周六去见她。我完全不紧张。我从周二开始就没睡过觉。",
+   "gl": [
+    [
+     "I'm totally calm",
+     "g.totally",
+     "反话：其实紧张得要命。"
+    ]
+   ],
+   "from": "jake",
+   "alts": [
+    {
+     "text": "I've never heard her voice. I'm meeting her Saturday. No pressure. Haven't slept since Tuesday.",
+     "tr": "我从没听过她的声音。我周六去见她。没压力。从周二开始就没睡过觉。",
+     "gl": [
+      [
+       "No pressure",
+       "p.no-pressure",
+       "反话：压力大得要命。"
+      ]
+     ]
+    }
+   ]
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Jake. That's amazing. You're going to be fine.",
+     "tr": "Jake。这太棒了。你会没事的。",
+     "next": "j_a",
+     "tone": "supportive",
+     "set": {
+      "coach": 1
+     }
+    },
+    {
+     "text": "Eight months? Okay, wingwoman reporting for duty.",
+     "tr": "八个月？好，僚机前来报到。",
+     "gl": [
+      [
+       "wingwoman",
+       "g.wingwoman",
+       "帮朋友追人的“女僚机”。"
+      ],
+      [
+       "reporting for duty",
+       "g.reporting-duty",
+       "像军人一样“报到”，开玩笑。"
+      ]
+     ],
+     "next": "j_b",
+     "tone": "all in",
+     "set": {
+      "coach": 2
+     }
+    },
+    {
+     "text": "Have you two ever video-called? Like, even once?",
+     "tr": "你们视频过吗？哪怕一次？",
+     "next": "j_c",
+     "tone": "practical",
+     "set": {
+      "coach": 1,
+      "asked_video": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Jake's big news"
+  },
+  "j_a": {
+   "t": "msg",
+   "next": "berlin",
+   "text": "Thank you. Say it again in Copenhagen. And Stockholm. And probably every hour.",
+   "tr": "谢谢你。到了哥本哈根再说一遍。斯德哥尔摩也说一遍。大概每小时都要说一遍。",
+   "from": "jake"
+  },
+  "j_b": {
+   "t": "msg",
+   "next": "berlin",
+   "text": "YES. Okay. I have a spreadsheet of topics. Can I show you the spreadsheet?",
+   "tr": "太好了。好。我有一张话题表格。我能给你看看那张表格吗？",
+   "from": "jake"
+  },
+  "j_c": {
+   "t": "msg",
+   "next": "j_c.2",
+   "text": "…No. She's shy on camera. She said she likes words better.",
+   "tr": "……没有。她在镜头前很害羞。她说她更喜欢文字。",
+   "from": "jake"
+  },
+  "j_c.2": {
+   "t": "msg",
+   "next": "berlin",
+   "text": "Is that a red flag? Don't answer that. Answer that.",
+   "tr": "这是危险信号吗？别回答。还是回答吧。",
+   "gl": [
+    [
+     "a red flag",
+     "g.red-flag",
+     "危险信号、警示。"
+    ]
+   ],
+   "from": "jake"
+  },
+  "berlin": {
+   "t": "scene",
+   "next": "c2",
+   "text": "Berlin, evening. Your train north leaves at 10:51 PM. Five hours to kill in a city that doesn't really start until midnight.",
+   "tr": "柏林，晚上。你们往北的火车晚上10:51开。还有五个小时要打发，而这座城市要到午夜才真正开始。",
+   "gl": [
+    [
+     "to kill",
+     "g.kill-time",
+     "kill time = 打发时间。"
+    ]
+   ]
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Currywurst and a walk along the Wall. The cheap, classic Berlin night.",
+     "tr": "咖喱香肠，再沿着柏林墙走走。便宜又经典的柏林之夜。",
+     "next": "b_wall",
+     "tone": "classic",
+     "fx": {
+      "budget": -8,
+      "energy": -1
+     },
+     "note": "−€8 · −1 energy"
+    },
+    {
+     "text": "Find a Späti, buy two drinks, sit by the canal and let Jake rehearse.",
+     "tr": "找家深夜小卖部，买两瓶饮料，坐在运河边，让 Jake 排练。",
+     "gl": [
+      [
+       "rehearse",
+       "g.rehearse",
+       "排练。"
+      ]
+     ],
+     "next": "b_canal",
+     "tone": "friend time",
+     "fx": {
+      "budget": -6
+     },
+     "set": {
+      "coach_plus": true
+     },
+     "note": "−€6"
+    },
+    {
+     "text": "Station café, a book, and a nap before the train.",
+     "tr": "车站咖啡馆、一本书，上车前小睡一会儿。",
+     "next": "b_rest",
+     "tone": "rest",
+     "fx": {
+      "budget": -5,
+      "energy": 1
+     },
+     "note": "−€5 · +1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Five hours in Berlin"
+  },
+  "b_wall": {
+   "t": "scene",
+   "next": "ev1",
+   "text": "A long stretch of the Wall is covered in murals. You stand in front of two old leaders kissing, eating sausage with a tiny plastic fork. History is strange.",
+   "tr": "一长段柏林墙上画满了壁画。你站在两个老领导人接吻的画前，用小小的塑料叉子吃着香肠。历史真奇妙。"
+  },
+  "b_canal": {
+   "t": "msg",
+   "next": "b_canal.2",
+   "text": "Okay, pretend you're Astrid. \"Hi! It's so nice to finally meet you!\"",
+   "tr": "好，假装你是 Astrid。“嗨！终于见到你了，太好了！”",
+   "from": "jake"
+  },
+  "b_canal.2": {
+   "t": "say",
+   "next": "b_canal.3",
+   "text": "Jake. You shouted that.",
+   "tr": "Jake。你是吼出来的。"
+  },
+  "b_canal.3": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "I'm a loud person! It's a whole thing! Okay. Again. Softer.",
+   "tr": "我嗓门就是大！这是个老问题！好。再来。小声点。",
+   "gl": [
+    [
+     "It's a whole thing",
+     "g.whole-thing",
+     "“这事说来话长/这是个老问题”。"
+    ],
+    [
+     "I'm a loud person",
+     "g.loud-person",
+     "我嗓门大，自我介绍式的自嘲。"
+    ]
+   ],
+   "from": "jake"
+  },
+  "b_rest": {
+   "t": "scene",
+   "next": "ev1",
+   "text": "You read forty pages and sleep for twenty minutes. When you wake up, Jake has bought you a pretzel the size of a steering wheel.",
+   "tr": "你读了四十页，睡了二十分钟。醒来时，Jake 给你买了一个方向盘那么大的椒盐卷饼。"
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "sleeper"
+  },
+  "sleeper": {
+   "t": "scene",
+   "next": "h1",
+   "text": "The night train. Your compartment has six bunks, one window and an old man already in his pajamas, peeling an orange with great care.",
+   "tr": "夜车。你的包厢有六个铺位，一扇窗，还有一位已经换好睡衣的老人，正小心翼翼地剥着一个橙子。",
+   "stop": "cph"
+  },
+  "h1": {
+   "t": "msg",
+   "next": "h1.2",
+   "text": "Good evening. Henrik. I snore a little. I apologize in advance — it's tradition.",
+   "tr": "晚上好。我是 Henrik。我会打一点呼噜。我先道个歉——这是惯例。",
+   "gl": [
+    [
+     "I apologize in advance",
+     "g.apologize-in-advance",
+     "“我先道个歉”，提前打招呼的礼貌说法。"
+    ]
+   ],
+   "from": "henrik"
+  },
+  "h1.2": {
+   "t": "msg",
+   "next": "h1.3",
+   "text": "Sir, quick question. How did you meet your wife?",
+   "tr": "先生，问个问题。您是怎么认识您太太的？",
+   "from": "jake"
+  },
+  "h1.3": {
+   "t": "msg",
+   "next": "h1.4",
+   "text": "On a ferry. I was the engineer. She was seasick on my clean floor. I married her two years later. Fifty-one years.",
+   "tr": "在一艘渡轮上。我是轮机员。她晕船吐在了我擦干净的地板上。两年后我娶了她。五十一年。",
+   "from": "henrik"
+  },
+  "h1.4": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Why do you ask? Ah. You are in love. It's all over your face.",
+   "tr": "你为什么问这个？啊。你恋爱了。全写在你脸上了。",
+   "gl": [
+    [
+     "It's all over your face",
+     "g.all-over-face",
+     "“全写在脸上了”。"
+    ]
+   ],
+   "from": "henrik"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "(let them talk; climb into your bunk and sleep)",
+     "tr": "（让他们聊；爬上铺位睡觉）",
+     "next": "h_sleep",
+     "tone": "sleep",
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    },
+    {
+     "text": "He's meeting someone in Stockholm. Any advice?",
+     "tr": "他要去斯德哥尔摩见一个人。您有什么建议吗？",
+     "next": "h_adv",
+     "tone": "ask the expert",
+     "set": {
+      "henrik": true
+     }
+    },
+    {
+     "text": "Fifty-one years? What's the secret?",
+     "tr": "五十一年？秘诀是什么？",
+     "next": "h_secret",
+     "tone": "curious",
+     "set": {
+      "henrik": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Henrik"
+  },
+  "h_adv": {
+   "t": "msg",
+   "next": "cph",
+   "text": "Don't be impressive. Be curious. Ask her questions and actually listen to the answers. Impressive is boring by the second date.",
+   "tr": "别想着让人刮目相看。要好奇。问她问题，然后真的去听答案。到第二次约会，“了不起”就变得无聊了。",
+   "from": "henrik"
+  },
+  "h_secret": {
+   "t": "msg",
+   "next": "cph",
+   "text": "Every night, one of us says \"tell me something I don't know.\" After fifty-one years, it gets harder. That's the fun part.",
+   "tr": "每天晚上，我们俩中的一个会说“告诉我一件我不知道的事”。五十一年后，这越来越难了。这正是有意思的地方。",
+   "from": "henrik"
+  },
+  "h_sleep": {
+   "t": "scene",
+   "next": "cph",
+   "text": "You sleep to the sound of the rails, Henrik's gentle snoring and Jake whispering \"tell me something I don't know\" into his notes app.",
+   "tr": "你伴着铁轨声、Henrik 轻柔的鼾声，还有 Jake 对着备忘录小声念“告诉我一件我不知道的事”入睡。"
+  },
+  "cph": {
+   "t": "scene",
+   "next": "a1",
+   "text": "Copenhagen, a layover. Rain sideways. Ten thousand bicycles. Jake's phone buzzes, and his face does something complicated.",
+   "tr": "哥本哈根，中转。雨是横着下的。一万辆自行车。Jake 的手机响了，他的表情变得很复杂。"
+  },
+  "a1": {
+   "t": "msg",
+   "next": "a1.2",
+   "text": "can't wait for saturday 🙂 small thing: my mormor is coming too. she insists. sorry!!",
+   "tr": "好期待周六 🙂 小事一件：我外婆也要来。她坚持要来。抱歉！！",
+   "from": "astrid",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "a1.2": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Her GRANDMOTHER is coming. To the first date. Is that bad? That's bad. Is it?",
+   "tr": "她外婆要来。第一次约会。这不好吧？这很不好。是吧？",
+   "from": "jake"
+  },
+  "r1": {
+   "t": "read",
+   "q": "Astrid's grandmother is coming. What does it probably mean?",
+   "opts": [
+    {
+     "text": "Astrid is nervous too, and Mormor is her safety net.",
+     "fit": "likely",
+     "why": "Meeting a stranger from the internet is a big deal. Bringing someone you trust is smart — and \"sorry!!\" shows she knows it's unusual."
+    },
+    {
+     "text": "Mormor wants to check out the American.",
+     "fit": "possible",
+     "why": "Grandmothers have their own agendas. This can be true at the same time."
+    },
+    {
+     "text": "Astrid isn't interested and wants a chaperone.",
+     "fit": "unlikely",
+     "why": "She said she can't wait. People who aren't interested don't say that."
+    }
+   ],
+   "next": "c4",
+   "zh": "和网上认识的人第一次见面，带上信任的人是明智的。她说“好期待”，又说“抱歉”，说明她知道这不寻常。"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "It's actually smart. Meeting someone from the internet? I'd bring backup too.",
+     "tr": "这其实很聪明。见网上认识的人？换我也会带个帮手。",
+     "gl": [
+      [
+       "backup",
+       "g.backup",
+       "支援、帮手。"
+      ]
+     ],
+     "next": "c_ok",
+     "tone": "reassure",
+     "set": {
+      "coach": 2
+     }
+    },
+    {
+     "text": "Win the grandmother, win the girl. Let's prep.",
+     "tr": "搞定外婆，就搞定了姑娘。我们来准备。",
+     "next": "c_prep",
+     "tone": "strategy",
+     "set": {
+      "coach": 3,
+      "mormor_prep": true
+     }
+    },
+    {
+     "text": "Jake, breathe. You've got this. And I'll be there, nearby, eating something.",
+     "tr": "Jake，深呼吸。你能行的。我会在附近，吃着东西。",
+     "gl": [
+      [
+       "You've got this",
+       "g.got-this",
+       "“你能行”，鼓励的高频说法。"
+      ]
+     ],
+     "next": "c_near",
+     "tone": "backup",
+     "set": {
+      "coach": 2,
+      "nearby": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Jake is spiraling"
+  },
+  "c_ok": {
+   "t": "msg",
+   "next": "ev2",
+   "text": "Okay. Backup. That's fair. That's actually really fair.",
+   "tr": "好。帮手。有道理。真的很有道理。",
+   "gl": [
+    [
+     "That's fair",
+     "p.fair",
+     "他慢慢冷静下来。"
+    ]
+   ],
+   "from": "jake",
+   "alts": [
+    {
+     "text": "Okay. Backup. I hear you. That's actually really fair.",
+     "tr": "好。帮手。我明白你的意思。这真的很有道理。",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "表示听进去了，正在冷静下来。"
+      ]
+     ]
+    }
+   ]
+  },
+  "c_prep": {
+   "t": "msg",
+   "next": "ev2",
+   "text": "Grandmothers love me. Old ladies at church fight over me. This is my moment.",
+   "tr": "外婆们都喜欢我。教堂里的老太太们会抢着跟我说话。这是我的高光时刻。",
+   "from": "jake"
+  },
+  "c_near": {
+   "t": "msg",
+   "next": "ev2",
+   "text": "You'd do that? Okay. If I touch my ear, it means rescue me.",
+   "tr": "你愿意这么做？好。如果我摸耳朵，就是让你来救我。",
+   "from": "jake"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "sthlm"
+  },
+  "sthlm": {
+   "t": "scene",
+   "next": "sthlm.2",
+   "text": "Stockholm. Saturday, 2:50 PM. The sun is already going down over the water, pink and gold, like it's in a hurry.",
+   "tr": "斯德哥尔摩。周六下午2:50。太阳已经在水面上落下，粉色和金色，好像赶时间一样。",
+   "gl": [
+    [
+     "in a hurry",
+     "g.in-a-hurry",
+     "赶时间。"
+    ]
+   ],
+   "stop": "sthlm"
+  },
+  "sthlm.2": {
+   "t": "scene",
+   "next": "m1",
+   "text": "A café in Gamla Stan. Cinnamon buns the size of fists. Astrid is small, red-cheeked and very quiet. Mormor is not.",
+   "tr": "老城里的一家咖啡馆。拳头大的肉桂卷。Astrid 个子小小的，脸红红的，非常安静。外婆可不是。"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "m1.2",
+   "text": "So. You are the chess American. What do you do?",
+   "tr": "那么。你就是那个下象棋的美国人。你做什么工作？",
+   "from": "mormor"
+  },
+  "m1.2": {
+   "t": "msg",
+   "next": "m1.3",
+   "text": "I— uh— I'm between things! I'm figuring it out!",
+   "tr": "我——呃——我在过渡期！我在摸索！",
+   "gl": [
+    [
+     "between things",
+     "g.between-things",
+     "委婉地说“暂时没工作”。"
+    ]
+   ],
+   "from": "jake"
+  },
+  "m1.3": {
+   "t": "msg",
+   "next": "c5",
+   "text": "…",
+   "tr": "……",
+   "from": "astrid"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "(to Mormor) He crossed four countries by train to get here. In January.",
+     "tr": "（对外婆）他坐火车穿过四个国家才到这儿。还是一月。",
+     "next": "m_mormor",
+     "tone": "make his case",
+     "set": {
+      "helped": "mormor"
+     }
+    },
+    {
+     "text": "(to Astrid) Jake told me you play chess at 3 AM. What's your favorite opening?",
+     "tr": "（对 Astrid）Jake 说你凌晨三点下棋。你最喜欢的开局是什么？",
+     "gl": [
+      [
+       "opening",
+       "g.opening",
+       "棋的开局。"
+      ]
+     ],
+     "next": "m_astrid",
+     "tone": "draw her out",
+     "set": {
+      "helped": "astrid"
+     }
+    },
+    {
+     "text": "(touch your ear — wait, that's Jake's signal. Just eat your bun and let it play out.)",
+     "tr": "（摸耳朵——等等，那是 Jake 的暗号。还是吃你的肉桂卷，让事情自然发展吧。）",
+     "gl": [
+      [
+       "let it play out",
+       "g.play-out",
+       "让事情自然发展。"
+      ]
+     ],
+     "next": "m_wait",
+     "tone": "step back",
+     "set": {
+      "helped": "none"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Rescue the date"
+  },
+  "m_astrid": {
+   "t": "msg",
+   "next": "m_astrid.2",
+   "text": "The Sicilian Defense. Because it looks defensive, but it attacks.",
+   "tr": "西西里防御。因为它看起来是防守，其实在进攻。",
+   "from": "astrid"
+  },
+  "m_astrid.2": {
+   "t": "msg",
+   "next": "m_astrid.3",
+   "text": "That's— that's why I love— that's a great opening.",
+   "tr": "这——这就是为什么我爱——这个开局很棒。",
+   "from": "jake"
+  },
+  "m_astrid.3": {
+   "t": "msg",
+   "next": "m_end",
+   "text": "(laughing) You almost said it.",
+   "tr": "（笑）你差点说出来了。",
+   "from": "astrid"
+  },
+  "m_mormor": {
+   "t": "msg",
+   "next": "m_end",
+   "text": "Four countries. Hm. My husband crossed one ocean for me. Okay. Four countries is a start.",
+   "tr": "四个国家。嗯。我丈夫为我跨过了一片海。好吧。四个国家算是个开始。",
+   "gl": [
+    [
+     "is a start",
+     "g.is-a-start",
+     "“算是个开始”，勉强认可。"
+    ]
+   ],
+   "from": "mormor"
+  },
+  "m_wait": {
+   "t": "scene",
+   "next": "m_end",
+   "text": "For four excruciating minutes nobody speaks. Then Astrid knocks over her coffee, Jake catches the cup in midair, and everyone laughs at once.",
+   "tr": "整整四分钟，没人说话，煎熬极了。然后 Astrid 碰翻了咖啡，Jake 在半空中接住了杯子，所有人同时笑了出来。",
+   "gl": [
+    [
+     "excruciating",
+     "g.excruciating",
+     "极其难熬的。"
+    ]
+   ]
+  },
+  "m_end": {
+   "t": "gate",
+   "if": [
+    "henrik"
+   ],
+   "then": "m_hen",
+   "else": "final"
+  },
+  "m_hen": {
+   "t": "msg",
+   "next": "m_hen2",
+   "text": "(whispering) Astrid. Tell me something I don't know.",
+   "tr": "（小声）Astrid。告诉我一件我不知道的事。",
+   "from": "jake"
+  },
+  "m_hen2": {
+   "t": "msg",
+   "next": "final",
+   "text": "I've had a crush on you since the third game. Your knight move was terrible. It was adorable.",
+   "tr": "从第三局开始我就喜欢你了。你那步马走得糟透了。可爱死了。",
+   "gl": [
+    [
+     "had a crush on",
+     "g.crush",
+     "暗恋、对……有好感。"
+    ]
+   ],
+   "from": "astrid",
+   "set": {
+    "secret": true
+   }
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "secret",
+    "helped=astrid"
+   ],
+   "then": "end_fika",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<60"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_fika": {
+   "t": "end",
+   "title": "Fika for four",
+   "text": "Mormor orders a second round of cinnamon buns \"for the table,\" which is Swedish for \"I approve.\" Jake texts you from across the café: \"she laughed at my knight move. MARRY ME (not you).\"",
+   "hidden": true,
+   "zh": "外婆“为整桌人”又点了一轮肉桂卷——在瑞典语里这意思是“我认可了”。Jake 在咖啡馆另一头给你发消息：“她笑我的马了。嫁给我（不是说你）。”"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Scandinavian prices",
+   "text": "A coffee in Stockholm costs what a lunch costs in Iași. You found out the hard way, every day, for a week. Worth it.",
+   "zh": "斯德哥尔摩一杯咖啡的价格，等于雅西的一顿午饭。你用整整一周、每天一次的方式学到了这一点。值了。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Night owl",
+   "text": "Three countries, two night trains, six hours of daylight total. You go home and sleep through an entire Sunday.",
+   "zh": "三个国家，两趟夜车，加起来只有六个小时的白天。你回到家，睡掉了一整个星期天。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "North by rail",
+   "text": "Berlin, Copenhagen, Stockholm — on rails, in the dark, with a man in love. You'd recommend it to anyone. Especially in January. Especially with Jake.",
+   "zh": "柏林、哥本哈根、斯德哥尔摩——沿着铁轨，在黑暗里，和一个恋爱中的男人同行。你会推荐给任何人。尤其是一月。尤其是和 Jake 一起。"
+  }
+ }
+}

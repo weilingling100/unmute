@@ -1,0 +1,459 @@
+{
+ "id": "maple-e9",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Spring on Maple",
+ "order": 4,
+ "title": "Chaperone",
+ "tagline": "Prom night. You understand maybe a third of what the students say.",
+ "when": "Saturday, May 15, 7:30 PM",
+ "cast": {
+  "marcus": {
+   "name": "Marcus",
+   "bio": "History teacher and basketball coach. Dad of twins. Deadpan to a fault.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "work",
+    "playful"
+   ]
+  },
+  "jess": {
+   "name": "Jess",
+   "bio": "Teaches Spanish down the hall at Westridge High. Brutally honest, terrible at dating apps, your favorite person in Denver.",
+   "color": "#3D7EA6",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "kid": {
+   "name": "Student",
+   "bio": "",
+   "color": "#8D99AE",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "slang",
+    "neutral"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "door",
+   "text": "you're chaperoning prom with me and Marcus. I signed you up. you're welcome. dress code is \"nice but can run\"",
+   "tr": "你和我、Marcus 一起去当舞会监护人。我帮你报名了。不用谢。着装要求是“好看但能跑”",
+   "gl": [
+    [
+     "chaperoning",
+     "g.chaperone",
+     "（舞会等活动的）成人监护人、陪同。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "door": {
+   "t": "scene",
+   "next": "k1",
+   "text": "The gym has been transformed: fairy lights, a fog machine and a balloon arch that says ENCHANTED EVENING. It smells like body spray and anxiety.",
+   "tr": "体育馆被改造了：串串小灯、一台烟雾机，还有一个写着“魔法之夜”的气球拱门。空气里是香体喷雾和焦虑的味道。"
+  },
+  "k1": {
+   "t": "msg",
+   "next": "r1",
+   "text": "(Tyreek, your student) Ms. Narak! You look fire. No cap.",
+   "tr": "（Tyreek，你的学生）Narak 老师！你今天太好看了。不骗你。",
+   "gl": [
+    [
+     "You look fire",
+     "g.fire",
+     "俚语：太好看了、太棒了。"
+    ],
+    [
+     "No cap",
+     "g.no-cap",
+     "俚语：不骗你、说真的。"
+    ]
+   ],
+   "from": "kid"
+  },
+  "r1": {
+   "t": "read",
+   "q": "\"You look fire. No cap.\" What did Tyreek say?",
+   "opts": [
+    {
+     "text": "You look great — honestly.",
+     "fit": "likely",
+     "why": "\"Fire\" = amazing. \"No cap\" = no lie, I mean it."
+    },
+    {
+     "text": "Something's on fire.",
+     "fit": "unlikely",
+     "why": "Nothing is on fire. Yet."
+    },
+    {
+     "text": "You're not wearing a hat.",
+     "fit": "unlikely",
+     "why": "A \"cap\" here is a lie, not a hat."
+    }
+   ],
+   "next": "c1",
+   "zh": "fire = 超棒；no cap = 不骗你、说真的。"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Thank you! I understood about half of that.\"",
+     "tr": "“谢谢！我听懂了大概一半。”",
+     "next": "s_honest",
+     "tone": "honest",
+     "set": {
+      "slang": "honest"
+     }
+    },
+    {
+     "text": "\"Thank you, Tyreek. You also look… fire. No cap.\"",
+     "tr": "“谢谢你，Tyreek。你看起来也……很 fire。不骗你。”",
+     "gl": [
+      [
+       "No cap",
+       "g.no-cap",
+       "不骗你；说真的"
+      ]
+     ],
+     "next": "s_try",
+     "tone": "try the slang",
+     "set": {
+      "slang": "try"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Tyreek"
+  },
+  "s_try": {
+   "t": "msg",
+   "next": "m1",
+   "text": "(Tyreek) NAH. Ms. Narak said no cap. That's crazy. I'm telling everyone.",
+   "tr": "（Tyreek）不是吧。Narak 老师说了 no cap。太离谱了。我要告诉所有人。",
+   "gl": [
+    [
+     "That's crazy",
+     "g.thats-crazy",
+     "年轻人的万能感叹：太离谱、太厉害了。"
+    ],
+    [
+     "no cap",
+     "g.no-cap",
+     "不骗你；说真的"
+    ]
+   ],
+   "from": "kid"
+  },
+  "s_honest": {
+   "t": "msg",
+   "next": "m1",
+   "text": "(Tyreek) It means you look good, Ms. N. It's a compliment. You're welcome.",
+   "tr": "（Tyreek）意思是你很好看，N 老师。是夸你。不用谢。",
+   "from": "kid"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "m1.2",
+   "text": "Chaperone rules. One: no one leaves and comes back. Two: if you smell something, you didn't smell it, you tell me. Three: don't dance. They'll never recover.",
+   "tr": "监护人守则。第一：任何人不许出去了又回来。第二：如果你闻到什么，你没闻到，告诉我就行。第三：别跳舞。他们会一辈子留下阴影的。",
+   "from": "marcus"
+  },
+  "m1.2": {
+   "t": "msg",
+   "next": "hall",
+   "text": "Rule four: Marcus is going to dance. He does every year. It's devastating.",
+   "tr": "第四条：Marcus 会跳舞。他每年都跳。惨不忍睹。",
+   "gl": [
+    [
+     "devastating",
+     "g.devastating",
+     "毁灭性的——这里夸张地说“尴尬到极点”。"
+    ]
+   ],
+   "from": "jess"
+  },
+  "hall": {
+   "t": "scene",
+   "next": "k2",
+   "text": "9:40 PM. In the hallway outside the gym, a girl in a green dress is sitting on the floor with her phone, mascara running. It's Ava, from your third period.",
+   "tr": "晚上9:40。体育馆外的走廊里，一个穿绿裙子的女孩坐在地上看着手机，睫毛膏都哭花了。是 Ava，你第三节课的学生。"
+  },
+  "k2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "(Ava) I'm fine. Seriously, Ms. Narak. I'm totally fine.",
+   "tr": "（Ava）我没事。真的，Narak 老师。我完全没事。",
+   "gl": [
+    [
+     "I'm fine",
+     "p.im-fine",
+     "说“没事”的时候往往有事。"
+    ]
+   ],
+   "from": "kid"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Sit down on the floor next to her. \"Okay. I'll just sit here and be fine too.\"",
+     "tr": "在她旁边的地上坐下。“好。那我也坐在这儿一起没事。”",
+     "next": "a_sit",
+     "tone": "sit with her",
+     "set": {
+      "ava": "sit"
+     }
+    },
+    {
+     "text": "\"Do you want me to get Ms. Alvarez? Or someone you trust?\"",
+     "tr": "“要不要我去叫 Alvarez 老师？或者你信任的人？”",
+     "next": "a_jess",
+     "tone": "get help",
+     "set": {
+      "ava": "jess"
+     }
+    },
+    {
+     "text": "\"Okay. I'll be right inside if you need anything.\"",
+     "tr": "“好。你需要什么我就在里面。”",
+     "next": "a_space",
+     "tone": "give space",
+     "set": {
+      "ava": "space"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Ava"
+  },
+  "a_sit": {
+   "t": "msg",
+   "next": "a_sit.2",
+   "text": "(Ava) …My date left with his friends. It's whatever. It's not even a big deal.",
+   "tr": "（Ava）……我的舞伴跟他朋友走了。无所谓。根本不算什么大事。",
+   "gl": [
+    [
+     "It's whatever",
+     "p.its-whatever",
+     "嘴上说无所谓。"
+    ],
+    [
+     "not even a big deal",
+     "p.not-a-big-deal",
+     "其实是大事。"
+    ]
+   ],
+   "from": "kid"
+  },
+  "a_sit.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "(Ava) Can I tell you something embarrassing? I practiced dancing in my room for two weeks.",
+   "tr": "（Ava）我能告诉你一件丢人的事吗？我在房间里练了两个星期的舞。",
+   "from": "kid"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Two weeks of practice is not embarrassing. It's a waste if you don't use it. Come on.\"",
+     "tr": "“练了两个星期一点都不丢人。不用才是浪费。走吧。”",
+     "next": "a_dance",
+     "tone": "get her back in",
+     "set": {
+      "ava_back": true
+     }
+    },
+    {
+     "text": "\"That's not embarrassing. Leaving your date at prom is. That's on him.\"",
+     "tr": "“这不丢人。在舞会上把舞伴丢下才丢人。那是他的问题。”",
+     "gl": [
+      [
+       "That's on him",
+       "g.on-x",
+       "那是他的错。"
+      ]
+     ],
+     "next": "a_onhim",
+     "tone": "validate",
+     "set": {
+      "ava_back": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Two weeks of practice"
+  },
+  "a_jess": {
+   "t": "msg",
+   "next": "dance",
+   "text": "I've got her. Go keep an eye on the punch. Somebody's been looking at it funny.",
+   "tr": "我来照顾她。你去盯着潘趣酒。有人一直用奇怪的眼神看着它。",
+   "gl": [
+    [
+     "keep an eye on",
+     "g.keep-eye",
+     "盯着、照看。"
+    ]
+   ],
+   "from": "jess",
+   "alts": [
+    {
+     "text": "I've got her. Heads-up: go keep an eye on the punch. Somebody's been looking at it funny.",
+     "tr": "我来照顾她。提醒一下：去盯着潘趣酒。有人一直用奇怪的眼神看着它。",
+     "gl": [
+      [
+       "Heads-up",
+       "p.heads-up",
+       "提前告知。"
+      ],
+      [
+       "keep an eye on",
+       "g.keep-eye",
+       "盯着。"
+      ]
+     ]
+    }
+   ]
+  },
+  "a_space": {
+   "t": "scene",
+   "next": "dance",
+   "text": "You go back inside. Ten minutes later, Ava is still in the hallway. Jess goes out. When she comes back, she gives you a small nod: handled.",
+   "tr": "你回到里面。十分钟后，Ava 还在走廊里。Jess 出去了。她回来的时候，朝你轻轻点了一下头：搞定了。"
+  },
+  "a_dance": {
+   "t": "scene",
+   "next": "dance",
+   "text": "Ava fixes her mascara in her phone camera, stands up, and walks back into the gym like it's a red carpet.",
+   "tr": "Ava 对着手机摄像头补好了睫毛膏，站起来，像走红毯一样走回了体育馆。"
+  },
+  "a_onhim": {
+   "t": "scene",
+   "next": "dance",
+   "text": "Ava laughs — a real one — and says, \"Okay. Okay. One song.\" It turns into eleven.",
+   "tr": "Ava 笑了——是真的笑——然后说：“好。好吧。就一首歌。”结果跳了十一首。"
+  },
+  "dance": {
+   "t": "scene",
+   "next": "c4",
+   "text": "11:00 PM. The DJ plays a slow song, then a song from 2009 that makes every adult in the room scream. Marcus is dancing. Jess was right: it's devastating. He looks at you and holds out a hand.",
+   "tr": "晚上11点。DJ 放了一首慢歌，接着放了一首2009年的歌，让全场所有大人都尖叫起来。Marcus 在跳舞。Jess 说得对：惨不忍睹。他看着你，伸出了手。"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Break Marcus's rule three. Dance.",
+     "tr": "打破 Marcus 的第三条守则。跳。",
+     "next": "d_yes",
+     "tone": "dance",
+     "set": {
+      "danced": true
+     }
+    },
+    {
+     "text": "\"Absolutely not. Rule three.\"",
+     "tr": "“绝对不跳。第三条守则。”",
+     "gl": [
+      [
+       "Absolutely not",
+       "g.absolutely-not",
+       "绝对不行"
+      ]
+     ],
+     "next": "d_no",
+     "tone": "rules are rules"
+    }
+   ],
+   "free": true,
+   "prompt": "Marcus wants to dance"
+  },
+  "d_yes": {
+   "t": "scene",
+   "next": "endg",
+   "text": "The students form a circle. Phones come out. Tyreek yells, \"MS. NARAK, NO CAP!\" You will never live this down. You don't want to.",
+   "tr": "学生们围成一圈。手机都举起来了。Tyreek 大喊：“NARAK 老师，NO CAP！”这件事你这辈子都别想摆脱了。你也不想摆脱。",
+   "gl": [
+    [
+     "live this down",
+     "g.live-down",
+     "（让人）忘掉丢脸的事——多用否定：never live it down。"
+    ],
+    [
+     "NO CAP",
+     "g.no-cap",
+     "不骗你；说真的"
+    ]
+   ]
+  },
+  "d_no": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Marcus shrugs and dances alone, magnificently badly. Jess films everything for \"future blackmail purposes.\"",
+   "tr": "Marcus 耸耸肩，一个人跳了起来，跳得烂得壮观。Jess 把一切都拍了下来，说是“为了将来勒索用”。"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "ava_back",
+    "danced",
+    "slang=try"
+   ],
+   "then": "end_nocap",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "ava=jess|space"
+   ],
+   "then": "end_team",
+   "else": "end_gym"
+  },
+  "end_nocap": {
+   "t": "end",
+   "title": "No cap",
+   "text": "Monday, third period. On your desk: a card from Ava. \"Thank you for sitting on the floor. You were fire. No cap.\" Someone has drawn a tiny Marcus dancing in the corner.",
+   "hidden": true,
+   "zh": "周一，第三节课。你的桌上放着一张 Ava 写的卡片：“谢谢你陪我坐在地上。你超棒。不骗你。”角落里有人画了一个跳舞的小 Marcus。"
+  },
+  "end_team": {
+   "t": "end",
+   "title": "Tag team",
+   "text": "You, Jess and Marcus split a pizza in the empty gym at midnight. \"Good team,\" says Marcus. \"Great team,\" says Jess. Nobody mentions the dancing.",
+   "zh": "午夜，你、Jess 和 Marcus 在空荡荡的体育馆里分着吃一个披萨。“好团队，”Marcus 说。“超棒的团队，”Jess 说。没人提跳舞的事。"
+  },
+  "end_gym": {
+   "t": "end",
+   "title": "Enchanted evening",
+   "text": "The balloon arch collapses at 11:58. Two minutes early. Nobody gets hurt. It's the most enchanted part of the evening.",
+   "zh": "气球拱门在11:58倒了。提前了两分钟。没人受伤。这是整晚最有魔法的时刻。"
+  }
+ }
+}

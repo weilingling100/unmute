@@ -1,0 +1,1115 @@
+{
+ "id": "textme-s2-e4",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Before March",
+ "order": 4,
+ "title": "Red and white",
+ "tagline": "A tiny chimney sweep on a string. A deadline on the 15th.",
+ "when": "Saturday, February 28, 10:12 AM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Just moved from Chicago to Denver for a new job. Says she's fine.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland, in Iași until March. Remote engineer, strong opinions about cheese, bad at saying things in person.",
+   "color": "#3D7EA6",
+   "rel": "romance",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "claire": {
+   "name": "Claire",
+   "bio": "Ethan's older sister. ER nurse in Seattle. Says exactly what she thinks, usually after a night shift.",
+   "color": "#7A5CA8",
+   "rel": "acquaintance",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "Ethan"
+  },
+  "claire": {
+   "title": "+1 (206) •••-••41",
+   "after": {
+    "flag": "claire_saved",
+    "title": "Claire"
+   },
+   "color": "#7A5CA8"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "ok. cultural emergency",
+   "tr": "好。文化紧急情况",
+   "gl": [
+    [
+     "cultural emergency",
+     "g.emergency",
+     "把小事说成紧急情况，开玩笑。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "start.3",
+   "text": "my landlady just pinned a red and white string to my jacket. there's a tiny chimney sweep on it",
+   "tr": "我房东太太刚在我外套上别了一根红白相间的绳子。上面有个小小的扫烟囱工人",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.3": {
+   "t": "msg",
+   "next": "start.4",
+   "text": "she said something in Romanian, patted my cheek and walked away",
+   "tr": "她用罗马尼亚语说了句什么，拍了拍我的脸就走了",
+   "gl": [
+    [
+     "patted my cheek",
+     "g.pat",
+     "轻拍。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.4": {
+   "t": "msg",
+   "next": "c1",
+   "text": "am I engaged now? be honest",
+   "tr": "我现在算订婚了吗？说实话",
+   "gl": [
+    [
+     "be honest",
+     "g.be-honest",
+     "“说实话”，其实是在开玩笑求解释。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "it's a mărțișor! March 1st, the start of spring. you wear it until you see a tree in bloom, then you hang it on a branch",
+     "tr": "那是 mărțișor！三月一日，春天的开始。你一直戴着，直到看见一棵开花的树，然后把它挂在树枝上",
+     "gl": [
+      [
+       "in bloom",
+       "g.in-bloom",
+       "（花）正在开。"
+      ]
+     ],
+     "next": "c1a",
+     "tone": "teacher",
+     "set": {
+      "expl": "teacher"
+     }
+    },
+    {
+     "text": "congratulations. Doamna Rusu is a lucky woman",
+     "tr": "恭喜。Rusu 太太真是好福气",
+     "next": "c1b",
+     "tone": "tease",
+     "set": {
+      "expl": "tease"
+     }
+    },
+    {
+     "text": "it means she likes you. as a tenant. relax",
+     "tr": "意思是她喜欢你。作为房客。放轻松",
+     "next": "c1c",
+     "tone": "deadpan",
+     "set": {
+      "expl": "deadpan"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Explain the mărțișor",
+   "th": "ethan"
+  },
+  "c1a": {
+   "t": "msg",
+   "next": "c1a.2",
+   "text": "that is the most wholesome thing I've ever heard",
+   "tr": "这是我听过最温暖人心的事了",
+   "gl": [
+    [
+     "wholesome",
+     "g.wholesome",
+     "纯真美好、温暖人心的。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1a.2": {
+   "t": "msg",
+   "next": "path",
+   "text": "I'm never taking it off. the trees will have to fight me",
+   "tr": "我永远不摘了。那些树得跟我打一架",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1b": {
+   "t": "msg",
+   "next": "c1b.2",
+   "text": "she's 74 and she yells at my recycling",
+   "tr": "她74岁，还会冲着我的垃圾分类大喊",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1b.2": {
+   "t": "msg",
+   "next": "c1b.3",
+   "text": "ok seriously what is it",
+   "tr": "好，说正经的，这到底是什么",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "c1b.3": {
+   "t": "say",
+   "next": "path",
+   "text": "a mărțișor. spring good luck. you wear it till you see a tree in bloom",
+   "tr": "是 mărțișor。春天的好运。一直戴到你看见一棵开花的树",
+   "th": "ethan"
+  },
+  "c1c": {
+   "t": "msg",
+   "next": "c1c.2",
+   "text": "that's honestly the nicest thing a landlord has ever done for me",
+   "tr": "说实话，这是房东为我做过最好的事",
+   "from": "ethan",
+   "th": "ethan",
+   "alts": [
+    {
+     "text": "ngl that's the nicest thing a landlord has ever done for me",
+     "tr": "说实话，这是房东为我做过最好的事",
+     "gl": [
+      [
+       "ngl",
+       "p.ngl",
+       "not gonna lie，Ethan 也会用网络缩写。"
+      ]
+     ]
+    }
+   ]
+  },
+  "c1c.2": {
+   "t": "msg",
+   "next": "path",
+   "text": "my last landlord in Portland stole my parking spot",
+   "tr": "我在波特兰的上一个房东偷了我的停车位",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "path": {
+   "t": "gate",
+   "if": [
+    "rel=yes|slow"
+   ],
+   "then": "r1",
+   "else": "f1"
+  },
+  "r1": {
+   "t": "msg",
+   "next": "r1.2",
+   "text": "follow-up question",
+   "tr": "追问一个问题",
+   "gl": [
+    [
+     "follow-up question",
+     "g.follow-up",
+     "追问。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r1.2": {
+   "t": "msg",
+   "next": "r1.3",
+   "text": "in Portland, if a guy gives a girl jewelry, it's a whole thing",
+   "tr": "在波特兰，如果男生送女生首饰，那可是件大事",
+   "gl": [
+    [
+     "it's a whole thing",
+     "g.whole-thing",
+     "“那可不是小事”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r1.3": {
+   "t": "msg",
+   "next": "r_c1",
+   "text": "is a mărțișor a whole thing?",
+   "tr": "送 mărțișor 算大事吗？",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "depends who gives it. and how",
+     "tr": "要看是谁送的。还有怎么送",
+     "next": "r_hint",
+     "tone": "a hint",
+     "set": {
+      "mart_hint": true
+     }
+    },
+    {
+     "text": "it's a tiny good-luck charm, not a ring. relax",
+     "tr": "那就是个小小的幸运符，又不是戒指。放轻松",
+     "gl": [
+      [
+       "good-luck charm",
+       "g.charm",
+       "护身符、幸运符。"
+      ]
+     ],
+     "next": "r_relax",
+     "tone": "reassure"
+    },
+    {
+     "text": "are you asking for a friend?",
+     "tr": "你是替朋友问的吗？",
+     "gl": [
+      [
+       "asking for a friend",
+       "g.for-a-friend",
+       "经典玩笑：明明是替自己问。"
+      ]
+     ],
+     "next": "r_friend",
+     "tone": "playful",
+     "set": {
+      "mart_hint": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Is it a whole thing?",
+   "th": "ethan"
+  },
+  "r_hint": {
+   "t": "msg",
+   "next": "r_buy",
+   "text": "noted. taking notes. this is a lot of pressure for a piece of string",
+   "tr": "记下了。在做笔记了。一根绳子带来的压力也太大了",
+   "gl": [
+    [
+     "taking notes",
+     "g.taking-notes",
+     "“我在记笔记”——表示认真听。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_relax": {
+   "t": "msg",
+   "next": "r_buy",
+   "text": "ok good. because I may have already bought one",
+   "tr": "好，那就好。因为我可能已经买了一个",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_friend": {
+   "t": "msg",
+   "next": "r_buy",
+   "text": "I'm asking for me. obviously. I have no friends, only cheese",
+   "tr": "我是替自己问的。显然。我没有朋友，只有奶酪",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_buy": {
+   "t": "gate",
+   "if": [
+    "rel=slow"
+   ],
+   "then": "r_snail",
+   "else": "r_heart"
+  },
+  "r_snail": {
+   "t": "msg",
+   "next": "news",
+   "text": "I found one with a tiny snail. it's very slow. it felt on brand",
+   "tr": "我找到一个带小蜗牛的。它很慢。感觉很符合我们的风格",
+   "gl": [
+    [
+     "on brand",
+     "g.on-brand",
+     "“很符合人设/风格”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_heart": {
+   "t": "msg",
+   "next": "news",
+   "text": "I found one with a tiny heart. is that too much? don't answer. I already bought it",
+   "tr": "我找到一个带小爱心的。会不会太过了？别回答。我已经买了",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "news": {
+   "t": "msg",
+   "next": "news.2",
+   "text": "ok. different topic. bigger topic",
+   "tr": "好。换个话题。更大的话题",
+   "gl": [
+    [
+     "bigger topic",
+     "g.bigger",
+     "更大的话题。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "news.2": {
+   "t": "msg",
+   "next": "news.3",
+   "text": "my manager needs an answer by March 15. either I extend here till September, or I'm on a plane to Portland on the 20th",
+   "tr": "我经理要我在3月15日前给答复。要么我在这儿延长到九月，要么20号飞回波特兰",
+   "gl": [
+    [
+     "extend",
+     "g.extend",
+     "延长（合同、签证、停留时间）。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "news.3": {
+   "t": "msg",
+   "next": "r_read",
+   "text": "I keep writing the email and deleting it",
+   "tr": "我一直在写那封邮件，然后又删掉",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_read": {
+   "t": "read",
+   "q": "What is Ethan really telling you?",
+   "opts": [
+    {
+     "text": "He wants to know what you want before he decides.",
+     "fit": "likely",
+     "why": "He brought the deadline to you — and he's stuck on the email. That's an invitation to weigh in."
+    },
+    {
+     "text": "He's already decided and is softening the news.",
+     "fit": "possible",
+     "why": "People sometimes warm up to bad news. But then he wouldn't keep deleting the email."
+    },
+    {
+     "text": "He just needs help writing the email.",
+     "fit": "unlikely",
+     "why": "He's an engineer who writes emails all day. The problem isn't the wording."
+    }
+   ],
+   "next": "r_c2",
+   "th": "ethan",
+   "zh": "他把截止日期告诉你，又说自己一直写了删、删了写——这是在等你的态度。"
+  },
+  "r_c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "ok. I'll say it once, plainly: I want you to stay. and the decision is still yours",
+     "tr": "好。我就直说一次：我希望你留下来。但决定仍然是你的",
+     "gl": [
+      [
+       "plainly",
+       "g.plainly",
+       "直白地、不绕弯子。"
+      ]
+     ],
+     "next": "r_say",
+     "tone": "say it",
+     "set": {
+      "e4_talk": "say"
+     }
+    },
+    {
+     "text": "I'll be okay either way. please choose the thing that's right for you",
+     "tr": "不管怎样我都会没事的。请你选对你来说正确的那个",
+     "gl": [
+      [
+       "either way",
+       "g.either-way",
+       "无论哪种结果。"
+      ]
+     ],
+     "next": "r_space",
+     "tone": "give space",
+     "set": {
+      "e4_talk": "space"
+     }
+    },
+    {
+     "text": "not by text. come to Copou tonight. we'll talk in person",
+     "tr": "别在短信里说。今晚来 Copou 公园。我们当面谈",
+     "gl": [
+      [
+       "in person",
+       "g.in-person",
+       "当面。"
+      ]
+     ],
+     "next": "r_ask",
+     "tone": "in person",
+     "set": {
+      "e4_talk": "ask"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "March 15",
+   "th": "ethan"
+  },
+  "r_say": {
+   "t": "msg",
+   "next": "r_say.2",
+   "text": "…",
+   "tr": "……",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_say.2": {
+   "t": "msg",
+   "next": "maya",
+   "text": "ok. I needed someone to say a thing out loud and you said the exact thing",
+   "tr": "好。我需要有人把一件事说出来，而你说的正好就是那件事",
+   "gl": [
+    [
+     "out loud",
+     "g.out-loud",
+     "说出来。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_space": {
+   "t": "msg",
+   "next": "r_space.2",
+   "text": "that's very generous. and very you",
+   "tr": "你太大度了。也很像你",
+   "gl": [
+    [
+     "very you",
+     "g.very-you",
+     "“很像你”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_space.2": {
+   "t": "msg",
+   "next": "maya",
+   "text": "it also doesn't help me at all. but I respect it",
+   "tr": "也完全帮不到我。但我尊重",
+   "from": "ethan",
+   "th": "ethan",
+   "alts": [
+    {
+     "text": "it also doesn't help me at all. but I hear you",
+     "tr": "也完全帮不到我。但我明白你的意思",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "接住你的话，但不同意也不反驳。"
+      ]
+     ]
+    }
+   ]
+  },
+  "r_ask": {
+   "t": "msg",
+   "next": "r_park",
+   "text": "7pm. the bench by the big linden tree. I'll be the one with the string on his jacket",
+   "tr": "晚上7点。大椴树旁边的长椅。我就是外套上别着绳子的那个",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_park": {
+   "t": "wait",
+   "label": "Copou Park · 7:40 PM",
+   "hours": 0,
+   "next": "r_park2",
+   "th": "ethan"
+  },
+  "r_park2": {
+   "t": "msg",
+   "next": "r_park2.2",
+   "text": "thank you for tonight. I said more in forty minutes than in three months of texts",
+   "tr": "谢谢你今晚。我在四十分钟里说的话，比三个月短信加起来还多",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_park2.2": {
+   "t": "msg",
+   "next": "maya",
+   "text": "I know what I'm writing now",
+   "tr": "我知道该写什么了",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f1": {
+   "t": "msg",
+   "next": "f1.2",
+   "text": "ok follow-up. Andreea",
+   "tr": "好，追问。Andreea",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f1.2": {
+   "t": "msg",
+   "next": "f_c1",
+   "text": "we've been on four dates. is that mărțișor territory?",
+   "tr": "我们约会四次了。这算是可以送 mărțișor 的阶段了吗？",
+   "gl": [
+    [
+     "territory",
+     "g.territory",
+     "“……的范围/阶段”，口语化的比喻。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "ask her what it means in her family. people do it differently",
+     "tr": "问问她在她家这意味着什么。每家习惯不一样",
+     "next": "f_ask",
+     "tone": "practical"
+    },
+    {
+     "text": "four dates? that's absolutely mărțișor territory",
+     "tr": "四次了？那绝对可以送了",
+     "next": "f_yes",
+     "tone": "hype"
+    },
+    {
+     "text": "give one to your landlady too. she started this",
+     "tr": "也给你房东太太送一个。是她起的头",
+     "next": "f_lady",
+     "tone": "joke",
+     "set": {
+      "landlady": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Andreea",
+   "th": "ethan"
+  },
+  "f_ask": {
+   "t": "msg",
+   "next": "f_news",
+   "text": "good call. asking. this is why you're my cultural consultant",
+   "tr": "好主意。去问了。这就是为什么你是我的文化顾问",
+   "gl": [
+    [
+     "good call",
+     "g.good-call",
+     "好主意。"
+    ],
+    [
+     "cultural consultant",
+     "g.consultant",
+     "顾问——开玩笑的头衔。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_yes": {
+   "t": "msg",
+   "next": "f_news",
+   "text": "ok. buying. one for her and one for my landlady, out of respect",
+   "tr": "好。去买。一个给她，一个给房东太太，出于尊重",
+   "gl": [
+    [
+     "out of respect",
+     "g.out-of-respect",
+     "出于尊重。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_lady": {
+   "t": "msg",
+   "next": "f_news",
+   "text": "she's going to think I proposed",
+   "tr": "她会以为我求婚了",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_news": {
+   "t": "msg",
+   "next": "f_news.2",
+   "text": "also, bigger thing. my manager needs an answer by March 15: extend here till September, or fly back to Portland on the 20th",
+   "tr": "另外，还有件更大的事。我经理要我在3月15日前答复：在这儿延长到九月，或者20号飞回波特兰",
+   "gl": [
+    [
+     "extend",
+     "g.extend",
+     "延长停留。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_news.2": {
+   "t": "msg",
+   "next": "f_c2",
+   "text": "and Andreea said she doesn't do long distance. which is fair. so now it's an Andreea decision too",
+   "tr": "Andreea 说她不谈异地恋。这很合理。所以现在这也成了一个关于 Andreea 的决定",
+   "gl": [
+    [
+     "long distance",
+     "g.long-distance",
+     "异地（恋）。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "make it for you. not for her, not for me. what do you want your September to look like?",
+     "tr": "为你自己做决定。不是为她，也不是为我。你希望你的九月是什么样子？",
+     "next": "f_you",
+     "tone": "honest",
+     "set": {
+      "ff": "you"
+     }
+    },
+    {
+     "text": "whatever you pick, I've got your back",
+     "tr": "不管你选什么，我都支持你",
+     "gl": [
+      [
+       "I've got your back",
+       "g.got-your-back",
+       "我挺你。"
+      ]
+     ],
+     "next": "f_back",
+     "tone": "support",
+     "set": {
+      "ff": "back"
+     }
+    },
+    {
+     "text": "do you even like it here? like, Iași, not Andreea",
+     "tr": "你到底喜不喜欢这儿？我是说雅西，不是 Andreea",
+     "next": "f_like",
+     "tone": "blunt",
+     "set": {
+      "ff": "you"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Ethan's deadline",
+   "th": "ethan"
+  },
+  "f_you": {
+   "t": "msg",
+   "next": "maya",
+   "text": "…in September I want to still be buying cheese at the market on Saturdays. huh. that was fast",
+   "tr": "……九月的时候，我希望周六还能在市场买奶酪。哈。这答案来得好快",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_back": {
+   "t": "msg",
+   "next": "maya",
+   "text": "thank you. I know. that's kind of why I'm telling you first",
+   "tr": "谢谢你。我知道。这也是我先告诉你的原因",
+   "from": "ethan",
+   "th": "ethan",
+   "alts": [
+    {
+     "text": "thank you. that tracks. that's kind of why I'm telling you first",
+     "tr": "谢谢你。说得通。这也是我先告诉你的原因",
+     "gl": [
+      [
+       "that tracks",
+       "p.that-tracks",
+       "“这就说得通了”。"
+      ]
+     ]
+    }
+   ]
+  },
+  "f_like": {
+   "t": "msg",
+   "next": "maya",
+   "text": "honestly? I love it. the tram that sounds like a dying cow. the market. you guys",
+   "tr": "说实话？我爱这儿。那辆听起来像垂死奶牛的有轨电车。市场。还有你们",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "maya": {
+   "t": "msg",
+   "next": "maya.2",
+   "text": "ok random but my coworker just asked if I'm \"settled in\"",
+   "tr": "好，有点突然，不过我同事刚问我是不是“安顿好了”",
+   "gl": [
+    [
+     "settled in",
+     "g.settled-in",
+     "在新地方安顿下来。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya.2": {
+   "t": "msg",
+   "next": "mg",
+   "text": "and I said yes. and I MEANT it?? who am I",
+   "tr": "我说是。而且我是认真的？？我是谁",
+   "gl": [
+    [
+     "who am I",
+     "g.who-am-i",
+     "“我是谁”——惊讶于自己的变化。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "mg": {
+   "t": "gate",
+   "if": [
+    "promise_visit"
+   ],
+   "then": "m_promise",
+   "else": "m_ask"
+  },
+  "m_promise": {
+   "t": "msg",
+   "next": "m_c",
+   "text": "also. you promised April. I bought a real air mattress. for YOU. this is a big emotional purchase",
+   "tr": "还有。你答应了四月来的。我买了一个正经的充气床垫。给你的。这是一笔很有情感分量的消费",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_ask": {
+   "t": "msg",
+   "next": "m_c",
+   "text": "also, random thought: come visit me in April? I'll buy a real air mattress. a REAL one",
+   "tr": "还有，突发奇想：四月来看我吧？我买个正经的充气床垫。正经的那种",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm looking at flights right now. like, actually right now",
+     "tr": "我现在就在看机票。真的，就是现在",
+     "next": "m_yes",
+     "tone": "yes",
+     "set": {
+      "visit": "yes"
+     }
+    },
+    {
+     "text": "I want to. money's tight until the end of the semester though",
+     "tr": "我想去。不过学期结束前手头有点紧",
+     "gl": [
+      [
+       "money's tight",
+       "g.money-tight",
+       "手头紧。"
+      ]
+     ],
+     "next": "m_tight",
+     "tone": "honest",
+     "set": {
+      "visit": "later"
+     }
+    },
+    {
+     "text": "ask me again after the 15th. March is… a lot right now",
+     "tr": "15号以后再问我吧。三月现在……事情太多了",
+     "next": "m_later",
+     "tone": "not yet",
+     "set": {
+      "visit": "later"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Denver in April?",
+   "th": "maya"
+  },
+  "m_yes": {
+   "t": "msg",
+   "next": "m_mart",
+   "text": "SCREAMING. quietly. I'm at work",
+   "tr": "在尖叫。小声地。我在上班",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_tight": {
+   "t": "msg",
+   "next": "m_mart",
+   "text": "totally get it. the air mattress will wait. it's very patient",
+   "tr": "完全理解。充气床垫会等你的。它很有耐心",
+   "from": "maya",
+   "th": "maya",
+   "alts": [
+    {
+     "text": "no worries. the air mattress will wait. it's very patient",
+     "tr": "没关系。充气床垫会等你的。它很有耐心",
+     "gl": [
+      [
+       "no worries",
+       "p.no-worries",
+       "朋友之间的“没事”。"
+      ]
+     ]
+    }
+   ]
+  },
+  "m_later": {
+   "t": "msg",
+   "next": "m_mart",
+   "text": "deal. also \"March is a lot\" sounds like an Ethan thing. I will be asking about this",
+   "tr": "成交。另外“三月事情太多”听起来像是 Ethan 的事。我会追问的",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_mart": {
+   "t": "msg",
+   "next": "cg",
+   "text": "also mail me a mărțișor. I'll wear it to work and confuse everyone in Colorado",
+   "tr": "另外给我寄一个 mărțișor。我要戴去上班，把科罗拉多的所有人都搞糊涂",
+   "from": "maya",
+   "th": "maya"
+  },
+  "cg": {
+   "t": "gate",
+   "if": [
+    "claire_saved"
+   ],
+   "then": "cl",
+   "else": "march1"
+  },
+  "cl": {
+   "t": "msg",
+   "next": "cl_c",
+   "text": "Not asking. Just saying: May 15th is still a date. And I have a seating chart.",
+   "tr": "我不是在问。只是说一下：5月15日还是那个日子。而且我有座位表了。",
+   "gl": [
+    [
+     "seating chart",
+     "g.seating-chart",
+     "婚宴座位安排表。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "cl_c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He'll tell you himself. Soon. I promise I'm not his deadline",
+     "tr": "他会亲自告诉你的。很快。我保证我不是他的截止日期",
+     "next": "cl_a",
+     "tone": "boundary",
+     "set": {
+      "cl4": "boundary"
+     }
+    },
+    {
+     "text": "Put me at the table near the dessert. Just in case",
+     "tr": "把我排在靠近甜点的那桌。以防万一",
+     "next": "cl_b",
+     "tone": "joke",
+     "set": {
+      "cl4": "joke"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Claire",
+   "th": "claire"
+  },
+  "cl_a": {
+   "t": "msg",
+   "next": "march1",
+   "text": "Fair. I'll pretend I didn't text you. Which I didn't.",
+   "tr": "有道理。我就假装没给你发过消息。我本来就没发。",
+   "gl": [
+    [
+     "Fair",
+     "p.fair",
+     "她又一次接受了你的边界。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "cl_b": {
+   "t": "msg",
+   "next": "march1",
+   "text": "Noted. Near the cake, far from our uncle Rick. You're welcome.",
+   "tr": "记下了。离蛋糕近，离我们的 Rick 叔叔远。不用谢。",
+   "gl": [
+    [
+     "You're welcome",
+     "g.youre-welcome",
+     "抢先说“不用谢”，表示你欠我一个人情。"
+    ]
+   ],
+   "from": "claire",
+   "th": "claire"
+  },
+  "march1": {
+   "t": "wait",
+   "label": "Sunday, March 1 · 9:05 AM",
+   "hours": 0,
+   "next": "m1g",
+   "th": "ethan"
+  },
+  "m1g": {
+   "t": "gate",
+   "if": [
+    "rel=yes|slow"
+   ],
+   "then": "m1r",
+   "else": "m1f"
+  },
+  "m1r": {
+   "t": "msg",
+   "next": "endg",
+   "text": "are you at the café? I'm outside. I have something for you and I'm going to be extremely normal about it",
+   "tr": "你在咖啡馆吗？我在外面。我有东西给你，而且我会表现得非常正常",
+   "gl": [
+    [
+     "extremely normal about it",
+     "g.normal-about",
+     "“我会表现得很正常”——其实很紧张。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "m1f": {
+   "t": "msg",
+   "next": "m1f.2",
+   "text": "update: the landlady got hers and cried. Andreea got hers and laughed. I think both are good?",
+   "tr": "最新进展：房东太太收到她的哭了。Andreea 收到她的笑了。我觉得两个都是好事？",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "m1f.2": {
+   "t": "msg",
+   "next": "end_cheese",
+   "text": "also I left one in your mailbox. it's a tiny cheese. they didn't have one, so I glued it",
+   "tr": "另外我在你信箱里放了一个。是块小奶酪。店里没有，所以我自己粘的",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "mart_hint",
+    "e4_talk=say|ask",
+    "end_textme-s2-e2=end_admit|end_repair"
+   ],
+   "then": "end_bloom",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "e4_talk=space"
+   ],
+   "then": "end_either",
+   "else": "end_pinned"
+  },
+  "end_bloom": {
+   "t": "end",
+   "title": "Early bloom",
+   "text": "He pins it to your coat with shaking hands. On the walk home, the apricot tree on Strada Lăpușneanu has exactly one blossom — two weeks early. Neither of you says anything. You both stop to look.",
+   "hidden": true,
+   "zh": "他双手发抖地把它别在你的外套上。回家的路上，拉普什内亚努街上那棵杏树刚好开了一朵花——早了两个星期。你们谁都没说话。你们都停下来看了很久。"
+  },
+  "end_pinned": {
+   "t": "end",
+   "title": "Pinned",
+   "text": "He pins it to your coat, crooked, and refuses to fix it. Fourteen days until the email. For now, spring is a piece of string.",
+   "zh": "他把它歪歪地别在你的外套上，还坚决不肯弄正。离那封邮件还有十四天。此刻，春天就是一根绳子。"
+  },
+  "end_either": {
+   "t": "end",
+   "title": "Either way",
+   "text": "He gives it to you anyway. \"Either way,\" he says, \"you keep this.\" You laugh. The fifteenth gets closer.",
+   "zh": "他还是把它送给了你。“不管怎样，”他说，“这个归你。”你笑了。十五号越来越近。"
+  },
+  "end_cheese": {
+   "t": "end",
+   "title": "A tiny cheese",
+   "text": "It's terrible. It's glued crooked. You wear it every day until the trees bloom.",
+   "zh": "做得糟透了。粘得歪歪扭扭。你天天戴着它，直到树开花。"
+  }
+ }
+}

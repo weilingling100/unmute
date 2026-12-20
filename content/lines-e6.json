@@ -1,0 +1,455 @@
+{
+ "id": "lines-e6",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Picked Up",
+ "order": 1,
+ "title": "The roast",
+ "tagline": "It's Theo's birthday. Tradition says you have to roast him. Gently. Ish.",
+ "when": "Friday, 5:00 PM",
+ "cast": {
+  "ruth": {
+   "name": "Ruth",
+   "bio": "64. Has written for eleven sitcoms. Roasts everyone. Brings soup when you're sick.",
+   "color": "#9D4EDD",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "gabe": {
+   "name": "Gabe",
+   "bio": "26. Staff writer. First TV job. Says \"no worries!\" while visibly worrying.",
+   "color": "#E76F51",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "playful"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Reminder: Theo's birthday roast is at 5. Everyone prepares one joke about him. Rules: mean is fine, cruel is not. Ruth is the judge.",
+   "tr": "提醒：Theo 的生日吐槽会5点开始。每人准备一个关于他的笑话。规则：损可以，狠不行。Ruth 当评委。",
+   "gl": [
+    [
+     "roast",
+     "g.roast",
+     "吐槽会：朋友之间用玩笑“损”主角，表示喜爱。"
+    ],
+    [
+     "mean is fine, cruel is not",
+     "g.mean-cruel",
+     "损人可以，伤人不行——吐槽的分寸。"
+    ]
+   ],
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "r1": {
+   "t": "msg",
+   "next": "r1.2",
+   "text": "Okay. Theo. You apologize before every joke, which is smart, because they need it.",
+   "tr": "好。Theo。你每讲一个笑话之前都要道歉，这很聪明，因为它们确实需要。",
+   "from": "ruth"
+  },
+  "r1.2": {
+   "t": "msg",
+   "next": "r1.3",
+   "text": "(laughing) That's fair! That's fair.",
+   "tr": "（笑）说得对！说得对。",
+   "from": "theo"
+  },
+  "r1.3": {
+   "t": "msg",
+   "next": "r1.4",
+   "text": "Theo, you're the only person I know who could get lost in a hallway. Twice. On the same day.",
+   "tr": "Theo，你是我认识的唯一一个能在一条走廊里迷路的人。两次。同一天。",
+   "from": "dana"
+  },
+  "r1.4": {
+   "t": "msg",
+   "next": "r1.5",
+   "text": "Theo is so nice that when he gets a parking ticket, he writes a thank-you note.",
+   "tr": "Theo 人好到收到停车罚单都要写一张感谢信。",
+   "from": "gabe"
+  },
+  "r1.5": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Narak. You're up.",
+   "tr": "Narak。轮到你了。",
+   "gl": [
+    [
+     "You're up",
+     "g.youre-up",
+     "“轮到你了”。"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Theo is so Korean-American that his mom calls him to ask if he's eaten, and he calls his therapist to ask why that makes him cry.\"",
+     "tr": "“Theo 是如此典型的韩裔美国人：他妈妈打电话问他吃饭了没有，他就打电话问心理咨询师为什么这让他想哭。”",
+     "next": "j_culture",
+     "tone": "affectionate & specific",
+     "set": {
+      "roast": "specific"
+     }
+    },
+    {
+     "text": "\"Theo, you're the best writer in this room, which is the meanest thing I could say to everyone else.\"",
+     "tr": "“Theo，你是这屋里最好的编剧——这是我能对其他所有人说的最损的话。”",
+     "next": "j_twist",
+     "tone": "a roast that's a compliment",
+     "set": {
+      "roast": "twist"
+     }
+    },
+    {
+     "text": "\"Theo's hair looks like he lost a fight with a ceiling fan.\"",
+     "tr": "“Theo 的发型看起来像是跟吊扇打了一架，还打输了。”",
+     "next": "j_hair",
+     "tone": "about looks",
+     "set": {
+      "roast": "looks"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your roast"
+  },
+  "j_culture": {
+   "t": "msg",
+   "next": "judge",
+   "text": "(wheezing) That's — how do you KNOW that — that happened on Sunday —",
+   "tr": "（笑到喘不过气）那是——你怎么知道的——那是上周日的事——",
+   "from": "theo"
+  },
+  "j_twist": {
+   "t": "msg",
+   "next": "j_twist.2",
+   "text": "Wait. Wait. Did she just roast all of us?",
+   "tr": "等等。等等。她刚才是不是把我们所有人都损了？",
+   "from": "gabe"
+  },
+  "j_twist.2": {
+   "t": "msg",
+   "next": "judge",
+   "text": "She did. Respect.",
+   "tr": "她是。佩服。",
+   "from": "dana"
+  },
+  "j_hair": {
+   "t": "msg",
+   "next": "judge",
+   "text": "(laughing, touching his hair a little) Ha. Yeah. Ha.",
+   "tr": "（笑着，轻轻摸了一下头发）哈。是啊。哈。",
+   "from": "theo"
+  },
+  "judge": {
+   "t": "msg",
+   "next": "t1",
+   "text": "Hm. Not bad for a rookie.",
+   "tr": "嗯。对新人来说还不错。",
+   "gl": [
+    [
+     "Not bad for a rookie",
+     "g.rookie",
+     "“对新手来说不错”——带保留的夸奖。"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Faint praise — she thinks it was weak.",
+     "tr": "敷衍的夸奖——她觉得很弱。",
+     "next": "jd_weak",
+     "set": {
+      "t1": "weak"
+     }
+    },
+    {
+     "text": "Real praise, wrapped in a tease. That's Ruth's highest compliment.",
+     "tr": "真正的夸奖，裹着一层调侃。这是 Ruth 最高的赞美。",
+     "next": "jd_high",
+     "set": {
+      "t1": "high"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Not bad for a rookie.",
+   "saidTr": "对新人来说还不错。",
+   "meant": "Ruth never gives a plain compliment. \"Not bad\" from her is a gold medal; \"for a rookie\" is just packaging so nobody sees her being nice.",
+   "meantZh": "Ruth 从不直接夸人。她说“还不错”就是金牌了；“对新人来说”只是包装，免得有人看到她在表达善意。",
+   "prompt": "How do you take it?"
+  },
+  "jd_weak": {
+   "t": "gate",
+   "if": [
+    "roast=looks"
+   ],
+   "then": "looks",
+   "else": "jd_weak2"
+  },
+  "jd_weak2": {
+   "t": "scene",
+   "next": "cake",
+   "text": "You decide to work on your material. Kenji, who notices everything, slides you a sticky note: \"She liked it. Trust me.\"",
+   "tr": "你决定好好打磨一下段子。什么都看在眼里的 Kenji 递给你一张便利贴：“她喜欢。相信我。”",
+   "gl": [
+    [
+     "Trust me",
+     "g.trust-me",
+     "相信我"
+    ]
+   ]
+  },
+  "jd_high": {
+   "t": "gate",
+   "if": [
+    "roast=looks"
+   ],
+   "then": "looks",
+   "else": "cake"
+  },
+  "looks": {
+   "t": "msg",
+   "next": "c2",
+   "text": "(quietly, later) Small thing. Theo's been self-conscious about his hair since the chemo two years ago. He'd never say anything. Just so you know.",
+   "tr": "（后来小声说）有件小事。两年前化疗以后，Theo 一直对自己的头发很在意。他永远不会说出来。只是让你知道一下。",
+   "gl": [
+    [
+     "self-conscious",
+     "g.self-conscious",
+     "（对自己外表等）在意、不自在。"
+    ],
+    [
+     "Just so you know",
+     "g.just-so-you-know",
+     "先跟你说一声"
+    ]
+   ],
+   "from": "kenji"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Find Theo and apologize, quietly.",
+     "tr": "去找 Theo，私下道个歉。",
+     "next": "ap_yes",
+     "tone": "apologize",
+     "set": {
+      "apology": true
+     }
+    },
+    {
+     "text": "Don't make it a bigger thing than it was.",
+     "tr": "别把它搞成更大的事。",
+     "next": "ap_no",
+     "tone": "let it go"
+    }
+   ],
+   "free": true,
+   "prompt": "Kenji's note"
+  },
+  "ap_yes": {
+   "t": "say",
+   "next": "ap_yes.2",
+   "text": "Theo — the hair joke. I didn't know. I'm sorry.",
+   "tr": "Theo——那个头发的笑话。我不知道。对不起。",
+   "gl": [
+    [
+     "I didn't know",
+     "g.didnt-know",
+     "我不知道（这个规矩）"
+    ]
+   ]
+  },
+  "ap_yes.2": {
+   "t": "msg",
+   "next": "cake",
+   "text": "Hey. Thank you. Honestly, the fact that you came over means more than the joke. It was a pretty good joke, though.",
+   "tr": "嘿。谢谢你。说真的，你特意过来比那个笑话本身更有意义。不过那笑话还挺好笑的。",
+   "from": "theo",
+   "alts": [
+    {
+     "text": "Hey. That's fair, and thank you. Honestly, the fact that you came over means more than the joke. It was a pretty good joke, though.",
+     "tr": "嘿。你说得对，谢谢你。说真的，你特意过来比那个笑话本身更有意义。不过那笑话还挺好笑的。",
+     "gl": [
+      [
+       "That's fair",
+       "p.fair",
+       "接受道歉。"
+      ]
+     ]
+    }
+   ]
+  },
+  "ap_no": {
+   "t": "scene",
+   "next": "cake",
+   "text": "Theo laughs at the next joke, and the next. But he wears a baseball cap for the rest of the evening.",
+   "tr": "Theo 听到后面的笑话也照样笑。但那天晚上剩下的时间里，他一直戴着一顶棒球帽。"
+  },
+  "cake": {
+   "t": "msg",
+   "next": "t2",
+   "text": "Okay, my turn. Thank you, everyone, for the abuse. Narak — you've been here six weeks and you already roast like a local. That's terrifying and I love it.",
+   "tr": "好，轮到我了。谢谢大家的“虐待”。Narak——你来了才六个星期，吐槽起来就像个本地人了。这太吓人了，我很喜欢。",
+   "gl": [
+    [
+     "roast like a local",
+     "g.like-local",
+     "像本地人一样（吐槽）。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's a little scared of you now.",
+     "tr": "他现在有点怕你了。",
+     "next": "tt_scared",
+     "set": {
+      "t2": "scared"
+     }
+    },
+    {
+     "text": "A big compliment, wrapped in a joke.",
+     "tr": "一个大大的夸奖，裹在玩笑里。",
+     "next": "tt_compl",
+     "set": {
+      "t2": "compliment"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "You already roast like a local. That's terrifying and I love it.",
+   "saidTr": "你吐槽起来就像个本地人了。这太吓人了，我很喜欢。",
+   "meant": "\"Terrifying and I love it\" is a very American way to say \"you're impressive.\" The fear is the joke; the love is the point.",
+   "meantZh": "“太吓人了，我很喜欢”是很美式的“你很厉害”。害怕是玩笑，喜欢才是重点。",
+   "prompt": "How do you take it?"
+  },
+  "tt_scared": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You promise to roast him gently next year. He says, \"That's what scares me.\"",
+   "tr": "你保证明年会温柔地吐槽他。他说：“这正是我害怕的。”"
+  },
+  "tt_compl": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You say, \"Thank you. Your hair looks great, by the way.\" Everyone laughs. Theo laughs hardest.",
+   "tr": "你说：“谢谢。顺便说一句，你的发型很好看。”所有人都笑了。Theo 笑得最厉害。",
+   "gl": [
+    [
+     "by the way",
+     "g.by-the-way",
+     "顺便说一下"
+    ]
+   ]
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "roast=specific|twist",
+    "t1=high"
+   ],
+   "then": "end_judge",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "apology"
+   ],
+   "then": "end_cap",
+   "else": "end_cake"
+  },
+  "end_judge": {
+   "t": "end",
+   "title": "The judge's verdict",
+   "text": "Monday, on your desk: a gold paper crown with RUTH'S PICK written in Sharpie. Nobody has received the crown in three seasons. Gabe is openly jealous. Ruth denies everything.",
+   "hidden": true,
+   "zh": "周一，你的桌上放着一顶金色纸王冠，上面用记号笔写着“RUTH 之选”。三季以来没人得到过这顶王冠。Gabe 毫不掩饰地嫉妒。Ruth 一概否认。"
+  },
+  "end_cap": {
+   "t": "end",
+   "title": "The cap comes off",
+   "text": "Before he leaves, Theo takes off the baseball cap and hangs it on your chair. \"You keep it,\" he says. \"I don't need it today.\"",
+   "zh": "走之前，Theo 摘下棒球帽，挂在你的椅子上。“你留着吧，”他说，“我今天不需要它了。”"
+  },
+  "end_cake": {
+   "t": "end",
+   "title": "Cake",
+   "text": "The cake says HAPPY BIRTHDAY THEO (SORRY). Gabe ordered it. It's the best joke of the night.",
+   "zh": "蛋糕上写着“生日快乐 THEO（抱歉）”。是 Gabe 订的。这是今晚最好的笑话。"
+  }
+ }
+}

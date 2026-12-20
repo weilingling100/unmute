@@ -1,0 +1,577 @@
+{
+ "id": "passport-adriatic",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 4,
+ "replayable": true,
+ "title": "Adriatic Coast",
+ "tagline": "Zagreb to Kotor with two retirees from Minnesota who have printed everything.",
+ "when": "September",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "barb": {
+   "name": "Barb",
+   "bio": "Retired school nurse from Duluth, Minnesota. Has a laminated itinerary. And a backup laminated itinerary.",
+   "color": "#4F6D7A",
+   "rel": "travel",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "playful"
+   ]
+  },
+  "dale": {
+   "name": "Dale",
+   "bio": "Barb's husband. Retired mail carrier. Says \"oh, for cute\" about everything. Gets seasick looking at a lake.",
+   "color": "#8E7DBE",
+   "rel": "travel",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "ana": {
+   "name": "Ana",
+   "bio": "Runs a guesthouse in Kotor. Her brother is getting married this weekend. Everyone is invited. Everyone.",
+   "color": "#C0804A",
+   "rel": "host",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "€",
+ "resources": {
+  "budget": 120,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "zagreb",
+   "name": "Zagreb"
+  },
+  {
+   "id": "split",
+   "name": "Split"
+  },
+  {
+   "id": "kotor",
+   "name": "Kotor"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "b1",
+   "text": "September. A hostel in Zagreb. The couple at the next table are sharing one map, three highlighters and matching fleece vests.",
+   "tr": "九月。萨格勒布的一家青旅。邻桌的一对夫妇共用一张地图、三支荧光笔，还穿着同款抓绒背心。",
+   "stop": "zagreb"
+  },
+  "b1": {
+   "t": "msg",
+   "next": "b1.2",
+   "text": "Oh, hi there! Sorry to bother you — are you headed to Split by any chance? We're Barb and Dale. Minnesota.",
+   "tr": "哦，你好！抱歉打扰——你是不是正好要去斯普利特？我们是 Barb 和 Dale。明尼苏达来的。",
+   "gl": [
+    [
+     "Sorry to bother you",
+     "g.sorry-to-bother",
+     "“抱歉打扰一下”，搭话的礼貌开场。"
+    ],
+    [
+     "by any chance",
+     "g.any-chance-q",
+     "“是不是正好……”，让问题更客气。"
+    ]
+   ],
+   "from": "barb"
+  },
+  "b1.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Oh, for cute, look at your little backpack. That's all you brought? Barb has four bags. One is just for snacks.",
+   "tr": "哎呀，太可爱了，看你这个小背包。你就带了这些？Barb 带了四个包。其中一个只装零食。",
+   "gl": [
+    [
+     "Oh, for cute",
+     "g.for-cute",
+     "明尼苏达方言：“哎呀真可爱”。"
+    ]
+   ],
+   "from": "dale"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I am! Want to share the bus? I'll trade you travel tips for snacks.",
+     "tr": "是的！要不要一起坐大巴？我用旅行攻略换你们的零食。",
+     "next": "b_join",
+     "tone": "friendly",
+     "set": {
+      "mn": 2
+     }
+    },
+    {
+     "text": "Split, yes. You two seem extremely prepared.",
+     "tr": "去斯普利特，是的。你们俩看起来准备得非常充分。",
+     "next": "b_tease",
+     "tone": "teasing",
+     "set": {
+      "mn": 1
+     }
+    },
+    {
+     "text": "Maybe! I'm traveling solo, but nice to meet you.",
+     "tr": "可能吧！我一个人旅行，不过很高兴认识你们。",
+     "next": "b_solo",
+     "tone": "independent",
+     "set": {
+      "mn": 0
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Barb and Dale"
+  },
+  "b_join": {
+   "t": "msg",
+   "next": "split",
+   "text": "Oh, you betcha. I've got peanut butter crackers and an emergency granola situation.",
+   "tr": "那当然啦。我有花生酱饼干，还有一套应急燕麦棒方案。",
+   "gl": [
+    [
+     "you betcha",
+     "g.betcha",
+     "明尼苏达式的“当然啦”。"
+    ],
+    [
+     "situation",
+     "g.situation",
+     "口语里 situation 常被幽默地用来指“一堆东西/一套安排”。"
+    ]
+   ],
+   "from": "barb"
+  },
+  "b_tease": {
+   "t": "msg",
+   "next": "split",
+   "text": "Prepared? Barb laminated the itinerary. Twice. There's a backup laminate.",
+   "tr": "准备充分？Barb 把行程表塑封了。两次。还有一份备用塑封版。",
+   "from": "dale"
+  },
+  "b_solo": {
+   "t": "msg",
+   "next": "split",
+   "text": "Good for you, hon. Well — if you need anything, we're the ones in the vests.",
+   "tr": "真好，亲爱的。那——需要什么的话，我们就是穿背心的那两个。",
+   "gl": [
+    [
+     "hon",
+     "g.hon",
+     "honey 的简称，美国中西部和南方阿姨的口头称呼。"
+    ],
+    [
+     "Good for you",
+     "g.good-for-you",
+     "“真好/替你高兴”，有时略带距离感。"
+    ]
+   ],
+   "from": "barb"
+  },
+  "split": {
+   "t": "scene",
+   "next": "ev1",
+   "text": "Split. A Roman palace that people just… live in. Laundry hangs between 1,700-year-old columns. Dale is personally offended by how pretty it is.",
+   "tr": "斯普利特。一座人们就……住在里面的罗马宫殿。1700年历史的石柱之间晾着衣服。Dale 对这里漂亮成这样感到很不服气。",
+   "stop": "split"
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "ferry"
+  },
+  "ferry": {
+   "t": "scene",
+   "next": "f1",
+   "text": "Next morning: the ferry south is canceled. A wind called the bura is screaming down the mountains. The harbor office has a handwritten sign and a man shrugging behind it.",
+   "tr": "第二天早上：往南的渡轮取消了。一股叫“布拉风”的大风正从山上呼啸而下。港口办公室贴着一张手写告示，后面坐着一个耸肩的男人。"
+  },
+  "f1": {
+   "t": "msg",
+   "next": "f1.2",
+   "text": "No ferry today. Maybe tomorrow. Maybe not. The wind decides.",
+   "tr": "今天没渡轮。也许明天有。也许没有。风说了算。",
+   "from": "clerk"
+  },
+  "f1.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Okay. Okay. Plan B. I have a Plan B. It's laminated.",
+   "tr": "好。好。B计划。我有B计划。是塑封的。",
+   "gl": [
+    [
+     "Plan B",
+     "g.plan-b",
+     "备用方案。"
+    ]
+   ],
+   "from": "barb"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "The coastal bus. Five hours, cheap, and the views are supposed to be insane.",
+     "tr": "沿海大巴。五个小时，便宜，听说风景美得离谱。",
+     "next": "f_bus",
+     "tone": "budget",
+     "fx": {
+      "budget": -25,
+      "energy": -1
+     },
+     "set": {
+      "route": "bus"
+     },
+     "note": "−€25 · −1 energy"
+    },
+    {
+     "text": "Split a rental car with Barb and Dale. I'll navigate. Dale drives.",
+     "tr": "和 Barb、Dale 合租一辆车。我导航，Dale 开车。",
+     "next": "f_car",
+     "tone": "road trip",
+     "fx": {
+      "budget": -45
+     },
+     "set": {
+      "route": "car",
+      "mn_plus": true
+     },
+     "note": "−€45 (your share)"
+    },
+    {
+     "text": "Stay one more night. Swim. Let the wind win.",
+     "tr": "再住一晚。去游泳。让风赢一次吧。",
+     "next": "f_stay",
+     "tone": "go slow",
+     "fx": {
+      "budget": -30,
+      "energy": 2
+     },
+     "set": {
+      "route": "stay"
+     },
+     "note": "−€30 · +2 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "No ferry"
+  },
+  "f_bus": {
+   "t": "scene",
+   "next": "kotor",
+   "text": "The coastal road is a ribbon of turns above water so blue it looks edited. Dale, across the aisle, keeps his eyes shut the entire five hours. \"Tell me when it's over,\" he says. \"Not the trip. The road.\"",
+   "tr": "沿海公路是一条悬在蓝色海水上的弯弯曲曲的丝带，海蓝得像修过图。过道对面的 Dale 五个小时一直闭着眼。“结束了告诉我，”他说，“不是旅行结束。是这条路结束。”"
+  },
+  "f_car": {
+   "t": "msg",
+   "next": "f_car.2",
+   "text": "Left here. No — your left. My left? Barb, whose left is it?",
+   "tr": "这儿左转。不——你的左边。我的左边？Barb，是谁的左边？",
+   "from": "dale"
+  },
+  "f_car.2": {
+   "t": "msg",
+   "next": "f_car.3",
+   "text": "Dale, she's been right every single time.",
+   "tr": "Dale，她每次都说对了。",
+   "from": "barb"
+  },
+  "f_car.3": {
+   "t": "msg",
+   "next": "kotor",
+   "text": "Well, she's going in the Christmas card. Narak, what's your address?",
+   "tr": "那她要进我们的圣诞贺卡名单了。Narak，你的地址是什么？",
+   "from": "dale"
+  },
+  "f_stay": {
+   "t": "scene",
+   "next": "kotor",
+   "text": "You swim in a cove so cold it resets your brain. In the evening, Barb texts: \"wind still bad. Dale made friends with a cat. we are fine.\"",
+   "tr": "你在一个小海湾里游泳，水冷得让你大脑重启。晚上，Barb 发来消息：“风还是很大。Dale 跟一只猫交上了朋友。我们没事。”"
+  },
+  "kotor": {
+   "t": "scene",
+   "next": "k1",
+   "text": "Kotor. A walled town at the end of a fjord that isn't technically a fjord. Mountains so close they block half the sky. Your guesthouse is run by Ana, who greets you holding a tray of glasses.",
+   "tr": "科托尔。一座位于峡湾尽头的城墙小镇——严格来说那不是峡湾。山近得挡住了半边天。你的民宿由 Ana 经营，她端着一托盘酒杯来迎接你。",
+   "stop": "kotor"
+  },
+  "k1": {
+   "t": "msg",
+   "next": "k1.2",
+   "text": "Welcome, welcome! Bad timing, good timing — my brother gets married tonight. The whole town is coming. You come too.",
+   "tr": "欢迎欢迎！时机不巧，也很巧——我哥哥今晚结婚。全镇的人都来。你也来。",
+   "gl": [
+    [
+     "Bad timing, good timing",
+     "g.bad-timing",
+     "时机不巧，又很巧。"
+    ]
+   ],
+   "from": "ana"
+  },
+  "k1.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "And your friends in the vests. Everyone. This is how we do it.",
+   "tr": "还有你那两个穿背心的朋友。所有人。我们这儿就是这样。",
+   "from": "ana"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Are you sure? We don't want to crash a wedding.",
+     "tr": "你确定吗？我们可不想去蹭婚礼。",
+     "gl": [
+      [
+       "crash a wedding",
+       "g.crash",
+       "不请自来地去蹭婚礼/派对。"
+      ]
+     ],
+     "next": "w_yes",
+     "tone": "polite",
+     "set": {
+      "wedding": true
+     }
+    },
+    {
+     "text": "Say no more. What do we bring?",
+     "tr": "不用说了。我们带什么去？",
+     "gl": [
+      [
+       "Say no more",
+       "g.say-no-more",
+       "“不用多说了”，爽快答应。"
+      ]
+     ],
+     "next": "w_yes",
+     "tone": "all in",
+     "set": {
+      "wedding": true
+     },
+     "fx": {
+      "budget": -20
+     },
+     "note": "−€20 (a gift)"
+    },
+    {
+     "text": "That's so kind — but I'm exhausted. I'll toast them from the balcony.",
+     "tr": "你太好了——不过我累坏了。我在阳台上为他们举杯吧。",
+     "next": "w_no",
+     "tone": "rest",
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "A wedding tonight"
+  },
+  "w_yes": {
+   "t": "msg",
+   "next": "wedding",
+   "text": "Crash? No crashing. In Montenegro, a wedding without strangers is just a dinner.",
+   "tr": "蹭？不算蹭。在黑山，没有陌生人的婚礼只能算一顿晚饭。",
+   "from": "ana",
+   "alts": [
+    {
+     "text": "Crash? No way. In Montenegro, a wedding without strangers is just a dinner.",
+     "tr": "蹭？才不是。在黑山，没有陌生人的婚礼只能算一顿晚饭。",
+     "gl": [
+      [
+       "No way",
+       "p.no-way",
+       "这里是“才不是呢”，否定对方的担心。"
+      ]
+     ]
+    }
+   ]
+  },
+  "w_no": {
+   "t": "scene",
+   "next": "final",
+   "text": "From the balcony you watch the whole town dance in the square. At one point you're almost sure you see Dale doing the polka.",
+   "tr": "你在阳台上看着全镇的人在广场上跳舞。有那么一会儿，你几乎确定自己看到了 Dale 在跳波尔卡。"
+  },
+  "wedding": {
+   "t": "scene",
+   "next": "wd1",
+   "text": "The wedding: three hundred people, a brass band, an uncle who makes speeches every twenty minutes, and a circle dance called the kolo that you are absolutely not allowed to sit out.",
+   "tr": "婚礼：三百个人，一支铜管乐队，一位每二十分钟就要致一次辞的叔叔，还有一种叫 kolo 的圆圈舞——你绝对不被允许坐着不跳。",
+   "gl": [
+    [
+     "sit out",
+     "g.sit-out",
+     "不参加（某项活动），坐在一边。"
+    ]
+   ],
+   "fx": {
+    "energy": -1
+   }
+  },
+  "wd1": {
+   "t": "msg",
+   "next": "wd1.2",
+   "text": "Narak. Narak. Dale is dancing. Dale does not dance. In forty years, Dale has never danced.",
+   "tr": "Narak。Narak。Dale 在跳舞。Dale 从来不跳舞。四十年来，Dale 从没跳过舞。",
+   "from": "barb"
+  },
+  "wd1.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "I'm going to cry. Is that weird? I'm crying at a stranger's wedding in Montenegro.",
+   "tr": "我要哭了。这奇怪吗？我在黑山一个陌生人的婚礼上哭了。",
+   "from": "barb"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Here — I'll film it. Your kids need to see this.",
+     "tr": "来——我帮你录下来。你孩子们得看看这个。",
+     "next": "wd_b",
+     "tone": "document it",
+     "set": {
+      "filmed": true
+     }
+    },
+    {
+     "text": "Not weird at all. Go dance with him.",
+     "tr": "一点都不奇怪。去和他跳吧。",
+     "gl": [
+      [
+       "Not weird at all",
+       "g.not-at-all",
+       "完全不奇怪。"
+      ]
+     ],
+     "next": "wd_a",
+     "tone": "nudge",
+     "set": {
+      "barb_dance": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Barb is crying"
+  },
+  "wd_a": {
+   "t": "scene",
+   "next": "final",
+   "text": "Barb joins the circle. For three minutes, two retirees from Duluth hold hands with strangers and spin under the walls of a medieval town. It's the best thing you've seen all year.",
+   "tr": "Barb 加入了圆圈。整整三分钟，两个来自德卢斯的退休老人和陌生人手拉手，在中世纪小镇的城墙下旋转。这是你今年见过最美好的事。"
+  },
+  "wd_b": {
+   "t": "scene",
+   "next": "final",
+   "text": "You film forty-five seconds of Dale, red-faced and grinning, stomping completely off the beat. Later, Barb watches it eleven times.",
+   "tr": "你录了四十五秒：Dale 满脸通红、咧嘴笑着，跺脚完全不在拍子上。后来，Barb 看了十一遍。"
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "wedding",
+    "mn>=1",
+    "barb_dance"
+   ],
+   "then": "end_mn",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<60"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_mn": {
+   "t": "end",
+   "title": "Honorary Minnesotan",
+   "text": "In December, a Christmas card arrives in Iași. A photo of Barb and Dale in their vests, laminated. On the back: \"To our favorite navigator. Uff da, what a trip. Come to Duluth. We have a guest room and SO many snacks.\"",
+   "hidden": true,
+   "zh": "十二月，一张圣诞贺卡寄到了雅西。照片上是穿着背心的 Barb 和 Dale，塑封过。背面写着：“给我们最喜欢的导航员。哎呀妈呀，多棒的旅行。来德卢斯吧。我们有客房，还有超——多零食。”"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "The wind decides",
+   "text": "The bura changed your route and your budget. You learned the most Croatian thing possible: you are not in charge. The wind is.",
+   "zh": "布拉风改变了你的路线，也改变了你的预算。你学到了最克罗地亚的一课：做主的不是你。是风。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Kolo legs",
+   "text": "Your calves hurt for a week. Every time you climb stairs, you hear a brass band.",
+   "zh": "你的小腿疼了一个星期。每次爬楼梯，耳边都会响起铜管乐。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Adriatic blue",
+   "text": "Three countries, one canceled ferry, water so blue you stopped taking photos because they never looked real. Some trips are just beautiful. This was one.",
+   "zh": "三个国家，一班取消的渡轮，海水蓝到你都不拍照了，因为照片看起来永远不真实。有些旅行就是单纯的美。这就是其中之一。"
+  }
+ }
+}

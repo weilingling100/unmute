@@ -1,0 +1,417 @@
+{
+ "id": "us-events",
+ "type": "deck",
+ "version": 1,
+ "title": "USA · event cards",
+ "world": "passport",
+ "cards": [
+  {
+   "id": "us-tip",
+   "title": "The iPad flips around",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "s2",
+     "text": "Okay, it's gonna flip around and ask you a quick question.",
+     "tr": "好，它会转过来问你一个小问题。",
+     "gl": [
+      [
+       "flip around",
+       "g.flip-around",
+       "（平板）转过来朝向你。"
+      ]
+     ],
+     "from": "clerk"
+    },
+    "s2": {
+     "t": "scene",
+     "next": "c",
+     "text": "The iPad turns to face you. TIP: 18% · 22% · 25% · Custom. The cashier is watching. The person behind you is watching. You bought a bottle of water.",
+     "tr": "平板转过来对着你。小费：18% · 22% · 25% · 自定义。收银员在看着。你身后的人在看着。你买的是一瓶水。"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "(tap \"No tip\" with dignity)",
+       "tr": "（有尊严地点“不给小费”）",
+       "gl": [
+        [
+         "with dignity",
+         "g.dignity",
+         "有尊严地，带点自嘲。"
+        ]
+       ],
+       "next": "a",
+       "tone": "brave"
+      },
+      {
+       "text": "(panic and tap 25%)",
+       "tr": "（慌了，点了25%）",
+       "next": "b",
+       "tone": "panic",
+       "fx": {
+        "budget": -1
+       },
+       "note": "−$1"
+      },
+      {
+       "text": "Sorry — is tipping expected for counter service?",
+       "tr": "抱歉——在柜台点单也要给小费吗？",
+       "gl": [
+        [
+         "expected",
+         "g.expected",
+         "（按惯例）应该做的。"
+        ]
+       ],
+       "next": "q",
+       "tone": "ask"
+      }
+     ],
+     "free": true,
+     "prompt": "The iPad flips around"
+    },
+    "q": {
+     "t": "msg",
+     "next": "a",
+     "text": "Honestly? Not really. It's just the default screen. Don't stress.",
+     "tr": "说实话？不太需要。那只是默认界面。别有压力。",
+     "gl": [
+      [
+       "Don't stress",
+       "g.dont-stress",
+       "别紧张、别有压力。"
+      ]
+     ],
+     "from": "clerk"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "Nobody dies. The person behind you is on their phone anyway. Tipping in America: 18–20% at a sit-down restaurant, a dollar or two at a bar, the rest is a mystery even to Americans.",
+     "tr": "没人会因此死掉。反正你身后的人在看手机。美国的小费：坐下吃饭的餐厅18–20%，酒吧一两美元，其余的连美国人自己都搞不清。",
+     "gl": [
+      [
+       "sit-down restaurant",
+       "g.sit-down",
+       "有服务员点餐的堂食餐厅。"
+      ]
+     ]
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "Twenty-five cents for a water. You tell yourself it's a cultural fee.",
+     "tr": "一瓶水给了二十五美分小费。你告诉自己这是文化体验费。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "us-showtime",
+   "title": "Showtime",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "s2",
+     "text": "WHAT TIME IS IT? — SHOWTIME!",
+     "tr": "现在几点？——表演时间！",
+     "from": "local"
+    },
+    "s2": {
+     "t": "scene",
+     "next": "c",
+     "text": "Four guys with a speaker. On a moving subway train. One of them is now upside down on the pole, inches from your face.",
+     "tr": "四个人带着一个音箱。在一列行驶中的地铁上。其中一个人正倒挂在扶杆上，离你的脸只有几英寸。"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "(hold very, very still)",
+       "tr": "（一动不动，非常非常安静）",
+       "next": "a",
+       "tone": "frozen"
+      },
+      {
+       "text": "(clap, and drop two dollars in the hat)",
+       "tr": "（鼓掌，往帽子里放两美元）",
+       "next": "b",
+       "tone": "fan",
+       "fx": {
+        "budget": -2,
+        "energy": 1
+       },
+       "note": "−$2 · +1 energy"
+      }
+     ],
+     "free": true,
+     "prompt": "Showtime"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "He flips over you, lands, bows. \"Thank you, ma'am, for not moving.\" The whole car laughs.",
+     "tr": "他从你头上翻过去，落地，鞠躬。“谢谢这位女士没有乱动。”整节车厢都笑了。"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "\"Big tipper over here!\" he shouts. You are briefly famous on the Q train.",
+     "tr": "“这儿有位大方的！”他喊道。你在Q线地铁上短暂地出名了。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "us-upsell",
+   "title": "The upsell",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "start.2",
+     "text": "So for today, I can get you into something a little bigger. Full-size SUV, only forty more a day. You'll want it for the mountains.",
+     "tr": "今天我可以给你升级成更大一点的车。全尺寸SUV，每天只多四十。上山你会需要的。",
+     "from": "clerk"
+    },
+    "start.2": {
+     "t": "msg",
+     "next": "c",
+     "text": "And you'll want our full coverage. Trust me.",
+     "tr": "还有你会需要我们的全险。相信我。",
+     "gl": [
+      [
+       "Trust me",
+       "g.trust-me",
+       "推销员最爱的一句话。"
+      ]
+     ],
+     "from": "clerk"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "I'm good with what I booked, thanks.",
+       "tr": "我订的就挺好，谢谢。",
+       "gl": [
+        [
+         "I'm good",
+         "g.im-good",
+         "“不用了”，美式委婉拒绝。"
+        ]
+       ],
+       "next": "a",
+       "tone": "firm & friendly"
+      },
+      {
+       "text": "…Okay, sure. The SUV.",
+       "tr": "……好吧，行。要SUV。",
+       "next": "b",
+       "tone": "caved",
+       "fx": {
+        "budget": -40
+       },
+       "note": "−$40"
+      }
+     ],
+     "free": true,
+     "prompt": "The upsell"
+    },
+    "a": {
+     "t": "msg",
+     "next": "end",
+     "text": "No problem! Had to ask. Keys are in it. Drive safe.",
+     "tr": "没问题！我得问一下。钥匙在车上。开车注意安全。",
+     "gl": [
+      [
+       "Had to ask",
+       "g.had-to-ask",
+       "“我总得问一下嘛”。"
+      ]
+     ],
+     "from": "clerk"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "The SUV is the size of your apartment. You park it across two spaces, every time, forever.",
+     "tr": "这辆SUV有你公寓那么大。你每次停车都占两个车位，永远如此。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "us-howsit",
+   "title": "How's your day going?",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "c",
+     "text": "Hey, how's your day going?",
+     "tr": "嘿，你今天过得怎么样？",
+     "from": "clerk"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Good, thanks! How about you?",
+       "tr": "挺好的，谢谢！你呢？",
+       "gl": [
+        [
+         "How about you?",
+         "g.how-about-you",
+         "礼尚往来地反问。"
+        ]
+       ],
+       "next": "a",
+       "tone": "the American way"
+      },
+      {
+       "text": "Honestly? Kind of a lot. My flight was eleven hours, and—",
+       "tr": "说实话？有点累。我的航班飞了十一个小时，然后——",
+       "next": "b",
+       "tone": "the honest way",
+       "fx": {
+        "energy": -1
+       },
+       "note": "−1 energy"
+      }
+     ],
+     "free": true,
+     "prompt": "\"How's your day going?\""
+    },
+    "a": {
+     "t": "msg",
+     "next": "end",
+     "text": "Living the dream! Okay, you're all set.",
+     "tr": "过着梦想中的生活！好了，都办好了。",
+     "gl": [
+      [
+       "Living the dream",
+       "g.living-dream",
+       "常用反话：“好得很哪”（其实很普通/很累）。"
+      ],
+      [
+       "you're all set",
+       "g.all-set",
+       "“都办好了”。"
+      ]
+     ],
+     "from": "clerk"
+    },
+    "b": {
+     "t": "msg",
+     "next": "b2",
+     "text": "Oh no! Okay, well — hang in there. You're all set.",
+     "tr": "哎呀！好吧——撑住啊。都办好了。",
+     "gl": [
+      [
+       "hang in there",
+       "g.hang-in-there",
+       "“坚持住”。"
+      ],
+      [
+       "You're all set",
+       "g.all-set",
+       "“都办好了”。"
+      ]
+     ],
+     "from": "clerk"
+    },
+    "b2": {
+     "t": "scene",
+     "next": "end",
+     "text": "Lesson: \"How's your day going?\" is not a question. It's a hello with a question mark.",
+     "tr": "教训：“你今天过得怎么样？”不是问题。它是一句带问号的“你好”。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "us-gas",
+   "title": "Gas station",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "c",
+     "text": "Where you headed? — Moab? Oh, you're gonna love it. Make sure you got water. Like, a lot of water. More than that.",
+     "tr": "你往哪儿去？——摩押？哦，你会爱死那里的。一定要带水。很多水。比那还多。",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Good call. (buy a gallon of water and beef jerky)",
+       "tr": "好主意。（买一加仑水和牛肉干）",
+       "gl": [
+        [
+         "Good call",
+         "g.good-call",
+         "“好主意/判断得对”。"
+        ]
+       ],
+       "next": "a",
+       "tone": "listen",
+       "fx": {
+        "budget": -9,
+        "energy": 1
+       },
+       "set": {
+        "water": true
+       },
+       "note": "−$9 · +1 energy"
+      },
+      {
+       "text": "I've got a bottle. I'll be fine!",
+       "tr": "我带了一瓶。我没事的！",
+       "next": "b",
+       "tone": "optimistic"
+      }
+     ],
+     "free": true,
+     "prompt": "Gas station small talk"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "He nods like you passed a test. \"Have a good one.\"",
+     "tr": "他点点头，好像你通过了某种考试。“祝你一切顺利。”",
+     "gl": [
+      [
+       "Have a good one",
+       "g.have-good-one",
+       "美式告别：“祝你今天/一切愉快”。"
+      ]
+     ]
+    },
+    "b": {
+     "t": "msg",
+     "next": "end",
+     "text": "…Okay. God bless.",
+     "tr": "……好吧。愿上帝保佑你。",
+     "from": "local"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  }
+ ]
+}

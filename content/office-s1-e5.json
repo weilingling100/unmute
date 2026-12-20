@@ -1,0 +1,409 @@
+{
+ "id": "office-s1-e5",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 5,
+ "title": "Placement",
+ "tagline": "Mei speaks Mandarin better than the textbook. She can't read a word of it.",
+ "when": "Tuesday, 10:50 AM",
+ "cast": {
+  "mei": {
+   "name": "Mei",
+   "bio": "Sophomore from Chicago. Speaks Mandarin at home with her grandma. Can't read a single character.",
+   "color": "#D1495B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "polite"
+   ]
+  },
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "daniel": {
+   "name": "Daniel",
+   "bio": "41, works full-time, knows zero Chinese. Wants to sign up for the beginner course.",
+   "color": "#7B6FA6",
+   "rel": "prospective student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "tyler": {
+   "name": "Tyler",
+   "bio": "Exchange student from Texas. Polite to a fault, confident to a fault, looking for an easy A.",
+   "color": "#B5523B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "polite",
+    "neutral",
+    "slang"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "m1",
+   "text": "Week five. You ask the class how to say \"I'm hungry.\" Before anyone else opens their mouth, a voice from the third row answers — fast, perfect, with an accent from somewhere near Fujian.",
+   "tr": "第五周。你问全班“我饿了”怎么说。还没等别人张嘴，第三排就有人答了——又快又标准，带着一点福建附近的口音。"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "m1.2",
+   "text": "Wǒ è le. Also, wǒ è sǐ le, if you're really hungry. That's what my grandma says.",
+   "tr": "我饿了。还有，如果真的很饿，就说“我饿死了”。我奶奶就这么说。",
+   "from": "mei"
+  },
+  "m1.2": {
+   "t": "msg",
+   "next": "m2",
+   "text": "Okay, that's not fair. She's basically a cheat code.",
+   "tr": "好吧，这不公平。她简直就是开了外挂。",
+   "gl": [
+    [
+     "a cheat code",
+     "g.cheat-code",
+     "游戏里的作弊码——这里说她“开了外挂”。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "m2": {
+   "t": "scene",
+   "next": "m3",
+   "text": "After class, Mei waits by your desk with her placement form.",
+   "tr": "下课后，Mei 拿着分班表在你桌边等着。"
+  },
+  "m3": {
+   "t": "msg",
+   "next": "m3.2",
+   "text": "So, I'm super bored. No offense. Can I move up to Intermediate? Like, this week?",
+   "tr": "那个，我超级无聊。没有冒犯的意思。我能升到中级班吗？比如说，这周？",
+   "gl": [
+    [
+     "No offense",
+     "g.no-offense",
+     "先说“无意冒犯”，再说可能冒犯的话。"
+    ]
+   ],
+   "from": "mei"
+  },
+  "m3.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "I talk to my grandma every Sunday. In Mandarin. For like an hour.",
+   "tr": "我每个星期天都跟我奶奶聊天。用普通话。大概一个小时。",
+   "from": "mei"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Quick question: can you read this? (You point to 我饿了 on the board.)",
+     "tr": "问个问题：你能读这个吗？（你指着白板上的“我饿了”。）",
+     "next": "read",
+     "tone": "test",
+     "set": {
+      "mei_test": true
+     }
+    },
+    {
+     "text": "I believe you. Let me check what Linda's placement policy says.",
+     "tr": "我相信你。我查一下 Linda 的分班规定。",
+     "gl": [
+      [
+       "placement policy",
+       "g.placement",
+       "分班规定。"
+      ]
+     ],
+     "next": "policy",
+     "tone": "procedural"
+    }
+   ],
+   "free": true,
+   "prompt": "Mei wants to move up"
+  },
+  "read": {
+   "t": "msg",
+   "next": "read.2",
+   "text": "…That's the hungry one? I mean, I know it's the hungry one, you just said it.",
+   "tr": "……这是“饿”的那个？我是说，我知道是“饿”，你刚说过。",
+   "from": "mei"
+  },
+  "read.2": {
+   "t": "msg",
+   "next": "policy",
+   "text": "Okay. Fine. I can't read. Not even my own name. My grandma says I'm a duck: loud, can't write.",
+   "tr": "好吧。行。我不会读。连我自己的名字都不会。我奶奶说我像只鸭子：嗓门大，不会写字。",
+   "from": "mei"
+  },
+  "policy": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Placement is by written test, period. If she can't read, Intermediate will eat her alive. But I hear you — she'll be bored in Beginner. Your call on how we handle it.",
+   "tr": "分班按笔试，没商量。她要是不会读，中级班会把她生吞了。不过我理解你的意思——她在初级班会无聊。怎么处理你来决定。",
+   "gl": [
+    [
+     "period",
+     "g.period",
+     "放在句末：“就这样，没得商量”。"
+    ],
+    [
+     "eat her alive",
+     "g.eat-alive",
+     "夸张：让她吃不消。"
+    ],
+    [
+     "Your call",
+     "g.your-call",
+     "“你来决定”。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Keep her in Beginner, but give her a different job: speaking partner for the class, and reading-only homework for her.",
+     "tr": "让她留在初级班，但给她一个不同的角色：做全班的口语搭档，她自己只做阅读作业。",
+     "gl": [
+      [
+       "speaking partner",
+       "g.speaking-partner",
+       "口语练习搭档。"
+      ]
+     ],
+     "next": "plan_a",
+     "tone": "creative",
+     "set": {
+      "mei": "partner"
+     }
+    },
+    {
+     "text": "Let her try Intermediate for two weeks. If she's drowning, she comes back.",
+     "tr": "让她试两周中级班。如果跟不上，就回来。",
+     "gl": [
+      [
+       "drowning",
+       "g.drowning",
+       "比喻：完全跟不上、要被淹没了。"
+      ]
+     ],
+     "next": "plan_b",
+     "tone": "let her try",
+     "set": {
+      "mei": "trial"
+     }
+    },
+    {
+     "text": "Rules are rules. Beginner, same as everyone.",
+     "tr": "规矩就是规矩。初级班，跟大家一样。",
+     "gl": [
+      [
+       "Rules are rules",
+       "g.rules-are-rules",
+       "坚持规则，不讲例外。"
+      ]
+     ],
+     "next": "plan_c",
+     "tone": "by the book",
+     "set": {
+      "mei": "rules"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your call"
+  },
+  "plan_a": {
+   "t": "msg",
+   "next": "plan_a.2",
+   "text": "Wait, so I'm like… a TA? Kind of?",
+   "tr": "等等，所以我算是……助教？差不多？",
+   "from": "mei"
+  },
+  "plan_a.2": {
+   "t": "msg",
+   "next": "daniel",
+   "text": "Okay, that's actually kind of cool. Tyler's going to hate it.",
+   "tr": "好吧，这其实挺酷的。Tyler 会恨死的。",
+   "from": "mei"
+  },
+  "plan_b": {
+   "t": "msg",
+   "next": "daniel",
+   "text": "Two weeks. Bet. You won't see me back here.",
+   "tr": "两周。赌就赌。你不会再在这儿看到我的。",
+   "gl": [
+    [
+     "Bet",
+     "g.bet",
+     "年轻人的俚语：“行，就这么定”。"
+    ]
+   ],
+   "from": "mei"
+  },
+  "plan_c": {
+   "t": "msg",
+   "next": "daniel",
+   "text": "Okay. That's fair, I guess. I'll just… be quiet. Ish.",
+   "tr": "好吧。我想这也公平。那我就……安静点。差不多吧。",
+   "gl": [
+    [
+     "Ish",
+     "g.ish",
+     "单独一个 ish：“差不多吧”。"
+    ]
+   ],
+   "from": "mei",
+   "alts": [
+    {
+     "text": "Okay. I hear you. I'll just… be quiet. Ish.",
+     "tr": "好吧。我明白你的意思。我就……安静点。差不多吧。",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "学生对老师说：我理解，但不一定开心。"
+      ],
+      [
+       "Ish",
+       "g.ish",
+       "“差不多吧”，给自己留余地。"
+      ]
+     ]
+    }
+   ]
+  },
+  "daniel": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Hi! Small problem. My ex and I just changed our custody schedule, so I'll have my daughter every other Saturday. Could I switch to the Thursday section on those weeks? Totally fine if that's complicated. — Daniel",
+   "tr": "你好！有个小问题。我和前妻刚调整了抚养时间，所以我每隔一个周六要带女儿。那几周我能换到周四的班吗？如果太麻烦也完全没关系。——Daniel",
+   "gl": [
+    [
+     "every other Saturday",
+     "g.every-other",
+     "每隔一个周六。"
+    ],
+    [
+     "Totally fine if",
+     "g.totally",
+     "Linda 的那种客气——但需求是真的。"
+    ]
+   ],
+   "from": "daniel",
+   "mail": {
+    "subject": "Saturday class",
+    "via": "Email"
+   }
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Yes, on those weeks. Just let me know by Monday so I can save you a seat.",
+     "tr": "可以，那几周就换。周一前告诉我一声，我好给你留座位。",
+     "gl": [
+      [
+       "save you a seat",
+       "g.save-seat",
+       "给你留个座。"
+      ]
+     ],
+     "next": "end_gate",
+     "tone": "organized"
+    },
+    {
+     "text": "Of course — switch whenever you need. And bring your daughter on a Saturday if you ever want. She can sit with Mei.",
+     "tr": "当然——需要时随时换。如果你想，周六也可以带女儿来。她可以跟 Mei 坐一起。",
+     "next": "end_gate",
+     "tone": "flexible",
+     "set": {
+      "daniel_kid": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Daniel"
+  },
+  "end_gate": {
+   "t": "gate",
+   "if": [
+    "mei=partner",
+    "daniel_kid"
+   ],
+   "then": "end_duck",
+   "else": "end_gate2"
+  },
+  "end_gate2": {
+   "t": "gate",
+   "if": [
+    "mei=trial"
+   ],
+   "then": "end_trial",
+   "else": "end_gate3"
+  },
+  "end_gate3": {
+   "t": "gate",
+   "if": [
+    "mei=partner"
+   ],
+   "then": "end_partner",
+   "else": "end_rules"
+  },
+  "end_duck": {
+   "t": "end",
+   "title": "The loud duck",
+   "text": "Two Saturdays later, Daniel's eight-year-old and Mei sit in the back, teaching each other characters with a pack of stickers. Mei writes her own name for the first time. She sends a photo to her grandma. Her grandma calls immediately.",
+   "hidden": true,
+   "zh": "两个周六后，Daniel 八岁的女儿和 Mei 坐在后排，用一包贴纸互相教汉字。Mei 第一次写出了自己的名字。她拍照发给奶奶。奶奶立刻打来了电话。"
+  },
+  "end_partner": {
+   "t": "end",
+   "title": "Speaking partner",
+   "text": "Mei runs pair practice now. Tyler pretends to resent it. His tones have never been better.",
+   "zh": "现在由 Mei 带同伴练习。Tyler 假装很不服。他的声调从来没这么好过。"
+  },
+  "end_trial": {
+   "t": "end",
+   "title": "Two weeks",
+   "text": "Day nine, Mei is back in your doorway. \"Okay. Intermediate is mostly reading. I hate it. Can I come back — and can I still talk a lot?\"",
+   "zh": "第九天，Mei 又出现在你门口。“好吧。中级班基本全是阅读。我讨厌死了。我能回来吗——还能继续多说话吗？”"
+  },
+  "end_rules": {
+   "t": "end",
+   "title": "Rules are rules",
+   "text": "Mei stays in Beginner and stays quiet. Mostly. On the last day of the month she raises her hand and reads 我饿了 out loud, slowly, off the board. The class claps.",
+   "zh": "Mei 留在了初级班，也安静了。大部分时间。月底最后一天，她举手，慢慢地对着白板读出了“我饿了”。全班鼓掌。"
+  }
+ }
+}

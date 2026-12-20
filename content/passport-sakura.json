@@ -1,0 +1,750 @@
+{
+ "id": "passport-sakura",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 10,
+ "replayable": true,
+ "title": "Sakura Forecast",
+ "tagline": "Tokyo to Osaka, chasing cherry blossoms with a grumpy man from Sacramento and a photo from 1971.",
+ "when": "April",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "george": {
+   "name": "George",
+   "bio": "78. Retired high school shop teacher from Sacramento. Hates crowds, loves trains, carries a photo in his wallet.",
+   "color": "#7B6D8D",
+   "rel": "travel",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "hana": {
+   "name": "Hana",
+   "bio": "George's granddaughter in California. Texts you because her grandpa won't answer his phone.",
+   "color": "#E56B6F",
+   "rel": "stranger",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang"
+   ]
+  },
+  "okami": {
+   "name": "Mrs. Mori",
+   "bio": "Runs a guesthouse in Kyoto. Speaks careful English and gives very firm directions.",
+   "color": "#6C584C",
+   "rel": "host",
+   "reg": [
+    "neutral",
+    "polite"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "¥",
+ "resources": {
+  "budget": 38000,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "tokyo",
+   "name": "Tokyo"
+  },
+  {
+   "id": "kyoto",
+   "name": "Kyoto"
+  },
+  {
+   "id": "osaka",
+   "name": "Osaka"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "g1",
+   "text": "April. Tokyo, Shinjuku Station: the busiest train station on Earth, three and a half million people a day. You have been looking for the right exit for twenty-five minutes.",
+   "tr": "四月。东京新宿站：地球上最繁忙的火车站，每天三百五十万人。你找正确的出口已经找了二十五分钟。",
+   "stop": "tokyo"
+  },
+  "g1": {
+   "t": "msg",
+   "next": "g1.2",
+   "text": "You look as lost as I am, and I've been lost since Tuesday. Do you know which exit is the park?",
+   "tr": "你看起来跟我一样迷路，而我从周二就迷路了。你知道去公园走哪个出口吗？",
+   "from": "george"
+  },
+  "g1.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "George. Sacramento. I'm here for the cherry blossoms. My wife wanted to see them for fifty years. She's not here, so I'm seeing them for her.",
+   "tr": "我叫 George。萨克拉门托来的。我来看樱花。我太太想看樱花想了五十年。她不在了，所以我替她来看。",
+   "from": "george"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'm going to the park too. Want to get lost together?\"",
+     "tr": "“我也去公园。要不要一起迷路？”",
+     "next": "g_join",
+     "tone": "warm",
+     "set": {
+      "george": "team"
+     }
+    },
+    {
+     "text": "\"I'm so sorry about your wife. What was her name?\"",
+     "tr": "“您太太的事我很遗憾。她叫什么名字？”",
+     "next": "g_name",
+     "tone": "gentle",
+     "set": {
+      "george": "team",
+      "asked": true
+     }
+    },
+    {
+     "text": "\"South exit, I think. Good luck!\"",
+     "tr": "“我想是南口。祝您好运！”",
+     "next": "g_solo",
+     "tone": "polite"
+    }
+   ],
+   "free": true,
+   "prompt": "George"
+  },
+  "g_join": {
+   "t": "msg",
+   "next": "park",
+   "text": "Deal. I warn you, I walk slow and I complain fast.",
+   "tr": "成交。先警告你，我走得慢，抱怨得快。",
+   "gl": [
+    [
+     "I walk slow and I complain fast",
+     "g.complain",
+     "幽默的自我介绍。"
+    ]
+   ],
+   "from": "george"
+  },
+  "g_name": {
+   "t": "msg",
+   "next": "g_name.2",
+   "text": "Keiko. Thank you for asking. Most people say \"sorry\" and change the subject.",
+   "tr": "Keiko。谢谢你问。大多数人说句“遗憾”就换话题了。",
+   "gl": [
+    [
+     "change the subject",
+     "g.change-subject",
+     "转移话题。"
+    ],
+    [
+     "Most people say",
+     "g.most-people",
+     "“大多数人会……”。"
+    ]
+   ],
+   "from": "george"
+  },
+  "g_name.2": {
+   "t": "msg",
+   "next": "park",
+   "text": "She grew up in Kyoto. Moved to California in 1971. Never came back. Always said she would.",
+   "tr": "她在京都长大。1971年搬到加州。再也没回来过。她总说会回来的。",
+   "from": "george"
+  },
+  "g_solo": {
+   "t": "scene",
+   "next": "park",
+   "text": "Twenty minutes later you find the park. So does George, by a different route, looking very pleased with himself.",
+   "tr": "二十分钟后你找到了公园。George 也走另一条路找到了，看起来非常得意。",
+   "set": {
+    "george": "team"
+   }
+  },
+  "park": {
+   "t": "scene",
+   "next": "hn",
+   "text": "Shinjuku Gyoen in full bloom: a thousand trees, a pink so soft it looks like a rumor, and fifteen thousand people having picnics on blue tarps.",
+   "tr": "盛开的新宿御苑：一千棵树，粉色柔得像一个传闻，还有一万五千人在蓝色防水布上野餐。"
+  },
+  "hn": {
+   "t": "msg",
+   "next": "hn.2",
+   "text": "hi!! sorry this is random. I'm George's granddaughter. he gave me your number?? he never answers his phone",
+   "tr": "嗨！！抱歉有点突然。我是 George 的孙女。他把你的号码给我了？？他从来不接电话",
+   "from": "hana",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "hn.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "is he ok? is he eating? is he being grumpy at people",
+   "tr": "他还好吗？有好好吃饭吗？有没有对别人发脾气",
+   "gl": [
+    [
+     "grumpy",
+     "g.grumpy",
+     "脾气暴躁的、爱发牢骚的。"
+    ]
+   ],
+   "from": "hana",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's okay. He's complaining about the crowds and smiling at every single tree.",
+     "tr": "他挺好的。他在抱怨人多，但对每一棵树都在笑。",
+     "next": "h_ok",
+     "tone": "reassure",
+     "set": {
+      "hana": true
+     }
+    },
+    {
+     "text": "He's okay. Should I tell him you're worried, or is this between us?",
+     "tr": "他挺好的。要我告诉他你在担心吗，还是这事就我们俩知道？",
+     "next": "h_ask",
+     "tone": "check first",
+     "set": {
+      "hana": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Hana"
+  },
+  "h_ok": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "omg that's so him. thank you. he hasn't really traveled since grandma. this means a lot",
+   "tr": "天哪，太像他了。谢谢你。奶奶走了以后他就没真正旅行过。这对我意义很大",
+   "gl": [
+    [
+     "this means a lot",
+     "g.means-a-lot",
+     "这对我意义重大。"
+    ]
+   ],
+   "from": "hana",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   },
+   "alts": [
+    {
+     "text": "omg that's so him. no way, he's smiling?? he hasn't really traveled since grandma. this means a lot",
+     "tr": "天哪，太像他了。不会吧，他在笑？？奶奶走了以后他就没真正旅行过。这对我意义很大",
+     "gl": [
+      [
+       "no way",
+       "p.no-way",
+       "惊喜：“不会吧”。"
+      ],
+      [
+       "this means a lot",
+       "g.means-a-lot",
+       "意义重大。"
+      ]
+     ]
+    }
+   ]
+  },
+  "h_ask": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "between us lol. he'd hate that I'm checking. but tell him to eat something that isn't a convenience store sandwich",
+   "tr": "就我们俩知道哈哈。他会讨厌我查岗的。不过告诉他吃点便利店三明治以外的东西",
+   "gl": [
+    [
+     "checking",
+     "g.checking-up",
+     "查岗、关心地确认。"
+    ],
+    [
+     "lol",
+     "g.lol",
+     "laugh out loud，“哈哈”。"
+    ]
+   ],
+   "from": "hana",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "jp-events",
+   "next": "kyoto"
+  },
+  "kyoto": {
+   "t": "scene",
+   "next": "mori",
+   "text": "Kyoto. The bullet train took two hours and fifteen minutes and was so smooth that George's coffee didn't move. He was personally offended by how good it was.",
+   "tr": "京都。新干线开了两小时十五分钟，平稳到 George 的咖啡都没晃。他对它好成这样感到很不服气。",
+   "gl": [
+    [
+     "personally offended",
+     "g.offended",
+     "“被冒犯了”——夸张地表示不服气。"
+    ]
+   ],
+   "stop": "kyoto",
+   "fx": {
+    "budget": -14000
+   }
+  },
+  "mori": {
+   "t": "msg",
+   "next": "mori.2",
+   "text": "Welcome. Shoes here. Slippers here. Different slippers for the bathroom. Please do not wear bathroom slippers in the room. Thank you.",
+   "tr": "欢迎。鞋放这里。拖鞋在这里。洗手间用不同的拖鞋。请不要穿着洗手间拖鞋进房间。谢谢。",
+   "from": "okami"
+  },
+  "mori.2": {
+   "t": "msg",
+   "next": "mori.3",
+   "text": "(holding out a faded photo) Excuse me, ma'am. Do you know this café? It's from 1971. My wife is the one laughing.",
+   "tr": "（递出一张褪色的照片）打扰一下，女士。您知道这家咖啡馆吗？这是1971年的。笑着的那个是我太太。",
+   "from": "george"
+  },
+  "mori.3": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Hm. The street is near the Philosopher's Path. The café… I am not sure. Many things have changed.",
+   "tr": "嗯。这条街在哲学之道附近。这家咖啡馆……我不确定。很多东西都变了。",
+   "gl": [
+    [
+     "Many things have changed",
+     "g.have-changed",
+     "很多东西都变了。"
+    ]
+   ],
+   "from": "okami"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Let's walk the Philosopher's Path tomorrow at dawn and look. Before the crowds.\"",
+     "tr": "“我们明天天一亮就去哲学之道找找。赶在人多之前。”",
+     "next": "k_dawn",
+     "tone": "look for it",
+     "set": {
+      "search": true
+     },
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "\"Can I take a photo of the picture? I'll ask around.\"",
+     "tr": "“我能拍一下这张照片吗？我去打听打听。”",
+     "gl": [
+      [
+       "ask around",
+       "g.ask-around",
+       "到处打听。"
+      ]
+     ],
+     "next": "k_ask",
+     "tone": "ask around",
+     "set": {
+      "search": true
+     }
+    },
+    {
+     "text": "\"George, are you sure you want to find it? Sometimes places are better as memories.\"",
+     "tr": "“George，您确定想找到它吗？有些地方留在记忆里更好。”",
+     "next": "k_doubt",
+     "tone": "careful"
+    }
+   ],
+   "free": true,
+   "prompt": "The photo"
+  },
+  "k_doubt": {
+   "t": "msg",
+   "next": "path",
+   "text": "Smart question. I've asked myself that for three thousand miles. Yes. I'm sure. Even if it's a parking lot now.",
+   "tr": "好问题。这三千英里我一直在问自己。是的。我确定。就算它现在是个停车场。",
+   "gl": [
+    [
+     "Smart question",
+     "g.smart-question",
+     "“问得好”。"
+    ]
+   ],
+   "from": "george",
+   "set": {
+    "search": true
+   }
+  },
+  "k_dawn": {
+   "t": "scene",
+   "next": "path",
+   "text": "6 AM. The canal is covered in fallen petals, so still it looks like a pink road. George walks slowly, holding the photo up to every corner.",
+   "tr": "早上6点。运河上铺满了落下的花瓣，静得像一条粉色的路。George 慢慢地走，在每个街角都举起那张照片对照。"
+  },
+  "k_ask": {
+   "t": "scene",
+   "next": "path",
+   "text": "You show the photo to a flower seller, a monk, two students and a man walking a dog in a stroller. The man with the dog says: \"Ah. Ask the old woman at the tofu shop.\"",
+   "tr": "你把照片给一个卖花的、一位僧人、两个学生，还有一个用婴儿车推着狗散步的男人看。推着狗的男人说：“啊。去问豆腐店的老太太。”",
+   "set": {
+    "tofu": true
+   }
+  },
+  "path": {
+   "t": "scene",
+   "next": "c4",
+   "text": "Near the end of the path there is a narrow building with a new sign. The windows are the same as in the photo. Inside, it's a bookshop now. There is one small table by the window.",
+   "tr": "哲学之道快到尽头的地方，有一栋窄窄的楼，挂着新招牌。窗户和照片里的一模一样。里面现在是一家书店。窗边有一张小桌子。"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Ask the owner if you can sit at the table for a minute.",
+     "tr": "问店主能不能在那张桌子边坐一会儿。",
+     "next": "b_sit",
+     "tone": "ask",
+     "set": {
+      "table": true
+     }
+    },
+    {
+     "text": "Step outside and give George a moment alone.",
+     "tr": "走到外面，给 George 一点独处的时间。",
+     "gl": [
+      [
+       "give George a moment",
+       "g.a-moment",
+       "给某人一点时间（独处、整理情绪）。"
+      ]
+     ],
+     "next": "b_alone",
+     "tone": "give him space",
+     "set": {
+      "table": true
+     }
+    },
+    {
+     "text": "Take a photo of him in the same spot, laughing or not.",
+     "tr": "在同一个位置给他拍张照，不管他笑不笑。",
+     "next": "b_photo",
+     "tone": "a new photo",
+     "set": {
+      "photo": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The window table"
+  },
+  "b_sit": {
+   "t": "msg",
+   "next": "osaka",
+   "text": "(after a long time) She'd have bought too many books. She always did. Let's buy one. Just one. In Japanese. I can't read it. That's fine.",
+   "tr": "（过了很久）她肯定会买太多书。她一向如此。我们买一本吧。就一本。日文的。我看不懂。没关系。",
+   "from": "george",
+   "fx": {
+    "budget": -2200
+   }
+  },
+  "b_alone": {
+   "t": "scene",
+   "next": "osaka",
+   "text": "Through the glass you see him sit down, put the photo on the table and talk quietly to nobody. After ten minutes he comes out and says, \"Okay. I'm hungry. That's a good sign.\"",
+   "tr": "透过玻璃，你看见他坐下来，把照片放在桌上，轻声地对着空气说话。十分钟后他走出来，说：“好了。我饿了。这是个好兆头。”",
+   "gl": [
+    [
+     "a good sign",
+     "g.good-sign",
+     "好兆头。"
+    ]
+   ]
+  },
+  "b_photo": {
+   "t": "msg",
+   "next": "osaka",
+   "text": "I'm not laughing. — Okay, now I'm laughing, because you're making that face. Fine. Take it. Send it to Hana.",
+   "tr": "我才不笑。——好吧，现在我笑了，因为你在做那个鬼脸。行。拍吧。发给 Hana。",
+   "from": "george"
+  },
+  "osaka": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "Osaka. Neon, rivers and a whole culture built around eating until you fall over. The locals have a word for it: kuidaore.",
+   "tr": "大阪。霓虹灯、河流，还有一整套围绕“吃到倒下”建立起来的文化。当地人有个词：kuidaore（吃到破产）。",
+   "stop": "osaka"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "jp-events",
+   "next": "food"
+  },
+  "food": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Street food crawl: takoyaki, okonomiyaki, a skewer of something you can't identify",
+     "tr": "街头小吃一条龙：章鱼烧、大阪烧，还有一串你认不出来的东西",
+     "next": "o_crawl",
+     "tone": "kuidaore",
+     "fx": {
+      "budget": -4500,
+      "energy": -1
+     },
+     "note": "−¥4,500 · −1 energy"
+    },
+    {
+     "text": "A twelve-course kaiseki dinner. George insists on paying half.",
+     "tr": "十二道菜的怀石料理。George 坚持要付一半。",
+     "next": "o_kaiseki",
+     "tone": "splurge",
+     "fx": {
+      "budget": -16000
+     },
+     "set": {
+      "kaiseki": true
+     },
+     "note": "−¥16,000 (your half)"
+    },
+    {
+     "text": "Convenience store picnic by the river. George's favorite.",
+     "tr": "在河边吃便利店野餐。George 的最爱。",
+     "next": "o_konbini",
+     "tone": "cheap & happy",
+     "fx": {
+      "budget": -1500,
+      "energy": 1
+     },
+     "note": "−¥1,500 · +1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Last night"
+  },
+  "o_crawl": {
+   "t": "scene",
+   "next": "fin",
+   "text": "The takoyaki is molten. George burns his tongue, says a word his students weren't allowed to say, and orders another one.",
+   "tr": "章鱼烧里面滚烫。George 烫到了舌头，说了一个他的学生们不许说的词，然后又点了一份。"
+  },
+  "o_kaiseki": {
+   "t": "scene",
+   "next": "fin",
+   "text": "Twelve courses, each one smaller and more beautiful. George whispers, \"Keiko would have photographed every plate,\" and then photographs every plate.",
+   "tr": "十二道菜，一道比一道小，一道比一道美。George 小声说：“Keiko 会给每一道菜拍照的。”然后他给每一道菜都拍了照。"
+  },
+  "o_konbini": {
+   "t": "scene",
+   "next": "fin",
+   "text": "Egg sandwiches, two beers, the river reflecting the neon. George says it's the best restaurant in Japan. He's not entirely joking.",
+   "tr": "鸡蛋三明治、两罐啤酒、河面倒映着霓虹。George 说这是日本最好的餐厅。他不完全是在开玩笑。",
+   "gl": [
+    [
+     "He's not entirely joking",
+     "g.half-joking",
+     "半开玩笑。"
+    ]
+   ]
+  },
+  "fin": {
+   "t": "msg",
+   "next": "fin.2",
+   "text": "I want to say something and you're not allowed to make it weird.",
+   "tr": "我想说点什么，你不许搞得很煽情。",
+   "gl": [
+    [
+     "make it weird",
+     "g.make-it-weird",
+     "让场面变尴尬/煽情。"
+    ]
+   ],
+   "from": "george"
+  },
+  "fin.2": {
+   "t": "msg",
+   "next": "c5",
+   "text": "I came here to say goodbye to her. I think I ended up saying hello to the rest of my life. Something like that. Okay. That's enough feelings.",
+   "tr": "我来这儿是为了跟她告别。我觉得我最后是在跟余下的人生打招呼。差不多这个意思。好了。感情抒发够了。",
+   "gl": [
+    [
+     "That's enough feelings",
+     "g.enough-feelings",
+     "“感情抒发够了”——不好意思时的收尾。"
+    ]
+   ],
+   "from": "george"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"That's not weird. That's the best thing anyone's said to me all year.\"",
+     "tr": "“这一点都不煽情。这是今年别人对我说过最好的话。”",
+     "next": "e_a",
+     "tone": "sincere"
+    },
+    {
+     "text": "\"Text Hana that. Exactly that.\"",
+     "tr": "“把这句话发给 Hana。一字不改。”",
+     "next": "e_b",
+     "tone": "nudge",
+     "set": {
+      "told_hana": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "George"
+  },
+  "e_a": {
+   "t": "msg",
+   "next": "final",
+   "text": "Don't. I have a reputation. — Thank you.",
+   "tr": "别说了。我是有名声要维护的。——谢谢你。",
+   "gl": [
+    [
+     "I have a reputation",
+     "g.reputation",
+     "我是有名声要维护的。"
+    ]
+   ],
+   "from": "george",
+   "alts": [
+    {
+     "text": "Don't. I mean it. I have a reputation. — Thank you.",
+     "tr": "别说了。我是认真的。我是有名声要维护的。——谢谢你。",
+     "gl": [
+      [
+       "I mean it",
+       "g.i-mean-it",
+       "强调认真。"
+      ]
+     ]
+    }
+   ]
+  },
+  "e_b": {
+   "t": "msg",
+   "next": "e_b.2",
+   "text": "…Fine. How do you make the little heart.",
+   "tr": "……行吧。那个小爱心怎么打。",
+   "from": "george"
+  },
+  "e_b.2": {
+   "t": "msg",
+   "next": "final",
+   "text": "GRANDPA SENT ME A HEART. I'M CRYING AT WORK",
+   "tr": "爷爷给我发了一颗心。我在上班的时候哭了",
+   "from": "hana",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "asked",
+    "table",
+    "told_hana"
+   ],
+   "then": "end_keiko",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<6000"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_keiko": {
+   "t": "end",
+   "title": "For Keiko",
+   "text": "At Kansai Airport, George gives you the Japanese book from the window-table shop. On the first page, in shaky capitals: \"FOR NARAK, WHO ASKED HER NAME.\" In May, Hana sends a photo: George, at a cherry tree he planted in his backyard in Sacramento.",
+   "hidden": true,
+   "zh": "在关西机场，George 把那本从窗边书店买的日文书送给你。扉页上，用颤抖的大写字母写着：“送给 NARAK，她问了她的名字。”五月，Hana 发来一张照片：George 站在一棵他种在萨克拉门托后院的樱花树旁。"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Kuidaore",
+   "text": "Osaka kept its promise. You ate until your wallet fell over.",
+   "zh": "大阪信守了承诺。你一直吃到钱包倒下。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Petal fatigue",
+   "text": "Ten thousand trees, three cities, twenty-two thousand steps a day. On the flight home you dream in pink.",
+   "zh": "一万棵树，三座城市，每天两万两千步。回家的航班上，你做的梦都是粉色的。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Full bloom",
+   "text": "You came for the blossoms and stayed for a grumpy man with a photo. The trees will bloom again next year. So, it turns out, will George.",
+   "zh": "你为樱花而来，却为一个带着照片的倔老头留了下来。明年樱花还会再开。原来，George 也会。"
+  }
+ }
+}

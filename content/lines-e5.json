@@ -1,0 +1,427 @@
+{
+ "id": "lines-e5",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Pilot Season",
+ "order": 5,
+ "title": "Table read",
+ "tagline": "The cast reads the script out loud for the first time. Jokes live or die in this room.",
+ "when": "Thursday, 10:00 AM",
+ "cast": {
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "ruth": {
+   "name": "Ruth",
+   "bio": "64. Has written for eleven sitcoms. Roasts everyone. Brings soup when you're sick.",
+   "color": "#9D4EDD",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "gabe": {
+   "name": "Gabe",
+   "bio": "26. Staff writer. First TV job. Says \"no worries!\" while visibly worrying.",
+   "color": "#E76F51",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "playful"
+   ]
+  },
+  "meilin": {
+   "name": "Mei-Lin",
+   "bio": "71. Plays the grandmother. Forty years in Hollywood. Has opinions about your opinions.",
+   "color": "#B5838D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "brad": {
+   "name": "Brad",
+   "bio": "From the network. Loves everything. Wants to change all of it.",
+   "color": "#F4A261",
+   "rel": "work",
+   "reg": [
+    "work",
+    "neutral",
+    "casual"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "r1",
+   "text": "The table read. Thirty people around folding tables: actors, writers, network people with laptops. The rule is simple and brutal: if it's funny, they laugh. If it's not, you hear the air conditioning.",
+   "tr": "剧本围读。三十个人围着折叠桌：演员、编剧、拿着笔记本电脑的电视网的人。规则简单而残酷：好笑，他们就笑；不好笑，你就只能听见空调的声音。"
+  },
+  "r1": {
+   "t": "scene",
+   "next": "r2",
+   "text": "Page 14. Your line — the one where Grandma answers the grandson's English in Mandarin and the subtitles say something completely different from his face. Mei-Lin delivers it. The room explodes.",
+   "tr": "第14页。你写的那句——奶奶用普通话回答孙子的英语，字幕上的内容和他脸上的表情完全对不上。Mei-Lin 念了出来。全场炸了。"
+  },
+  "r2": {
+   "t": "scene",
+   "next": "break",
+   "text": "Page 22. Gabe's joke about a parking ticket. Silence. Someone coughs. You can hear the air conditioning.",
+   "tr": "第22页。Gabe 关于停车罚单的笑话。一片沉默。有人咳嗽了一声。你能听见空调的声音。"
+  },
+  "break": {
+   "t": "msg",
+   "next": "t1",
+   "text": "(at the coffee machine) Well. That happened.",
+   "tr": "（在咖啡机旁）好吧。这事发生了。",
+   "gl": [
+    [
+     "That happened",
+     "g.that-happened",
+     "冷幽默：搞砸了，过去吧。"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "She's describing the table read. Neutral.",
+     "tr": "她在描述围读。中性。",
+     "next": "w_neu",
+     "set": {
+      "t1": "neutral"
+     }
+    },
+    {
+     "text": "Dry humor: something went badly and she's making light of it.",
+     "tr": "冷幽默：有些事搞砸了，她在轻描淡写。",
+     "next": "w_dry",
+     "set": {
+      "t1": "dry"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Well. That happened.",
+   "saidTr": "好吧。这事发生了。",
+   "meant": "\"Well, that happened\" is deadpan for \"that went badly, and we're not going to talk about it too seriously.\" It lets everyone laugh at a failure instead of mourning it.",
+   "meantZh": "“好吧，这事发生了”是冷面幽默，意思是“搞砸了，但我们别太当回事”。它让大家能笑对失败，而不是哀悼它。",
+   "prompt": "How do you take it?"
+  },
+  "w_neu": {
+   "t": "msg",
+   "next": "gabe",
+   "text": "It was a joke, honey. Gabe's parking ticket died on page 22 and we're holding a small funeral.",
+   "tr": "那是个玩笑，亲爱的。Gabe 的停车罚单死在了第22页，我们正在办一场小型葬礼。",
+   "from": "ruth"
+  },
+  "w_dry": {
+   "t": "say",
+   "next": "w_dry.2",
+   "text": "Yeah. Page 22 is being buried with full honors.",
+   "tr": "是啊。第22页正在以最高规格下葬。"
+  },
+  "w_dry.2": {
+   "t": "msg",
+   "next": "gabe",
+   "text": "Ha! Look at you, doing jokes.",
+   "tr": "哈！瞧你，都会讲笑话了。",
+   "from": "ruth"
+  },
+  "gabe": {
+   "t": "msg",
+   "next": "t2",
+   "text": "(staring at his script) cool cool cool. so that's my career. great. love that for me",
+   "tr": "（盯着剧本）酷酷酷。所以这就是我的职业生涯了。很好。真为我自己高兴",
+   "gl": [
+    [
+     "love that for me",
+     "g.love-for-me",
+     "反讽：“真为我高兴”——其实是自嘲很惨。"
+    ],
+    [
+     "cool cool cool",
+     "g.cool-cool",
+     "飞快地说三遍 cool——其实慌了。"
+    ]
+   ],
+   "from": "gabe"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's joking around. He's fine.",
+     "tr": "他在开玩笑。他没事。",
+     "next": "gb_fine",
+     "set": {
+      "t2": "fine"
+     }
+    },
+    {
+     "text": "Self-deprecating sarcasm. He's genuinely upset.",
+     "tr": "自嘲式反讽。他是真的难过。",
+     "next": "gb_sad",
+     "set": {
+      "t2": "sad"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "cool cool cool. love that for me",
+   "saidTr": "酷酷酷。真为我自己高兴",
+   "meant": "\"Cool cool cool\" said fast, plus \"love that for me\", is sarcasm aimed at himself. People joke loudest when it hurts most.",
+   "meantZh": "飞快地说“酷酷酷”，再加上“真为我自己高兴”，是冲着自己的反讽。人们往往在最疼的时候笑话讲得最大声。",
+   "prompt": "How do you take it?"
+  },
+  "gb_fine": {
+   "t": "say",
+   "next": "gb_fine.2",
+   "text": "Ha! Love that for you too.",
+   "tr": "哈！我也为你高兴。",
+   "gl": [
+    [
+     "Love that",
+     "g.love-that",
+     "很喜欢（真喜欢还是客气，看下文）"
+    ]
+   ]
+  },
+  "gb_fine.2": {
+   "t": "msg",
+   "next": "dana",
+   "text": "…thanks.",
+   "tr": "……谢谢。",
+   "from": "gabe"
+  },
+  "gb_sad": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Every writer in that room has had a page 22. Ask Ruth about 1994.\"",
+     "tr": "“屋里每个编剧都有过一个第22页。去问问 Ruth 1994年的事。”",
+     "next": "gb_ruth",
+     "tone": "you're not alone",
+     "set": {
+      "g5": "ruth"
+     }
+    },
+    {
+     "text": "\"It wasn't the joke. It was the setup. Want to fix it together?\"",
+     "tr": "“问题不在笑点，在铺垫。要不要一起改？”",
+     "gl": [
+      [
+       "the setup",
+       "g.setup",
+       "笑话的铺垫（与 punchline 相对）。"
+      ]
+     ],
+     "next": "gb_fix",
+     "tone": "fix it",
+     "set": {
+      "g5": "fix"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Gabe"
+  },
+  "gb_ruth": {
+   "t": "msg",
+   "next": "dana",
+   "text": "(overhearing) 1994. A joke about a goose. Forty seconds of silence. I still dream about the goose. You'll be fine, kid.",
+   "tr": "（听到了）1994年。一个关于鹅的笑话。四十秒的沉默。我到现在还会梦见那只鹅。你会没事的，孩子。",
+   "from": "ruth"
+  },
+  "gb_fix": {
+   "t": "msg",
+   "next": "dana",
+   "text": "…the setup. oh my god. the setup is two pages too long. you're right. you're so right",
+   "tr": "……铺垫。天哪。铺垫长了两页。你说得对。你太对了",
+   "gl": [
+    [
+     "the setup",
+     "g.setup",
+     "（笑话的）铺垫"
+    ]
+   ],
+   "from": "gabe",
+   "alts": [
+    {
+     "text": "…the setup. oh my god. ngl the setup is two pages too long. you're right",
+     "tr": "……铺垫。天哪。说实话，铺垫长了两页。你说得对",
+     "gl": [
+      [
+       "ngl",
+       "p.ngl",
+       "not gonna lie。"
+      ],
+      [
+       "the setup",
+       "g.setup",
+       "笑话的铺垫。"
+      ]
+     ]
+    }
+   ]
+  },
+  "dana": {
+   "t": "msg",
+   "next": "dana.2",
+   "text": "Okay. Notes. Page 14 — that's the show. That's what we're making. Page 22, we'll talk.",
+   "tr": "好。意见。第14页——那就是这部剧。那就是我们要做的。第22页，我们再谈。",
+   "from": "dana"
+  },
+  "dana.2": {
+   "t": "msg",
+   "next": "t3",
+   "text": "Love it! The network is very excited. We'll have news soon. Can't say more. Very soon.",
+   "tr": "太喜欢了！电视网非常兴奋。我们很快会有消息。不能多说。很快。",
+   "from": "brad"
+  },
+  "t3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Good news is coming. He's hinting.",
+     "tr": "好消息要来了。他在暗示。",
+     "next": "n_good",
+     "set": {
+      "t3": "good"
+     },
+     "hit": true
+    },
+    {
+     "text": "Bad news. He's preparing you.",
+     "tr": "坏消息。他在给你们打预防针。",
+     "next": "n_bad",
+     "set": {
+      "t3": "bad"
+     }
+    },
+    {
+     "text": "He doesn't know anything.",
+     "tr": "他什么都不知道。",
+     "next": "n_none",
+     "set": {
+      "t3": "none"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "We'll have news soon. Can't say more. Very soon.",
+   "saidTr": "我们很快会有消息。不能多说。很快。",
+   "meant": "When network people have bad news, they get quiet and formal. Brad was smiling and repeating \"very soon\" — he could barely keep it in.",
+   "meantZh": "电视网的人有坏消息时，会变得安静、正式。Brad 却在笑，一直重复“很快”——他几乎憋不住了。",
+   "prompt": "How do you take it?"
+  },
+  "n_good": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You catch Theo's eye. He mouths: \"pickup?\" You shrug. Your heart is doing something stupid.",
+   "tr": "你和 Theo 对视了一眼。他用口型说：“续订？”你耸了耸肩。你的心在做一件很蠢的事。"
+  },
+  "n_bad": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You spend the drive home updating your résumé in your head.",
+   "tr": "回家的路上，你在脑子里更新着简历。"
+  },
+  "n_none": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You decide not to think about it. You think about it all weekend.",
+   "tr": "你决定不去想。结果你整个周末都在想。"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "t1=dry",
+    "t2=sad",
+    "t3=good"
+   ],
+   "then": "end_pickup",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "g5=fix"
+   ],
+   "then": "end_setup",
+   "else": "end_air"
+  },
+  "end_pickup": {
+   "t": "end",
+   "title": "Picked up",
+   "text": "Monday, 7:02 AM. Group text from Dana, all caps, the first time anyone has ever seen her use capital letters: \"WE GOT THE SEASON.\" Gabe replies with a goose emoji. Ruth replies \"how dare you.\"",
+   "hidden": true,
+   "zh": "周一早上7:02。Dana 发来群消息，全是大写字母——这是大家第一次见她用大写：“我们拿下这一季了。”Gabe 回了一个鹅的表情。Ruth 回复：“你怎么敢。”"
+  },
+  "end_setup": {
+   "t": "end",
+   "title": "Two pages shorter",
+   "text": "The parking ticket joke, with a shorter setup, gets a laugh at the next read. A small one. Gabe acts like it was a standing ovation.",
+   "zh": "停车罚单的笑话缩短了铺垫，在下一次围读时得到了一声笑。很小的一声。Gabe 表现得好像那是全场起立鼓掌。"
+  },
+  "end_air": {
+   "t": "end",
+   "title": "The air conditioning",
+   "text": "You will never again hear an air conditioner without thinking of page 22.",
+   "zh": "以后你每次听到空调的声音，都会想起第22页。"
+  }
+ }
+}

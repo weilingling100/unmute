@@ -1,0 +1,808 @@
+{
+ "id": "passport-layover",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 9,
+ "replayable": true,
+ "title": "Twenty-Six Hours",
+ "tagline": "A layover in Istanbul, a kid from Ohio and two continents before breakfast.",
+ "when": "November",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "leo": {
+   "name": "Leo",
+   "bio": "19, from Dayton, Ohio. Gap year. First passport. His mom texts him every forty minutes.",
+   "color": "#4C956C",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "polite"
+   ]
+  },
+  "murat": {
+   "name": "Murat",
+   "bio": "Sells carpets in the Grand Bazaar. Offers tea to everyone. Has an uncle in every country.",
+   "color": "#B23A48",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "selin": {
+   "name": "Selin",
+   "bio": "Architect. Takes the ferry home every evening. Feeds the gulls even though the sign says not to.",
+   "color": "#277DA1",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "€",
+ "resources": {
+  "budget": 175,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "sultan",
+   "name": "Sultanahmet"
+  },
+  {
+   "id": "ferry",
+   "name": "The Bosphorus"
+  },
+  {
+   "id": "kadikoy",
+   "name": "Kadıköy"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "l1",
+   "text": "November, Istanbul Airport, 5:50 AM. Your connection leaves in twenty-six hours. The departures board is the size of a building. A boy in a hoodie is staring at it like it owes him money.",
+   "tr": "十一月，伊斯坦布尔机场，早上5:50。你的转机航班还有二十六个小时才起飞。出发信息屏有一栋楼那么大。一个穿连帽衫的男孩正盯着它，好像它欠了他钱。",
+   "gl": [
+    [
+     "like it owes him money",
+     "g.owes-money",
+     "“好像它欠他钱一样”，形容瞪着看。"
+    ]
+   ],
+   "stop": "sultan"
+  },
+  "l1": {
+   "t": "msg",
+   "next": "l1.2",
+   "text": "Sorry — do you speak English? Is it… allowed to leave the airport? On a layover? My mom says absolutely not.",
+   "tr": "抱歉——你会说英语吗？转机的时候……可以出机场吗？我妈说绝对不行。",
+   "gl": [
+    [
+     "absolutely not",
+     "g.absolutely-not",
+     "坚决不行。"
+    ]
+   ],
+   "from": "leo"
+  },
+  "l1.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "I'm Leo. I have twenty-six hours, a dead phone charger and zero plan.",
+   "tr": "我是 Leo。我有二十六个小时，一个坏掉的充电器，还有零计划。",
+   "gl": [
+    [
+     "zero plan",
+     "g.zero-plan",
+     "完全没有计划。"
+    ]
+   ],
+   "from": "leo"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "You can, with the right visa. Come with me — I'm going into the city. Rule one: we're back by 3 AM.",
+     "tr": "办好签证就可以。跟我来吧——我要进城。第一条规矩：凌晨3点前回来。",
+     "next": "l_join",
+     "tone": "take him along",
+     "set": {
+      "leo": "team"
+     }
+    },
+    {
+     "text": "You can. Here's the metro, here's a map, here's my number in case you get stuck.",
+     "tr": "可以的。这是地铁，这是地图，这是我的号码，万一你卡住了可以打。",
+     "gl": [
+      [
+       "in case you get stuck",
+       "g.get-stuck",
+       "万一遇到困难。"
+      ]
+     ],
+     "next": "l_tips",
+     "tone": "help, then go",
+     "set": {
+      "leo": "tips"
+     }
+    },
+    {
+     "text": "Your mom might have a point. The lounge has showers and a nap room.",
+     "tr": "你妈说的也许有道理。休息室有淋浴和睡眠室。",
+     "gl": [
+      [
+       "might have a point",
+       "g.have-a-point",
+       "说得有一定道理。"
+      ]
+     ],
+     "next": "l_lounge",
+     "tone": "cautious",
+     "set": {
+      "leo": "lounge"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Leo"
+  },
+  "l_join": {
+   "t": "msg",
+   "next": "city",
+   "text": "Oh thank God. Okay. I'm texting my mom that I made a responsible adult friend.",
+   "tr": "谢天谢地。好。我要给我妈发消息，说我交了一个负责任的成年人朋友。",
+   "gl": [
+    [
+     "Oh thank God",
+     "g.thank-god",
+     "谢天谢地。"
+    ]
+   ],
+   "from": "leo",
+   "alts": [
+    {
+     "text": "Oh thank God. I'm down. I'm texting my mom that I made a responsible adult friend.",
+     "tr": "谢天谢地。我加入。我要给我妈发消息，说我交了一个负责任的成年人朋友。",
+     "gl": [
+      [
+       "I'm down",
+       "p.im-down",
+       "爽快答应。"
+      ]
+     ]
+    }
+   ]
+  },
+  "l_tips": {
+   "t": "msg",
+   "next": "city",
+   "text": "You're like a travel fairy. Okay. Okay! I'm doing it.",
+   "tr": "你就像个旅行仙女。好。好！我去了。",
+   "from": "leo"
+  },
+  "l_lounge": {
+   "t": "msg",
+   "next": "city",
+   "text": "Yeah. Yeah, okay. Showers. That's very… sensible. Have fun out there.",
+   "tr": "嗯。嗯，好。淋浴。这很……明智。你出去玩得开心。",
+   "gl": [
+    [
+     "sensible",
+     "g.sensible",
+     "明智的、稳妥的（有时略显无聊）。"
+    ]
+   ],
+   "from": "leo"
+  },
+  "city": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "The metro. Slow, cheap, honest.",
+     "tr": "坐地铁。慢、便宜、靠谱。",
+     "next": "go_metro",
+     "tone": "budget",
+     "fx": {
+      "budget": -4,
+      "energy": -1
+     },
+     "note": "−€4 · −1 energy"
+    },
+    {
+     "text": "A taxi. It's 6 AM and you have principles, but not that many.",
+     "tr": "打车。现在是早上6点，你有原则，但没那么多。",
+     "next": "go_taxi",
+     "tone": "comfort",
+     "fx": {
+      "budget": -35
+     },
+     "note": "−€35"
+    }
+   ],
+   "free": true,
+   "prompt": "Into the city"
+  },
+  "go_metro": {
+   "t": "scene",
+   "next": "ev1",
+   "text": "An hour and two transfers later you come up into a square where a domed building turns pink in the sunrise. Gulls scream. A man sells sesame bread rings stacked on his head.",
+   "tr": "一个小时、换乘两次之后，你走上地面，来到一个广场，一座圆顶建筑在朝阳里变成了粉色。海鸥在尖叫。一个男人头顶摞着一圈圈芝麻面包在叫卖。",
+   "gl": [
+    [
+     "transfers",
+     "g.transfer",
+     "（地铁、航班）换乘、中转。"
+    ]
+   ]
+  },
+  "go_taxi": {
+   "t": "scene",
+   "next": "ev1",
+   "text": "The driver drives like he's late for his own wedding and narrates the whole history of the city in a mix of English, Turkish and pointing.",
+   "tr": "司机开得像是要赶自己的婚礼，还用英语、土耳其语和手势混合着讲完了整座城市的历史。"
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "bazaar"
+  },
+  "bazaar": {
+   "t": "scene",
+   "next": "m1",
+   "text": "The Grand Bazaar: four thousand shops, sixty-one streets and no straight lines. You've been lost for twenty minutes. A man in a perfect sweater steps out of a carpet shop.",
+   "tr": "大巴扎：四千家店铺，六十一条街，没有一条是直的。你已经迷路二十分钟了。一个穿着笔挺毛衣的男人从一家地毯店里走出来。"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Welcome, welcome! Where are you from? Romania! My uncle is in Romania. Come, sit. Just tea. No buying! Only tea.",
+   "tr": "欢迎欢迎！你从哪儿来？罗马尼亚！我叔叔就在罗马尼亚。来，坐。只是喝茶。不用买！只喝茶。",
+   "from": "murat"
+  },
+  "r1": {
+   "t": "read",
+   "q": "\"Just tea. No buying!\" What does it mean?",
+   "opts": [
+    {
+     "text": "It's genuine hospitality AND the start of a sales pitch. Both are true.",
+     "fit": "likely",
+     "why": "Tea really is a tradition here — and it's also how carpets get sold. You can enjoy one and politely skip the other."
+    },
+    {
+     "text": "It's a trap. Run.",
+     "fit": "unlikely",
+     "why": "Nobody's going to force you. It's tea."
+    },
+    {
+     "text": "He just wants to chat.",
+     "fit": "possible",
+     "why": "Some days, maybe. He also has a lot of carpets."
+    }
+   ],
+   "next": "c2",
+   "zh": "茶确实是这里的待客传统——也确实是卖地毯的开场。两者同时成立。你可以喝茶，再礼貌地不买。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'd love a tea. Just so you know, I'm not buying a carpet today — my suitcase is tiny.\"",
+     "tr": "“我很想喝杯茶。先说一下，我今天不买地毯——我的箱子很小。”",
+     "gl": [
+      [
+       "Just so you know",
+       "g.just-so-you-know",
+       "“先跟你说一声”——提前温和地划清界限。"
+      ]
+     ],
+     "next": "m_tea",
+     "tone": "tea, with a boundary",
+     "set": {
+      "tea": true
+     }
+    },
+    {
+     "text": "Sit, drink, and buy a small kilim. It's beautiful and you're weak.",
+     "tr": "坐下，喝茶，买一块小基里姆毯。它很美，而你意志薄弱。",
+     "next": "m_buy",
+     "tone": "buy one",
+     "fx": {
+      "budget": -60
+     },
+     "set": {
+      "tea": true,
+      "kilim": true
+     },
+     "note": "−€60"
+    },
+    {
+     "text": "\"Thank you, maybe later!\" and keep walking.",
+     "tr": "“谢谢，也许待会儿吧！”然后继续往前走。",
+     "gl": [
+      [
+       "maybe later",
+       "g.maybe-later",
+       "礼貌推掉，通常意思是“不了”。"
+      ]
+     ],
+     "next": "m_walk",
+     "tone": "walk on"
+    }
+   ],
+   "free": true,
+   "prompt": "Tea with Murat"
+  },
+  "m_tea": {
+   "t": "msg",
+   "next": "m_tea.2",
+   "text": "Tiny suitcase! Ha! Okay, no carpet. Only tea and the truth: you are a good negotiator. My uncle would like you.",
+   "tr": "小箱子！哈！好，不买地毯。只有茶和真心话：你很会谈判。我叔叔会喜欢你的。",
+   "from": "murat",
+   "alts": [
+    {
+     "text": "Tiny suitcase! Ha! No worries — no carpet. Only tea and the truth: you are a good negotiator.",
+     "tr": "小箱子！哈！没关系——不买地毯。只有茶和真心话：你很会谈判。",
+     "gl": [
+      [
+       "No worries",
+       "p.no-worries",
+       "地毯商也很大度。"
+      ]
+     ]
+    }
+   ]
+  },
+  "m_tea.2": {
+   "t": "msg",
+   "next": "ferry",
+   "text": "If you have time, take the ferry at sunset. Not for tourists. For your heart.",
+   "tr": "如果你有时间，日落时去坐渡轮。不是为了当游客。是为了你的心。",
+   "gl": [
+    [
+     "Not for tourists",
+     "g.not-for-tourists",
+     "“不是给游客的”——当地人的推荐。"
+    ]
+   ],
+   "from": "murat"
+  },
+  "m_buy": {
+   "t": "msg",
+   "next": "ferry",
+   "text": "You have excellent taste. And now my uncle in Romania has a cousin. Tea is free. Always.",
+   "tr": "你品味很好。现在我在罗马尼亚的叔叔又多了个亲戚。茶永远免费。",
+   "from": "murat"
+  },
+  "m_walk": {
+   "t": "scene",
+   "next": "ferry",
+   "text": "Ten steps later, another man says \"Welcome! Just tea!\" The bazaar is very consistent.",
+   "tr": "走了十步，又一个男人说：“欢迎！只是喝茶！”这个集市非常一致。",
+   "gl": [
+    [
+     "very consistent",
+     "g.consistent",
+     "反讽：非常一致。"
+    ]
+   ]
+  },
+  "ferry": {
+   "t": "scene",
+   "next": "fg",
+   "text": "Sunset. The ferry to Kadıköy, across the water from Europe to Asia. A glass of tea costs less than a euro. People throw bread to the gulls, who catch it in midair like professionals.",
+   "tr": "日落。去卡德柯伊的渡轮，从欧洲渡水到亚洲。一杯茶不到一欧元。人们把面包扔给海鸥，海鸥像专业选手一样在半空中接住。",
+   "stop": "ferry",
+   "fx": {
+    "budget": -2
+   }
+  },
+  "fg": {
+   "t": "gate",
+   "if": [
+    "leo=team|tips"
+   ],
+   "then": "f_leo",
+   "else": "f_selin"
+  },
+  "f_leo": {
+   "t": "msg",
+   "next": "f_leo.2",
+   "text": "(appearing next to you) Okay, I found you! I took the metro by myself. I'm a different person now.",
+   "tr": "（出现在你旁边）好，我找到你了！我自己坐了地铁。我现在是另一个人了。",
+   "from": "leo"
+  },
+  "f_leo.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Can I tell you something? I told everyone this gap year is about \"finding myself.\" Honestly I just wasn't ready for college and I panicked.",
+   "tr": "我能跟你说件事吗？我跟所有人说这个间隔年是为了“找到自我”。说实话，我只是还没准备好上大学，然后慌了。",
+   "gl": [
+    [
+     "finding myself",
+     "g.find-myself",
+     "“找到自我”——常被调侃的说法。"
+    ]
+   ],
+   "from": "leo"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I moved to Romania to teach Chinese with one suitcase and a lot of panic. Panic is a fine place to start.\"",
+     "tr": "“我带着一个箱子和一大堆慌张搬到罗马尼亚教中文。慌张是一个不错的起点。”",
+     "next": "lv_story",
+     "tone": "your story",
+     "set": {
+      "brave": true
+     }
+    },
+    {
+     "text": "\"Not being ready is a good reason. You don't have to dress it up.\"",
+     "tr": "“没准备好就是个很好的理由。你不用把它包装得那么好听。”",
+     "gl": [
+      [
+       "dress it up",
+       "g.dress-up",
+       "把事情包装得好听。"
+      ]
+     ],
+     "next": "lv_honest",
+     "tone": "honest",
+     "set": {
+      "brave": true
+     }
+    },
+    {
+     "text": "\"Have you told your mom that version?\"",
+     "tr": "“你跟你妈说的是这个版本吗？”",
+     "next": "lv_mom",
+     "tone": "gentle push"
+    }
+   ],
+   "free": true,
+   "prompt": "Leo's confession"
+  },
+  "lv_story": {
+   "t": "msg",
+   "next": "selin",
+   "text": "…wait, you just moved? To a whole country? Okay. That makes me feel like twelve percent less insane.",
+   "tr": "……等等，你就那样搬过去了？搬到一整个国家？好吧。这让我觉得自己没那么疯了，大概少疯了百分之十二。",
+   "gl": [
+    [
+     "twelve percent less insane",
+     "g.percent",
+     "用夸张的数字开玩笑。"
+    ]
+   ],
+   "from": "leo"
+  },
+  "lv_honest": {
+   "t": "msg",
+   "next": "selin",
+   "text": "Huh. Nobody's said that to me. Everyone wants it to be a TED talk.",
+   "tr": "嗯。从来没人这么跟我说过。每个人都希望它是一场 TED 演讲。",
+   "gl": [
+    [
+     "a TED talk",
+     "g.ted-talk",
+     "TED 演讲——这里指“大道理”。"
+    ]
+   ],
+   "from": "leo",
+   "alts": [
+    {
+     "text": "Huh. That tracks. Nobody's said that to me. Everyone wants it to be a TED talk.",
+     "tr": "嗯。说得通。从来没人这么跟我说过。每个人都希望它是一场 TED 演讲。",
+     "gl": [
+      [
+       "That tracks",
+       "p.that-tracks",
+       "被说中了。"
+      ]
+     ]
+    }
+   ]
+  },
+  "lv_mom": {
+   "t": "msg",
+   "next": "selin",
+   "text": "…no. She thinks I'm on a \"cultural journey.\" I should probably call her. When my phone has battery. Which is never.",
+   "tr": "……没有。她以为我在进行一次“文化之旅”。我大概应该给她打个电话。等我手机有电的时候。也就是永远不会。",
+   "from": "leo"
+  },
+  "f_selin": {
+   "t": "msg",
+   "next": "selin",
+   "text": "First time on the ferry? You're smiling at the gulls. Only first-timers and gull people do that.",
+   "tr": "第一次坐渡轮？你在对着海鸥笑。只有第一次来的人和喜欢海鸥的人才这样。",
+   "from": "selin"
+  },
+  "selin": {
+   "t": "msg",
+   "next": "selin.2",
+   "text": "I take this boat every day. Twenty minutes between two continents. It's the best part of my commute and the only part where nobody emails me.",
+   "tr": "我每天坐这艘船。两大洲之间二十分钟。这是我通勤里最好的一段，也是唯一没人给我发邮件的一段。",
+   "gl": [
+    [
+     "commute",
+     "g.commute",
+     "通勤。"
+    ]
+   ],
+   "from": "selin"
+  },
+  "selin.2": {
+   "t": "msg",
+   "next": "kad",
+   "text": "If you're hungry in Kadıköy, skip the place with photos on the menu. Follow the smell of grilled fish.",
+   "tr": "如果你在卡德柯伊饿了，别去菜单上有照片的那家。跟着烤鱼的香味走。",
+   "from": "selin"
+  },
+  "kad": {
+   "t": "scene",
+   "next": "c4",
+   "text": "Kadıköy: the Asian side. Fish markets, cats on every step, a street where every bar plays a different song at the same time.",
+   "tr": "卡德柯伊：亚洲岸。鱼市、每级台阶上都有猫、一条每家酒吧同时放着不同歌曲的街。",
+   "stop": "kadikoy"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A fish sandwich by the water and a long walk.",
+     "tr": "在水边吃个鱼肉三明治，再走很久。",
+     "next": "k_fish",
+     "tone": "cheap & good",
+     "fx": {
+      "budget": -6,
+      "energy": -1
+     },
+     "note": "−€6 · −1 energy"
+    },
+    {
+     "text": "A proper meyhane dinner: mezes, music, the works.",
+     "tr": "正经去小酒馆吃一顿：开胃小菜、音乐，全套。",
+     "gl": [
+      [
+       "the works",
+       "g.the-works",
+       "“全套”，什么都要。"
+      ]
+     ],
+     "next": "k_mey",
+     "tone": "splurge",
+     "fx": {
+      "budget": -45
+     },
+     "set": {
+      "meyhane": true
+     },
+     "note": "−€45"
+    },
+    {
+     "text": "Find a quiet café, charge your phone, sit very still.",
+     "tr": "找家安静的咖啡馆，给手机充电，静静坐着。",
+     "next": "k_rest",
+     "tone": "rest",
+     "fx": {
+      "budget": -5,
+      "energy": 1
+     },
+     "note": "−€5 · +1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Evening on the Asian side"
+  },
+  "k_fish": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "The sandwich is grilled fish, onions, lemon and bread, handed to you from a boat that rocks with the waves. It costs less than your airport coffee. A cat supervises.",
+   "tr": "三明治是烤鱼、洋葱、柠檬和面包，从一条随波摇晃的小船上递给你。比你在机场买的咖啡还便宜。一只猫在旁边监督。",
+   "gl": [
+    [
+     "supervises",
+     "g.supervise",
+     "监督——开玩笑地说猫。"
+    ]
+   ]
+  },
+  "k_mey": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "Twelve tiny plates. A man with a violin. At midnight the whole room sings a song you don't know, and somehow you know the chorus by the end.",
+   "tr": "十二个小碟子。一个拉小提琴的男人。午夜时分，整个餐厅一起唱一首你不知道的歌，可唱到最后你居然会唱副歌了。",
+   "fx": {
+    "energy": -1
+   }
+  },
+  "k_rest": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "Your phone charges. Your feet stop throbbing. Outside, a cat walks in, sits on the chair across from you and stays for an hour like a polite date.",
+   "tr": "手机充上电了。脚也不再一跳一跳地疼了。外面，一只猫走进来，坐在你对面的椅子上，像一个礼貌的约会对象一样待了一个小时。"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "back"
+  },
+  "back": {
+   "t": "gate",
+   "if": [
+    "leo=team|tips"
+   ],
+   "then": "b_leo",
+   "else": "b_solo"
+  },
+  "b_leo": {
+   "t": "msg",
+   "next": "c5",
+   "text": "Okay, so, slight problem. My phone is dead, my mom has called the embassy probably, and I don't know how to get back to the airport.",
+   "tr": "好，那个，有点小问题。我手机没电了，我妈大概已经给大使馆打电话了，而且我不知道怎么回机场。",
+   "gl": [
+    [
+     "slight problem",
+     "g.slight-problem",
+     "“有个小问题”——通常并不小。"
+    ]
+   ],
+   "from": "leo"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Here, use my phone. Call your mom first. Then we'll go.\"",
+     "tr": "“来，用我的手机。先给你妈打电话。然后我们走。”",
+     "next": "b_call",
+     "tone": "call mom",
+     "set": {
+      "called": true
+     }
+    },
+    {
+     "text": "\"You navigate. I'll just follow. You've got this.\"",
+     "tr": "“你来导航。我就跟着。你能行的。”",
+     "gl": [
+      [
+       "You've got this",
+       "g.got-this",
+       "你能行。"
+      ]
+     ],
+     "next": "b_nav",
+     "tone": "let him lead",
+     "set": {
+      "leo_led": true
+     },
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Getting back"
+  },
+  "b_nav": {
+   "t": "scene",
+   "next": "final",
+   "text": "He takes you the wrong way once, the right way twice, and gets you both to the airport at 2:51 AM. He looks taller.",
+   "tr": "他带你走错了一次，走对了两次，凌晨2:51把你们俩都带到了机场。他看起来长高了。"
+  },
+  "b_call": {
+   "t": "msg",
+   "next": "final",
+   "text": "(on the phone) Mom. Mom. I'm okay. I saw Asia. — No, the continent. — I'll explain. I love you. Okay. Bye.",
+   "tr": "（打电话）妈。妈。我没事。我看到亚洲了。——不是，是那个大洲。——我回头解释。我爱你。好。拜拜。",
+   "from": "leo"
+  },
+  "b_solo": {
+   "t": "scene",
+   "next": "final",
+   "text": "The night metro back to the airport is almost empty. You doze against the window and dream about gulls catching bread.",
+   "tr": "回机场的夜班地铁几乎是空的。你靠着车窗打盹，梦见海鸥在接面包。",
+   "fx": {
+    "budget": -4
+   }
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "tea",
+    "brave",
+    "leo_led"
+   ],
+   "then": "end_cay",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<60"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_cay": {
+   "t": "end",
+   "title": "Two glasses of tea",
+   "text": "Gate B7, 4 AM. Leo buys you a tea from the vending machine — terrible — and says, \"I'm going to tell my mom the real version. And then I'm going to Georgia anyway.\" Three months later, a postcard from Tbilisi: \"Panic is a fine place to start. — L.\"",
+   "hidden": true,
+   "zh": "B7登机口，凌晨4点。Leo 从自动售货机给你买了一杯茶——难喝——然后说：“我要跟我妈说真实的版本。然后我还是要去格鲁吉亚。”三个月后，一张来自第比利斯的明信片：“慌张是一个不错的起点。——L”"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Just tea",
+   "text": "The carpet, the taxi, the twelve tiny plates. Twenty-six hours, one very light wallet. The tea, to be fair, was free.",
+   "zh": "地毯、出租车、十二个小碟子。二十六个小时，一个很轻的钱包。公平地说，茶确实是免费的。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Layover legs",
+   "text": "You sleep through the safety demonstration, the meal service and the landing. Worth it.",
+   "zh": "你睡过了安全演示、送餐和降落。值了。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Two continents before breakfast",
+   "text": "You left an airport, crossed from Europe to Asia, drank tea with a carpet seller and made it back with an hour to spare. Some layovers are just waiting. This was a trip.",
+   "zh": "你离开了机场，从欧洲渡到亚洲，和一个地毯商喝了茶，还提前一个小时回到了机场。有些转机只是等待。这一次是一场旅行。"
+  }
+ }
+}

@@ -1,0 +1,494 @@
+{
+ "id": "office-s1-e7",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 7,
+ "title": "My dad says",
+ "tagline": "Tyler's midterm grade went home. His father's reply went to everyone.",
+ "when": "Monday, 8:30 AM",
+ "cast": {
+  "brooks": {
+   "name": "Mr. Brooks",
+   "bio": "Tyler's father. Writes in complete paragraphs. Copies everyone.",
+   "color": "#8D6E63",
+   "rel": "parent",
+   "reg": [
+    "neutral",
+    "polite",
+    "work"
+   ]
+  },
+  "tyler": {
+   "name": "Tyler",
+   "bio": "Exchange student from Texas. Polite to a fault, confident to a fault, looking for an easy A.",
+   "color": "#B5523B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "polite",
+    "neutral",
+    "slang"
+   ]
+  },
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Dear Professor, I'm writing regarding Tyler's midterm grade of C+. Tyler tells me he attends every class and that the grading criteria were never made clear. I'm sure you understand that his GPA matters a great deal for his future. I'd like to schedule a call at your earliest convenience. Regards, Robert Brooks (cc: Program Director)",
+   "tr": "教授您好，我写信是关于 Tyler 期中考试 C+ 的成绩。Tyler 告诉我，他每节课都来了，而且评分标准从未讲清楚。我相信您能理解，他的绩点对他的未来非常重要。我希望尽早和您通个电话。此致，Robert Brooks（抄送：项目主任）",
+   "gl": [
+    [
+     "I'm writing regarding",
+     "g.writing-regarding",
+     "正式邮件的开头。"
+    ],
+    [
+     "at your earliest convenience",
+     "g.earliest-convenience",
+     "非常正式的“尽快”，听起来礼貌，其实带着压力。"
+    ],
+    [
+     "cc: Program Director",
+     "g.cc",
+     "抄送上级——这是一种施压信号。"
+    ]
+   ],
+   "from": "brooks",
+   "mail": {
+    "subject": "Tyler's midterm grade",
+    "via": "Email"
+   }
+  },
+  "r1": {
+   "t": "read",
+   "q": "What is Mr. Brooks really doing?",
+   "opts": [
+    {
+     "text": "Putting pressure on you — politely — by copying your boss.",
+     "fit": "likely",
+     "why": "The cc line is the message. \"At your earliest convenience\" sounds polite; it isn't optional."
+    },
+    {
+     "text": "Asking honestly what happened.",
+     "fit": "possible",
+     "why": "He might want to understand. He also already believes Tyler's version."
+    },
+    {
+     "text": "Threatening legal action.",
+     "fit": "unlikely",
+     "why": "Nothing in the email goes near that."
+    }
+   ],
+   "next": "linda",
+   "zh": "抄送上级本身就是信息。“在您方便的时候尽早”听起来礼貌，但并不是可有可无的。"
+  },
+  "linda": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Saw it. You've got my full support. Stick to the facts, keep it short, and invite Tyler into the conversation. Want me on the call?",
+   "tr": "看到了。我完全支持你。只讲事实，简短，并且把 Tyler 也拉进来。需要我参加电话吗？",
+   "gl": [
+    [
+     "Stick to the facts",
+     "g.stick-to-facts",
+     "只讲事实，不带情绪。"
+    ],
+    [
+     "You've got my full support",
+     "g.full-support",
+     "上级给你撑腰。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Yes, please — I'd love you on the call.",
+     "tr": "好的，拜托了——希望你能参加。",
+     "next": "lc_yes",
+     "tone": "backup",
+     "set": {
+      "linda_call": true
+     }
+    },
+    {
+     "text": "Thanks — I'll handle it, and I'll loop you in afterward.",
+     "tr": "谢谢——我自己处理，结束后跟你同步。",
+     "gl": [
+      [
+       "loop you in",
+       "g.loop-in",
+       "让你知道进展。"
+      ]
+     ],
+     "next": "lc_no",
+     "tone": "own it"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Linda"
+  },
+  "lc_yes": {
+   "t": "msg",
+   "next": "tyler",
+   "text": "Done. I'll mostly listen and nod.",
+   "tr": "好。我主要就是听和点头。",
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "lc_no": {
+   "t": "msg",
+   "next": "tyler",
+   "text": "Love that. Keep me posted.",
+   "tr": "很好。随时告诉我进展。",
+   "gl": [
+    [
+     "Keep me posted",
+     "g.keep-me-posted",
+     "Linda 也这么说过——她信任你。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   },
+   "alts": [
+    {
+     "text": "Love that. Touch base with me after the call?",
+     "tr": "很好。打完电话跟我碰个头？",
+     "gl": [
+      [
+       "Touch base",
+       "p.touch-base",
+       "上司让你事后简单汇报一下。"
+      ]
+     ]
+    }
+   ]
+  },
+  "tyler": {
+   "t": "msg",
+   "next": "tyler.2",
+   "text": "Hey, I just saw my dad's email. I'm so sorry. I didn't tell him to do that.",
+   "tr": "嘿，我刚看到我爸的邮件。真的对不起。我没让他这么做。",
+   "from": "tyler"
+  },
+  "tyler.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "I told him I go to every class. Which is true. I didn't tell him I don't do the homework. Which is also true.",
+   "tr": "我跟他说我每节课都去了。这是真的。我没跟他说我不做作业。这也是真的。",
+   "from": "tyler"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Thanks for telling me. Would you be willing to join the call and say that part yourself?",
+     "tr": "谢谢你告诉我。你愿意参加电话，自己说出这部分吗？",
+     "next": "t_join",
+     "tone": "invite him in",
+     "set": {
+      "tyler_call": true
+     }
+    },
+    {
+     "text": "I appreciate that. I'll keep the call about facts: attendance, homework, quiz scores.",
+     "tr": "谢谢你。电话里我只讲事实：出勤、作业、小测成绩。",
+     "next": "t_facts",
+     "tone": "facts"
+    },
+    {
+     "text": "That's between you and your dad. My job is the grade.",
+     "tr": "那是你和你爸之间的事。我的职责是成绩。",
+     "next": "t_line",
+     "tone": "boundary"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Tyler"
+  },
+  "t_join": {
+   "t": "msg",
+   "next": "call",
+   "text": "…Yeah. Okay. That's probably the adult thing to do. I hate it.",
+   "tr": "……嗯。好吧。这大概是成年人该做的事。我讨厌这样。",
+   "from": "tyler"
+  },
+  "t_facts": {
+   "t": "msg",
+   "next": "call",
+   "text": "Okay. Fair. That's… fair.",
+   "tr": "好吧。公平。这……很公平。",
+   "gl": [
+    [
+     "Fair",
+     "p.fair",
+     "被说服时的简短回应。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "t_line": {
+   "t": "msg",
+   "next": "call",
+   "text": "Yes ma'am. Got it.",
+   "tr": "好的老师。明白。",
+   "gl": [
+    [
+     "Yes ma'am",
+     "g.yes-maam",
+     "这次听起来有点受伤。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "call": {
+   "t": "scene",
+   "next": "call1",
+   "text": "Tuesday, 4:00 PM. Video call. Mr. Brooks is in a car, parked. His camera shows mostly the ceiling.",
+   "tr": "周二下午4点。视频通话。Brooks 先生坐在一辆停着的车里。他的摄像头基本只拍到了车顶。"
+  },
+  "call1": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Thank you for making the time. I'll be direct. Tyler says the expectations weren't clear.",
+   "tr": "谢谢你抽出时间。我直说了。Tyler 说要求没讲清楚。",
+   "gl": [
+    [
+     "making the time",
+     "g.make-time",
+     "专门抽出时间。"
+    ],
+    [
+     "I'll be direct",
+     "g.be-direct",
+     "“我直说了”——美国人表示要谈正事。"
+    ]
+   ],
+   "from": "brooks"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I understand. Here's the syllabus, page two, and Tyler's homework record — four of nine submitted. Attendance is perfect, which is great.",
+     "tr": "我理解。这是课程大纲第二页，还有 Tyler 的作业记录——九次交了四次。出勤是满的，这很好。",
+     "gl": [
+      [
+       "which is great",
+       "g.which-is-allowed",
+       "肯定好的部分，让事实不那么刺耳。"
+      ]
+     ],
+     "next": "c_fact",
+     "tone": "facts",
+     "set": {
+      "call": "facts"
+     }
+    },
+    {
+     "text": "I hear you. I want Tyler to succeed too. Can we look at what's missing together?",
+     "tr": "我理解你的意思。我也希望 Tyler 能成功。我们能一起看看缺了什么吗？",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "先承认对方的关切。"
+      ]
+     ],
+     "next": "c_team",
+     "tone": "partner",
+     "set": {
+      "call": "team"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "On the call"
+  },
+  "c_fact": {
+   "t": "gate",
+   "if": [
+    "tyler_call"
+   ],
+   "then": "c_tyler",
+   "else": "c_dad"
+  },
+  "c_team": {
+   "t": "gate",
+   "if": [
+    "tyler_call"
+   ],
+   "then": "c_tyler",
+   "else": "c_dad"
+  },
+  "c_tyler": {
+   "t": "msg",
+   "next": "c_tyler.2",
+   "text": "Dad, it's on me. I didn't do the homework. She told us on day one: ten minutes a day.",
+   "tr": "爸，是我的问题。我没做作业。她第一天就跟我们说了：每天十分钟。",
+   "gl": [
+    [
+     "it's on me",
+     "g.thats-on-me",
+     "是我的责任。"
+    ]
+   ],
+   "from": "tyler",
+   "alts": [
+    {
+     "text": "Dad, my bad. I didn't do the homework. She told us on day one: ten minutes a day.",
+     "tr": "爸，是我的错。我没做作业。她第一天就跟我们说了：每天十分钟。",
+     "gl": [
+      [
+       "my bad",
+       "p.my-bad",
+       "对父亲当众认错，用的却是很轻的 my bad——Tyler 的风格。"
+      ]
+     ]
+    }
+   ]
+  },
+  "c_tyler.2": {
+   "t": "msg",
+   "next": "c_tyler.3",
+   "text": "…I see.",
+   "tr": "……我明白了。",
+   "from": "brooks"
+  },
+  "c_tyler.3": {
+   "t": "msg",
+   "next": "end_gate",
+   "text": "Well. Then I owe the professor an apology. And you owe me a conversation.",
+   "tr": "好吧。那我欠教授一个道歉。你欠我一次谈话。",
+   "from": "brooks"
+  },
+  "c_dad": {
+   "t": "msg",
+   "next": "c_dad.2",
+   "text": "Four of nine. I see. He didn't mention that.",
+   "tr": "九次交了四次。我明白了。他没提这个。",
+   "from": "brooks"
+  },
+  "c_dad.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "What can he do to bring it up before finals?",
+   "tr": "期末之前他能做些什么把成绩拉上来？",
+   "gl": [
+    [
+     "bring it up",
+     "g.pull-up",
+     "把成绩提上来。"
+    ]
+   ],
+   "from": "brooks"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Turn in the missing homework by Friday for half credit, and come to office hours twice a week.",
+     "tr": "周五前补交缺的作业，可以拿一半分数；每周来两次答疑时间。",
+     "gl": [
+      [
+       "half credit",
+       "g.half-credit",
+       "一半分数。"
+      ]
+     ],
+     "next": "end_gate",
+     "tone": "a plan",
+     "set": {
+      "plan_tyler": true
+     }
+    },
+    {
+     "text": "Exactly what he was told on day one: show up, practice, ask for help.",
+     "tr": "就是第一天跟他说的：来上课，多练习，需要帮助就问。",
+     "next": "end_gate",
+     "tone": "consistent"
+    }
+   ],
+   "free": true,
+   "prompt": "A way forward"
+  },
+  "end_gate": {
+   "t": "gate",
+   "if": [
+    "tyler_call"
+   ],
+   "then": "end_owned",
+   "else": "end_gate2"
+  },
+  "end_gate2": {
+   "t": "gate",
+   "if": [
+    "plan_tyler"
+   ],
+   "then": "end_plan",
+   "else": "end_held"
+  },
+  "end_owned": {
+   "t": "end",
+   "title": "It's on me",
+   "text": "Thursday, Tyler turns in five homework assignments at once, stapled, with a sticky note: \"Late. My bad. Won't happen again.\" Under it, smaller: \"Thanks for not throwing me under the bus.\"",
+   "zh": "周四，Tyler 一次交了五份作业，订在一起，贴着一张便利贴：“迟交了。我的错。不会再有了。”下面还有一行小字：“谢谢你没把我推出去挡枪。”"
+  },
+  "end_plan": {
+   "t": "end",
+   "title": "Half credit",
+   "text": "Mr. Brooks sends a two-line email — \"Thank you. Plan received.\" — and, for the first time, doesn't copy anyone.",
+   "zh": "Brooks 先生发来一封两行的邮件——“谢谢。计划收到。”——这是他第一次没有抄送任何人。"
+  },
+  "end_held": {
+   "t": "end",
+   "title": "Hold the line",
+   "text": "The grade stays a C+. The syllabus stays the same. Linda's verdict, by text: \"Textbook. Calm, clear, kind. 👏\"",
+   "zh": "成绩还是C+。课程大纲也没变。Linda 发来短信评价：“教科书级别。冷静、清楚、友善。👏”"
+  }
+ }
+}

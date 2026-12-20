@@ -1,0 +1,661 @@
+{
+ "id": "passport-home",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 8,
+ "replayable": true,
+ "title": "Home Turf",
+ "tagline": "Your friends come to Romania. You're the guide now. No pressure.",
+ "when": "June",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "jake": {
+   "name": "Jake",
+   "bio": "From Columbus, Ohio. Talks a lot. Means well. Currently in love with someone he's never met.",
+   "color": "#C9822B",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "slang",
+    "intimate"
+   ]
+  },
+  "priya": {
+   "name": "Priya",
+   "bio": "Travel writer from Austin. Always on deadline, always in a café.",
+   "color": "#7A5BA6",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "elena": {
+   "name": "Doamna Elena",
+   "bio": "Runs a guesthouse in Sighișoara. Feeds you until you cannot move. Then feeds you again.",
+   "color": "#9C6644",
+   "rel": "host",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "lei",
+ "resources": {
+  "budget": 185,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "iasi",
+   "name": "Iași"
+  },
+  {
+   "id": "brasov",
+   "name": "Brașov"
+  },
+  {
+   "id": "sighi",
+   "name": "Sighișoara"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "a1",
+   "text": "June. Iași. For once, you're not the one with the suitcase. Your phone has been buzzing since 6 AM.",
+   "tr": "六月。雅西。这一次，拖着行李箱的不是你。你的手机从早上六点就开始响个不停。",
+   "gl": [
+    [
+     "buzzing",
+     "g.buzz",
+     "手机震个不停。"
+    ]
+   ],
+   "stop": "iasi"
+  },
+  "a1": {
+   "t": "msg",
+   "next": "a1.2",
+   "text": "LANDED. Is Romania real? It's real. There's a guy selling corn.",
+   "tr": "落地了。罗马尼亚是真的吗？是真的。有个人在卖玉米。",
+   "from": "jake",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   },
+   "alts": [
+    {
+     "text": "LANDED. ngl, is Romania real? It's real. There's a guy selling corn.",
+     "tr": "落地了。说实话，罗马尼亚是真的吗？是真的。有个人在卖玉米。",
+     "gl": [
+      [
+       "ngl",
+       "p.ngl",
+       "not gonna lie，Jake 的网络口头禅。"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1.2": {
+   "t": "msg",
+   "next": "a1.3",
+   "text": "Jake has already made friends with the corn guy. Please come get us.",
+   "tr": "Jake 已经和卖玉米的人交上朋友了。请来接我们。",
+   "gl": [
+    [
+     "come get us",
+     "g.come-get",
+     "来接我们。"
+    ]
+   ],
+   "from": "priya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "a1.3": {
+   "t": "msg",
+   "next": "a1g",
+   "text": "Also I told him you're my tour guide and he gave me a discount??",
+   "tr": "还有我跟他说你是我的导游，他给我打折了？？",
+   "gl": [
+    [
+     "gave me a discount",
+     "g.discount",
+     "给我打了折。"
+    ]
+   ],
+   "from": "jake",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "a1g": {
+   "t": "gate",
+   "if": [
+    "end_passport-north=end_fika"
+   ],
+   "then": "a_astrid",
+   "else": "c1"
+  },
+  "a_astrid": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Astrid says hi! She's sending you a cinnamon bun by mail. I told her it'll be a brick by the time it gets here. She said \"then it's a Swedish brick.\"",
+   "tr": "Astrid 跟你打招呼！她要给你寄一个肉桂卷。我跟她说寄到的时候就成砖头了。她说“那就是一块瑞典砖头”。",
+   "from": "jake",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Welcome to my city! Day one: the Palace of Culture, then covrigi, then my favorite terrace.",
+     "tr": "欢迎来我的城市！第一天：文化宫，然后吃 covrigi，然后去我最喜欢的露台。",
+     "next": "i_plan",
+     "tone": "planned",
+     "set": {
+      "guide": 1
+     },
+     "fx": {
+      "budget": -40
+     },
+     "note": "−40 lei"
+    },
+    {
+     "text": "No plan. Just walk with me. That's how you actually see a city.",
+     "tr": "没有计划。就跟着我走。这才是真正看一座城市的方式。",
+     "next": "i_walk",
+     "tone": "local",
+     "set": {
+      "guide": 2
+     },
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Day one in Iași"
+  },
+  "i_plan": {
+   "t": "scene",
+   "next": "i2",
+   "text": "The Palace of Culture looks like a castle that went to law school. Jake eats four covrigi. Priya writes \"covrigi = pretzel, but sincere\" in her notebook.",
+   "tr": "文化宫看起来像一座读过法学院的城堡。Jake 吃了四个 covrigi。Priya 在笔记本上写：“covrigi = 椒盐卷饼，但很真诚”。"
+  },
+  "i_walk": {
+   "t": "scene",
+   "next": "i2",
+   "text": "You walk them past your café, your bookstore, the bench where you cried in your first month. You don't tell them about the bench. Priya notices anyway and squeezes your arm.",
+   "tr": "你带他们经过你常去的咖啡馆、你的书店，还有你来的第一个月里哭过的那张长椅。你没跟他们说长椅的事。Priya 还是察觉到了，捏了捏你的胳膊。",
+   "set": {
+    "bench": true
+   }
+  },
+  "i2": {
+   "t": "msg",
+   "next": "i2.2",
+   "text": "Can I say something? You're different here. Like, taller. Not literally.",
+   "tr": "我能说句话吗？你在这儿不一样。好像……更高了。不是字面意思。",
+   "gl": [
+    [
+     "Not literally",
+     "g.literally-figuratively",
+     "“不是字面意思”。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "i2.2": {
+   "t": "msg",
+   "next": "brasov",
+   "text": "Literally, she's the same height. I checked.",
+   "tr": "字面上，她一样高。我量过了。",
+   "from": "jake"
+  },
+  "brasov": {
+   "t": "scene",
+   "next": "bran",
+   "text": "Brașov. A Gothic church painted black by a fire in 1689, a mountain with a Hollywood-style sign on it, and the Carpathians all around like a green wall.",
+   "tr": "布拉索夫。一座在1689年被大火熏黑的哥特式教堂，一座山上立着好莱坞式的城名招牌，喀尔巴阡山像一堵绿墙环绕四周。",
+   "stop": "brasov"
+  },
+  "bran": {
+   "t": "msg",
+   "next": "bran.2",
+   "text": "Okay, we HAVE to do Dracula's Castle. It's the whole reason my mom let me come.",
+   "tr": "好，我们一定要去德古拉城堡。我妈让我来的全部理由就是这个。",
+   "gl": [
+    [
+     "the whole reason",
+     "g.whole-reason",
+     "全部的理由。"
+    ]
+   ],
+   "from": "jake"
+  },
+  "bran.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "It's a tourist trap. I wrote a piece on it. There are Dracula shot glasses.",
+   "tr": "那是个旅游陷阱。我写过一篇文章。那儿有德古拉造型的小酒杯。",
+   "gl": [
+    [
+     "a tourist trap",
+     "g.tourist-trap",
+     "宰游客的地方，旅游陷阱。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Bran Castle in the morning, Râșnov fortress after. Jake gets his shot glass, Priya gets her real castle.",
+     "tr": "上午去布朗城堡，之后去勒斯诺夫要塞。Jake 拿到他的小酒杯，Priya 看到她的真城堡。",
+     "next": "b_both",
+     "tone": "diplomat",
+     "fx": {
+      "budget": -110,
+      "energy": -1
+     },
+     "set": {
+      "diplomat": true
+     },
+     "note": "−110 lei · −1 energy"
+    },
+    {
+     "text": "Skip it. Let's hike up Tâmpa instead and see the whole valley.",
+     "tr": "不去了。我们去爬坦帕山，看整个山谷。",
+     "next": "b_hike",
+     "tone": "outdoorsy",
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "Bran it is. Jake, you're buying the shot glasses.",
+     "tr": "就去布朗城堡。Jake，小酒杯你买单。",
+     "next": "b_bran",
+     "tone": "give the people what they want",
+     "fx": {
+      "budget": -70
+     },
+     "note": "−70 lei"
+    }
+   ],
+   "free": true,
+   "prompt": "Dracula's Castle?"
+  },
+  "b_both": {
+   "t": "scene",
+   "next": "bear",
+   "text": "Bran: kitsch, crowded, secretly charming. Râșnov: wind, ruins, a view of three valleys and zero shot glasses. Everyone wins. You feel like a UN negotiator.",
+   "tr": "布朗城堡：俗气、拥挤、暗地里很迷人。勒斯诺夫：风、废墟、三个山谷的景色，一个小酒杯都没有。所有人都赢了。你觉得自己像联合国谈判代表。",
+   "gl": [
+    [
+     "Everyone wins",
+     "g.everyone-wins",
+     "皆大欢喜。"
+    ]
+   ]
+  },
+  "b_hike": {
+   "t": "scene",
+   "next": "bear",
+   "text": "Halfway up Tâmpa, Jake stops complaining because the view shuts him up. Priya takes forty photos. Jake takes one, of you, laughing.",
+   "tr": "爬到坦帕山半山腰，Jake 不抱怨了，因为风景让他闭上了嘴。Priya 拍了四十张照片。Jake 只拍了一张，是你在笑。",
+   "gl": [
+    [
+     "shuts him up",
+     "g.shut-up",
+     "让他闭嘴——这里是风景美得让人说不出话。"
+    ]
+   ]
+  },
+  "b_bran": {
+   "t": "scene",
+   "next": "bear",
+   "text": "Jake buys three Dracula shot glasses, a Dracula magnet and a Dracula onesie \"for my nephew.\" He has no nephew.",
+   "tr": "Jake 买了三个德古拉小酒杯、一个德古拉冰箱贴，还有一件德古拉连体衣“给我外甥”。他没有外甥。"
+  },
+  "bear": {
+   "t": "scene",
+   "next": "bear2",
+   "text": "Evening, on the edge of town, near the trash bins. Something large and brown is eating a watermelon. It looks up. It's a bear. An actual bear.",
+   "tr": "傍晚，在镇子边上，靠近垃圾桶的地方。有个又大又棕的东西在吃西瓜。它抬起头。是一只熊。一只真熊。"
+  },
+  "bear2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "(whispering) Narak. Narak. Is this normal? Tell me this is normal.",
+   "tr": "（小声）Narak。Narak。这正常吗？告诉我这很正常。",
+   "from": "jake"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Totally normal. Back away slowly. Don't run. Don't take a selfie, Jake.",
+     "tr": "完全正常。慢慢后退。别跑。别自拍，Jake。",
+     "gl": [
+      [
+       "Back away slowly",
+       "g.back-away",
+       "慢慢后退。"
+      ]
+     ],
+     "next": "br_a",
+     "tone": "calm local",
+     "set": {
+      "guide": 3,
+      "bear_cool": true
+     }
+    },
+    {
+     "text": "(grab both of them and walk briskly to the car)",
+     "tr": "（拉住他们俩，快步走向车）",
+     "next": "br_b",
+     "tone": "get out",
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "A bear"
+  },
+  "br_a": {
+   "t": "scene",
+   "next": "sighi",
+   "text": "The bear, uninterested, finishes the watermelon and ambles into the trees. Jake, shaking, says, \"That was the coolest thing that has ever happened to anyone.\"",
+   "tr": "那只熊毫无兴趣，吃完西瓜，慢悠悠地走进了树林。Jake 发着抖说：“这是有史以来发生在任何人身上最酷的事。”",
+   "gl": [
+    [
+     "ambles",
+     "g.amble",
+     "慢悠悠地走。"
+    ]
+   ]
+  },
+  "br_b": {
+   "t": "scene",
+   "next": "sighi",
+   "text": "In the car, everyone breathes at once. Priya says, \"I'm putting that in the piece.\" Jake says, \"I'm putting that on my tombstone.\"",
+   "tr": "在车里，所有人同时松了口气。Priya 说：“我要把这个写进文章。”Jake 说：“我要把这个刻在我的墓碑上。”"
+  },
+  "sighi": {
+   "t": "scene",
+   "next": "e1",
+   "text": "Sighișoara. A medieval citadel on a hill, still lived in. Houses painted yellow, pink and green, a clock tower with little wooden figures that change every day of the week. Doamna Elena meets you at the gate.",
+   "tr": "锡吉什瓦拉。山上的一座中世纪城堡，至今有人居住。房子漆成黄色、粉色和绿色，钟楼里有每天轮换的小木偶。Elena 太太在门口迎接你们。",
+   "stop": "sighi"
+  },
+  "e1": {
+   "t": "msg",
+   "next": "e1.2",
+   "text": "Welcome! You are hungry. Don't say no. In my house, \"no\" means \"a little more.\"",
+   "tr": "欢迎！你们饿了。别说不。在我家，“不”的意思是“再来一点”。",
+   "from": "elena"
+  },
+  "e1.2": {
+   "t": "msg",
+   "next": "e2",
+   "text": "Tonight: ciorbă, sarmale, mămăligă, and papanași. Then we see.",
+   "tr": "今晚：酸汤、菜卷、玉米糊，还有炸奶酪甜甜圈。然后再说。",
+   "gl": [
+    [
+     "Then we see",
+     "g.we-see",
+     "“然后再说”，罗马尼亚式英语。"
+    ]
+   ],
+   "from": "elena"
+  },
+  "e2": {
+   "t": "msg",
+   "next": "e2.2",
+   "text": "(two hours later, horizontal) I can't move. I love her. I can't move.",
+   "tr": "（两小时后，躺平了）我动不了了。我爱她。我动不了了。",
+   "from": "jake"
+  },
+  "e2.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "Papanași! Last one. For you, the big one.",
+   "tr": "炸奶酪甜甜圈！最后一个。给你，最大的那个。",
+   "from": "elena"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "(in Romanian) Mulțumesc frumos, doamna Elena. A fost minunat.",
+     "tr": "（用罗马尼亚语）非常感谢您，Elena 太太。太美味了。",
+     "next": "el_ro",
+     "tone": "speak her language",
+     "set": {
+      "elena": true
+     }
+    },
+    {
+     "text": "Doamna Elena, I physically cannot. But it was the best meal of the trip.",
+     "tr": "Elena 太太，我生理上已经吃不下了。但这是这趟旅行最好的一顿饭。",
+     "gl": [
+      [
+       "I physically cannot",
+       "g.physically-cannot",
+       "“我真的不行了”，夸张说法。"
+      ]
+     ],
+     "next": "el_en",
+     "tone": "honest"
+    }
+   ],
+   "free": true,
+   "prompt": "One more papanași"
+  },
+  "el_ro": {
+   "t": "msg",
+   "next": "toast",
+   "text": "Oh! She speaks! Then you are not a guest. You are family. Family takes papanași home in a box.",
+   "tr": "哦！她会说！那你就不是客人了。你是家人。家人要用盒子把炸奶酪甜甜圈带回家。",
+   "from": "elena"
+  },
+  "el_en": {
+   "t": "msg",
+   "next": "toast",
+   "text": "Okay, okay. Box. For the train.",
+   "tr": "好，好。装盒子。路上吃。",
+   "from": "elena",
+   "alts": [
+    {
+     "text": "Okay, okay. No pressure. Box. For the train.",
+     "tr": "好，好。不勉强。装盒子。路上吃。",
+     "gl": [
+      [
+       "No pressure",
+       "p.no-pressure",
+       "Elena 太太的“不勉强”，其实没得商量。"
+      ]
+     ]
+    }
+   ]
+  },
+  "toast": {
+   "t": "msg",
+   "next": "toast.2",
+   "text": "Okay, I want to make a toast. To Narak. Who we met as a stranger in a hostel, or a train, or wherever.",
+   "tr": "好，我想敬一杯。敬 Narak。我们在青旅、火车或者哪里认识她的时候，她还是个陌生人。",
+   "from": "jake"
+  },
+  "toast.2": {
+   "t": "msg",
+   "next": "c5",
+   "text": "To the person who showed us her home like it was the best place on earth. It kind of is.",
+   "tr": "敬这个把自己的家乡展示得像世界上最好的地方的人。某种程度上，它确实是。",
+   "gl": [
+    [
+     "It kind of is",
+     "g.kind-of",
+     "某种程度上是的。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Stop it. You're going to make me cry into my papanași.",
+     "tr": "别说了。你们会让我哭进我的炸奶酪甜甜圈里的。",
+     "gl": [
+      [
+       "Stop it",
+       "g.stop-it",
+       "“别说了”——被夸得不好意思时说。"
+      ]
+     ],
+     "next": "t_b",
+     "tone": "deflect"
+    },
+    {
+     "text": "To you two. For coming all this way. Noroc!",
+     "tr": "敬你们俩。谢谢你们大老远跑来。干杯！",
+     "gl": [
+      [
+       "coming all this way",
+       "g.all-this-way",
+       "大老远跑来。"
+      ]
+     ],
+     "next": "t_a",
+     "tone": "toast back",
+     "set": {
+      "toast": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The toast"
+  },
+  "t_a": {
+   "t": "scene",
+   "next": "final",
+   "text": "Three glasses of Doamna Elena's homemade plum brandy. Jake coughs for a full minute. Elena laughs so hard she has to sit down.",
+   "tr": "三杯 Elena 太太自酿的李子白兰地。Jake 咳了整整一分钟。Elena 笑得不得不坐下。"
+  },
+  "t_b": {
+   "t": "scene",
+   "next": "final",
+   "text": "You cry into your papanași a little anyway. Elena hands you a napkin and another papanași.",
+   "tr": "你还是稍微哭进了炸奶酪甜甜圈里。Elena 递给你一张餐巾纸，又递给你一个炸奶酪甜甜圈。"
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "guide>=2",
+    "elena",
+    "toast"
+   ],
+   "then": "end_host",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<40"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_host": {
+   "t": "end",
+   "title": "Host with the most",
+   "text": "At the train station, Jake hugs you so hard your feet leave the ground. Priya hands you an envelope: the first page of her next piece. Its title is \"The Best Guide in Romania Isn't a Guide.\" Doamna Elena's papanași are still warm in their box.",
+   "hidden": true,
+   "zh": "在火车站，Jake 抱你抱得那么用力，你的脚都离地了。Priya 递给你一个信封：她下一篇文章的第一页。标题是《罗马尼亚最好的导游不是导游》。Elena 太太的炸奶酪甜甜圈在盒子里还是温的。"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Generous host",
+   "text": "You paid for every coffee, every ticket and every covrig. Your friends tried to stop you. In Romania, that's not how hosting works.",
+   "zh": "每一杯咖啡、每一张门票、每一个 covrig 都是你付的。你的朋友试图阻止你。在罗马尼亚，待客之道可不是这样的。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Tour guide burnout",
+   "text": "Three cities, one bear and a thousand questions from Jake. You love them. You will now sleep until Thursday.",
+   "zh": "三座城市，一只熊，以及 Jake 的一千个问题。你爱他们。现在你要一直睡到星期四。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Home turf",
+   "text": "For once, you weren't the one getting lost. You were the one who knew the way. It felt like proof of something you didn't know you needed to prove.",
+   "zh": "这一次，迷路的不是你。你是那个认得路的人。这感觉像是证明了一件你都不知道自己需要证明的事。"
+  }
+ }
+}

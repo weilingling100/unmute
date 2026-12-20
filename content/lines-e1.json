@@ -1,0 +1,524 @@
+{
+ "id": "lines-e1",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Pilot Season",
+ "order": 1,
+ "title": "Love that",
+ "tagline": "First day in a writers' room. Everyone is very nice. That's the problem.",
+ "when": "Monday, 10:00 AM",
+ "cast": {
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "ruth": {
+   "name": "Ruth",
+   "bio": "64. Has written for eleven sitcoms. Roasts everyone. Brings soup when you're sick.",
+   "color": "#9D4EDD",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "gabe": {
+   "name": "Gabe",
+   "bio": "26. Staff writer. First TV job. Says \"no worries!\" while visibly worrying.",
+   "color": "#E76F51",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "playful"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "d1",
+   "text": "Burbank, a windowless room with a whiteboard, a bowl of almonds and seven people who are paid to be funny. The show is called Second Helpings: a family restaurant, three generations, one grandmother who only speaks Mandarin. That's why you're here.",
+   "tr": "伯班克，一间没有窗户的屋子，里面有一块白板、一碗杏仁，还有七个靠搞笑拿工资的人。这部剧叫《再来一份》：一家家庭餐馆，三代人，一位只说普通话的奶奶。这就是你来这儿的原因。"
+  },
+  "d1": {
+   "t": "msg",
+   "next": "d1.2",
+   "text": "Everyone, this is Narak, our language and culture consultant. She's going to make sure Grandma doesn't sound like a fortune cookie.",
+   "tr": "各位，这是 Narak，我们的语言和文化顾问。她会确保奶奶说话听起来不像幸运饼干里的字条。",
+   "gl": [
+    [
+     "fortune cookie",
+     "g.fortune-cookie",
+     "幸运饼干——这里讽刺刻板、假中国味的台词。"
+    ],
+    [
+     "make sure",
+     "g.make-sure",
+     "确保"
+    ]
+   ],
+   "from": "dana"
+  },
+  "d1.2": {
+   "t": "msg",
+   "next": "pitch",
+   "text": "Welcome. We're all very normal here. Gabe, stop eating the almonds one at a time, it's unsettling.",
+   "tr": "欢迎。我们这儿的人都很正常。Gabe，别一颗一颗地吃杏仁了，看得人心里发毛。",
+   "gl": [
+    [
+     "unsettling",
+     "g.unsettling",
+     "让人不安的、心里发毛的。"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "pitch": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Okay, scene four. Grandma catches her grandson ordering takeout from a competitor. Narak, any thoughts on what she'd say?",
+   "tr": "好，第四场。奶奶发现孙子从竞争对手那儿点外卖。Narak，你觉得她会说什么？",
+   "from": "dana"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"She wouldn't yell. She'd say, very calmly, 'Is their food good?' — and then not speak to him for three days.\"",
+     "tr": "“她不会大喊大叫。她会非常平静地说：‘他们家的菜好吃吗？’——然后三天不跟他说话。”",
+     "next": "p_quiet",
+     "tone": "a real detail",
+     "set": {
+      "pitch": "quiet"
+     }
+    },
+    {
+     "text": "\"Maybe she throws a slipper at him? Every Chinese grandma has a slipper.\"",
+     "tr": "“也许她拿拖鞋扔他？每个中国奶奶都有一只拖鞋。”",
+     "next": "p_slipper",
+     "tone": "the classic",
+     "set": {
+      "pitch": "slipper"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your first pitch"
+  },
+  "p_quiet": {
+   "t": "msg",
+   "next": "t1",
+   "text": "Love that.",
+   "tr": "很喜欢。",
+   "gl": [
+    [
+     "Love that.",
+     "g.love-that",
+     "真喜欢还是客气？看她接下来做什么。"
+    ]
+   ],
+   "from": "dana"
+  },
+  "p_slipper": {
+   "t": "msg",
+   "next": "t1b",
+   "text": "Love that.",
+   "tr": "很喜欢。",
+   "gl": [
+    [
+     "Love that.",
+     "g.love-that",
+     "真喜欢还是客气？看她接下来做什么。"
+    ]
+   ],
+   "from": "dana"
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "She actually loves it.",
+     "tr": "她是真的喜欢。",
+     "next": "t1_yes",
+     "set": {
+      "t1": "love"
+     },
+     "hit": true
+    },
+    {
+     "text": "She's being polite. She hates it.",
+     "tr": "她是出于礼貌。其实她很讨厌。",
+     "next": "t1_no",
+     "set": {
+      "t1": "hate"
+     }
+    },
+    {
+     "text": "She's busy and didn't really listen.",
+     "tr": "她太忙了，根本没认真听。",
+     "next": "t1_busy",
+     "set": {
+      "t1": "busy"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Love that.",
+   "saidTr": "很喜欢。",
+   "meant": "She meant it. You can tell because she wrote it on the whiteboard and then asked a follow-up question. A \"love that\" with no follow-up is the one to worry about.",
+   "meantZh": "她是真心的。看她把你的点子写到白板上、还追问了一句就知道了。说了“love that”却没有任何下文，那才需要担心。",
+   "prompt": "How do you take it?"
+  },
+  "t1b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "She actually loves it.",
+     "tr": "她是真的喜欢。",
+     "next": "t1_yes",
+     "set": {
+      "t1": "love"
+     }
+    },
+    {
+     "text": "She's being polite. She hates it.",
+     "tr": "她是出于礼貌。其实她很讨厌。",
+     "next": "t1_no",
+     "set": {
+      "t1": "hate"
+     },
+     "hit": true
+    },
+    {
+     "text": "She's busy and didn't really listen.",
+     "tr": "她太忙了，根本没认真听。",
+     "next": "t1_busy",
+     "set": {
+      "t1": "busy"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Love that.",
+   "saidTr": "很喜欢。",
+   "meant": "She didn't love it. She said it flat, didn't write it down and moved on in two seconds. In a writers' room, a \"love that\" with nothing after it is a polite no.",
+   "meantZh": "她并不喜欢。她说得很平淡，没写下来，两秒钟就转到下一个话题了。在编剧室里，说完“love that”后面什么都没有，就是礼貌的拒绝。",
+   "prompt": "How do you take it?"
+  },
+  "t1_yes": {
+   "t": "scene",
+   "next": "theo",
+   "text": "You feel great about it. Theo gives you a thumbs-up across the table.",
+   "tr": "你感觉很好。Theo 在桌子对面给你竖了个大拇指。"
+  },
+  "t1_no": {
+   "t": "scene",
+   "next": "theo",
+   "text": "You spend the next ten minutes quietly convinced you're getting fired.",
+   "tr": "接下来的十分钟里，你默默地确信自己要被开除了。"
+  },
+  "t1_busy": {
+   "t": "scene",
+   "next": "theo",
+   "text": "You decide to repeat your idea later, louder.",
+   "tr": "你决定待会儿再大声说一遍你的想法。"
+  },
+  "theo": {
+   "t": "msg",
+   "next": "t2",
+   "text": "(at the snack table) Hey. Sorry, this is probably a dumb question, and feel free to say no — but would you want to grab lunch? I have no friends here. That was a joke. Mostly.",
+   "tr": "（在零食桌旁）嘿。抱歉，这可能是个蠢问题，你可以拒绝——不过你想一起吃午饭吗？我在这儿没朋友。开玩笑的。基本上是开玩笑。",
+   "gl": [
+    [
+     "feel free to say no",
+     "g.feel-free",
+     "“你可以拒绝”——让邀请没压力。"
+    ],
+    [
+     "Mostly",
+     "g.mostly-joke",
+     "“基本上”——玩笑里藏着一点真话。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's joking — he's just being funny.",
+     "tr": "他在开玩笑——只是想逗人笑。",
+     "next": "l_joke",
+     "set": {
+      "t2": "joke"
+     }
+    },
+    {
+     "text": "It's a joke, but part of it is true. He's a little lonely.",
+     "tr": "是玩笑，但有一部分是真的。他有点孤单。",
+     "gl": [
+      [
+       "a little lonely",
+       "g.a-little-lonely",
+       "有点孤单"
+      ]
+     ],
+     "next": "l_true",
+     "set": {
+      "t2": "true"
+     },
+     "hit": true
+    },
+    {
+     "text": "He's fishing for compliments.",
+     "tr": "他在讨夸奖。",
+     "gl": [
+      [
+       "fishing for compliments",
+       "g.fishing",
+       "故意说自己不好，想让别人夸。"
+      ]
+     ],
+     "next": "l_fish",
+     "set": {
+      "t2": "fish"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "I have no friends here. That was a joke. Mostly.",
+   "saidTr": "我在这儿没朋友。开玩笑的。基本上是开玩笑。",
+   "meant": "Self-deprecating jokes often carry a little truth. \"Mostly\" was the tell. Theo just moved from Fresno and eats lunch at his desk.",
+   "meantZh": "自嘲的玩笑里常常藏着一点真话。那个“Mostly（基本上）”就是破绽。Theo 刚从弗雷斯诺搬来，每天在桌前吃午饭。",
+   "prompt": "How do you take it?"
+  },
+  "l_joke": {
+   "t": "say",
+   "next": "lunch",
+   "text": "Ha! Sure, lunch sounds good.",
+   "tr": "哈！好啊，一起吃午饭。"
+  },
+  "l_true": {
+   "t": "say",
+   "next": "lunch",
+   "text": "I'd love to. I don't have any friends here either. Not a joke at all.",
+   "tr": "我很乐意。我在这儿也没朋友。完全不是开玩笑。"
+  },
+  "l_fish": {
+   "t": "say",
+   "next": "lunch",
+   "text": "Stop, you have plenty of friends. But yes, lunch.",
+   "tr": "别这么说，你朋友多着呢。不过好啊，吃午饭。"
+  },
+  "lunch": {
+   "t": "gate",
+   "if": [
+    "t2=true"
+   ],
+   "then": "lunch_real",
+   "else": "lunch_ok"
+  },
+  "lunch_real": {
+   "t": "msg",
+   "next": "ruth",
+   "text": "…Okay, that's the nicest thing anyone's said to me in Los Angeles. There's a taco truck. It's the only thing I know.",
+   "tr": "……好吧，这是我在洛杉矶听过最暖心的话。有辆卖墨西哥卷饼的餐车。那是我在这儿唯一知道的地方。",
+   "from": "theo"
+  },
+  "lunch_ok": {
+   "t": "msg",
+   "next": "ruth",
+   "text": "Great! Taco truck. It's the only thing I know in this city, so prepare to be underwhelmed.",
+   "tr": "太好了！墨西哥卷饼餐车。那是我在这座城市唯一知道的地方，所以准备好失望吧。",
+   "gl": [
+    [
+     "underwhelmed",
+     "g.underwhelmed",
+     "觉得没什么了不起的、失望（overwhelmed 的反义玩笑）。"
+    ]
+   ],
+   "from": "theo",
+   "alts": [
+    {
+     "text": "Great! I'm down. Taco truck. It's the only thing I know in this city, so prepare to be underwhelmed.",
+     "tr": "太好了！走吧。卷饼餐车。那是我在这座城市唯一知道的地方，所以准备好失望吧。",
+     "gl": [
+      [
+       "I'm down",
+       "p.im-down",
+       "爽快答应。"
+      ],
+      [
+       "underwhelmed",
+       "g.underwhelmed",
+       "失望。"
+      ]
+     ]
+    }
+   ]
+  },
+  "ruth": {
+   "t": "msg",
+   "next": "t3",
+   "text": "(as you leave) Oh, Narak? Great first day. You were so quiet. Very… mysterious.",
+   "tr": "（你离开时）哦，Narak？第一天很棒。你好安静。非常……神秘。",
+   "from": "ruth"
+  },
+  "t3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A compliment. She likes mysterious people.",
+     "tr": "是夸奖。她喜欢神秘的人。",
+     "next": "r_compl",
+     "set": {
+      "t3": "compliment"
+     }
+    },
+    {
+     "text": "A tease — she wants you to speak up more.",
+     "tr": "是调侃——她希望你多说话。",
+     "next": "r_tease",
+     "set": {
+      "t3": "tease"
+     },
+     "hit": true
+    },
+    {
+     "text": "An insult. She doesn't like you.",
+     "tr": "是侮辱。她不喜欢你。",
+     "next": "r_insult",
+     "set": {
+      "t3": "insult"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "You were so quiet. Very… mysterious.",
+   "saidTr": "你好安静。非常……神秘。",
+   "meant": "Ruth teases everyone she likes. \"Mysterious\" was a nudge: in this room, you have to jump in. Quiet people get talked over.",
+   "meantZh": "Ruth 会调侃所有她喜欢的人。“神秘”是在推你一把：在这间屋子里，你得主动插话。安静的人会被别人的声音盖过去。",
+   "prompt": "How do you take it?"
+  },
+  "r_compl": {
+   "t": "say",
+   "next": "r_compl.2",
+   "text": "Thank you! I'll stay mysterious.",
+   "tr": "谢谢！我会继续保持神秘的。"
+  },
+  "r_compl.2": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Please don't. We need you to talk.",
+   "tr": "千万别。我们需要你开口。",
+   "from": "ruth"
+  },
+  "r_tease": {
+   "t": "say",
+   "next": "r_tease.2",
+   "text": "Tomorrow I'll be loud and terrifying. Like you.",
+   "tr": "明天我会又吵又吓人。像你一样。"
+  },
+  "r_tease.2": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Ha! Oh, I like her.",
+   "tr": "哈！哦，我喜欢她。",
+   "from": "ruth"
+  },
+  "r_insult": {
+   "t": "say",
+   "next": "r_insult.2",
+   "text": "…Sorry. I'll try harder.",
+   "tr": "……抱歉。我会更努力的。"
+  },
+  "r_insult.2": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Oh, honey, no. That was me being nice. You'll get used to it.",
+   "tr": "哦，亲爱的，不是的。那是我在表达友好。你会习惯的。",
+   "from": "ruth"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "pitch=quiet",
+    "t2=true",
+    "t3=tease"
+   ],
+   "then": "end_room",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "t1=hate|busy"
+   ],
+   "then": "end_overthink",
+   "else": "end_first"
+  },
+  "end_room": {
+   "t": "end",
+   "title": "A seat at the table",
+   "text": "On Tuesday, there's a mug at your seat that says CONSULTANT in Ruth's handwriting, and Grandma's three days of silence is on the whiteboard in red. Dana circles it twice. No \"love that.\" Just the circle.",
+   "hidden": true,
+   "zh": "周二，你的座位上放着一个马克杯，上面是 Ruth 手写的“顾问”。奶奶三天不说话的情节被用红笔写在了白板上。Dana 把它圈了两遍。没有说“love that”。只有那个圈。"
+  },
+  "end_overthink": {
+   "t": "end",
+   "title": "Overthinking it",
+   "text": "You replay \"love that\" in your head forty times on the drive home. Kenji texts at 9 PM: \"FYI she always says that. Means nothing. See you tomorrow.\"",
+   "zh": "开车回家的路上，你在脑子里把“love that”重放了四十遍。晚上9点 Kenji 发来消息：“告诉你一下，她总这么说。没任何含义。明天见。”"
+  },
+  "end_first": {
+   "t": "end",
+   "title": "Day one",
+   "text": "Seven funny people, one bowl of almonds, a taco truck. You understood maybe sixty percent of the jokes. Tomorrow, sixty-five.",
+   "zh": "七个有趣的人、一碗杏仁、一辆卷饼餐车。笑话你大概听懂了百分之六十。明天，争取百分之六十五。"
+  }
+ }
+}

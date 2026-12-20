@@ -1,0 +1,500 @@
+{
+ "id": "lines-e7",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Picked Up",
+ "order": 2,
+ "title": "Per my last email",
+ "tagline": "Dana and Brad are having a polite email war. You're cc'd.",
+ "when": "Wednesday, 8:15 AM",
+ "cast": {
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "brad": {
+   "name": "Brad",
+   "bio": "From the network. Loves everything. Wants to change all of it.",
+   "color": "#F4A261",
+   "rel": "work",
+   "reg": [
+    "work",
+    "neutral",
+    "casual"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "Hi Dana! Just circling back on the Grandma storyline. Not sure if my last email got buried? Would love an update when you get a chance! 😊",
+   "tr": "嗨 Dana！只是再跟进一下奶奶的故事线。不确定我上一封邮件是不是被淹没了？你有空的时候很希望能更新一下进展！😊",
+   "gl": [
+    [
+     "circling back",
+     "p.circle-back",
+     "职场用语：再回到这个话题。"
+    ],
+    [
+     "got buried",
+     "g.buried",
+     "（邮件）被淹没了——委婉地说“你没回我”。"
+    ]
+   ],
+   "from": "brad",
+   "mail": {
+    "subject": "Re: Re: Grandma arc",
+    "via": "Email · cc: you"
+   }
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "t1",
+   "text": "Hi Brad, per my last email, the Grandma storyline is staying as outlined. Happy to hop on a call if anything is unclear. Best, Dana",
+   "tr": "Brad 你好，正如我上一封邮件所说，奶奶的故事线按大纲保持不变。如有任何不清楚的地方，很乐意通个电话。祝好，Dana",
+   "gl": [
+    [
+     "per my last email",
+     "g.per-last",
+     "“正如我上封邮件所说”——职场里最客气的不耐烦。"
+    ],
+    [
+     "Happy to hop on a call",
+     "g.hop-call",
+     "“很乐意通个电话”。"
+    ]
+   ],
+   "from": "dana",
+   "mail": {
+    "subject": "Re: Re: Re: Grandma arc",
+    "via": "Email · cc: you"
+   }
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Dana is being helpful and offering a call.",
+     "tr": "Dana 很乐于帮忙，主动提出通电话。",
+     "next": "e_help",
+     "set": {
+      "t1": "helpful"
+     }
+    },
+    {
+     "text": "Dana is annoyed: \"I already answered this. Read it.\"",
+     "tr": "Dana 很恼火：“我已经回答过了。去读一下。”",
+     "next": "e_annoyed",
+     "set": {
+      "t1": "annoyed"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Per my last email… Happy to hop on a call if anything is unclear.",
+   "saidTr": "正如我上一封邮件所说……如有任何不清楚的地方，很乐意通个电话。",
+   "meant": "\"Per my last email\" is office code for \"I already told you this.\" \"If anything is unclear\" adds a polite edge: the problem isn't my email.",
+   "meantZh": "“正如我上一封邮件所说”是办公室暗语，意思是“我已经告诉过你了”。“如有不清楚的地方”再加了一层客气的锋芒：问题不在我的邮件。",
+   "prompt": "How do you take it?"
+  },
+  "e_help": {
+   "t": "scene",
+   "next": "kenji",
+   "text": "You think it's a nice offer. Then you see Kenji, across the room, slowly shaking his head.",
+   "tr": "你觉得这是个好意。然后你看到屋子那头的 Kenji 慢慢地摇了摇头。"
+  },
+  "e_annoyed": {
+   "t": "scene",
+   "next": "kenji",
+   "text": "You read it twice and feel the temperature of the room drop two degrees.",
+   "tr": "你读了两遍，感觉屋里的温度降了两度。"
+  },
+  "kenji": {
+   "t": "msg",
+   "next": "kenji.2",
+   "text": "This is round four. In round five, someone says \"going forward.\" In round six, someone cc's a lawyer. We're at DEFCON \"Best, Dana.\"",
+   "tr": "这是第四回合。第五回合会有人说“今后”。第六回合会有人抄送律师。我们现在处于“祝好，Dana”级别的战备状态。",
+   "gl": [
+    [
+     "going forward",
+     "g.going-forward",
+     "“今后”——邮件里常用来立规矩。"
+    ]
+   ],
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "kenji.2": {
+   "t": "msg",
+   "next": "brad2",
+   "text": "Also: Brad wants your opinion. Separately. He just emailed you directly.",
+   "tr": "另外：Brad 想听你的意见。单独地。他刚才直接给你发了邮件。",
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "brad2": {
+   "t": "msg",
+   "next": "t2",
+   "text": "Hey Narak! Quick one — off the record, between us, do you think the Grandma arc is maybe a little too… niche? Just curious! No wrong answers!",
+   "tr": "嗨 Narak！简单问一下——私下说，就我们俩之间，你觉得奶奶的故事线是不是有点太……小众了？只是好奇！没有错误答案！",
+   "gl": [
+    [
+     "off the record",
+     "g.off-record",
+     "私下说、不作记录。"
+    ],
+    [
+     "No wrong answers",
+     "g.no-wrong",
+     "“没有错误答案”——常常是有的。"
+    ]
+   ],
+   "from": "brad",
+   "mail": {
+    "subject": "Quick q",
+    "via": "Email"
+   }
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A friendly, private chat. He just wants your honest view.",
+     "tr": "友好的私下聊天。他只是想听你的真实看法。",
+     "next": "b_friendly",
+     "set": {
+      "t2": "friendly"
+     }
+    },
+    {
+     "text": "He's looking for an ally against Dana — and your answer won't stay private.",
+     "tr": "他在找对付 Dana 的盟友——而你的回答不会一直保密。",
+     "next": "b_ally",
+     "set": {
+      "t2": "ally"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Off the record, between us… No wrong answers!",
+   "saidTr": "私下说，就我们俩之间……没有错误答案！",
+   "meant": "When someone with power emails you \"off the record\" in the middle of a conflict, assume it's on the record. Brad wanted to quote you in round five.",
+   "meantZh": "当一个有权力的人在冲突中途给你发“私下说”的邮件，就当它是要记录在案的。Brad 想在第五回合引用你的话。",
+   "prompt": "How do you take it?"
+  },
+  "b_friendly": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Honestly, a little! Maybe it could be broader.\"",
+     "tr": "“说实话，是有一点！也许可以更大众一点。”",
+     "next": "r_agree",
+     "tone": "agree",
+     "set": {
+      "reply": "agree"
+     }
+    },
+    {
+     "text": "\"I think the specificity is what makes it work — but that's really Dana's call.\"",
+     "tr": "“我觉得正是这种具体性让它成立——不过这真的要由 Dana 来决定。”",
+     "gl": [
+      [
+       "Dana's call",
+       "g.your-call",
+       "某人说了算。"
+      ]
+     ],
+     "next": "r_defer",
+     "tone": "loyal & polite",
+     "set": {
+      "reply": "defer"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Brad"
+  },
+  "b_ally": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Reply-all-safe answer: \"Great question! I'd love to discuss it with Dana and you together.\"",
+     "tr": "一个可以被所有人看到的回答：“好问题！我很希望和 Dana 还有你一起讨论。”",
+     "gl": [
+      [
+       "Great question",
+       "g.great-question",
+       "问得好"
+      ]
+     ],
+     "next": "r_safe",
+     "tone": "bring Dana in",
+     "set": {
+      "reply": "safe"
+     }
+    },
+    {
+     "text": "Forward it to Dana with \"FYI.\"",
+     "tr": "把它转发给 Dana，附上“供参考”。",
+     "gl": [
+      [
+       "FYI",
+       "g.fyi",
+       "for your information，供参考。"
+      ]
+     ],
+     "next": "r_fwd",
+     "tone": "forward it",
+     "set": {
+      "reply": "forward"
+     }
+    },
+    {
+     "text": "\"I think the specificity is what makes it work — but that's really Dana's call.\"",
+     "tr": "“我觉得正是这种具体性让它成立——不过这真的要由 Dana 来决定。”",
+     "next": "r_defer",
+     "tone": "loyal & polite",
+     "set": {
+      "reply": "defer"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Brad"
+  },
+  "r_agree": {
+   "t": "msg",
+   "next": "r5",
+   "text": "Thanks!! Super helpful. 😊",
+   "tr": "谢谢！！超有帮助。😊",
+   "from": "brad",
+   "mail": {
+    "subject": "Re: Quick q",
+    "via": "Email"
+   }
+  },
+  "r_defer": {
+   "t": "msg",
+   "next": "r5",
+   "text": "Totally, totally. Thanks!",
+   "tr": "当然，当然。谢谢！",
+   "from": "brad",
+   "mail": {
+    "subject": "Re: Quick q",
+    "via": "Email"
+   }
+  },
+  "r_safe": {
+   "t": "msg",
+   "next": "r5",
+   "text": "Ha — sure! Let's not make it a whole thing.",
+   "tr": "哈——当然！别搞成什么大事。",
+   "from": "brad",
+   "mail": {
+    "subject": "Re: Quick q",
+    "via": "Email"
+   }
+  },
+  "r_fwd": {
+   "t": "msg",
+   "next": "r5",
+   "text": "Thank you. I'll handle it. Going forward, please send me anything like this.",
+   "tr": "谢谢。我来处理。今后有这类事情请都发给我。",
+   "gl": [
+    [
+     "Going forward",
+     "g.going-forward",
+     "今后"
+    ]
+   ],
+   "from": "dana",
+   "mail": {
+    "subject": "Fwd: Quick q",
+    "via": "Email"
+   }
+  },
+  "r5": {
+   "t": "gate",
+   "if": [
+    "reply=agree"
+   ],
+   "then": "r5_bad",
+   "else": "r5_ok"
+  },
+  "r5_bad": {
+   "t": "msg",
+   "next": "r5_bad.2",
+   "text": "Dana, going forward, I think we should consider that even our own consultant feels the arc may be a bit niche. Best, Brad",
+   "tr": "Dana，今后我认为我们应该考虑到，连我们自己的顾问都觉得这条故事线可能有点小众。祝好，Brad",
+   "gl": [
+    [
+     "going forward",
+     "g.going-forward",
+     "今后"
+    ]
+   ],
+   "from": "brad",
+   "mail": {
+    "subject": "Re: Re: Re: Re: Grandma arc",
+    "via": "Email · cc: everyone"
+   }
+  },
+  "r5_bad.2": {
+   "t": "msg",
+   "next": "fix",
+   "text": "oh no. round five. and he quoted you",
+   "tr": "哦不。第五回合。而且他引用了你的话",
+   "from": "theo",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "fix": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Walk into Dana's office and tell her exactly what you wrote and why.",
+     "tr": "走进 Dana 的办公室，原原本本告诉她你写了什么、为什么。",
+     "next": "fx_own",
+     "tone": "own it",
+     "set": {
+      "owned": true
+     }
+    },
+    {
+     "text": "Reply-all to clarify: \"To clarify, I fully support the current arc.\"",
+     "tr": "回复全部来澄清：“澄清一下，我完全支持现在的故事线。”",
+     "next": "fx_all",
+     "tone": "clarify publicly",
+     "set": {
+      "owned": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "You've been quoted"
+  },
+  "fx_own": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Thank you for telling me before I found out. That's the whole job, honestly. I'll handle Brad.",
+   "tr": "谢谢你在我发现之前先告诉我。说实话，这就是整个工作的意义。Brad 我来处理。",
+   "from": "dana"
+  },
+  "fx_all": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Bold. Effective. Brad has gone quiet. Dana sent a single 👍. In this office that's a parade.",
+   "tr": "大胆。有效。Brad 不说话了。Dana 发了一个👍。在这个办公室里这相当于一场游行。",
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "r5_ok": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Round five never came. Brad went quiet. I think you just ended a war without firing a shot.",
+   "tr": "第五回合始终没来。Brad 不说话了。我觉得你一枪没开就结束了一场战争。",
+   "gl": [
+    [
+     "without firing a shot",
+     "g.firing-shot",
+     "不费一兵一卒。"
+    ]
+   ],
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "t1=annoyed",
+    "t2=ally",
+    "reply=safe|forward"
+   ],
+   "then": "end_ceasefire",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "owned"
+   ],
+   "then": "end_owned",
+   "else": "end_round"
+  },
+  "end_ceasefire": {
+   "t": "end",
+   "title": "Ceasefire",
+   "text": "Friday, Dana and Brad have lunch. Together. In person. Dana comes back and says, to no one in particular, \"Sometimes you just have to bring everyone into the same email.\" Then she looks at you.",
+   "hidden": true,
+   "zh": "周五，Dana 和 Brad 一起吃了午饭。面对面地。Dana 回来以后，对着空气说：“有时候你就是得把所有人拉进同一封邮件。”然后她看了你一眼。"
+  },
+  "end_owned": {
+   "t": "end",
+   "title": "Before she found out",
+   "text": "Dana doesn't mention it again. But the next week, she starts cc'ing you on everything. You're not sure if that's a reward.",
+   "zh": "Dana 再也没提这件事。但第二周，她开始在所有邮件里抄送你。你不确定这算不算奖励。"
+  },
+  "end_round": {
+   "t": "end",
+   "title": "Round four",
+   "text": "The war continues, politely. Everyone is \"just circling back.\" Nobody is going anywhere.",
+   "zh": "战争在继续，很有礼貌地。每个人都在“再跟进一下”。谁都没往前走一步。"
+  }
+ }
+}

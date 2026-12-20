@@ -1,0 +1,848 @@
+{
+ "id": "textme-s2-e5",
+ "type": "episode",
+ "world": "textme",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Before March",
+ "order": 5,
+ "title": "Gate 14",
+ "tagline": "March 15. One email. Two time zones. Everybody has an opinion.",
+ "when": "Monday, March 15, 7:40 AM",
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Just moved from Chicago to Denver for a new job. Says she's fine.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "ethan": {
+   "name": "Ethan",
+   "bio": "From Portland, in Iași until March. Remote engineer, strong opinions about cheese, bad at saying things in person.",
+   "color": "#3D7EA6",
+   "rel": "romance",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "claire": {
+   "name": "Claire",
+   "bio": "Ethan's older sister. ER nurse in Seattle. Says exactly what she thinks, usually after a night shift.",
+   "color": "#7A5CA8",
+   "rel": "acquaintance",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  }
+ },
+ "threads": {
+  "maya": {
+   "title": "Maya"
+  },
+  "ethan": {
+   "title": "Ethan"
+  },
+  "claire": {
+   "title": "+1 (206) •••-••41",
+   "after": {
+    "flag": "claire_saved",
+    "title": "Claire"
+   },
+   "color": "#7A5CA8"
+  },
+  "committee": {
+   "title": "MARCH COMMITTEE 🔍",
+   "group": true,
+   "color": "#B5523B"
+  }
+ },
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "good morning. I'm sending the email at 10",
+   "tr": "早上好。我十点发那封邮件",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "path",
+   "text": "I was going to call you first but I'm a coward, so you get a text",
+   "tr": "我本来打算先给你打电话的，但我是个胆小鬼，所以你只能收到短信",
+   "gl": [
+    [
+     "I'm a coward",
+     "g.coward",
+     "自嘲：我很怂。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "path": {
+   "t": "gate",
+   "if": [
+    "rel=yes|slow"
+   ],
+   "then": "rg",
+   "else": "fg"
+  },
+  "rg": {
+   "t": "gate",
+   "if": [
+    "e4_talk=say|ask"
+   ],
+   "then": "r_stay",
+   "else": "r_go"
+  },
+  "r_stay": {
+   "t": "msg",
+   "next": "r_stay.2",
+   "text": "I'm extending. till September",
+   "tr": "我要延长。到九月",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_stay.2": {
+   "t": "msg",
+   "next": "r_c1",
+   "text": "and I want to be clear: not because you asked. because when you said it, I felt relieved. that told me everything",
+   "tr": "而且我要说清楚：不是因为你开口了。而是你说出来的时候，我松了一口气。这就说明了一切",
+   "gl": [
+    [
+     "I want to be clear",
+     "g.be-clear",
+     "郑重说明，避免误会。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Ethan. I'm really happy. like, embarrassingly happy",
+     "tr": "Ethan。我真的很开心。开心到有点丢人",
+     "next": "r_happy",
+     "tone": "happy"
+    },
+    {
+     "text": "ok. then let's make one rule: no more deciding big things alone at midnight",
+     "tr": "好。那我们定一条规矩：以后不许再半夜一个人做重大决定",
+     "next": "r_rule",
+     "tone": "a rule",
+     "set": {
+      "rule": true
+     }
+    },
+    {
+     "text": "September is soon too, you know",
+     "tr": "你知道吗，九月也很快就到了",
+     "next": "r_sept",
+     "tone": "honest"
+    }
+   ],
+   "free": true,
+   "prompt": "He's staying",
+   "th": "ethan"
+  },
+  "r_happy": {
+   "t": "msg",
+   "next": "maya",
+   "text": "good. embarrassing is my whole brand",
+   "tr": "很好。丢人是我的招牌",
+   "gl": [
+    [
+     "my whole brand",
+     "g.on-brand",
+     "“我的整个人设”。"
+    ],
+    [
+     "embarrassing is my whole brand",
+     "g.on-brand",
+     "“丢人是我的招牌”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_rule": {
+   "t": "msg",
+   "next": "maya",
+   "text": "deal. new rule. midnight decisions are now a two-person job",
+   "tr": "成交。新规矩。半夜的决定从此要两个人一起做",
+   "gl": [
+    [
+     "two-person job",
+     "g.two-person",
+     "需要两个人做的事。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan",
+   "alts": [
+    {
+     "text": "deal. no pressure, but midnight decisions are now a two-person job",
+     "tr": "成交。不给你压力，不过半夜的决定从此要两个人一起做",
+     "gl": [
+      [
+       "no pressure",
+       "p.no-pressure",
+       "其实是认真的规矩。"
+      ]
+     ]
+    }
+   ]
+  },
+  "r_sept": {
+   "t": "msg",
+   "next": "maya",
+   "text": "I know. we'll figure out September in, like, August",
+   "tr": "我知道。九月的事我们，嗯，八月再想吧",
+   "gl": [
+    [
+     "we'll figure out",
+     "p.figure-it-out",
+     "“到时候再想办法”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_go": {
+   "t": "msg",
+   "next": "r_go.2",
+   "text": "I'm going back on the 20th",
+   "tr": "我20号回去",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_go.2": {
+   "t": "msg",
+   "next": "r_c2",
+   "text": "not away from you. I need to find out if I want to live here, or if I just want to live near you. those are different questions, and I owe you the right answer",
+   "tr": "不是要离开你。我需要弄清楚，我是想住在这儿，还是只是想住在你附近。这是两个不同的问题，我欠你一个正确的答案",
+   "gl": [
+    [
+     "I owe you",
+     "g.owe-you-one",
+     "这里是“我应该给你一个……”。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "then let's try it. long distance. video calls at terrible hours. I'm in",
+     "tr": "那我们就试试。异地。在糟糕的时间视频。我加入",
+     "gl": [
+      [
+       "long distance",
+       "g.long-distance",
+       "异地恋。"
+      ],
+      [
+       "I'm in",
+       "g.im-in",
+       "我加入/我愿意。"
+      ]
+     ],
+     "next": "r_try",
+     "tone": "try",
+     "set": {
+      "ldr": true
+     }
+    },
+    {
+     "text": "let's not promise anything. just… don't disappear",
+     "tr": "我们什么都别承诺。只是……别消失",
+     "next": "r_open",
+     "tone": "open"
+    },
+    {
+     "text": "that's the most honest thing anyone's ever said to me. it still hurts a little",
+     "tr": "这是别人对我说过最诚实的话。还是有点疼",
+     "next": "r_hurt",
+     "tone": "honest",
+     "set": {
+      "ldr": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "He's leaving",
+   "th": "ethan"
+  },
+  "r_try": {
+   "t": "msg",
+   "next": "maya",
+   "text": "9 AM your time is midnight mine. I'll set an alarm. I'll set four",
+   "tr": "你那边早上9点是我这边半夜。我会定闹钟。定四个",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_open": {
+   "t": "msg",
+   "next": "maya",
+   "text": "I won't. I promise that one. just that one",
+   "tr": "我不会的。这个我能保证。就这一个",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "r_hurt": {
+   "t": "msg",
+   "next": "maya",
+   "text": "I know. it hurts on this side too. that's how I know it's real",
+   "tr": "我知道。我这边也疼。所以我知道这是真的",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "fg": {
+   "t": "gate",
+   "if": [
+    "ff=you"
+   ],
+   "then": "f_stay",
+   "else": "f_go"
+  },
+  "f_stay": {
+   "t": "msg",
+   "next": "f_stay.2",
+   "text": "staying. till September. maybe longer, if the tram doesn't kill me",
+   "tr": "留下来。到九月。如果电车没把我吓死，也许更久",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_stay.2": {
+   "t": "msg",
+   "next": "f_stay.3",
+   "text": "you asked what I want my September to look like and I couldn't stop thinking about the market",
+   "tr": "你问我希望我的九月是什么样子，我满脑子都是那个市场",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_stay.3": {
+   "t": "msg",
+   "next": "f_c",
+   "text": "Andreea and I are figuring it out. slowly. like a snail",
+   "tr": "我和 Andreea 正在慢慢磨合。像蜗牛一样慢",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_go": {
+   "t": "msg",
+   "next": "f_go.2",
+   "text": "going back. Portland's home. my dad's not getting younger and I miss rain that doesn't hurt",
+   "tr": "回去。波特兰是家。我爸年纪越来越大，而且我想念不会打在脸上疼的雨",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_go.2": {
+   "t": "msg",
+   "next": "f_go.3",
+   "text": "Andreea and I said goodbye properly. it was sad and very adult",
+   "tr": "我和 Andreea 好好告别了。很难过，也很成熟",
+   "gl": [
+    [
+     "very adult",
+     "g.very-adult",
+     "很成熟、很成年人的方式。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_go.3": {
+   "t": "msg",
+   "next": "f_c",
+   "text": "flight's Saturday at 6 AM. Gate 14. you don't have to come. obviously you have to come",
+   "tr": "航班是周六早上6点。14号登机口。你不用来。当然你得来",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "proud of you. seriously",
+     "tr": "为你骄傲。说真的",
+     "gl": [
+      [
+       "proud of you",
+       "g.proud-of-you",
+       "为你骄傲。"
+      ]
+     ],
+     "next": "f_proud",
+     "tone": "proud"
+    },
+    {
+     "text": "does this mean I lose my cheese consultant?",
+     "tr": "这是不是说明我失去我的奶酪顾问了？",
+     "next": "f_joke",
+     "tone": "joke"
+    }
+   ],
+   "free": true,
+   "prompt": "Ethan's decision",
+   "th": "ethan"
+  },
+  "f_proud": {
+   "t": "msg",
+   "next": "maya",
+   "text": "thank you. you made it easier. by asking the annoying question",
+   "tr": "谢谢你。是你让这件事变容易了。靠问那个烦人的问题",
+   "from": "ethan",
+   "th": "ethan"
+  },
+  "f_joke": {
+   "t": "msg",
+   "next": "maya",
+   "text": "never. cheese consulting is remote now. I'll invoice you",
+   "tr": "永远不会。奶酪咨询现在改远程了。我会给你开发票",
+   "gl": [
+    [
+     "invoice",
+     "g.invoice",
+     "开发票、开账单。"
+    ]
+   ],
+   "from": "ethan",
+   "th": "ethan",
+   "alts": [
+    {
+     "text": "never. I'm swamped, but cheese consulting is remote now. I'll invoice you",
+     "tr": "永远不会。我是很忙，不过奶酪咨询现在改远程了。我会给你开发票",
+     "gl": [
+      [
+       "I'm swamped",
+       "p.swamped",
+       "忙得要命。"
+      ],
+      [
+       "invoice",
+       "g.invoice",
+       "开账单。"
+      ]
+     ]
+    }
+   ]
+  },
+  "maya": {
+   "t": "msg",
+   "next": "maya.2",
+   "text": "ok it's 2am here and I can't sleep because it's The Day",
+   "tr": "好，我这边凌晨两点，我睡不着，因为今天是“那个日子”",
+   "from": "maya",
+   "th": "maya"
+  },
+  "maya.2": {
+   "t": "msg",
+   "next": "m_c",
+   "text": "how are you. and I mean the real answer, not the \"it's whatever\" answer",
+   "tr": "你怎么样。我要的是真实的回答，不是“无所谓”那种回答",
+   "gl": [
+    [
+     "it's whatever",
+     "p.its-whatever",
+     "Maya 不接受这个回答。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "happy. scared. both. mostly happy",
+     "tr": "开心。害怕。两样都有。主要是开心",
+     "next": "m_a",
+     "tone": "honest"
+    },
+    {
+     "text": "I'm fine. really",
+     "tr": "我没事。真的",
+     "gl": [
+      [
+       "I'm fine",
+       "p.im-fine",
+       "Maya 会信吗？"
+      ]
+     ],
+     "next": "m_b",
+     "tone": "fine"
+    },
+    {
+     "text": "can we talk about anything else for ten minutes? how's the air mattress",
+     "tr": "我们能聊十分钟别的吗？充气床垫怎么样了",
+     "next": "m_c2",
+     "tone": "change the subject"
+    }
+   ],
+   "free": true,
+   "prompt": "The real answer",
+   "th": "maya"
+  },
+  "m_a": {
+   "t": "msg",
+   "next": "mg",
+   "text": "ok that's a real answer. I accept it. I'm proud of you",
+   "tr": "好，这是个真实的回答。我接受。我为你骄傲",
+   "from": "maya",
+   "th": "maya",
+   "alts": [
+    {
+     "text": "ok that's a real answer. lowkey proud of you",
+     "tr": "好，这是个真实的回答。有点为你骄傲",
+     "gl": [
+      [
+       "lowkey",
+       "p.lowkey",
+       "“有点、偷偷地”——其实很骄傲。"
+      ]
+     ]
+    }
+   ]
+  },
+  "m_b": {
+   "t": "msg",
+   "next": "m_b.2",
+   "text": "you said \"really\". you only say \"really\" when it's not really",
+   "tr": "你说了“真的”。你只有在不是真的时候才说“真的”",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_b.2": {
+   "t": "msg",
+   "next": "mg",
+   "text": "I'll allow it. for today",
+   "tr": "我允许了。就今天",
+   "gl": [
+    [
+     "I'll allow it",
+     "g.allow-it",
+     "“我允许了”——开玩笑的宽容。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_c2": {
+   "t": "msg",
+   "next": "mg",
+   "text": "the air mattress is thriving. it has a name. it's Gerald",
+   "tr": "充气床垫过得很好。它有名字了。叫 Gerald",
+   "gl": [
+    [
+     "thriving",
+     "g.thriving",
+     "茁壮成长、过得很好（幽默）。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "mg": {
+   "t": "gate",
+   "if": [
+    "visit=yes"
+   ],
+   "then": "m_trip",
+   "else": "m_tripq"
+  },
+  "m_trip": {
+   "t": "msg",
+   "next": "cg",
+   "text": "also. your flight to Denver is in 26 days. I have a countdown widget. it's a problem",
+   "tr": "另外。你飞丹佛的航班还有26天。我装了个倒计时小组件。这是个问题",
+   "gl": [
+    [
+     "it's a problem",
+     "g.a-problem",
+     "自嘲：这是个问题（指自己太投入）。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_tripq": {
+   "t": "msg",
+   "next": "m_tc",
+   "text": "also it's after the 15th now. so: April. Denver. yes?",
+   "tr": "另外现在已经过了15号了。所以：四月。丹佛。去吗？",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_tc": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "yes. booking it tonight",
+     "tr": "去。今晚就订",
+     "next": "m_tyes",
+     "tone": "yes",
+     "set": {
+      "visit": "yes"
+     }
+    },
+    {
+     "text": "June. after exams. promise",
+     "tr": "六月。考完试以后。保证",
+     "next": "m_tjune",
+     "tone": "later"
+    }
+   ],
+   "free": true,
+   "prompt": "Denver?",
+   "th": "maya"
+  },
+  "m_tyes": {
+   "t": "msg",
+   "next": "cg",
+   "text": "GERALD. SHE'S COMING",
+   "tr": "GERALD。她要来了",
+   "from": "maya",
+   "th": "maya"
+  },
+  "m_tjune": {
+   "t": "msg",
+   "next": "cg",
+   "text": "June. I'm writing it in pen",
+   "tr": "六月。我用钢笔写下来了",
+   "gl": [
+    [
+     "writing it in pen",
+     "g.in-pen",
+     "用钢笔写——表示说定了，不能改。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "cg": {
+   "t": "gate",
+   "if": [
+    "claire_saved"
+   ],
+   "then": "cq",
+   "else": "endg"
+  },
+  "cq": {
+   "t": "msg",
+   "next": "cq.2",
+   "text": "ok one more thing. Ethan's sister. the scary nurse. can I meet her",
+   "tr": "好，还有一件事。Ethan 的姐姐。那个吓人的护士。我能认识一下她吗",
+   "from": "maya",
+   "th": "maya"
+  },
+  "cq.2": {
+   "t": "msg",
+   "next": "q_c",
+   "text": "I'm thinking a group chat. for, like, emotional logistics",
+   "tr": "我在想建个群。用来，嗯，处理情感后勤",
+   "gl": [
+    [
+     "logistics",
+     "g.logistics",
+     "后勤安排；这里是玩笑。"
+    ]
+   ],
+   "from": "maya",
+   "th": "maya"
+  },
+  "q_c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "absolutely not. you two would take over the world",
+     "tr": "绝对不行。你们俩会统治世界的",
+     "next": "q_no",
+     "tone": "no"
+    },
+    {
+     "text": "…fine. but I'm muting it during class",
+     "tr": "……行吧。不过上课的时候我要静音",
+     "next": "q_yes",
+     "tone": "yes",
+     "set": {
+      "committee": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "A group chat?",
+   "th": "maya"
+  },
+  "q_no": {
+   "t": "msg",
+   "next": "endg",
+   "text": "respect. I'll just follow her on everything instead",
+   "tr": "尊重。那我就去她所有账号上关注她",
+   "from": "maya",
+   "th": "maya"
+  },
+  "q_yes": {
+   "t": "msg",
+   "next": "q_yes.2",
+   "text": "MARCH COMMITTEE is in session",
+   "tr": "三月委员会，开会了",
+   "gl": [
+    [
+     "in session",
+     "g.in-session",
+     "（会议）正在进行。"
+    ]
+   ],
+   "from": "maya",
+   "th": "committee"
+  },
+  "q_yes.2": {
+   "t": "msg",
+   "next": "q_yes.3",
+   "text": "Hi Maya. I've heard about the spreadsheet.",
+   "tr": "你好 Maya。我听说过那张表格。",
+   "from": "claire",
+   "th": "committee"
+  },
+  "q_yes.3": {
+   "t": "msg",
+   "next": "q_yes.4",
+   "text": "I've heard about the seating chart",
+   "tr": "我听说过那张座位表",
+   "from": "maya",
+   "th": "committee"
+  },
+  "q_yes.4": {
+   "t": "msg",
+   "next": "q_end",
+   "text": "This is going to be a problem for everyone.",
+   "tr": "这对所有人来说都会是个麻烦。",
+   "from": "claire",
+   "th": "committee"
+  },
+  "q_end": {
+   "t": "msg",
+   "next": "q_end.2",
+   "text": "first order of business: is Narak okay",
+   "tr": "第一项议程：Narak 还好吗",
+   "gl": [
+    [
+     "first order of business",
+     "g.order-of-business",
+     "会议用语：第一项议程。"
+    ]
+   ],
+   "from": "maya",
+   "th": "committee"
+  },
+  "q_end.2": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Second order of business: is Ethan okay. He sounds okay. He sounds like a person who made a decision.",
+   "tr": "第二项议程：Ethan 还好吗。他听起来还好。他听起来像一个做了决定的人。",
+   "from": "claire",
+   "th": "committee"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "committee",
+    "visit=yes",
+    "claire=boundary|honest"
+   ],
+   "then": "end_committee",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "rel=yes|slow",
+    "e4_talk=say|ask"
+   ],
+   "then": "end_september",
+   "else": "endg3"
+  },
+  "endg3": {
+   "t": "gate",
+   "if": [
+    "rel=yes|slow",
+    "ldr"
+   ],
+   "then": "end_ninezones",
+   "else": "endg4"
+  },
+  "endg4": {
+   "t": "gate",
+   "if": [
+    "rel=yes|slow"
+   ],
+   "then": "end_open",
+   "else": "endg5"
+  },
+  "endg5": {
+   "t": "gate",
+   "if": [
+    "ff=you"
+   ],
+   "then": "end_saturdays",
+   "else": "end_gate14"
+  },
+  "end_committee": {
+   "t": "end",
+   "title": "The Committee",
+   "text": "By Friday, the MARCH COMMITTEE has 412 messages, a shared calendar called \"Denver → Seattle?\" and a strict rule that nobody tells Ethan what's in it. Spring is officially here. So is everybody.",
+   "hidden": true,
+   "zh": "到了周五，“三月委员会”已经有412条消息，一个叫“丹佛 → 西雅图？”的共享日历，还有一条严格规定：谁都不许告诉 Ethan 里面有什么。春天正式来了。所有人也都来了。"
+  },
+  "end_september": {
+   "t": "end",
+   "title": "September",
+   "text": "The email goes out at 10:02. At 10:03 he sends you a photo of the market's cheese stall with one word: \"neighbors.\"",
+   "zh": "邮件在10:02发出。10:03，他给你发来一张市场奶酪摊的照片，只有一个词：“邻居。”"
+  },
+  "end_ninezones": {
+   "t": "end",
+   "title": "Nine time zones",
+   "text": "Saturday, 6 AM, Gate 14. He's wearing the mărțișor. \"I didn't see a tree in bloom yet,\" he says. \"So technically I can't take it off.\"",
+   "zh": "周六早上6点，14号登机口。他戴着那个 mărțișor。“我还没看到开花的树，”他说，“所以严格来说我还不能摘下来。”"
+  },
+  "end_open": {
+   "t": "end",
+   "title": "Don't disappear",
+   "text": "He doesn't. Every morning there's a text from a time zone where it's still yesterday.",
+   "zh": "他没有消失。每天早上，都有一条来自一个还停留在昨天的时区的消息。"
+  },
+  "end_saturdays": {
+   "t": "end",
+   "title": "Saturdays",
+   "text": "Saturday, 10 AM. The market. He's arguing with a cheese seller in very bad Romanian. He's staying. Nothing has changed, and that's the good news.",
+   "zh": "周六上午10点。市场。他正在用很烂的罗马尼亚语跟一个奶酪摊主争论。他留下来了。什么都没变，这就是好消息。"
+  },
+  "end_gate14": {
+   "t": "end",
+   "title": "Gate 14",
+   "text": "Saturday, 6 AM. He hands you a paper bag: his good cheese knife and a note that says \"for emergencies.\" Some friends move away. The good ones just move time zones.",
+   "zh": "周六早上6点。他递给你一个纸袋：里面是他那把好奶酪刀，还有一张字条：“紧急情况用。”有些朋友会搬走。好朋友只是换了个时区。"
+  }
+ }
+}

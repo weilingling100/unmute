@@ -1,0 +1,405 @@
+{
+ "id": "maple-e5",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall on Maple",
+ "order": 5,
+ "title": "Snow day",
+ "tagline": "Eighteen inches overnight. No school. Everyone on the street needs something.",
+ "when": "Wednesday, December 10, 5:48 AM",
+ "cast": {
+  "deb": {
+   "name": "Deb",
+   "bio": "Across the street. Runs the neighborhood group text. Knows everything before it happens.",
+   "color": "#6D597A",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "carol": {
+   "name": "Carol",
+   "bio": "Your landlady. 67, retired school nurse, says \"oh, for Pete's sake\" and means it lovingly.",
+   "color": "#B56576",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "jim": {
+   "name": "Jim",
+   "bio": "Carol's husband. Grills year-round. Speaks mostly in Broncos statistics.",
+   "color": "#E07A5F",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  },
+  "lupe": {
+   "name": "Lupe",
+   "bio": "Runs the taqueria on the corner. Never sits down. Remembers every order.",
+   "color": "#E9A03B",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "sofi": {
+   "name": "Sofi",
+   "bio": "Lupe's daughter. Ten. Wants to learn Chinese \"for reasons.\"",
+   "color": "#F4845F",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  },
+  "marcus": {
+   "name": "Marcus",
+   "bio": "History teacher and basketball coach. Dad of twins. Deadpan to a fault.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "work",
+    "playful"
+   ]
+  },
+  "gary": {
+   "name": "Gary",
+   "bio": "Deb's next-door neighbor. Leaf blower enthusiast.",
+   "color": "#7D8491",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "deb",
+   "text": "SNOW DAY. District just called it. Go back to sleep. I'm not. The twins are already outside in pajamas.",
+   "tr": "下雪停课。学区刚宣布。回去睡吧。我是没法睡了。双胞胎已经穿着睡衣跑出去了。",
+   "gl": [
+    [
+     "called it",
+     "g.call-it",
+     "宣布（停课、比赛结束等）。"
+    ]
+   ],
+   "from": "marcus",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "deb": {
+   "t": "msg",
+   "next": "deb.2",
+   "text": "Good morning Maple! ❄️ 18 inches!! Please check on your neighbors, esp. anyone elderly. Lupe's block lost power. I have a generator and a LOT of chili.",
+   "tr": "早上好枫树街！❄️ 18英寸！！请大家关照一下邻居，尤其是老人。Lupe 那片停电了。我有发电机，还有很多很多辣肉酱。",
+   "gl": [
+    [
+     "check on",
+     "g.check-on",
+     "去看看某人是否安好。"
+    ],
+    [
+     "esp.",
+     "g.esp",
+     "especially 的缩写。"
+    ]
+   ],
+   "from": "deb",
+   "mail": {
+    "subject": "",
+    "via": "Group text · Maple St Neighbors 🍁"
+   }
+  },
+  "deb.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Can someone help me get my car out? It's a snowbank now. Asking for me.",
+   "tr": "有人能帮我把车弄出来吗？它现在是个雪堆了。替我自己问的。",
+   "from": "gary",
+   "mail": {
+    "subject": "",
+    "via": "Group text · Maple St Neighbors 🍁"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Shovel Carol and Jim's driveway before Jim tries to do it himself.",
+     "tr": "在 Jim 想自己动手之前，先把 Carol 和 Jim 家的车道铲了。",
+     "next": "sh_jim",
+     "tone": "landlords first",
+     "set": {
+      "helped": "jim"
+     }
+    },
+    {
+     "text": "Walk to the taqueria and check on Lupe and Sofi.",
+     "tr": "走到卷饼店去看看 Lupe 和 Sofi。",
+     "next": "sh_lupe",
+     "tone": "check on Lupe",
+     "set": {
+      "helped": "lupe"
+     }
+    },
+    {
+     "text": "Help Gary dig out his car. Somebody has to.",
+     "tr": "帮 Gary 把车挖出来。总得有人帮。",
+     "next": "sh_gary",
+     "tone": "help Gary",
+     "set": {
+      "helped": "gary"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Eighteen inches"
+  },
+  "sh_jim": {
+   "t": "scene",
+   "next": "sh_jim2",
+   "text": "You're halfway down the driveway when Jim appears in a bathrobe and boots, holding a second shovel. \"Carol said I'm not allowed,\" he says. \"I'm supervising.\" He shovels anyway.",
+   "tr": "你铲到车道一半时，Jim 穿着浴袍和靴子出现了，手里还拿着第二把铲子。“Carol 说我不许铲，”他说，“我是来监督的。”结果他还是铲了。"
+  },
+  "sh_jim2": {
+   "t": "msg",
+   "next": "mid",
+   "text": "JAMES. Inside. Now. — Narak, honey, thank you. Come in for coffee before you freeze solid.",
+   "tr": "JAMES。进屋。马上。——Narak，亲爱的，谢谢你。快进来喝杯咖啡，别冻成冰棍了。",
+   "gl": [
+    [
+     "freeze solid",
+     "g.freeze-solid",
+     "冻僵、冻透。"
+    ]
+   ],
+   "from": "carol"
+  },
+  "sh_lupe": {
+   "t": "scene",
+   "next": "sh_lupe2",
+   "text": "The taqueria is dark and cold. Lupe is wrapping tamales in foil by candlelight, because, she says, \"the food doesn't know there's no power.\" Sofi is wearing three hats.",
+   "tr": "卷饼店里又黑又冷。Lupe 在烛光下用锡纸包着玉米粽，她说，因为“食物不知道停电了”。Sofi 戴着三顶帽子。"
+  },
+  "sh_lupe2": {
+   "t": "msg",
+   "next": "sh_lupe2.2",
+   "text": "Teacher! Teach me how to say \"snow day.\" It's an emergency.",
+   "tr": "老师！教我“雪天停课”怎么说。紧急情况。",
+   "from": "sofi"
+  },
+  "sh_lupe2.2": {
+   "t": "msg",
+   "next": "mid",
+   "text": "Can you take these tamales to Deb's? Her generator, my tamales. That's how this street works.",
+   "tr": "你能把这些玉米粽送到 Deb 家吗？她出发电机，我出玉米粽。这条街就是这么运转的。",
+   "from": "lupe"
+  },
+  "sh_gary": {
+   "t": "scene",
+   "next": "sh_gary2",
+   "text": "Gary's car takes forty-five minutes. He talks the whole time about leaf blowers, then, without warning, about his late wife, who used to make him hot cider on snow days.",
+   "tr": "Gary 的车挖了四十五分钟。他一直在聊吹叶机，然后突然之间，聊起了他已故的妻子——她以前每到雪天都给他做热苹果酒。"
+  },
+  "sh_gary2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Sorry. Didn't mean to dump that on you. Thanks for the help. Seriously.",
+   "tr": "抱歉。不是有意跟你倒这些苦水的。谢谢你帮忙。真的。",
+   "gl": [
+    [
+     "dump that on you",
+     "g.dump-on",
+     "向别人倾倒情绪、苦水。"
+    ]
+   ],
+   "from": "gary"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Don't apologize. I'd love to hear about her sometime.\"",
+     "tr": "“别道歉。我很想改天听你多讲讲她。”",
+     "next": "g_warm",
+     "tone": "warm",
+     "set": {
+      "gary": true
+     }
+    },
+    {
+     "text": "\"Anytime. Want to come to Deb's for chili? Half the street is there.\"",
+     "tr": "“随时。要不要去 Deb 家吃辣肉酱？半条街的人都在那儿。”",
+     "next": "g_invite",
+     "tone": "invite",
+     "set": {
+      "gary": true,
+      "gary_deb": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Gary"
+  },
+  "g_warm": {
+   "t": "msg",
+   "next": "mid",
+   "text": "…Yeah. Maybe. She'd have liked you. She liked anybody who worked hard and complained a lot.",
+   "tr": "……嗯。也许吧。她会喜欢你的。她喜欢所有干活卖力、抱怨也多的人。",
+   "from": "gary"
+  },
+  "g_invite": {
+   "t": "msg",
+   "next": "mid",
+   "text": "Deb's? We haven't spoken since the leaf blower incident of 2022. …Okay. For the chili.",
+   "tr": "Deb 家？自从2022年吹叶机事件以后我们就没说过话。……好吧。为了辣肉酱。",
+   "from": "gary"
+  },
+  "mid": {
+   "t": "scene",
+   "next": "dg",
+   "text": "Noon. Deb's living room has become the headquarters of Maple Street: a generator humming in the garage, a pot of chili the size of a bathtub, twelve neighbors, four dogs and a board game nobody understands.",
+   "tr": "中午。Deb 家的客厅成了枫树街的指挥部：车库里发电机嗡嗡作响，一锅有浴缸那么大的辣肉酱，十二个邻居，四条狗，还有一款没人看得懂的桌游。"
+  },
+  "dg": {
+   "t": "gate",
+   "if": [
+    "gary_deb"
+   ],
+   "then": "truce",
+   "else": "c3"
+  },
+  "truce": {
+   "t": "msg",
+   "next": "truce.2",
+   "text": "Gary.",
+   "tr": "Gary。",
+   "from": "deb"
+  },
+  "truce.2": {
+   "t": "msg",
+   "next": "truce.3",
+   "text": "Deb.",
+   "tr": "Deb。",
+   "from": "gary"
+  },
+  "truce.3": {
+   "t": "msg",
+   "next": "truce.4",
+   "text": "…There's chili.",
+   "tr": "……有辣肉酱。",
+   "from": "deb"
+  },
+  "truce.4": {
+   "t": "msg",
+   "next": "c3",
+   "text": "I brought cider. It's her recipe.",
+   "tr": "我带了苹果酒。是她的配方。",
+   "from": "gary"
+  },
+  "c3": {
+   "t": "msg",
+   "next": "c3c",
+   "text": "Narak! You've been here, what, four months? What do you think of your first real Colorado winter?",
+   "tr": "Narak！你来这儿，多久了，四个月？你觉得你的第一个真正的科罗拉多冬天怎么样？",
+   "from": "deb"
+  },
+  "c3c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Honestly? I thought America would be lonely. Then eighteen inches of snow fell and everybody showed up.\"",
+     "tr": "“说实话？我以为美国会很孤单。然后下了十八英寸的雪，所有人都出现了。”",
+     "next": "w_true",
+     "tone": "honest",
+     "set": {
+      "winter": "true"
+     }
+    },
+    {
+     "text": "\"It's beautiful! I can't feel my toes, but it's beautiful.\"",
+     "tr": "“很美！我感觉不到我的脚趾了，但是很美。”",
+     "next": "w_fun",
+     "tone": "funny",
+     "set": {
+      "winter": "fun"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your first Colorado winter"
+  },
+  "w_true": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Deb puts a hand on her heart. Carol says \"oh, honey.\" Jim, from the corner, says \"that's Maple.\" It's the longest sentence he's said all day.",
+   "tr": "Deb 把手放在胸口。Carol 说：“哦，亲爱的。”Jim 在角落里说：“这就是枫树街。”这是他今天说过最长的一句话。"
+  },
+  "w_fun": {
+   "t": "scene",
+   "next": "endg",
+   "text": "\"That's how you know it's working,\" says Deb, and hands you a bowl of chili and a pair of wool socks she apparently keeps for emergencies.",
+   "tr": "“这就说明冬天起作用了，”Deb 说着，递给你一碗辣肉酱和一双羊毛袜——显然是她专门留着应急的。"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "gary_deb",
+    "winter=true"
+   ],
+   "then": "end_cider",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "helped=lupe"
+   ],
+   "then": "end_tamales",
+   "else": "end_snowday"
+  },
+  "end_cider": {
+   "t": "end",
+   "title": "Cider",
+   "text": "By 4 PM, Deb and Gary are arguing about the board game rules like old friends, which, it turns out, they used to be. The group text that night is just one photo: two mugs of cider on a windowsill, and the caption \"truce ❄️.\"",
+   "hidden": true,
+   "zh": "到下午4点，Deb 和 Gary 像老朋友一样争论着桌游规则——原来他们以前就是老朋友。那天晚上群里只有一张照片：窗台上的两杯苹果酒，配文“休战 ❄️”。"
+  },
+  "end_tamales": {
+   "t": "end",
+   "title": "Generator, tamales",
+   "text": "Deb's generator, Lupe's tamales, Sofi's three hats. By evening the power is back, and nobody wants to go home.",
+   "zh": "Deb 的发电机、Lupe 的玉米粽、Sofi 的三顶帽子。到傍晚电来了，可谁都不想回家。"
+  },
+  "end_snowday": {
+   "t": "end",
+   "title": "Snow day",
+   "text": "School's back tomorrow. Tonight, the whole street is quiet and blue and glittering, and every porch light on Maple is on.",
+   "zh": "明天就复课了。今晚，整条街安静、泛蓝、闪闪发光，枫树街每一盏门廊灯都亮着。"
+  }
+ }
+}

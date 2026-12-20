@@ -1,0 +1,741 @@
+{
+ "id": "passport-west",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 7,
+ "replayable": true,
+ "title": "Road Trip West",
+ "tagline": "Denver to the Grand Canyon with your best friend and a rental car that smells like vanilla.",
+ "when": "May",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Lives in Denver now. Has opinions about every gas station.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "ranger": {
+   "name": "Ranger Ruiz",
+   "bio": "National Park ranger. Has said \"please don't feed the squirrels\" an estimated 40,000 times.",
+   "color": "#5B7F3A",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "waitress": {
+   "name": "Darlene",
+   "bio": "Diner waitress, Green River, Utah. Calls everyone \"hon.\" Refills your coffee before you ask.",
+   "color": "#B56576",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "$",
+ "resources": {
+  "budget": 350,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "denver",
+   "name": "Denver"
+  },
+  {
+   "id": "moab",
+   "name": "Moab"
+  },
+  {
+   "id": "canyon",
+   "name": "Grand Canyon"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "m1",
+   "text": "May. Denver. Maya picks you up at the airport in a rental car that smells aggressively of vanilla. There are snacks on your seat, arranged by color.",
+   "tr": "五月。丹佛。Maya 开着一辆香草味浓得有攻击性的租来的车到机场接你。你的座位上摆着零食，按颜色排好的。",
+   "stop": "denver"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "m1.2",
+   "text": "GET IN, LOSER. We're going to the desert.",
+   "tr": "上车，废柴。我们去沙漠。",
+   "gl": [
+    [
+     "GET IN, LOSER",
+     "g.get-in-loser",
+     "电影《贱女孩》里的名台词，好朋友之间开玩笑用。"
+    ]
+   ],
+   "from": "maya"
+  },
+  "m1.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Okay, rules. I drive, you DJ. No sad songs before Utah. And if I say \"we're making good time,\" do NOT jinx it.",
+   "tr": "好，规矩。我开车，你放歌。到犹他州之前不许放悲伤的歌。还有，如果我说“我们时间很充裕”，千万不要乌鸦嘴。",
+   "gl": [
+    [
+     "jinx it",
+     "g.jinx",
+     "说破了反而招来坏运气，“乌鸦嘴”。"
+    ],
+    [
+     "making good time",
+     "g.good-time",
+     "（赶路）进度很快。"
+    ]
+   ],
+   "from": "maya"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Deal. First song: something we'd scream in the car in college.",
+     "tr": "成交。第一首歌：我们大学时会在车里大喊大唱的那种。",
+     "next": "r_a",
+     "tone": "nostalgic",
+     "set": {
+      "bond": 1
+     }
+    },
+    {
+     "text": "Can we do one sad song? Just one? A tiny one?",
+     "tr": "能放一首悲伤的歌吗？就一首？一小首？",
+     "next": "r_b",
+     "tone": "rebel",
+     "set": {
+      "bond": 1
+     }
+    },
+    {
+     "text": "I'll DJ, but I'm also navigating. I don't trust your phone.",
+     "tr": "我放歌，但我也要导航。我不信任你的手机。",
+     "next": "r_c",
+     "tone": "control",
+     "set": {
+      "nav": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Road rules"
+  },
+  "r_a": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "YES. Windows down. We're nineteen again. My back hurts but we're nineteen.",
+   "tr": "好！车窗摇下来。我们又十九岁了。我的背疼，但我们十九岁。",
+   "from": "maya"
+  },
+  "r_b": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "Fine. ONE. And I'm going to cry and you're going to have to drive.",
+   "tr": "行。一首。然后我会哭，然后你得来开车。",
+   "from": "maya"
+  },
+  "r_c": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "Rude. Accurate. My phone once took me to a cornfield in Nebraska. Fine.",
+   "tr": "没礼貌。但说得对。我的手机曾经把我带到内布拉斯加的一片玉米地里。行吧。",
+   "from": "maya",
+   "alts": [
+    {
+     "text": "Rude. But that tracks. My phone once took me to a cornfield in Nebraska. Fine.",
+     "tr": "没礼貌。但说得通。我的手机曾经把我带到内布拉斯加的一片玉米地里。行吧。",
+     "gl": [
+      [
+       "that tracks",
+       "p.that-tracks",
+       "承认对方说得有道理。"
+      ]
+     ]
+    }
+   ]
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "us-events",
+   "next": "i70"
+  },
+  "i70": {
+   "t": "scene",
+   "next": "diner",
+   "text": "I-70 through the Rockies: snow on the peaks, a tunnel through a mountain, and then — suddenly — the land goes red and flat and empty, like someone turned the planet down.",
+   "tr": "穿过落基山脉的70号州际公路：山顶有雪，一条穿山隧道，然后——突然间——大地变得又红又平又空旷，好像有人把这个星球调暗了。"
+  },
+  "diner": {
+   "t": "msg",
+   "next": "diner.2",
+   "text": "Morning, hon. Coffee? Course you do. What'll it be?",
+   "tr": "早啊，亲爱的。咖啡？当然要啦。吃点什么？",
+   "gl": [
+    [
+     "What'll it be?",
+     "g.whatll-it-be",
+     "老派餐馆服务员问“要点什么”。"
+    ]
+   ],
+   "from": "waitress"
+  },
+  "diner.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "(whispering) This is the most American moment of your entire life. Order big.",
+   "tr": "（小声）这是你这辈子最美国的时刻。点大份的。",
+   "from": "maya"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "The Lumberjack. Pancakes, eggs, bacon, hash browns. All of it.",
+     "tr": "伐木工套餐。煎饼、鸡蛋、培根、薯饼。全都要。",
+     "gl": [
+      [
+       "hash browns",
+       "g.hash-browns",
+       "美式早餐的炸薯饼/薯丝饼。"
+      ]
+     ],
+     "next": "dn_a",
+     "tone": "go big",
+     "fx": {
+      "budget": -16,
+      "energy": 1
+     },
+     "note": "−$16 · +1 energy"
+    },
+    {
+     "text": "Just coffee and pie, please. What kind of pie do you have?",
+     "tr": "就要咖啡和派，谢谢。你们有哪种派？",
+     "next": "dn_b",
+     "tone": "classic",
+     "fx": {
+      "budget": -8
+     },
+     "set": {
+      "pie": true
+     },
+     "note": "−$8"
+    }
+   ],
+   "free": true,
+   "prompt": "Darlene's diner"
+  },
+  "dn_a": {
+   "t": "msg",
+   "next": "moab",
+   "text": "Atta girl. I'll bring extra syrup.",
+   "tr": "好样的。我多给你拿点糖浆。",
+   "gl": [
+    [
+     "Atta girl",
+     "g.atta-girl",
+     "老派夸奖：“好样的”。"
+    ]
+   ],
+   "from": "waitress"
+  },
+  "dn_b": {
+   "t": "msg",
+   "next": "moab",
+   "text": "Cherry, apple, and banana cream. Get the cherry. My husband picked 'em.",
+   "tr": "樱桃的、苹果的、香蕉奶油的。来樱桃的吧。我丈夫摘的樱桃。",
+   "from": "waitress"
+  },
+  "moab": {
+   "t": "scene",
+   "next": "hike",
+   "text": "Moab, Utah. Arches National Park: stone arches the color of fire, balanced on nothing. It's 91 degrees. Maya says \"it's a dry heat\" every eleven minutes.",
+   "tr": "犹他州摩押。拱门国家公园：火焰颜色的石拱，看起来什么都没撑着。气温91华氏度。Maya 每十一分钟就说一次“这是干热”。",
+   "gl": [
+    [
+     "it's a dry heat",
+     "g.dry-heat",
+     "美国西南部人对高温的经典自我安慰。"
+    ]
+   ],
+   "stop": "moab"
+  },
+  "hike": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Delicate Arch. Three miles round trip, straight up, no shade. Let's go.",
+     "tr": "精致拱门。往返三英里，一路上坡，没有阴凉。走吧。",
+     "next": "h_a",
+     "tone": "ambitious",
+     "fx": {
+      "energy": -2
+     },
+     "set": {
+      "arch": true
+     },
+     "note": "−2 energy"
+    },
+    {
+     "text": "The short trails and the scenic drive. With the AC on.",
+     "tr": "走几条短步道，再开车看风景。开着空调。",
+     "next": "h_b",
+     "tone": "smart",
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "Jeep tour. Someone else drives over the scary rocks.",
+     "tr": "吉普车之旅。让别人开车翻过那些吓人的石头。",
+     "next": "h_c",
+     "tone": "splurge",
+     "fx": {
+      "budget": -95
+     },
+     "note": "−$95"
+    }
+   ],
+   "free": true,
+   "prompt": "Arches"
+  },
+  "h_a": {
+   "t": "msg",
+   "next": "h_a.2",
+   "text": "(halfway up, wheezing) I have… a confession…",
+   "tr": "（爬到一半，喘着粗气）我有……一件事……要坦白……",
+   "from": "maya"
+  },
+  "h_a.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "I didn't move to Denver for the job. I moved because I was scared that if I didn't leave Iași, I never would. And now I'm scared I made a mistake.",
+   "tr": "我搬去丹佛不是为了那份工作。我搬走是因为我害怕，如果我不离开雅西，就永远离不开了。而现在我害怕自己犯了个错。",
+   "from": "maya"
+  },
+  "h_b": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "From the car, the arches look like a painting. Maya is quiet for a long time. Then: \"Can I tell you something later? Not now. Later.\"",
+   "tr": "从车里看，那些石拱像一幅画。Maya 安静了很久。然后说：“我晚点能跟你说件事吗？不是现在。晚点。”"
+  },
+  "h_c": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "Your driver, a retired rodeo clown named Hank, takes the Jeep up a rock wall at an angle you didn't know was legal. Maya screams the entire time. You've never laughed harder.",
+   "tr": "你们的司机是个叫 Hank 的退休牛仔竞技小丑，他把吉普车开上了一面石壁，那个角度你都不知道是合法的。Maya 全程在尖叫。你从没笑得这么厉害过。"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Maya. Leaving was brave. Being scared doesn't mean it was wrong.",
+     "tr": "Maya。离开是勇敢的。害怕不代表错了。",
+     "next": "cf_a",
+     "tone": "reassure",
+     "set": {
+      "bond": 2
+     }
+    },
+    {
+     "text": "Do you want to come back? You can say it. I won't make it weird.",
+     "tr": "你想回来吗？你可以说出来。我不会搞得很尴尬。",
+     "gl": [
+      [
+       "make it weird",
+       "g.make-it-weird",
+       "让气氛变尴尬。"
+      ]
+     ],
+     "next": "cf_b",
+     "tone": "open door",
+     "set": {
+      "bond": 2,
+      "door": true
+     }
+    },
+    {
+     "text": "Okay, but can we finish this conversation at the top? I'm dying.",
+     "tr": "好，但我们能到山顶再聊完吗？我快死了。",
+     "next": "cf_c",
+     "tone": "humor",
+     "set": {
+      "bond": 1
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Maya's confession"
+  },
+  "cf_a": {
+   "t": "msg",
+   "next": "arch_top",
+   "text": "…I really needed someone to say that out loud. Thank you.",
+   "tr": "……我真的很需要有人把这句话说出来。谢谢你。",
+   "gl": [
+    [
+     "out loud",
+     "g.out-loud",
+     "大声说出来。"
+    ]
+   ],
+   "from": "maya"
+  },
+  "cf_b": {
+   "t": "msg",
+   "next": "arch_top",
+   "text": "I don't know. Maybe? Not yet. But knowing the door's open — that helps more than you know.",
+   "tr": "我不知道。也许？还不是现在。但知道门还开着——这比你想象的更有帮助。",
+   "gl": [
+    [
+     "more than you know",
+     "g.more-than-know",
+     "“比你想象的还要……”。"
+    ]
+   ],
+   "from": "maya",
+   "alts": [
+    {
+     "text": "I don't know. Maybe? We'll figure it out. But knowing the door's open — that helps more than you know.",
+     "tr": "我不知道。也许？我们会想出办法的。但知道门还开着——这比你想象的更有帮助。",
+     "gl": [
+      [
+       "We'll figure it out",
+       "p.figure-it-out",
+       "朋友之间的安慰。"
+      ],
+      [
+       "more than you know",
+       "g.more-than-know",
+       "“比你想象的还要……”。"
+      ]
+     ]
+    }
+   ]
+  },
+  "cf_c": {
+   "t": "msg",
+   "next": "arch_top",
+   "text": "(laughing, then crying a little) Deal. You're the worst. Keep walking.",
+   "tr": "（笑了，然后有点哭）成交。你最讨厌了。接着走。",
+   "gl": [
+    [
+     "You're the worst",
+     "g.the-worst",
+     "朋友之间亲昵地说“你最讨厌了”。"
+    ]
+   ],
+   "from": "maya"
+  },
+  "arch_top": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "At the top, Delicate Arch stands alone at the edge of a stone bowl, impossible and glowing. Maya leans on your shoulder. Neither of you says anything for a while.",
+   "tr": "到了山顶，精致拱门独自立在一个石碗的边缘，不可思议，闪闪发光。Maya 靠在你肩上。你们俩很久都没说话。"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "us-events",
+   "next": "flat"
+  },
+  "flat": {
+   "t": "scene",
+   "next": "c4.pre",
+   "text": "Highway 191, nowhere, Arizona. A loud bang. The car lurches. A flat tire, forty miles from the nearest town. No cell signal. The vanilla smell is somehow stronger.",
+   "tr": "191号公路，亚利桑那州的荒郊野外。砰的一声。车猛地一晃。爆胎了，离最近的小镇四十英里。没有手机信号。那股香草味不知怎么更浓了。"
+  },
+  "c4.pre": {
+   "t": "msg",
+   "next": "c4b",
+   "text": "Okay. Okay. We're fine. I said we were making good time. I jinxed it. This is on me.",
+   "tr": "好。好。我们没事。我说了我们时间很充裕。我乌鸦嘴了。这怪我。",
+   "gl": [
+    [
+     "This is on me",
+     "g.thats-on-me",
+     "“这怪我”。"
+    ]
+   ],
+   "from": "maya"
+  },
+  "c4b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I've changed a tire before. Kind of. On YouTube. Let's try.",
+     "tr": "我换过轮胎。算是吧。在 YouTube 上看过。我们试试。",
+     "next": "t_a",
+     "tone": "DIY",
+     "fx": {
+      "energy": -1
+     },
+     "set": {
+      "diy": true
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "Flag down the next car and ask for help.",
+     "tr": "拦下一辆车求助。",
+     "gl": [
+      [
+       "Flag down",
+       "g.flag-down",
+       "招手拦车。"
+      ]
+     ],
+     "next": "t_b",
+     "tone": "ask for help"
+    },
+    {
+     "text": "Call roadside assistance from the hill over there. There might be signal.",
+     "tr": "去那边山坡上打道路救援电话。那里可能有信号。",
+     "next": "t_c",
+     "tone": "by the book",
+     "fx": {
+      "budget": -60,
+      "energy": 1
+     },
+     "note": "−$60 · +1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Flat tire"
+  },
+  "t_a": {
+   "t": "scene",
+   "next": "canyon",
+   "text": "It takes fifty minutes, two broken nails and a lot of swearing in three languages. But the spare goes on. Maya films you holding the tire iron like a trophy.",
+   "tr": "花了五十分钟，断了两片指甲，用三种语言骂了很多脏话。但备胎装上了。Maya 拍下你像举奖杯一样举着轮胎扳手的样子。"
+  },
+  "t_b": {
+   "t": "msg",
+   "next": "canyon",
+   "text": "Flat? Happens all the time out here. Pop the trunk, I got it. Y'all got water? Here, take some.",
+   "tr": "爆胎了？这儿常有的事。打开后备箱，我来。你们有水吗？给，拿点去。",
+   "gl": [
+    [
+     "Pop the trunk",
+     "g.pop-trunk",
+     "打开后备箱。"
+    ],
+    [
+     "Y'all",
+     "g.yall",
+     "美国南方/西部口语：“你们”。"
+    ]
+   ],
+   "from": "local"
+  },
+  "t_c": {
+   "t": "scene",
+   "next": "canyon",
+   "text": "One bar of signal. A tow truck arrives two hours later. You spend the wait lying on the warm hood, counting hawks.",
+   "tr": "一格信号。两个小时后拖车来了。你们躺在温热的引擎盖上等待，数着老鹰。"
+  },
+  "canyon": {
+   "t": "scene",
+   "next": "rng",
+   "text": "The Grand Canyon. You've seen pictures your whole life. The pictures are lying. It's not a view, it's a feeling — like the ground opened and showed you how old everything is.",
+   "tr": "大峡谷。你这辈子都在看它的照片。照片在撒谎。这不是一处风景，而是一种感觉——好像大地裂开，给你看万物有多古老。",
+   "stop": "canyon"
+  },
+  "rng": {
+   "t": "msg",
+   "next": "rng.2",
+   "text": "Evening, folks. Please stay behind the railing, and please don't feed the squirrels. They bite. They've bitten me.",
+   "tr": "晚上好，各位。请待在栏杆后面，也请不要喂松鼠。它们会咬人。它们咬过我。",
+   "from": "ranger"
+  },
+  "rng.2": {
+   "t": "msg",
+   "next": "c5",
+   "text": "Pro tip: tonight's a new moon. Ranger talk on the stars at nine. And if you're crazy enough, sunrise at Mather Point is 5:12.",
+   "tr": "专业建议：今晚是新月。九点有护林员讲星空。如果你够疯狂，马瑟观景点的日出是5:12。",
+   "gl": [
+    [
+     "Pro tip",
+     "g.pro-tip",
+     "“内行小建议”。"
+    ]
+   ],
+   "from": "ranger"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Stars tonight. Then a real bed.",
+     "tr": "今晚看星星。然后睡张真正的床。",
+     "next": "st_stars",
+     "tone": "balance",
+     "fx": {
+      "budget": -40
+     },
+     "set": {
+      "stars": true
+     },
+     "note": "−$40 (lodge)"
+    },
+    {
+     "text": "Stars tonight AND sunrise tomorrow. We'll sleep when we're dead.",
+     "tr": "今晚看星星，明天也看日出。死了再睡。",
+     "gl": [
+      [
+       "We'll sleep when we're dead",
+       "g.sleep-dead",
+       "“死了再睡”，玩命享受的口头禅。"
+      ]
+     ],
+     "next": "st_both",
+     "tone": "all of it",
+     "fx": {
+      "energy": -1
+     },
+     "set": {
+      "stars": true,
+      "sunrise": true
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "Splurge on the canyon-view lodge room. Watch everything from a balcony.",
+     "tr": "奢侈一把，订峡谷景观的木屋房间。在阳台上看一切。",
+     "next": "st_lodge",
+     "tone": "splurge",
+     "fx": {
+      "budget": -180,
+      "energy": 2
+     },
+     "note": "−$180 · +2 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Last night"
+  },
+  "st_both": {
+   "t": "scene",
+   "next": "final",
+   "text": "The Milky Way is so bright it casts shadows. At 4:40 AM, Maya drags you, wrapped in a motel blanket, to the rim.",
+   "tr": "银河亮得能投下影子。凌晨4:40，Maya 把裹着汽车旅馆毯子的你拖到了峡谷边上。"
+  },
+  "st_stars": {
+   "t": "scene",
+   "next": "final",
+   "text": "The ranger points out Scorpius rising over the canyon. A kid next to you whispers \"whoa\" for twenty straight minutes. Same, kid.",
+   "tr": "护林员指着从峡谷上方升起的天蝎座。旁边一个小孩整整二十分钟都在小声说“哇”。我也是，孩子。"
+  },
+  "st_lodge": {
+   "t": "scene",
+   "next": "final",
+   "text": "From the balcony, the canyon turns orange, then purple, then black. Room service brings two burgers. Maya says, \"This is the best money I've ever spent,\" and means it.",
+   "tr": "从阳台上看，峡谷先变成橙色，然后紫色，然后漆黑。客房服务送来了两个汉堡。Maya 说：“这是我花得最值的一笔钱。”她是认真的。"
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "sunrise",
+    "bond>=2"
+   ],
+   "then": "end_sunrise",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<60"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_sunrise": {
+   "t": "end",
+   "title": "Sunrise at the rim",
+   "text": "5:12 AM. The first light hits the far wall of the canyon and runs down it like water. Maya says, \"I'm staying in Denver. For now. But I'm coming home for Christmas.\" You say, \"Get in, loser.\" She laughs so hard the people next to you shush her.",
+   "hidden": true,
+   "zh": "早上5:12。第一缕光照到峡谷对面的岩壁上，像水一样流下来。Maya 说：“我会留在丹佛。暂时。但圣诞节我会回家。”你说：“上车，废柴。”她笑得太大声，旁边的人都嘘她。"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Gas, snacks, gas",
+   "text": "Gas, jerky, gas, a Jeep tour, gas. The American road trip is expensive. The memories are free. The gas is not.",
+   "zh": "油、牛肉干、油、吉普车之旅、油。美国公路旅行很贵。回忆是免费的。油不是。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Desert brain",
+   "text": "Heat, hikes and 900 miles of highway. You fall asleep in the passenger seat mid-sentence, and Maya lets you.",
+   "zh": "酷热、徒步和900英里的公路。你在副驾驶座上话说到一半就睡着了，Maya 没叫醒你。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Windows down",
+   "text": "Red rock, blue sky, one flat tire and a playlist you'll never be able to hear again without thinking of this week. The best road trips are mostly just talking.",
+   "zh": "红岩、蓝天、一次爆胎，还有一张你以后每次听都会想起这一周的歌单。最好的公路旅行，大部分时间只是在聊天。"
+  }
+ }
+}

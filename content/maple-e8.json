@@ -1,0 +1,463 @@
+{
+ "id": "maple-e8",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Spring on Maple",
+ "order": 3,
+ "title": "Garage sale",
+ "tagline": "Everything must go — including some feelings.",
+ "when": "Saturday, April 24, 7:00 AM",
+ "cast": {
+  "carol": {
+   "name": "Carol",
+   "bio": "Your landlady. 67, retired school nurse, says \"oh, for Pete's sake\" and means it lovingly.",
+   "color": "#B56576",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "jim": {
+   "name": "Jim",
+   "bio": "Carol's husband. Grills year-round. Speaks mostly in Broncos statistics.",
+   "color": "#E07A5F",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  },
+  "deb": {
+   "name": "Deb",
+   "bio": "Across the street. Runs the neighborhood group text. Knows everything before it happens.",
+   "color": "#6D597A",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "lupe": {
+   "name": "Lupe",
+   "bio": "Runs the taqueria on the corner. Never sits down. Remembers every order.",
+   "color": "#E9A03B",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "sofi": {
+   "name": "Sofi",
+   "bio": "Lupe's daughter. Ten. Wants to learn Chinese \"for reasons.\"",
+   "color": "#F4845F",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "carol",
+   "text": "MAPLE STREET GARAGE SALE TODAY 7am-1pm!! Early birds: please do not knock on doors at 5am. Again. You know who you are.",
+   "tr": "枫树街车库大甩卖今天早7点到下午1点！！早起的人：请不要早上5点敲门。又一次。你自己知道是谁。",
+   "gl": [
+    [
+     "Early birds",
+     "g.early-birds",
+     "早起的人；（甩卖时）抢先来的人。"
+    ],
+    [
+     "You know who you are",
+     "g.know-who",
+     "你们自己知道是谁"
+    ]
+   ],
+   "from": "deb",
+   "mail": {
+    "subject": "",
+    "via": "Group text · Maple St Neighbors 🍁"
+   }
+  },
+  "carol": {
+   "t": "scene",
+   "next": "c0",
+   "text": "Carol's garage is a museum of four decades: a rowing machine, a box of VHS tapes, three crockpots and a tiny box labeled DANNY — DON'T SELL.",
+   "tr": "Carol 的车库是一座四十年的博物馆：一台划船机、一箱录像带、三个慢炖锅，还有一个写着“DANNY——别卖”的小盒子。"
+  },
+  "c0": {
+   "t": "msg",
+   "next": "c0.2",
+   "text": "Our son. He's in Seattle. Doctor. Very busy. Calls on Sundays. Most Sundays.",
+   "tr": "我们的儿子。在西雅图。当医生。很忙。周日会打电话来。大多数周日。",
+   "from": "carol"
+  },
+  "c0.2": {
+   "t": "msg",
+   "next": "buyer",
+   "text": "Anyway! You're on pricing. Everything's a dollar unless it's two.",
+   "tr": "总之！你负责定价。所有东西都是一美元，除非是两美元。",
+   "from": "carol"
+  },
+  "buyer": {
+   "t": "msg",
+   "next": "c1",
+   "text": "(a man in a fishing hat) How much for the rowing machine?",
+   "tr": "（一个戴渔夫帽的男人）这台划船机多少钱？",
+   "from": "clerk"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Twenty-five. It works great — Jim used it twice.\"",
+     "tr": "“二十五。很好用——Jim 用过两次。”",
+     "next": "h_firm",
+     "tone": "price it",
+     "set": {
+      "haggle": "firm"
+     }
+    },
+    {
+     "text": "\"Make me an offer.\"",
+     "tr": "“你出个价吧。”",
+     "gl": [
+      [
+       "Make me an offer",
+       "g.make-offer",
+       "让对方先出价——讨价还价的经典开场。"
+      ]
+     ],
+     "next": "h_offer",
+     "tone": "let him offer",
+     "set": {
+      "haggle": "offer"
+     }
+    },
+    {
+     "text": "\"Take it. Please. It's free. Carol wants it gone.\"",
+     "tr": "“拿走吧。拜托了。免费。Carol 想让它消失。”",
+     "next": "h_free",
+     "tone": "free",
+     "set": {
+      "haggle": "free"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Haggling"
+  },
+  "h_firm": {
+   "t": "msg",
+   "next": "h_firm2",
+   "text": "Would you do fifteen?",
+   "tr": "十五卖吗？",
+   "gl": [
+    [
+     "Would you do",
+     "g.would-you-do",
+     "讨价还价：“……卖不卖？”"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "h_firm2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Meet me in the middle — twenty, and I'll throw in a crockpot.\"",
+     "tr": "“各让一步——二十，我再送你一个慢炖锅。”",
+     "gl": [
+      [
+       "Meet me in the middle",
+       "g.meet-middle",
+       "各让一步、折中。"
+      ],
+      [
+       "throw in",
+       "g.throw-in",
+       "额外附送。"
+      ]
+     ],
+     "next": "h_deal",
+     "tone": "meet in the middle",
+     "set": {
+      "haggle": "deal"
+     }
+    },
+    {
+     "text": "\"Sure, fifteen.\"",
+     "tr": "“行，十五。”",
+     "next": "h_deal",
+     "tone": "fine"
+    }
+   ],
+   "free": true,
+   "prompt": "Fifteen?"
+  },
+  "h_offer": {
+   "t": "msg",
+   "next": "h_offer2",
+   "text": "Five bucks.",
+   "tr": "五块钱。",
+   "from": "clerk"
+  },
+  "h_offer2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Ha. Twenty, and I'll throw in a crockpot.\"",
+     "tr": "“哈。二十，再送你一个慢炖锅。”",
+     "gl": [
+      [
+       "throw in",
+       "g.throw-in",
+       "额外附送"
+      ]
+     ],
+     "next": "h_deal",
+     "tone": "counter",
+     "set": {
+      "haggle": "deal"
+     }
+    },
+    {
+     "text": "\"…Okay, five.\"",
+     "tr": "“……好吧，五块。”",
+     "next": "h_deal",
+     "tone": "fold"
+    }
+   ],
+   "free": true,
+   "prompt": "Five bucks"
+  },
+  "h_free": {
+   "t": "msg",
+   "next": "h_deal",
+   "text": "Free? …What's wrong with it?",
+   "tr": "免费？……它有什么毛病？",
+   "from": "clerk"
+  },
+  "h_deal": {
+   "t": "msg",
+   "next": "sofi",
+   "text": "(from the lawn chair) Good riddance. That thing judged me.",
+   "tr": "（坐在草坪椅上）总算送走了。那玩意儿一直在审判我。",
+   "gl": [
+    [
+     "Good riddance",
+     "g.good-riddance",
+     "“走了正好”。"
+    ]
+   ],
+   "from": "jim"
+  },
+  "sofi": {
+   "t": "gate",
+   "if": [
+    "end_maple-e3=end_nihao"
+   ],
+   "then": "lem_friend",
+   "else": "lem"
+  },
+  "lem_friend": {
+   "t": "msg",
+   "next": "lem2",
+   "text": "Teacher! Me and Mei-Mei have a lemonade stand. It's bilingual. 柠檬水 one dollar!",
+   "tr": "老师！我和美美摆了个柠檬水摊。是双语的。柠檬水一美元！",
+   "from": "sofi"
+  },
+  "lem": {
+   "t": "msg",
+   "next": "lem2",
+   "text": "Teacher! I have a lemonade stand. It's fifty cents. It's also a business.",
+   "tr": "老师！我有个柠檬水摊。五十美分一杯。这也是一门生意。",
+   "from": "sofi"
+  },
+  "lem2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Buy two and tip a dollar. Support small business.",
+     "tr": "买两杯，再给一美元小费。支持小生意。",
+     "next": "lm_buy",
+     "tone": "generous"
+    },
+    {
+     "text": "\"Can I get a business tip instead? What's your secret?\"",
+     "tr": "“能不能用一条生意经代替？你的秘诀是什么？”",
+     "next": "lm_tip",
+     "tone": "curious"
+    }
+   ],
+   "free": true,
+   "prompt": "The lemonade stand"
+  },
+  "lm_buy": {
+   "t": "msg",
+   "next": "danny",
+   "text": "Thank you for your business! Mom says say that.",
+   "tr": "谢谢惠顾！我妈说要这么说。",
+   "gl": [
+    [
+     "Thank you for your business",
+     "g.your-business",
+     "“谢谢惠顾”——生意人的标准客套话。"
+    ]
+   ],
+   "from": "sofi"
+  },
+  "lm_tip": {
+   "t": "msg",
+   "next": "danny",
+   "text": "Location, location, location. And I put a sign that says \"Deb approved.\" Deb didn't approve it.",
+   "tr": "地段、地段、还是地段。还有，我放了块牌子写着“Deb 认证”。其实 Deb 没认证过。",
+   "gl": [
+    [
+     "Location, location, location",
+     "g.location",
+     "房地产名言：最重要的是位置。"
+    ]
+   ],
+   "from": "sofi"
+  },
+  "danny": {
+   "t": "scene",
+   "next": "c2",
+   "text": "Noon. The sale is almost over. Carol is sitting on the step holding the DANNY box. Inside: a Little League trophy, a clay dog and a Mother's Day card in crayon. She isn't crying. She's very much not crying.",
+   "tr": "中午。甩卖快结束了。Carol 坐在台阶上，抱着那个写着 DANNY 的盒子。里面有一座少年棒球联赛奖杯、一只陶土小狗，还有一张用蜡笔画的母亲节贺卡。她没有哭。她非常努力地没有哭。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Sit next to her and don't say anything for a while.",
+     "tr": "坐在她旁边，一时什么都不说。",
+     "next": "d_sit",
+     "tone": "just be there",
+     "set": {
+      "carol": "sit"
+     }
+    },
+    {
+     "text": "\"Do you want to call him? I'll handle the last customers.\"",
+     "tr": "“您想给他打个电话吗？剩下的客人我来招呼。”",
+     "next": "d_call",
+     "tone": "nudge",
+     "set": {
+      "carol": "call"
+     }
+    },
+    {
+     "text": "\"That clay dog is clearly Biscuit. He was a sculptor.\"",
+     "tr": "“那只陶土小狗显然是 Biscuit。他是个雕塑家。”",
+     "next": "d_joke",
+     "tone": "gentle joke",
+     "set": {
+      "carol": "joke"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Carol and the box"
+  },
+  "d_sit": {
+   "t": "msg",
+   "next": "endg",
+   "text": "(after a while) Thank you, honey. You know when to talk and when not to. That's rare.",
+   "tr": "（过了一会儿）谢谢你，亲爱的。你知道什么时候该说话，什么时候不该说。这很难得。",
+   "from": "carol"
+  },
+  "d_call": {
+   "t": "msg",
+   "next": "d_call.2",
+   "text": "It's Saturday. He's probably at work. …Oh, what the heck.",
+   "tr": "今天周六。他可能在上班。……哎，管他呢。",
+   "gl": [
+    [
+     "what the heck",
+     "g.what-heck",
+     "“管他呢”——豁出去了。"
+    ]
+   ],
+   "from": "carol"
+  },
+  "d_call.2": {
+   "t": "msg",
+   "next": "endg",
+   "text": "(on the phone) Danny? It's Mom. No, nothing's wrong. I just found your clay dog.",
+   "tr": "（打电话）Danny？是妈妈。不，没出什么事。我只是找到了你做的陶土小狗。",
+   "from": "carol"
+  },
+  "d_joke": {
+   "t": "msg",
+   "next": "endg",
+   "text": "(laughing) It was supposed to be a horse. He was seven. Oh, for Pete's sake. Okay. I'm fine.",
+   "tr": "（笑了）那本来应该是一匹马。他那时七岁。哎哟。好了。我没事了。",
+   "gl": [
+    [
+     "for Pete's sake",
+     "g.petes-sake",
+     "哎哟；天哪"
+    ],
+    [
+     "I'm fine",
+     "p.im-fine",
+     "我没事（可能是反话）"
+    ]
+   ],
+   "from": "carol"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "carol=call",
+    "haggle=deal"
+   ],
+   "then": "end_danny",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "haggle=free"
+   ],
+   "then": "end_free",
+   "else": "end_sold"
+  },
+  "end_danny": {
+   "t": "end",
+   "title": "Most Sundays",
+   "text": "The next Sunday, Danny calls. And the one after that. Carol starts saying \"every Sunday\" instead of \"most Sundays.\" She doesn't mention why. You don't ask.",
+   "hidden": true,
+   "zh": "下一个周日，Danny 打来了电话。再下一个周日也是。Carol 开始说“每个周日”，而不是“大多数周日”。她没说为什么。你也没问。"
+  },
+  "end_free": {
+   "t": "end",
+   "title": "Free to a good home",
+   "text": "The rowing machine is gone. So is your reputation as a negotiator. Jim says it was worth it.",
+   "zh": "划船机送走了。你作为谈判高手的名声也跟着没了。Jim 说这很值。"
+  },
+  "end_sold": {
+   "t": "end",
+   "title": "Everything must go",
+   "text": "You made $87 for Carol, $3 for Sofi and a new rule for yourself: everything is a dollar unless it's two.",
+   "zh": "你给 Carol 赚了87美元，给 Sofi 赚了3美元，还给自己定了一条新规矩：所有东西都是一美元，除非是两美元。"
+  }
+ }
+}

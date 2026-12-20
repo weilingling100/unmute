@@ -1,0 +1,988 @@
+{
+ "id": "phrases-passport2",
+ "type": "phrases",
+ "version": 1,
+ "title": "Story chunks · Passport trips 3–8",
+ "items": [
+  {
+   "id": "g.trustworthy",
+   "text": "trustworthy",
+   "en": "Someone you can trust.",
+   "zh": "值得信任的",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "She has a trustworthy face.",
+   "lex": true
+  },
+  {
+   "id": "g.wingwoman",
+   "text": "wingman / wingwoman",
+   "en": "A friend who helps you get a date.",
+   "zh": "（帮朋友追人的）僚机",
+   "reg": "casual",
+   "tone": "",
+   "ex": "I'll be your wingwoman tonight.",
+   "lex": true
+  },
+  {
+   "id": "g.reporting-duty",
+   "text": "reporting for duty",
+   "en": "Ready to help! (jokey military phrase)",
+   "zh": "前来报到",
+   "reg": "playful",
+   "tone": "开玩笑地表示随时待命。",
+   "ex": "Coffee's here. Reporting for duty.",
+   "lex": true
+  },
+  {
+   "id": "g.red-flag",
+   "text": "a red flag",
+   "en": "A warning sign that something is wrong.",
+   "zh": "危险信号",
+   "reg": "casual",
+   "tone": "约会和职场里都常说。",
+   "ex": "He was rude to the waiter. Red flag.",
+   "lex": true
+  },
+  {
+   "id": "g.kill-time",
+   "text": "kill time",
+   "en": "Do something while you wait.",
+   "zh": "打发时间",
+   "reg": "casual",
+   "tone": "",
+   "ex": "We had two hours to kill before the train.",
+   "lex": true
+  },
+  {
+   "id": "g.rehearse",
+   "text": "rehearse",
+   "en": "Practice something before doing it for real.",
+   "zh": "排练；预演",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I rehearsed my speech in the shower.",
+   "lex": true
+  },
+  {
+   "id": "g.whole-thing",
+   "text": "it's a whole thing",
+   "en": "It's complicated / a long story / a known issue.",
+   "zh": "这事说来话长",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Don't ask about my sister's wedding. It's a whole thing.",
+   "lex": true
+  },
+  {
+   "id": "g.all-over-face",
+   "text": "it's all over your face",
+   "en": "Your feelings are obvious.",
+   "zh": "全写在脸上了",
+   "reg": "casual",
+   "tone": "",
+   "ex": "You're nervous — it's all over your face.",
+   "lex": true
+  },
+  {
+   "id": "g.backup",
+   "text": "backup",
+   "en": "Support; someone who helps if needed.",
+   "zh": "支援；帮手",
+   "reg": "casual",
+   "tone": "",
+   "ex": "I'm bringing my brother as backup.",
+   "lex": true
+  },
+  {
+   "id": "g.got-this",
+   "text": "you've got this",
+   "en": "You can do it.",
+   "zh": "你能行",
+   "reg": "casual",
+   "tone": "最常见的鼓励之一。",
+   "ex": "Big interview tomorrow? You've got this.",
+   "lex": true
+  },
+  {
+   "id": "g.between-things",
+   "text": "(be) between things",
+   "en": "Not working right now (polite way to say it).",
+   "zh": "暂时在过渡期",
+   "reg": "casual",
+   "tone": "委婉说法，意思是目前没工作。",
+   "ex": "Work? I'm kind of between things.",
+   "lex": true
+  },
+  {
+   "id": "g.opening",
+   "text": "opening",
+   "en": "The first moves in chess (or the start of anything).",
+   "zh": "开局；开头",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "The opening of the book is slow.",
+   "lex": true
+  },
+  {
+   "id": "g.play-out",
+   "text": "let it play out",
+   "en": "Don't interfere; see what happens.",
+   "zh": "让事情自然发展",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Don't say anything yet. Let it play out.",
+   "lex": true
+  },
+  {
+   "id": "g.excruciating",
+   "text": "excruciating",
+   "en": "Extremely painful or awkward.",
+   "zh": "极其痛苦/尴尬的",
+   "reg": "neutral",
+   "tone": "常夸张地形容尴尬的沉默。",
+   "ex": "The silence was excruciating.",
+   "lex": true
+  },
+  {
+   "id": "g.crush",
+   "text": "have a crush on (someone)",
+   "en": "Have romantic feelings for someone.",
+   "zh": "喜欢上（某人）；暗恋",
+   "reg": "casual",
+   "tone": "",
+   "ex": "I had a crush on my English teacher.",
+   "lex": true
+  },
+  {
+   "id": "g.any-chance-q",
+   "text": "…by any chance?",
+   "en": "Makes a question softer: is it possible that…?",
+   "zh": "……是不是正好……？",
+   "reg": "polite",
+   "tone": "放在问句末尾，让问题更客气。",
+   "ex": "Do you have a charger, by any chance?",
+   "lex": true
+  },
+  {
+   "id": "g.for-cute",
+   "text": "oh, for cute",
+   "en": "How cute! (Minnesota / Upper Midwest)",
+   "zh": "哎呀，真可爱（明尼苏达口音）",
+   "reg": "playful",
+   "tone": "美国中西部北部方言，外地人听了会会心一笑。",
+   "ex": "Oh, for cute, look at that puppy.",
+   "lex": true
+  },
+  {
+   "id": "g.betcha",
+   "text": "you betcha",
+   "en": "Absolutely; of course (Midwest).",
+   "zh": "当然啦",
+   "reg": "casual",
+   "tone": "明尼苏达等地的招牌口头禅。",
+   "ex": "Want more coffee? — You betcha.",
+   "lex": true
+  },
+  {
+   "id": "g.hon",
+   "text": "hon",
+   "en": "Short for 'honey' — friendly name used by older women, waitresses, etc.",
+   "zh": "亲爱的",
+   "reg": "casual",
+   "tone": "陌生人这样叫你也很正常，不是调情。",
+   "ex": "What can I get you, hon?",
+   "lex": true
+  },
+  {
+   "id": "g.plan-b",
+   "text": "Plan B",
+   "en": "A backup plan.",
+   "zh": "B计划；备用方案",
+   "reg": "casual",
+   "tone": "",
+   "ex": "If it rains, Plan B is the museum.",
+   "lex": true
+  },
+  {
+   "id": "g.crash",
+   "text": "crash (a party / wedding)",
+   "en": "Go without being invited.",
+   "zh": "（不请自来地）蹭（派对/婚礼）",
+   "reg": "casual",
+   "tone": "",
+   "ex": "We crashed my cousin's office party.",
+   "lex": true
+  },
+  {
+   "id": "g.sit-out",
+   "text": "sit (it) out",
+   "en": "Not take part; watch from the side.",
+   "zh": "不参加；在一旁坐着",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I'll sit this game out — my knee hurts.",
+   "lex": true
+  },
+  {
+   "id": "g.tax-deductible",
+   "text": "tax-deductible",
+   "en": "Can be subtracted from your taxes (as a work expense).",
+   "zh": "可抵税的",
+   "reg": "playful",
+   "tone": "开玩笑问“能报销吗”。",
+   "ex": "Is this lunch tax-deductible? It was a meeting.",
+   "lex": true
+  },
+  {
+   "id": "g.had-moment",
+   "text": "you've had your moment",
+   "en": "Your special time is over — let's move on.",
+   "zh": "你的时刻结束了",
+   "reg": "playful",
+   "tone": "朋友间玩笑地催促。",
+   "ex": "Okay, you've had your moment. Back to work.",
+   "lex": true
+  },
+  {
+   "id": "g.on-the-house",
+   "text": "on the house",
+   "en": "Free, paid for by the bar or restaurant.",
+   "zh": "店家请客；免费",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Dessert is on the house tonight.",
+   "lex": true
+  },
+  {
+   "id": "g.angle",
+   "text": "an angle",
+   "en": "A particular point of view for a story or article.",
+   "zh": "（报道的）切入点",
+   "reg": "work",
+   "tone": "媒体和写作的常用词。",
+   "ex": "We need a fresh angle on this story.",
+   "lex": true
+  },
+  {
+   "id": "g.kill-story",
+   "text": "kill (a story)",
+   "en": "Cancel an article so it isn't published.",
+   "zh": "撤稿；毙掉（稿子）",
+   "reg": "work",
+   "tone": "媒体行话。",
+   "ex": "The editor killed my piece at the last minute.",
+   "lex": true
+  },
+  {
+   "id": "g.zero-you",
+   "text": "zero (you) in it",
+   "en": "None of (you / your personality) in it.",
+   "zh": "里面一点（你的影子）都没有",
+   "reg": "casual",
+   "tone": "zero 当“完全没有”。",
+   "ex": "There's zero salt in this soup.",
+   "lex": true
+  },
+  {
+   "id": "g.ouch",
+   "text": "ouch",
+   "en": "That hurt (also: that criticism stung).",
+   "zh": "扎心了",
+   "reg": "casual",
+   "tone": "被说中时的回应。",
+   "ex": "Your essay is boring. — Ouch.",
+   "lex": true
+  },
+  {
+   "id": "g.reader-decide",
+   "text": "let the reader decide",
+   "en": "Don't explain everything; trust the reader.",
+   "zh": "让读者自己判断",
+   "reg": "neutral",
+   "tone": "写作建议。",
+   "ex": "Don't explain the ending. Let the reader decide.",
+   "lex": true
+  },
+  {
+   "id": "g.got-a-line",
+   "text": "I got a line (here)",
+   "en": "There are people waiting — hurry up.",
+   "zh": "后面排着队呢",
+   "reg": "casual",
+   "tone": "纽约式催促；got = have，非标准但很常见。",
+   "ex": "Let's go, let's go, I got a line here.",
+   "lex": true
+  },
+  {
+   "id": "g.bec",
+   "text": "bacon, egg and cheese",
+   "en": "The classic New York breakfast sandwich (BEC).",
+   "zh": "培根鸡蛋芝士三明治",
+   "reg": "casual",
+   "tone": "纽约人早餐的灵魂，点单时说 a BEC on a roll。",
+   "ex": "Can I get a bacon, egg and cheese on a roll?",
+   "lex": true
+  },
+  {
+   "id": "g.whats-good",
+   "text": "what's good here?",
+   "en": "What do you recommend?",
+   "zh": "这儿什么好吃？",
+   "reg": "casual",
+   "tone": "",
+   "ex": "First time here — what's good?",
+   "lex": true
+  },
+  {
+   "id": "g.spk",
+   "text": "salt pepper ketchup?",
+   "en": "Rapid-fire deli question: do you want salt, pepper and ketchup?",
+   "zh": "加盐、胡椒、番茄酱吗？",
+   "reg": "casual",
+   "tone": "纽约熟食店的连珠炮，听起来像一个词：SPK。",
+   "ex": "Salt pepper ketchup? — Just salt, thanks.",
+   "lex": true
+  },
+  {
+   "id": "g.on-me",
+   "text": "(it's) on me",
+   "en": "I'll pay.",
+   "zh": "我请",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Put your wallet away. Lunch is on me.",
+   "lex": true
+  },
+  {
+   "id": "g.random",
+   "text": "random, but…",
+   "en": "This is unrelated / sudden, but…",
+   "zh": "有点突然，不过……",
+   "reg": "casual",
+   "tone": "年轻人常用来引出不相干的话题。",
+   "ex": "Random, but do you like jazz?",
+   "lex": true
+  },
+  {
+   "id": "g.open-mic",
+   "text": "open mic",
+   "en": "A night where anyone can perform.",
+   "zh": "开放麦",
+   "reg": "neutral",
+   "tone": "喜剧、音乐、诗歌都有。",
+   "ex": "I read a poem at an open mic once.",
+   "lex": true
+  },
+  {
+   "id": "g.so-there",
+   "text": "I'm so there",
+   "en": "I'll definitely come.",
+   "zh": "我一定去",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Free pizza? I'm so there.",
+   "lex": true
+  },
+  {
+   "id": "g.no-promises",
+   "text": "no promises",
+   "en": "I'll try, but I can't guarantee it.",
+   "zh": "不保证哦",
+   "reg": "casual",
+   "tone": "",
+   "ex": "I'll try to come. No promises.",
+   "lex": true
+  },
+  {
+   "id": "g.rush",
+   "text": "rush tickets",
+   "en": "Cheap last-minute theater tickets sold on the day.",
+   "zh": "当日折扣票",
+   "reg": "neutral",
+   "tone": "百老汇常见。",
+   "ex": "We got rush tickets for $40.",
+   "lex": true
+  },
+  {
+   "id": "g.bodega-cat",
+   "text": "bodega cat",
+   "en": "A cat that lives in a New York corner shop.",
+   "zh": "（纽约街角小店里的）店猫",
+   "reg": "casual",
+   "tone": "bodega = 街角小杂货店。",
+   "ex": "The bodega cat was asleep on the chips.",
+   "lex": true
+  },
+  {
+   "id": "g.full-house",
+   "text": "full house",
+   "en": "Every seat is taken.",
+   "zh": "座无虚席",
+   "reg": "casual",
+   "tone": "也常作反话。",
+   "ex": "Opening night was a full house.",
+   "lex": true
+  },
+  {
+   "id": "g.installments",
+   "text": "in installments",
+   "en": "Paid in several parts over time.",
+   "zh": "分期",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I'm paying for my laptop in installments.",
+   "lex": true
+  },
+  {
+   "id": "g.help-out",
+   "text": "help (me) out",
+   "en": "Help me, please (often in a small way).",
+   "zh": "帮我一把",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Can you help me out with these boxes?",
+   "lex": true
+  },
+  {
+   "id": "g.change-mind",
+   "text": "change your mind",
+   "en": "Decide something different.",
+   "zh": "改变主意",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Call me if you change your mind.",
+   "lex": true
+  },
+  {
+   "id": "g.one-at-a-time",
+   "text": "one (step) at a time",
+   "en": "Slowly, little by little.",
+   "zh": "一步一步来",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Learning Chinese? One character at a time.",
+   "lex": true
+  },
+  {
+   "id": "g.get-in-loser",
+   "text": "get in, loser",
+   "en": "A famous movie line; a joking 'come on, let's go' between friends.",
+   "zh": "上车，废柴",
+   "reg": "playful",
+   "tone": "出自电影《贱女孩》，好朋友间才能说。",
+   "ex": "Get in, loser, we're going shopping.",
+   "lex": true
+  },
+  {
+   "id": "g.jinx",
+   "text": "jinx (it)",
+   "en": "Cause bad luck by saying something hopeful out loud.",
+   "zh": "乌鸦嘴；说破就不灵",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Don't say it'll be sunny — you'll jinx it.",
+   "lex": true
+  },
+  {
+   "id": "g.whatll-it-be",
+   "text": "what'll it be?",
+   "en": "What would you like to order? (diner style)",
+   "zh": "要点什么？",
+   "reg": "casual",
+   "tone": "老派餐馆、酒吧常听到。",
+   "ex": "What'll it be, folks?",
+   "lex": true
+  },
+  {
+   "id": "g.hash-browns",
+   "text": "hash browns",
+   "en": "Fried shredded potatoes, a classic American breakfast side.",
+   "zh": "炸薯饼",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Two eggs, toast and hash browns, please.",
+   "lex": true
+  },
+  {
+   "id": "g.atta-girl",
+   "text": "atta girl / atta boy",
+   "en": "Well done! (old-fashioned praise)",
+   "zh": "好样的",
+   "reg": "casual",
+   "tone": "老派、亲切的夸奖。",
+   "ex": "You finished the marathon? Atta girl!",
+   "lex": true
+  },
+  {
+   "id": "g.dry-heat",
+   "text": "it's a dry heat",
+   "en": "It's hot, but not humid (said to make heat sound okay).",
+   "zh": "这是干热",
+   "reg": "playful",
+   "tone": "美国西南部的经典自我安慰，常被拿来调侃。",
+   "ex": "It's 105 degrees, but it's a dry heat.",
+   "lex": true
+  },
+  {
+   "id": "g.out-loud",
+   "text": "(say it) out loud",
+   "en": "Say it so others can hear.",
+   "zh": "说出来",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I knew it, but I needed to hear it out loud.",
+   "lex": true
+  },
+  {
+   "id": "g.more-than-know",
+   "text": "more than you know",
+   "en": "More than you realize.",
+   "zh": "比你想象的还要……",
+   "reg": "neutral",
+   "tone": "表达深深感谢时常用。",
+   "ex": "Your message helped more than you know.",
+   "lex": true
+  },
+  {
+   "id": "g.flag-down",
+   "text": "flag down (a car)",
+   "en": "Wave to make a vehicle stop.",
+   "zh": "招手拦（车）",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "We flagged down a taxi in the rain.",
+   "lex": true
+  },
+  {
+   "id": "g.pop-trunk",
+   "text": "pop the trunk",
+   "en": "Open the trunk of a car.",
+   "zh": "打开后备箱",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Pop the trunk and I'll get your bags.",
+   "lex": true
+  },
+  {
+   "id": "g.yall",
+   "text": "y'all",
+   "en": "You (plural), mostly Southern and Western US.",
+   "zh": "你们",
+   "reg": "casual",
+   "tone": "南方口语；越来越多地方也在用。",
+   "ex": "Y'all want some sweet tea?",
+   "lex": true
+  },
+  {
+   "id": "g.pro-tip",
+   "text": "pro tip",
+   "en": "A useful piece of insider advice.",
+   "zh": "内行小建议",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Pro tip: get there before the tour buses.",
+   "lex": true
+  },
+  {
+   "id": "g.sleep-dead",
+   "text": "I'll sleep when I'm dead",
+   "en": "I don't want to waste time sleeping.",
+   "zh": "死了再睡",
+   "reg": "playful",
+   "tone": "夸张地表示要玩个够。",
+   "ex": "Another concert? Sure — I'll sleep when I'm dead.",
+   "lex": true
+  },
+  {
+   "id": "g.tourist-trap",
+   "text": "a tourist trap",
+   "en": "A place that's expensive and made only for tourists.",
+   "zh": "旅游陷阱；宰客景点",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Don't eat on the main square. It's a tourist trap.",
+   "lex": true
+  },
+  {
+   "id": "g.physically-cannot",
+   "text": "I physically cannot",
+   "en": "I really, really can't (exaggeration).",
+   "zh": "我真的不行了",
+   "reg": "playful",
+   "tone": "夸张，常用于吃太饱或太累。",
+   "ex": "Another slice? I physically cannot.",
+   "lex": true
+  },
+  {
+   "id": "g.flip-around",
+   "text": "flip (it) around",
+   "en": "Turn it to face the other way.",
+   "zh": "转过来",
+   "reg": "casual",
+   "tone": "",
+   "ex": "She flipped the screen around to show me.",
+   "lex": true
+  },
+  {
+   "id": "g.dignity",
+   "text": "with dignity",
+   "en": "In a calm, self-respecting way.",
+   "zh": "有尊严地",
+   "reg": "neutral",
+   "tone": "常被幽默地用在小事上。",
+   "ex": "I tripped, but I got up with dignity.",
+   "lex": true
+  },
+  {
+   "id": "g.expected",
+   "text": "(be) expected",
+   "en": "Normal; what people assume you'll do.",
+   "zh": "（按惯例）应该的",
+   "reg": "neutral",
+   "tone": "问习俗时很有用：Is tipping expected?",
+   "ex": "Is it expected to bring a gift?",
+   "lex": true
+  },
+  {
+   "id": "g.dont-stress",
+   "text": "don't stress",
+   "en": "Don't worry about it.",
+   "zh": "别有压力；别担心",
+   "reg": "casual",
+   "tone": "",
+   "ex": "You forgot? Don't stress, I've got extra.",
+   "lex": true
+  },
+  {
+   "id": "g.sit-down",
+   "text": "sit-down (restaurant)",
+   "en": "A restaurant with table service.",
+   "zh": "有服务员点餐的堂食餐厅",
+   "reg": "neutral",
+   "tone": "和 fast food、counter service 相对。",
+   "ex": "Let's go somewhere sit-down tonight.",
+   "lex": true
+  },
+  {
+   "id": "g.trust-me",
+   "text": "trust me",
+   "en": "Believe me.",
+   "zh": "相信我",
+   "reg": "casual",
+   "tone": "推销员和朋友都爱说。",
+   "ex": "Trust me, you'll love this place.",
+   "lex": true
+  },
+  {
+   "id": "g.im-good",
+   "text": "I'm good (, thanks)",
+   "en": "No thanks — I don't need it.",
+   "zh": "不用了，谢谢",
+   "reg": "casual",
+   "tone": "美式口语里 I'm good 常常是礼貌的拒绝。",
+   "ex": "Want a bag? — I'm good, thanks.",
+   "lex": true
+  },
+  {
+   "id": "g.had-to-ask",
+   "text": "had to ask",
+   "en": "I was required to ask (no pressure).",
+   "zh": "我总得问一下",
+   "reg": "casual",
+   "tone": "被拒绝后的轻松回应。",
+   "ex": "No dessert? No worries, had to ask.",
+   "lex": true
+  },
+  {
+   "id": "g.how-about-you",
+   "text": "how about you?",
+   "en": "And you? (returning the question)",
+   "zh": "你呢？",
+   "reg": "neutral",
+   "tone": "寒暄时礼尚往来。",
+   "ex": "I'm great, thanks. How about you?",
+   "lex": true
+  },
+  {
+   "id": "g.living-dream",
+   "text": "living the dream",
+   "en": "Ironic: things are just okay (or not great).",
+   "zh": "过着梦想中的生活（反话）",
+   "reg": "playful",
+   "tone": "被问近况时的经典调侃式回答。",
+   "ex": "How's work? — Oh, living the dream.",
+   "lex": true
+  },
+  {
+   "id": "g.all-set",
+   "text": "you're all set",
+   "en": "Everything is done; you're ready to go.",
+   "zh": "都办好了",
+   "reg": "neutral",
+   "tone": "服务行业结束时的标配。",
+   "ex": "Here's your receipt. You're all set.",
+   "lex": true
+  },
+  {
+   "id": "g.hang-in-there",
+   "text": "hang in there",
+   "en": "Keep going; stay strong.",
+   "zh": "坚持住",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Long week? Hang in there.",
+   "lex": true
+  },
+  {
+   "id": "g.good-call",
+   "text": "good call",
+   "en": "Good decision.",
+   "zh": "好主意；判断得对",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Bringing an umbrella was a good call.",
+   "lex": true
+  },
+  {
+   "id": "g.have-good-one",
+   "text": "have a good one",
+   "en": "Have a good day (casual goodbye).",
+   "zh": "祝你愉快",
+   "reg": "casual",
+   "tone": "美式告别高频语。",
+   "ex": "Thanks, man. Have a good one.",
+   "lex": true
+  },
+  {
+   "id": "g.buzz",
+   "text": "(my phone) is buzzing",
+   "en": "Vibrating with messages or calls.",
+   "zh": "（手机）响个不停",
+   "reg": "casual",
+   "tone": "",
+   "ex": "My phone's been buzzing all morning.",
+   "lex": true
+  },
+  {
+   "id": "g.come-get",
+   "text": "come get (us)",
+   "en": "Come and pick us up.",
+   "zh": "来接（我们）",
+   "reg": "casual",
+   "tone": "口语里 come and get 常省掉 and。",
+   "ex": "Can you come get me at the station?",
+   "lex": true
+  },
+  {
+   "id": "g.discount",
+   "text": "give (someone) a discount",
+   "en": "Lower the price for someone.",
+   "zh": "给（某人）打折",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "He gave me a discount because I'm a teacher.",
+   "lex": true
+  },
+  {
+   "id": "g.whole-reason",
+   "text": "the whole reason (I…)",
+   "en": "The only / main reason.",
+   "zh": "（我……的）全部理由",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Pizza is the whole reason I came.",
+   "lex": true
+  },
+  {
+   "id": "g.everyone-wins",
+   "text": "everyone wins",
+   "en": "The result is good for everybody.",
+   "zh": "皆大欢喜",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "You cook, I wash up. Everyone wins.",
+   "lex": true
+  },
+  {
+   "id": "g.shut-up",
+   "text": "shut (someone) up",
+   "en": "Make someone stop talking.",
+   "zh": "让（某人）闭嘴",
+   "reg": "casual",
+   "tone": "注意：直接对人说 Shut up 很不礼貌，但朋友间的 Shut up! 也可以是“不会吧！”",
+   "ex": "The view shut everyone up.",
+   "lex": true
+  },
+  {
+   "id": "g.back-away",
+   "text": "back away (slowly)",
+   "en": "Move backward, away from something.",
+   "zh": "（慢慢）后退",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "If you see a bear, back away slowly.",
+   "lex": true
+  },
+  {
+   "id": "g.amble",
+   "text": "amble",
+   "en": "Walk slowly and relaxedly.",
+   "zh": "慢悠悠地走",
+   "reg": "neutral",
+   "tone": "书面一点的词。",
+   "ex": "We ambled along the river after dinner.",
+   "lex": true
+  },
+  {
+   "id": "g.all-this-way",
+   "text": "come all this way",
+   "en": "Travel a long distance (to be here).",
+   "zh": "大老远跑来",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Thank you for coming all this way.",
+   "lex": true
+  },
+  {
+   "id": "g.stop-it",
+   "text": "stop it (, you're making me blush)",
+   "en": "Said when someone's compliments embarrass you.",
+   "zh": "别说了（我都不好意思了）",
+   "reg": "playful",
+   "tone": "",
+   "ex": "You're the best teacher ever. — Stop it.",
+   "lex": true
+  },
+  {
+   "id": "g.we-see",
+   "text": "then we see",
+   "en": "We'll decide later (non-native, charming English).",
+   "zh": "然后再说",
+   "reg": "casual",
+   "tone": "地道说法是 We'll see.",
+   "ex": "We'll see how you feel tomorrow.",
+   "lex": true
+  },
+  {
+   "id": "g.loud-person",
+   "text": "I'm a loud person",
+   "en": "I talk loudly by nature.",
+   "zh": "我嗓门就是大",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Sorry, I'm a loud person.",
+   "lex": true
+  },
+  {
+   "id": "g.in-a-hurry",
+   "text": "in a hurry",
+   "en": "Rushing; needing to be quick.",
+   "zh": "赶时间",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Sorry, I'm in a hurry.",
+   "lex": true
+  },
+  {
+   "id": "g.is-a-start",
+   "text": "(that) is a start",
+   "en": "It's not enough, but it's a beginning.",
+   "zh": "（这）算是个开始",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "You cleaned one shelf? Well, it's a start.",
+   "lex": true
+  },
+  {
+   "id": "g.good-for-you",
+   "text": "good for you",
+   "en": "I'm happy for you / well done.",
+   "zh": "真好；替你高兴",
+   "reg": "neutral",
+   "tone": "语气不同，有时显得疏远甚至讽刺。",
+   "ex": "You got the job? Good for you!",
+   "lex": true
+  },
+  {
+   "id": "g.bad-timing",
+   "text": "bad timing",
+   "en": "It happened at an inconvenient moment.",
+   "zh": "时机不巧",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "You called during my nap. Bad timing.",
+   "lex": true
+  },
+  {
+   "id": "g.its-fine",
+   "text": "it's fine",
+   "en": "Okay (but often means: not really okay).",
+   "zh": "还行；没事（其实不太行）",
+   "reg": "casual",
+   "tone": "语气是关键：美国人说 it's fine 时常常并不 fine。",
+   "ex": "The hotel? It's fine.",
+   "lex": true
+  },
+  {
+   "id": "g.blame",
+   "text": "I'm blaming you",
+   "en": "It's your fault (joking).",
+   "zh": "我怪你哦",
+   "reg": "playful",
+   "tone": "",
+   "ex": "If this movie is bad, I'm blaming you.",
+   "lex": true
+  },
+  {
+   "id": "g.credit",
+   "text": "take (full) credit",
+   "en": "Say something good was (all) your work.",
+   "zh": "（全部）功劳归自己",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "She did the work, but he took the credit.",
+   "lex": true
+  },
+  {
+   "id": "g.dont-ask",
+   "text": "don't ask",
+   "en": "It's a long or embarrassing story.",
+   "zh": "别问了",
+   "reg": "casual",
+   "tone": "",
+   "ex": "What happened to your hair? — Don't ask.",
+   "lex": true
+  },
+  {
+   "id": "g.too-polite",
+   "text": "too polite for (this city)",
+   "en": "So polite it seems out of place here.",
+   "zh": "对（这座城市）来说太客气了",
+   "reg": "playful",
+   "tone": "",
+   "ex": "You said please to the bus driver? Too polite for this city.",
+   "lex": true
+  },
+  {
+   "id": "g.the-worst",
+   "text": "you're the worst",
+   "en": "Affectionate teasing between friends.",
+   "zh": "你最讨厌了（亲昵）",
+   "reg": "playful",
+   "tone": "语气亲昵时是玩笑，不是真的骂人。",
+   "ex": "You ate my fries? You're the worst.",
+   "lex": true
+  },
+  {
+   "id": "g.good-time",
+   "text": "make good time",
+   "en": "Travel faster than expected.",
+   "zh": "（赶路）进度很快",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "No traffic — we're making good time.",
+   "lex": true
+  }
+ ]
+}

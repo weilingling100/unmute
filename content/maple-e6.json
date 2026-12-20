@@ -1,0 +1,406 @@
+{
+ "id": "maple-e6",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Spring on Maple",
+ "order": 1,
+ "title": "Super Bowl Sunday",
+ "tagline": "Wings, trash talk and a sport you still don't fully understand.",
+ "when": "Sunday, February 7, 3:30 PM",
+ "cast": {
+  "marcus": {
+   "name": "Marcus",
+   "bio": "History teacher and basketball coach. Dad of twins. Deadpan to a fault.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "work",
+    "playful"
+   ]
+  },
+  "jim": {
+   "name": "Jim",
+   "bio": "Carol's husband. Grills year-round. Speaks mostly in Broncos statistics.",
+   "color": "#E07A5F",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  },
+  "jess": {
+   "name": "Jess",
+   "bio": "Teaches Spanish down the hall at Westridge High. Brutally honest, terrible at dating apps, your favorite person in Denver.",
+   "color": "#3D7EA6",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "carol": {
+   "name": "Carol",
+   "bio": "Your landlady. 67, retired school nurse, says \"oh, for Pete's sake\" and means it lovingly.",
+   "color": "#B56576",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "dwayne": {
+   "name": "Dwayne",
+   "bio": "Marcus's brother-in-law. Kansas City fan. Lives for this.",
+   "color": "#C1121F",
+   "rel": "acquaintance",
+   "reg": [
+    "casual",
+    "slang",
+    "playful"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "Super Bowl at my place. Kickoff 4:30. Bring a snack and an opinion. The opinion can be wrong. Mine won't be.",
+   "tr": "超级碗在我家看。4点半开球。带一份零食和一个观点。观点可以是错的。我的不会。",
+   "gl": [
+    [
+     "Kickoff",
+     "g.kickoff",
+     "开球。"
+    ]
+   ],
+   "from": "marcus",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Who you got?",
+   "tr": "你押谁？",
+   "gl": [
+    [
+     "Who you got?",
+     "g.who-you-got",
+     "“你支持哪队？”——体育口语。"
+    ]
+   ],
+   "from": "jim",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "The team with the better halftime snacks.",
+     "tr": "中场零食更好的那支队。",
+     "next": "t_joke",
+     "tone": "joke"
+    },
+    {
+     "text": "Whoever's playing against Kansas City. That's what Jim taught me.",
+     "tr": "谁跟堪萨斯城打我就支持谁。这是 Jim 教我的。",
+     "next": "t_jim",
+     "tone": "loyal",
+     "set": {
+      "jim_proud": true
+     }
+    },
+    {
+     "text": "I honestly have no idea who's playing.",
+     "tr": "说实话我都不知道谁在比赛。",
+     "next": "t_honest",
+     "tone": "honest"
+    }
+   ],
+   "free": true,
+   "prompt": "\"Who you got?\""
+  },
+  "t_joke": {
+   "t": "msg",
+   "next": "party",
+   "text": "That's not how it works. But I respect it.",
+   "tr": "不是这么算的。但我尊重。",
+   "from": "jim",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "t_jim": {
+   "t": "msg",
+   "next": "party",
+   "text": "…Carol, she's ready.",
+   "tr": "……Carol，她准备好了。",
+   "from": "jim",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "t_honest": {
+   "t": "msg",
+   "next": "party",
+   "text": "Doesn't matter. Nobody watches for the game. We watch for the commercials and to yell.",
+   "tr": "无所谓。没人是为了比赛看的。我们是为了广告和大喊大叫。",
+   "from": "jim",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "party": {
+   "t": "scene",
+   "next": "m1",
+   "text": "Marcus's living room: a TV the size of a wall, forty wings, a seven-layer dip, two twins in jerseys and Jess explaining the rules wrong with great confidence.",
+   "tr": "Marcus 家的客厅：一台有一面墙那么大的电视、四十个鸡翅、一份七层蘸酱、两个穿着球衣的双胞胎，还有 Jess 非常自信地讲错着比赛规则。"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "m1.2",
+   "text": "Okay, football in thirty seconds. They have four tries to go ten yards. If they make it, they get four more. If not, the other team gets the ball. Everything else is yelling.",
+   "tr": "好，三十秒讲完橄榄球。他们有四次机会推进十码。成功了就再给四次。不成功，球就归对方。其他的都是大喊大叫。",
+   "gl": [
+    [
+     "in thirty seconds",
+     "g.in-seconds",
+     "“三十秒讲完”——快速解释。"
+    ]
+   ],
+   "from": "marcus"
+  },
+  "m1.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "And a touchdown is six points. And then a kick is one more. And then sometimes they do two. Nobody knows why.",
+   "tr": "触地得分是六分。然后踢球再加一分。然后有时候他们改成两分。没人知道为什么。",
+   "from": "jess"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "So it's like chess, but everyone is the size of a refrigerator.",
+     "tr": "所以就像下象棋，只不过每个人都有冰箱那么大。",
+     "next": "f_chess",
+     "tone": "joke"
+    },
+    {
+     "text": "Why do they stop every eight seconds?",
+     "tr": "他们为什么每八秒就停一次？",
+     "next": "f_why",
+     "tone": "curious"
+    }
+   ],
+   "free": true,
+   "prompt": "Football in thirty seconds"
+  },
+  "f_chess": {
+   "t": "msg",
+   "next": "trash",
+   "text": "That's… actually the best explanation I've ever heard. I'm stealing it for class.",
+   "tr": "这……其实是我听过最好的解释。我要偷去上课用。",
+   "gl": [
+    [
+     "I'm stealing it",
+     "g.stealing-it",
+     "“我要借用这个说法”——夸奖。"
+    ]
+   ],
+   "from": "marcus"
+  },
+  "f_why": {
+   "t": "msg",
+   "next": "trash",
+   "text": "Commercials. It's a three-hour show with some football in it.",
+   "tr": "广告。这是一个三小时的节目，中间夹了点橄榄球。",
+   "from": "marcus"
+  },
+  "trash": {
+   "t": "scene",
+   "next": "dw",
+   "text": "Second quarter. Marcus's brother-in-law, Dwayne, is a Kansas City fan. Every time his team scores, he looks directly at you.",
+   "tr": "第二节。Marcus 的姐夫 Dwayne 是堪萨斯城队的球迷。每次他的球队得分，他都直勾勾地看着你。"
+  },
+  "dw": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Hey, teacher! Your team's getting cooked. You want a tissue?",
+   "tr": "嘿，老师！你的球队被打惨了。要纸巾吗？",
+   "gl": [
+    [
+     "getting cooked",
+     "g.get-cooked",
+     "俚语：被打得很惨。"
+    ]
+   ],
+   "from": "dwayne"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"It's halftime, Dwayne. Talk to me in the fourth quarter.\"",
+     "tr": "“现在才中场，Dwayne。第四节再来跟我说。”",
+     "next": "tt_cool",
+     "tone": "confident trash talk",
+     "set": {
+      "trash": "cool"
+     }
+    },
+    {
+     "text": "\"I'll take the tissue. And your wings.\"",
+     "tr": "“纸巾我要了。还有你的鸡翅。”",
+     "next": "tt_funny",
+     "tone": "funny",
+     "set": {
+      "trash": "funny"
+     }
+    },
+    {
+     "text": "\"I don't even know what's happening, so I'm not sad.\"",
+     "tr": "“我根本不知道发生了什么，所以我不难过。”",
+     "next": "tt_honest",
+     "tone": "honest",
+     "set": {
+      "trash": "honest"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Trash talk"
+  },
+  "tt_cool": {
+   "t": "msg",
+   "next": "half",
+   "text": "OHHH. She's got jokes. Dwayne, she's got jokes.",
+   "tr": "哦——她会怼人。Dwayne，她会怼人。",
+   "gl": [
+    [
+     "She's got jokes",
+     "g.got-jokes",
+     "“她挺会说笑的嘛”——夸人反击得好。"
+    ]
+   ],
+   "from": "marcus"
+  },
+  "tt_funny": {
+   "t": "msg",
+   "next": "half",
+   "text": "Dwayne, she just took your wings. You let her take your wings.",
+   "tr": "Dwayne，她刚抢了你的鸡翅。你就让她抢了你的鸡翅。",
+   "from": "jess"
+  },
+  "tt_honest": {
+   "t": "msg",
+   "next": "half",
+   "text": "…That's the most peaceful thing anyone's ever said at a Super Bowl party.",
+   "tr": "……这是超级碗派对上有人说过最平和的一句话。",
+   "from": "dwayne"
+  },
+  "half": {
+   "t": "scene",
+   "next": "fourth",
+   "text": "The halftime show is fireworks, a pop star suspended from wires and a dance routine so precise that Jess cries a little. Carol texts: \"Jim says your team is going to come back. He's never wrong. He's often wrong.\"",
+   "tr": "中场秀有烟花、一位吊在钢丝上的流行歌星，还有一段精准到让 Jess 稍微哭了一下的舞蹈。Carol 发来消息：“Jim 说你的球队会反超。他从来没错过。他经常出错。”"
+  },
+  "fourth": {
+   "t": "scene",
+   "next": "c4",
+   "text": "Fourth quarter, eleven seconds left, down by four. The room is standing. Marcus is holding a wing like a prayer.",
+   "tr": "第四节，还剩十一秒，落后四分。全屋的人都站起来了。Marcus 像祈祷一样举着一个鸡翅。"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Yell \"LET'S GO!\" with everyone, even though you're not sure where they're going.",
+     "tr": "跟着大家一起喊“冲啊！”——虽然你也不确定他们要冲到哪儿去。",
+     "next": "w_yell",
+     "tone": "all in",
+     "set": {
+      "yelled": true
+     }
+    },
+    {
+     "text": "Cover your eyes. You can't watch.",
+     "tr": "捂住眼睛。你不敢看。",
+     "next": "w_cover",
+     "tone": "nervous"
+    }
+   ],
+   "free": true,
+   "prompt": "Eleven seconds left"
+  },
+  "w_yell": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Touchdown. The room explodes. One of the twins hugs you. Dwayne lies down on the floor. You understand nothing and everything.",
+   "tr": "触地得分。屋子炸了。双胞胎中的一个抱住了你。Dwayne 躺倒在地板上。你什么都不懂，又什么都懂了。"
+  },
+  "w_cover": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You hear the touchdown before you see it: a sound like forty people falling down stairs in joy. Marcus is crying. \"I'm not crying,\" he says. \"It's the wings.\"",
+   "tr": "你先听到了触地得分，才看到：一种像四十个人高兴地滚下楼梯的声音。Marcus 哭了。“我没哭，”他说，“是鸡翅太辣了。”"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "jim_proud",
+    "trash=cool",
+    "yelled"
+   ],
+   "then": "end_jim",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "trash=funny"
+   ],
+   "then": "end_wings",
+   "else": "end_commercials"
+  },
+  "end_jim": {
+   "t": "end",
+   "title": "Jim was right",
+   "text": "Back on Maple, Jim is waiting on the porch in the cold, grinning. \"Told you,\" he says, and hands you a Broncos hat that, Carol explains later, he bought in August \"just in case.\"",
+   "hidden": true,
+   "zh": "回到枫树街，Jim 在寒风里的门廊上等着，咧着嘴笑。“我早说了吧，”他说，然后递给你一顶野马队的帽子。Carol 后来解释说，那是他八月就买好的，“以防万一”。"
+  },
+  "end_wings": {
+   "t": "end",
+   "title": "Dwayne's wings",
+   "text": "Dwayne gives you his last wing at the end, which, Marcus says, is the highest honor in his family.",
+   "zh": "最后 Dwayne 把他的最后一个鸡翅给了你。Marcus 说，这是他们家最高的荣誉。"
+  },
+  "end_commercials": {
+   "t": "end",
+   "title": "Mostly commercials",
+   "text": "Your favorite part was the commercial with the dog and the horse. Jess says that's the correct answer.",
+   "zh": "你最喜欢的部分是那支有狗和马的广告。Jess 说这就是正确答案。"
+  }
+ }
+}

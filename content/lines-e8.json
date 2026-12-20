@@ -1,0 +1,409 @@
+{
+ "id": "lines-e8",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Picked Up",
+ "order": 3,
+ "title": "We should grab coffee",
+ "tagline": "Everyone in LA wants to grab coffee. Almost nobody grabs coffee.",
+ "when": "Thursday, 4:30 PM",
+ "cast": {
+  "gabe": {
+   "name": "Gabe",
+   "bio": "26. Staff writer. First TV job. Says \"no worries!\" while visibly worrying.",
+   "color": "#E76F51",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "playful"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "ruth": {
+   "name": "Ruth",
+   "bio": "64. Has written for eleven sitcoms. Roasts everyone. Brings soup when you're sick.",
+   "color": "#9D4EDD",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "t1",
+   "text": "hey, we should grab coffee sometime! like, outside of work. no pressure",
+   "tr": "嘿，我们找时间喝杯咖啡吧！就是，工作之外。没压力",
+   "gl": [
+    [
+     "we should grab coffee sometime",
+     "g.grab-coffee",
+     "通常是客套，但要看语境。"
+    ],
+    [
+     "no pressure",
+     "p.no-pressure",
+     "别有压力，随你"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A friendly phrase. It doesn't really mean coffee.",
+     "tr": "只是客套话。不是真的要喝咖啡。",
+     "next": "c_polite",
+     "set": {
+      "t1": "polite"
+     }
+    },
+    {
+     "text": "He means it. He wants to talk about something.",
+     "tr": "他是认真的。他有事想说。",
+     "next": "c_real",
+     "set": {
+      "t1": "real"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "we should grab coffee sometime! no pressure",
+   "saidTr": "我们找时间喝杯咖啡吧！没压力",
+   "meant": "Usually \"we should grab coffee sometime\" is a polite nothing. But Gabe texted it, unprompted, at 4:30 on a Thursday, with \"outside of work.\" That's specific. He had something to say.",
+   "meantZh": "通常“找时间喝杯咖啡”只是客套。但 Gabe 是在周四下午4:30主动发消息说的，还特意加了“工作之外”。这很具体。他有话要说。",
+   "prompt": "How do you take it?"
+  },
+  "c_polite": {
+   "t": "say",
+   "next": "c_polite.2",
+   "text": "totally! sometime!",
+   "tr": "一定！找时间！",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c_polite.2": {
+   "t": "msg",
+   "next": "ruth",
+   "text": "cool cool",
+   "tr": "好的好的",
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c_real": {
+   "t": "say",
+   "next": "c_real.2",
+   "text": "I'd love that. Tomorrow before work? 8:30?",
+   "tr": "好啊。明天上班前？8点半？",
+   "gl": [
+    [
+     "love that",
+     "g.love-that",
+     "很喜欢（真喜欢还是客气，看下文）"
+    ]
+   ],
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c_real.2": {
+   "t": "msg",
+   "next": "cafe",
+   "text": "oh. ok. yes. I know a place",
+   "tr": "哦。好。行。我知道一个地方",
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "ruth": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Is Gabe okay? He's been eating almonds one at a time again. That's his tell.",
+   "tr": "Gabe 还好吗？他又开始一颗一颗地吃杏仁了。那是他的破绽。",
+   "gl": [
+    [
+     "his tell",
+     "g.tell",
+     "暴露真实情绪的小动作（来自扑克）。"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"He asked me to grab coffee. Maybe I should actually do it.\"",
+     "tr": "“他约我喝咖啡。也许我真的该去。”",
+     "next": "cafe",
+     "tone": "follow up",
+     "set": {
+      "late": true
+     }
+    },
+    {
+     "text": "\"He's probably just tired.\"",
+     "tr": "“他可能只是累了。”",
+     "next": "nocafe",
+     "tone": "let it be"
+    }
+   ],
+   "free": true,
+   "prompt": "Ruth notices"
+  },
+  "nocafe": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Two weeks later, Gabe gives notice. He's been offered a job on another show. Everyone is surprised. Ruth isn't. \"The almonds,\" she says.",
+   "tr": "两周后，Gabe 提出了辞职。另一部剧给了他一份工作。所有人都很惊讶。Ruth 不惊讶。“杏仁，”她说。",
+   "gl": [
+    [
+     "gives notice",
+     "g.give-notice",
+     "提出辞职（提前通知）。"
+    ]
+   ]
+  },
+  "cafe": {
+   "t": "scene",
+   "next": "g1",
+   "text": "A café in Silver Lake where the coffee costs nine dollars and comes with a speech. Gabe orders a drink he can't pronounce and doesn't touch it.",
+   "tr": "银湖区的一家咖啡馆，一杯咖啡九美元，还附带一段介绍。Gabe 点了一杯他自己都念不出名字的饮料，一口没喝。"
+  },
+  "g1": {
+   "t": "msg",
+   "next": "g1.2",
+   "text": "So, okay. Don't freak out. I got an offer. From another show. More money, a bigger title. They need an answer Monday.",
+   "tr": "那个，好。别慌。我拿到了一个offer。另一部剧的。钱更多，职位更高。他们要我周一答复。",
+   "gl": [
+    [
+     "Don't freak out",
+     "g.freak-out",
+     "别慌、别激动。"
+    ]
+   ],
+   "from": "gabe"
+  },
+  "g1.2": {
+   "t": "msg",
+   "next": "t2",
+   "text": "And I feel like a traitor? Dana gave me my first job. But honestly, I'm not sure she even notices me. I'm the page 22 guy.",
+   "tr": "而且我觉得自己像个叛徒？Dana 给了我第一份工作。但说实话，我都不确定她有没有注意到我。我就是那个第22页的家伙。",
+   "from": "gabe"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's joking about page 22 again.",
+     "tr": "他又在拿第22页开玩笑。",
+     "next": "gt_joke",
+     "set": {
+      "t2": "joke"
+     }
+    },
+    {
+     "text": "He doesn't really want to leave. He wants to feel valued.",
+     "tr": "他其实不想走。他想被重视。",
+     "next": "gt_valued",
+     "set": {
+      "t2": "valued"
+     },
+     "hit": true
+    },
+    {
+     "text": "He's already decided to go.",
+     "tr": "他已经决定要走了。",
+     "next": "gt_gone",
+     "set": {
+      "t2": "gone"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "I'm not sure she even notices me. I'm the page 22 guy.",
+   "saidTr": "我都不确定她有没有注意到我。我就是那个第22页的家伙。",
+   "meant": "People who have decided to leave don't ask whether their boss notices them. Gabe wasn't asking for permission to go — he was asking whether he matters here.",
+   "meantZh": "已经决定要走的人，不会去问老板有没有注意到自己。Gabe 不是在征求离开的许可——他是在问自己在这里重不重要。",
+   "prompt": "How do you take it?"
+  },
+  "gt_joke": {
+   "t": "scene",
+   "next": "c3",
+   "text": "You laugh. He laughs too, a beat late.",
+   "tr": "你笑了。他也笑了，慢了半拍。"
+  },
+  "gt_valued": {
+   "t": "scene",
+   "next": "c3",
+   "text": "You notice he hasn't touched the drink. He's been waiting for someone to say he's good at this.",
+   "tr": "你注意到他一口饮料都没喝。他一直在等有人告诉他，他很擅长这份工作。"
+  },
+  "gt_gone": {
+   "t": "scene",
+   "next": "c3",
+   "text": "You start thinking about who'll replace him. Then you see his face and stop.",
+   "tr": "你开始想谁会接替他。然后你看到他的表情，停住了。"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Taking a better job isn't betrayal. That's just a career. But before you decide — have you told Dana what you just told me?\"",
+     "tr": "“接受更好的工作不是背叛。那只是职业发展。但在你决定之前——你有没有把你刚才跟我说的话告诉 Dana？”",
+     "next": "g_tell",
+     "tone": "honest advice",
+     "set": {
+      "gabe": "tell"
+     }
+    },
+    {
+     "text": "\"Take it. You deserve more.\"",
+     "tr": "“接吧。你值得更好的。”",
+     "next": "g_take",
+     "tone": "go",
+     "set": {
+      "gabe": "take"
+     }
+    },
+    {
+     "text": "\"Stay. The show needs you.\"",
+     "tr": "“留下。这部剧需要你。”",
+     "next": "g_stay",
+     "tone": "stay",
+     "set": {
+      "gabe": "stay"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Gabe's offer"
+  },
+  "g_tell": {
+   "t": "msg",
+   "next": "dana",
+   "text": "Tell Dana? Like, with words? To her face? …Oh my god. Okay. I'm going to do the scariest thing I've ever done.",
+   "tr": "告诉 Dana？就是，用嘴说？当着她的面？……天哪。好吧。我要去做我这辈子最吓人的一件事了。",
+   "from": "gabe"
+  },
+  "g_take": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Yeah. Yeah, you're right. Thank you. I'll tell her Monday. Will you… be there? Like, nearby?",
+   "tr": "嗯。嗯，你说得对。谢谢你。我周一跟她说。你能……在场吗？就是，在附近？",
+   "from": "gabe"
+  },
+  "g_stay": {
+   "t": "msg",
+   "next": "endg",
+   "text": "You think? …Okay. Maybe. I'll think about it. Thanks for the nine-dollar coffee. I mean, I paid. But thanks.",
+   "tr": "你觉得？……好吧。也许吧。我考虑考虑。谢谢这杯九美元的咖啡。我是说，是我付的钱。不过还是谢谢。",
+   "from": "gabe",
+   "alts": [
+    {
+     "text": "You think? …Okay. Let me circle back on that. Thanks for the nine-dollar coffee. I mean, I paid. But thanks.",
+     "tr": "你觉得？……好吧。我回头再想想。谢谢这杯九美元的咖啡。我是说，是我付的钱。不过还是谢谢。",
+     "gl": [
+      [
+       "circle back",
+       "p.circle-back",
+       "职场用语，这里用在了生活里。"
+      ]
+     ]
+    }
+   ]
+  },
+  "dana": {
+   "t": "msg",
+   "next": "endg",
+   "text": "(Friday, to Gabe, overheard through a door) …I didn't say anything because I assumed you knew. You're on this show because you're good, Gabe. I'm terrible at saying that. I'm saying it now.",
+   "tr": "（周五，对 Gabe，隔着门听到的）……我什么都没说，是因为我以为你知道。你在这部剧里是因为你很优秀，Gabe。我很不擅长说这种话。我现在说了。",
+   "from": "dana"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "t1=real",
+    "gabe=tell"
+   ],
+   "then": "end_promo",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "gabe=take"
+   ],
+   "then": "end_goodbye",
+   "else": "end_almonds"
+  },
+  "end_promo": {
+   "t": "end",
+   "title": "Story editor",
+   "text": "Monday morning, there's a new name on the whiteboard under STORY EDITOR: Gabe. He stayed. Dana gave him the promotion herself, and he cried in the parking garage, and only you know.",
+   "hidden": true,
+   "zh": "周一早上，白板上“故事编辑”下面多了一个名字：Gabe。他留下了。Dana 亲自给了他这次升职，他在停车楼里哭了，只有你知道。"
+  },
+  "end_goodbye": {
+   "t": "end",
+   "title": "A good goodbye",
+   "text": "Gabe's last day has a cake that says GOOD LUCK (SORRY ABOUT PAGE 22). He leaves the room better than he found it, which is all anyone can do.",
+   "zh": "Gabe 最后一天的蛋糕上写着“祝你好运（第22页的事抱歉了）”。他离开时，这间屋子比他来时更好——这已经是一个人能做到的全部了。"
+  },
+  "end_almonds": {
+   "t": "end",
+   "title": "The almonds",
+   "text": "Ruth puts a new bowl of almonds on the table. \"Watch the almonds,\" she tells you. \"The almonds always know.\"",
+   "zh": "Ruth 在桌上放了一碗新的杏仁。“盯着杏仁，”她对你说，“杏仁什么都知道。”"
+  }
+ }
+}

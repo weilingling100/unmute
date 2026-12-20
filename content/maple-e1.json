@@ -1,0 +1,517 @@
+{
+ "id": "maple-e1",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall on Maple",
+ "order": 1,
+ "title": "Welcome to the neighborhood",
+ "tagline": "A basement apartment, a zucchini bread and the question \"How are you?\"",
+ "when": "Saturday, August 16, 2:10 PM",
+ "cast": {
+  "carol": {
+   "name": "Carol",
+   "bio": "Your landlady. 67, retired school nurse, says \"oh, for Pete's sake\" and means it lovingly.",
+   "color": "#B56576",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "jim": {
+   "name": "Jim",
+   "bio": "Carol's husband. Grills year-round. Speaks mostly in Broncos statistics.",
+   "color": "#E07A5F",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  },
+  "deb": {
+   "name": "Deb",
+   "bio": "Across the street. Runs the neighborhood group text. Knows everything before it happens.",
+   "color": "#6D597A",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "jess": {
+   "name": "Jess",
+   "bio": "Teaches Spanish down the hall at Westridge High. Brutally honest, terrible at dating apps, your favorite person in Denver.",
+   "color": "#3D7EA6",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "c1",
+   "text": "Denver, August. The sky is enormous and the air is so dry your lips crack on the way from the taxi to the door. 1427 Maple Street: a brick house, a porch swing and a sign that says \"BLESS THIS MESS.\"",
+   "tr": "丹佛，八月。天空大得出奇，空气干到你从出租车走到门口的路上嘴唇就裂了。枫树街1427号：一栋砖房、一架门廊秋千，还有一块写着“愿上帝保佑这一团乱”的牌子。"
+  },
+  "c1": {
+   "t": "msg",
+   "next": "c1.2",
+   "text": "You made it! Come in, come in. Oh, for Pete's sake, let Jim get that suitcase. Jim!",
+   "tr": "你到了！快进来，快进来。哎哟，让 Jim 来拿箱子。Jim！",
+   "gl": [
+    [
+     "for Pete's sake",
+     "g.petes-sake",
+     "温和的感叹，老一辈美国人的口头禅。"
+    ]
+   ],
+   "from": "carol"
+  },
+  "c1.2": {
+   "t": "msg",
+   "next": "c1c",
+   "text": "So, how was your flight? How are you doing? You must be wiped out.",
+   "tr": "航班怎么样？你还好吗？你一定累坏了吧。",
+   "gl": [
+    [
+     "wiped out",
+     "g.wiped-out",
+     "累坏了、筋疲力尽。"
+    ]
+   ],
+   "from": "carol"
+  },
+  "c1c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Good, thanks! A little tired. How are you?",
+     "tr": "挺好的，谢谢！有点累。您呢？",
+     "next": "c1a",
+     "tone": "the American way",
+     "set": {
+      "smalltalk": "easy"
+     }
+    },
+    {
+     "text": "Honestly? Wiped out. Eleven hours, two airports and one crying baby. But I'm so happy to be here.",
+     "tr": "说实话？累坏了。十一个小时、两个机场、一个哭个不停的婴儿。不过来到这儿我真的很开心。",
+     "gl": [
+      [
+       "Wiped out",
+       "g.wiped-out",
+       "累坏了"
+      ]
+     ],
+     "next": "c1b",
+     "tone": "honest",
+     "set": {
+      "smalltalk": "honest"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "\"How are you doing?\""
+  },
+  "c1a": {
+   "t": "msg",
+   "next": "tour",
+   "text": "Oh, good. Well, I'm just tickled you're here. Let me show you the place.",
+   "tr": "哦，那就好。我真高兴你来了。我带你看看房子。",
+   "gl": [
+    [
+     "tickled",
+     "g.tickled",
+     "老派说法：非常高兴。"
+    ]
+   ],
+   "from": "carol"
+  },
+  "c1b": {
+   "t": "msg",
+   "next": "tour",
+   "text": "Oh, honey. The baby always sits behind you, doesn't it? Come on. I put cookies downstairs.",
+   "tr": "哦，亲爱的。那个婴儿总是坐在你后面，对吧？来吧。我在楼下放了饼干。",
+   "from": "carol"
+  },
+  "tour": {
+   "t": "scene",
+   "next": "jim",
+   "text": "The basement apartment has a tiny kitchen, a window at sidewalk level and a framed photo of a dog named Biscuit who, Carol explains, \"passed in 2019 but still lives here spiritually.\"",
+   "tr": "地下室公寓有一个小厨房、一扇和人行道齐平的窗户，还有一张镶框的狗狗照片，狗叫 Biscuit。Carol 解释说，它“2019年走了，但精神上还住在这儿”。"
+  },
+  "jim": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Jim. Nice to meet you. Quick question, and it's important: are you a Broncos fan?",
+   "tr": "我是 Jim。很高兴认识你。问个问题，很重要：你是野马队的球迷吗？",
+   "gl": [
+    [
+     "Quick question",
+     "g.quick-question",
+     "问个小问题"
+    ]
+   ],
+   "from": "jim"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I will be by Sunday. Teach me.",
+     "tr": "到周日就是了。教我吧。",
+     "next": "j_fan",
+     "tone": "game",
+     "set": {
+      "jim": "fan"
+     }
+    },
+    {
+     "text": "I have to be honest — I don't know what a Bronco is.",
+     "tr": "我得说实话——我不知道野马是什么。",
+     "gl": [
+      [
+       "be honest",
+       "g.be-honest",
+       "说实话"
+      ]
+     ],
+     "next": "j_honest",
+     "tone": "honest",
+     "set": {
+      "jim": "honest"
+     }
+    },
+    {
+     "text": "Is that the basketball team?",
+     "tr": "是那支篮球队吗？",
+     "next": "j_wrong",
+     "tone": "oops",
+     "set": {
+      "jim": "honest"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Jim's question"
+  },
+  "j_fan": {
+   "t": "msg",
+   "next": "deb",
+   "text": "Good answer. Sundays, my porch, 2 PM. I'll explain everything. It'll take about four years.",
+   "tr": "好回答。周日下午2点，我家门廊。我会把一切都解释给你听。大概要四年。",
+   "from": "jim"
+  },
+  "j_honest": {
+   "t": "msg",
+   "next": "deb",
+   "text": "A horse. An angry horse. That's football. We'll work on it.",
+   "tr": "一匹马。一匹愤怒的马。那是橄榄球。我们慢慢来。",
+   "from": "jim"
+  },
+  "j_wrong": {
+   "t": "msg",
+   "next": "j_wrong.2",
+   "text": "…",
+   "tr": "……",
+   "from": "jim"
+  },
+  "j_wrong.2": {
+   "t": "msg",
+   "next": "deb",
+   "text": "Jim, breathe. She's new.",
+   "tr": "Jim，深呼吸。她刚来。",
+   "from": "carol"
+  },
+  "deb": {
+   "t": "scene",
+   "next": "deb2",
+   "text": "4:30 PM. A knock. A woman in a sun visor is holding a loaf of zucchini bread like an offering.",
+   "tr": "下午4:30。有人敲门。一个戴着遮阳帽的女人捧着一条西葫芦面包，像捧着贡品。"
+  },
+  "deb2": {
+   "t": "msg",
+   "next": "deb2.2",
+   "text": "Hiii! I'm Deb, across the street, the yellow house with the flag. I run the neighborhood group text. Welcome to Maple!",
+   "tr": "嗨——！我是 Deb，住对面，挂着旗子的那栋黄房子。我管着街坊的群聊。欢迎来到枫树街！",
+   "from": "deb"
+  },
+  "deb2.2": {
+   "t": "msg",
+   "next": "r1",
+   "text": "So what brings you to Denver? Carol said teacher? Where are you from originally? Are you here by yourself?",
+   "tr": "那么，你为什么来丹佛呀？Carol 说你是老师？你老家是哪儿的？你一个人来的吗？",
+   "gl": [
+    [
+     "what brings you to",
+     "g.what-brings",
+     "“你为什么来……”——比 why are you here 礼貌得多。"
+    ],
+    [
+     "originally",
+     "g.originally",
+     "“原本是哪里人”。"
+    ]
+   ],
+   "from": "deb"
+  },
+  "r1": {
+   "t": "read",
+   "q": "Four questions in ten seconds. What's Deb doing?",
+   "opts": [
+    {
+     "text": "Being friendly — and gathering information for the group text.",
+     "fit": "likely",
+     "why": "Both are true. She's welcoming you, and she'll also know your whole story by tonight."
+    },
+    {
+     "text": "Interrogating you.",
+     "fit": "possible",
+     "why": "It feels like it. But she brought bread."
+    },
+    {
+     "text": "She's suspicious of you.",
+     "fit": "unlikely",
+     "why": "Suspicious people don't bake."
+    }
+   ],
+   "next": "c3",
+   "zh": "她在表示欢迎——同时也在为群聊收集信息。两样都是真的。"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm teaching Chinese at Westridge for a year. I'm from China, I've been living in Romania, and yes — just me. Thank you for the bread!",
+     "tr": "我在 Westridge 教一年中文。我是中国人，之前住在罗马尼亚，对——就我一个人。谢谢你的面包！",
+     "next": "d_all",
+     "tone": "open book",
+     "set": {
+      "deb": "open"
+     }
+    },
+    {
+     "text": "I'm a teacher at Westridge! Thank you so much for this. What's the best thing about living on Maple?",
+     "tr": "我在 Westridge 当老师！太谢谢你了。住在枫树街最好的是什么？",
+     "gl": [
+      [
+       "What's the best thing about",
+       "g.best-thing",
+       "把话题转回对方——小聊的好技巧。"
+      ]
+     ],
+     "next": "d_turn",
+     "tone": "turn it around",
+     "set": {
+      "deb": "turn"
+     }
+    },
+    {
+     "text": "Long story! I'll tell you sometime. This smells amazing.",
+     "tr": "说来话长！改天告诉你。这个闻起来太香了。",
+     "gl": [
+      [
+       "Long story",
+       "p.long-story",
+       "暂时不想细说时的万能回答。"
+      ]
+     ],
+     "next": "d_vague",
+     "tone": "keep it light",
+     "set": {
+      "deb": "vague"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Deb"
+  },
+  "d_all": {
+   "t": "msg",
+   "next": "jess",
+   "text": "Romania! Oh my gosh. I'm putting that in the group text. Don't worry, only good things.",
+   "tr": "罗马尼亚！我的天。我要把这个发到群里。别担心，只说好话。",
+   "gl": [
+    [
+     "only good things",
+     "g.only-good-things",
+     "说的都是好话"
+    ],
+    [
+     "Oh my gosh",
+     "g.oh-my-gosh",
+     "天哪"
+    ]
+   ],
+   "from": "deb"
+  },
+  "d_turn": {
+   "t": "msg",
+   "next": "jess",
+   "text": "Oh, the people, hands down. And the block party. And knowing whose dog is whose. You'll see.",
+   "tr": "哦，毫无疑问是人。还有街区派对。还有知道哪条狗是谁家的。你会明白的。",
+   "gl": [
+    [
+     "hands down",
+     "g.hands-down",
+     "毫无疑问。"
+    ]
+   ],
+   "from": "deb"
+  },
+  "d_vague": {
+   "t": "msg",
+   "next": "jess",
+   "text": "Ooh, a mystery. I love a mystery. I'll find out!",
+   "tr": "哦，一个谜。我喜欢谜。我会查出来的！",
+   "from": "deb"
+  },
+  "jess": {
+   "t": "msg",
+   "next": "jess.2",
+   "text": "hiii it's Jess from Westridge!! Principal Okafor gave me your number. I'm your hallway neighbor. Room 114. Spanish",
+   "tr": "嗨——我是 Westridge 的 Jess！！Okafor 校长给了我你的号码。我是你走廊上的邻居。114教室。西班牙语",
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "jess.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "tomorrow I'm taking you to get everything you need. you can't survive here on cookies and zucchini bread. trust me, I've tried",
+   "tr": "明天我带你去买你需要的所有东西。在这儿光靠饼干和西葫芦面包可活不下去。相信我，我试过",
+   "gl": [
+    [
+     "trust me, I've tried",
+     "g.ive-tried",
+     "自嘲式幽默：我亲自试过（失败了）。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "you're a lifesaver. what time?",
+     "tr": "你真是救星。几点？",
+     "gl": [
+      [
+       "you're a lifesaver",
+       "g.lifesaver",
+       "强烈的感谢。"
+      ]
+     ],
+     "next": "j_yes",
+     "tone": "yes",
+     "set": {
+      "jess": 1
+     }
+    },
+    {
+     "text": "how did you know about the zucchini bread",
+     "tr": "你怎么知道西葫芦面包的事",
+     "next": "j_how",
+     "tone": "suspicious",
+     "set": {
+      "jess": 1
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Jess"
+  },
+  "j_yes": {
+   "t": "msg",
+   "next": "endg",
+   "text": "10am. wear comfortable shoes. it's going to be emotional",
+   "tr": "上午10点。穿舒服的鞋。会很激动人心的",
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   },
+   "alts": [
+    {
+     "text": "10am. no pressure, but wear comfortable shoes. it's going to be emotional",
+     "tr": "上午10点。不给你压力，不过穿舒服的鞋。会很激动人心的",
+     "gl": [
+      [
+       "no pressure",
+       "p.no-pressure",
+       "朋友间的随口一说。"
+      ]
+     ]
+    }
+   ]
+  },
+  "j_how": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Deb already posted it in the group text. with a photo. of you. holding the bread. welcome to Maple 😂",
+   "tr": "Deb 已经发到群里了。配了张照片。是你。捧着面包。欢迎来到枫树街 😂",
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "deb=turn",
+    "jim=fan"
+   ],
+   "then": "end_porch",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "deb=open"
+   ],
+   "then": "end_famous",
+   "else": "end_quiet"
+  },
+  "end_porch": {
+   "t": "end",
+   "title": "Porch season",
+   "text": "By 8 PM you're on the porch swing with Carol, Jim is explaining a fourth down with salt shakers, and Deb is waving from across the street. You've been here six hours. It feels like longer, in the good way.",
+   "hidden": true,
+   "zh": "晚上8点，你和 Carol 坐在门廊秋千上，Jim 正在用盐瓶解释第四档进攻，Deb 在街对面挥手。你才来了六个小时，却感觉待了更久——是好的那种感觉。"
+  },
+  "end_famous": {
+   "t": "end",
+   "title": "Locally famous",
+   "text": "By morning, the Maple Street group text knows your name, your job, your flight and that you liked the bread. You have never been this famous.",
+   "zh": "到第二天早上，枫树街的群聊已经知道你的名字、工作、航班，还有你喜欢那条面包。你从没这么出名过。"
+  },
+  "end_quiet": {
+   "t": "end",
+   "title": "First night",
+   "text": "The window is at sidewalk level, so all night you see feet: dog walkers, joggers, a kid on a scooter. It's oddly comforting. Somebody's always out there.",
+   "zh": "窗户和人行道齐平，所以整晚你都能看到一双双脚：遛狗的、跑步的、一个骑滑板车的孩子。这莫名让人安心。外面总有人在。"
+  }
+ }
+}

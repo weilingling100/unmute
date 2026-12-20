@@ -1,0 +1,394 @@
+{
+ "id": "maple-e4",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall on Maple",
+ "order": 4,
+ "title": "Friendsgiving",
+ "tagline": "A turkey, a guest list and one person who wants to talk about politics.",
+ "when": "Saturday, November 22, 5:30 PM",
+ "cast": {
+  "jess": {
+   "name": "Jess",
+   "bio": "Teaches Spanish down the hall at Westridge High. Brutally honest, terrible at dating apps, your favorite person in Denver.",
+   "color": "#3D7EA6",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Also lives in Denver now. Has a spreadsheet for everything.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "marcus": {
+   "name": "Marcus",
+   "bio": "History teacher and basketball coach. Dad of twins. Deadpan to a fault.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "work",
+    "playful"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "FRIENDSGIVING. my place. 5:30. it's like Thanksgiving but with friends instead of family, so nobody fights about the election",
+   "tr": "朋友感恩节。我家。5点半。就像感恩节，但是跟朋友而不是跟家人，所以没人会为选举吵架",
+   "gl": [
+    [
+     "FRIENDSGIVING",
+     "g.friendsgiving",
+     "朋友之间过的感恩节聚餐。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "bring someone if you want! the more the merrier",
+   "tr": "想带人就带！人越多越热闹",
+   "gl": [
+    [
+     "the more the merrier",
+     "g.more-merrier",
+     "人越多越热闹。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "can I bring my friend Maya? she just moved here too",
+     "tr": "我能带我朋友 Maya 吗？她也刚搬过来",
+     "next": "b_maya",
+     "tone": "bring Maya",
+     "set": {
+      "maya": true
+     }
+    },
+    {
+     "text": "just me! what should I bring?",
+     "tr": "就我一个！我该带什么？",
+     "gl": [
+      [
+       "what should I bring?",
+       "g.what-bring",
+       "受邀时的礼貌问题。"
+      ]
+     ],
+     "next": "b_solo",
+     "tone": "solo"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Jess"
+  },
+  "b_maya": {
+   "t": "msg",
+   "next": "door",
+   "text": "YES. a fellow transplant. bring wine and an appetite",
+   "tr": "好啊。又一个外来户。带酒和好胃口来",
+   "gl": [
+    [
+     "transplant",
+     "g.transplant",
+     "从外地搬来的人（美国口语）。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "b_solo": {
+   "t": "msg",
+   "next": "door",
+   "text": "yourself and an appetite. ok and maybe rolls. store-bought is fine. store-bought is GREAT",
+   "tr": "你自己和好胃口。好吧，也许再带点面包卷。买现成的就行。现成的最好了",
+   "gl": [
+    [
+     "store-bought",
+     "g.store-bought",
+     "店里买的、现成的。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   },
+   "alts": [
+    {
+     "text": "lowkey just yourself and an appetite. ok and maybe rolls. store-bought is GREAT",
+     "tr": "其实就带你自己和好胃口。好吧，也许再带点面包卷。现成的最好了",
+     "gl": [
+      [
+       "lowkey",
+       "p.lowkey",
+       "“其实、有点”——年轻人口头禅。"
+      ],
+      [
+       "store-bought",
+       "g.store-bought",
+       "店里买的。"
+      ]
+     ]
+    }
+   ]
+  },
+  "door": {
+   "t": "scene",
+   "next": "dg",
+   "text": "Jess's apartment: eleven people, three folding chairs, one turkey that took nine hours and a dog wearing a pilgrim hat against his will.",
+   "tr": "Jess 的公寓：十一个人，三把折叠椅，一只烤了九个小时的火鸡，还有一条被迫戴着清教徒帽子的狗。"
+  },
+  "dg": {
+   "t": "gate",
+   "if": [
+    "maya"
+   ],
+   "then": "m1",
+   "else": "marcus"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "marcus",
+   "text": "(whispering) ok I've been here four minutes and I already love her. she gave me an apron. I didn't ask for an apron",
+   "tr": "（小声）好，我到这儿才四分钟，我已经爱上她了。她给了我一条围裙。我没要围裙",
+   "from": "maya"
+  },
+  "marcus": {
+   "t": "msg",
+   "next": "uncle",
+   "text": "Hey, Narak. Jess put me on gravy duty. I've never made gravy. I'm just stirring with confidence.",
+   "tr": "嘿，Narak。Jess 安排我负责肉汁。我从没做过肉汁。我只是自信地搅着。",
+   "gl": [
+    [
+     "with confidence",
+     "g.with-confidence",
+     "自信地（其实不知道在做什么）。"
+    ]
+   ],
+   "from": "marcus"
+  },
+  "uncle": {
+   "t": "scene",
+   "next": "c2",
+   "text": "Dinner. Halfway through the stuffing, Jess's friend Kyle leans back and says, \"So, what does everyone think about the election?\" Eleven forks freeze.",
+   "tr": "晚饭。馅料吃到一半，Jess 的朋友 Kyle 往后一靠，说：“那么，大家怎么看这次选举？”十一把叉子同时停住了。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Kyle, I've been in America three months. Can someone first explain what stuffing is? Is it bread? Why is it wet?\"",
+     "tr": "“Kyle，我才来美国三个月。能不能先有人给我解释一下馅料是什么？是面包吗？为什么是湿的？”",
+     "next": "p_redirect",
+     "tone": "redirect with a joke",
+     "set": {
+      "redirect": true
+     }
+    },
+    {
+     "text": "\"Let's keep tonight about the food. Who made this mac and cheese? I need the recipe.\"",
+     "tr": "“今晚我们就聊吃的吧。这个芝士通心粉是谁做的？我需要食谱。”",
+     "gl": [
+      [
+       "keep tonight about",
+       "g.keep-about",
+       "礼貌地把话题框定在某个范围。"
+      ]
+     ],
+     "next": "p_steer",
+     "tone": "steer",
+     "set": {
+      "redirect": true
+     }
+    },
+    {
+     "text": "(say nothing and eat a very large bite of turkey)",
+     "tr": "（什么都不说，吃一大口火鸡）",
+     "next": "p_eat",
+     "tone": "stay out of it"
+    }
+   ],
+   "free": true,
+   "prompt": "The election question"
+  },
+  "p_redirect": {
+   "t": "msg",
+   "next": "p_redirect.2",
+   "text": "It's bread that's been through something. Like all of us.",
+   "tr": "那是经历过一些事的面包。就像我们所有人一样。",
+   "from": "marcus"
+  },
+  "p_redirect.2": {
+   "t": "msg",
+   "next": "grat",
+   "text": "(mouthing) thank you",
+   "tr": "（用口型）谢谢你",
+   "from": "jess"
+  },
+  "p_steer": {
+   "t": "msg",
+   "next": "grat",
+   "text": "Me! It's my grandma's. Kyle, you're on dishes.",
+   "tr": "我做的！是我奶奶的配方。Kyle，你负责洗碗。",
+   "from": "jess"
+  },
+  "p_eat": {
+   "t": "scene",
+   "next": "grat",
+   "text": "Marcus says, \"Pie?\" so loudly the dog barks. Everyone says \"pie!\" at once. The crisis passes.",
+   "tr": "Marcus 大声说“派？”，声音大到狗都叫了。所有人同时说“派！”危机过去了。"
+  },
+  "grat": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Okay, tradition time. We go around the table and everyone says one thing they're thankful for. No skipping. Narak, you're last. No pressure.",
+   "tr": "好，传统时间到了。我们绕着桌子轮流说一件自己感恩的事。不许跳过。Narak，你最后一个。没压力。",
+   "gl": [
+    [
+     "No pressure",
+     "p.no-pressure",
+     "其实很有压力。"
+    ]
+   ],
+   "from": "jess"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'm thankful for a street full of strangers who keep feeding me. And for Jess, who explained stuffing. Badly.\"",
+     "tr": "“我感谢一整条街不停喂我吃东西的陌生人。还有 Jess，她给我解释了馅料。解释得很烂。”",
+     "next": "g_funny",
+     "tone": "funny & warm",
+     "set": {
+      "thanks": "funny"
+     }
+    },
+    {
+     "text": "\"I'm thankful that I'm not lonely here. I was sure I would be.\"",
+     "tr": "“我感恩自己在这里不孤单。我本来很确定我会孤单的。”",
+     "next": "g_true",
+     "tone": "honest",
+     "set": {
+      "thanks": "true"
+     }
+    },
+    {
+     "text": "\"I'm thankful for gravy that was made with confidence.\"",
+     "tr": "“我感恩那份被自信地做出来的肉汁。”",
+     "next": "g_marcus",
+     "tone": "a joke for Marcus",
+     "set": {
+      "thanks": "marcus"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What are you thankful for?"
+  },
+  "g_funny": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Everyone laughs. Jess throws a roll at you. It's a store-bought roll. It's great.",
+   "tr": "所有人都笑了。Jess 朝你扔了一个面包卷。是店里买的面包卷。很好吃。"
+  },
+  "g_true": {
+   "t": "scene",
+   "next": "endg",
+   "text": "It goes quiet for a second — the good kind of quiet. Then Jess says, \"Okay, who's cutting onions,\" and everyone pretends their eyes are fine.",
+   "tr": "安静了一秒钟——好的那种安静。然后 Jess 说：“好了，谁在切洋葱”，所有人都假装眼睛没事。",
+   "gl": [
+    [
+     "who's cutting onions",
+     "g.cutting-onions",
+     "“谁在切洋葱”——被感动时的玩笑。"
+    ]
+   ]
+  },
+  "g_marcus": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Finally. Recognition.",
+   "tr": "终于。有人认可我了。",
+   "from": "marcus"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "maya",
+    "thanks=true",
+    "redirect"
+   ],
+   "then": "end_table",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "redirect"
+   ],
+   "then": "end_pie",
+   "else": "end_dishes"
+  },
+  "end_table": {
+   "t": "end",
+   "title": "A bigger table",
+   "text": "At 11 PM, Maya and Jess are on the floor making a group chat called \"FRIENDSGIVING FOREVER 🦃\". Marcus is asleep in a chair with the dog. You count: eleven people who know your name. In November. In a city you didn't know in July.",
+   "hidden": true,
+   "zh": "晚上11点，Maya 和 Jess 坐在地板上建了个群，叫“永远的朋友感恩节 🦃”。Marcus 和狗一起在椅子上睡着了。你数了数：十一个人知道你的名字。在十一月。在一座七月时你还完全不认识的城市里。"
+  },
+  "end_pie": {
+   "t": "end",
+   "title": "Saved by pie",
+   "text": "Nobody talks about the election. Everybody talks about pie. Jess says you have \"elite redirect energy.\" You'll take it.",
+   "zh": "没人聊选举。所有人都在聊派。Jess 说你有“顶级转移话题的能力”。你收下了这个夸奖。"
+  },
+  "end_dishes": {
+   "t": "end",
+   "title": "Kyle's on dishes",
+   "text": "Kyle washes every dish in silence. Later, he asks you, very sincerely, what stuffing is called in Chinese. You make something up.",
+   "zh": "Kyle 默默洗完了所有的碗。后来他非常认真地问你，馅料用中文怎么说。你随便编了一个。"
+  }
+ }
+}

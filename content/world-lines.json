@@ -1,0 +1,15 @@
+{
+ "id": "world-lines",
+ "type": "world",
+ "world": "lines",
+ "version": 1,
+ "title": "Between the Lines",
+ "tagline": "Sarcasm, jokes and what people really mean.",
+ "blurb": "A parallel life: one season in a sitcom writers' room in Los Angeles. Everyone is funny. Nobody says what they mean. How you take it changes what happens next.",
+ "colors": [
+  "#5A189A",
+  "#240046"
+ ],
+ "order": 3,
+ "ui": "story"
+}

@@ -1,0 +1,950 @@
+{
+ "id": "office-s2-e1",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Spring Semester",
+ "order": 1,
+ "title": "Can you just…?",
+ "tagline": "A new partner, thirty-eight medical students and a very small word: \"just.\"",
+ "when": "Monday, January 11, 8:15 AM",
+ "cast": {
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  },
+  "greg": {
+   "name": "Greg",
+   "bio": "Teaches academic writing. Fifteen years at the center. Writes emails like closing arguments.",
+   "color": "#6D6875",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "polite",
+    "casual"
+   ]
+  },
+  "andrei": {
+   "name": "Andrei",
+   "bio": "Third-year medical student and class rep. Lives on coffee and the anatomy exam schedule.",
+   "color": "#3A7D44",
+   "rel": "student",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "vasilescu": {
+   "name": "Mrs. Vasilescu",
+   "bio": "Principal of a local high school. Loves your workshops. Has no budget, endless ideas.",
+   "color": "#B56576",
+   "rel": "partner",
+   "reg": [
+    "neutral",
+    "polite"
+   ]
+  },
+  "ilie": {
+   "name": "Dr. Ilie",
+   "bio": "Vice-Rector for International Relations, Stejar University of Medicine. Formal, warm, always five minutes from his next meeting.",
+   "color": "#2F3E5C",
+   "rel": "partner",
+   "reg": [
+    "neutral",
+    "polite",
+    "work"
+   ]
+  },
+  "irina": {
+   "name": "Irina",
+   "bio": "Runs Dr. Ilie's international office. Answers emails in four minutes. Expects the same.",
+   "color": "#6D597A",
+   "rel": "partner",
+   "reg": [
+    "neutral",
+    "work",
+    "polite",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "l1",
+   "text": "First day back. Forty-seven unread emails, a radiator that clanks like a drum solo and, taped to your monitor, a sticky note in Greg's handwriting: \"Prioritize. — G.\"",
+   "tr": "开学第一天。四十七封未读邮件，一台像在打鼓独奏一样哐哐响的暖气片，还有显示器上贴着的一张 Greg 手写的便利贴：“分清轻重缓急。——G”",
+   "gl": [
+    [
+     "Prioritize",
+     "g.prioritize",
+     "分清先后、排优先级。"
+    ]
+   ]
+  },
+  "l1": {
+   "t": "msg",
+   "next": "l1.2",
+   "text": "BIG news! 🎉 We're officially partnering with Stejar University of Medicine. Thirty-eight medical students signed up for Chinese over the break.",
+   "tr": "大新闻！🎉 我们正式和 Stejar 医科大学合作了。寒假期间有三十八个医学生报名学中文。",
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "l1.2": {
+   "t": "msg",
+   "next": "l1.3",
+   "text": "Dr. Ilie wants to meet Thursday at 11. You're the face of the program now!",
+   "tr": "Ilie 博士想在周四11点见面。你现在就是这个项目的门面了！",
+   "gl": [
+    [
+     "the face of the program",
+     "g.face-of",
+     "项目的代表人物、门面。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "l1.3": {
+   "t": "msg",
+   "next": "andrei",
+   "text": "Quick ask — could you just put together a timetable for them by Wednesday? Thanks, you're the best!",
+   "tr": "有个小请求——你能不能在周三前给他们排个课表？谢谢，你最棒了！",
+   "gl": [
+    [
+     "could you just",
+     "g.can-you-just",
+     "“你能不能就……”——just 让请求听起来很小，其实不一定。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "andrei": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Dear Professor, I'm the class rep for the third-year group. Our only free times are 7:00 AM or 8:00 PM, because of anatomy labs. Our anatomy exam is February 18th and nobody will come to anything that week. Sorry! Also, one student, Ioana, studied in Shanghai for a year and asks if she can skip the beginner level. Thank you, Andrei",
+   "tr": "教授您好，我是三年级的班代表。因为解剖实验课，我们只有早上7点或晚上8点有空。我们的解剖考试在2月18日，那一周谁都不会来上任何课。抱歉！另外，有个同学 Ioana 在上海学了一年，她问能不能跳过初级。谢谢，Andrei",
+   "gl": [
+    [
+     "class rep",
+     "g.class-rep",
+     "班级代表。"
+    ],
+    [
+     "skip the beginner level",
+     "g.skip-level",
+     "跳过初级、直接上更高的级别。"
+    ]
+   ],
+   "from": "andrei",
+   "mail": {
+    "subject": "Chinese classes — schedule + a question",
+    "via": "Email"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Two sections: 7 AM Tuesdays and 8 PM Thursdays. No class in exam week — we'll call it \"anatomy break.\"",
+     "tr": "开两个班：周二早上7点和周四晚上8点。考试那周停课——就叫它“解剖假”。",
+     "next": "t_split",
+     "tone": "two sections",
+     "set": {
+      "med": "split"
+     }
+    },
+    {
+     "text": "One section, Wednesdays at 8 PM, with a two-week exam pause. One group is easier to build a class culture with.",
+     "tr": "开一个班，每周三晚上8点，考试期间暂停两周。一个班更容易形成班级氛围。",
+     "gl": [
+      [
+       "class culture",
+       "g.class-culture",
+       "班级氛围、班级文化。"
+      ]
+     ],
+     "next": "t_one",
+     "tone": "one section",
+     "set": {
+      "med": "evening"
+     }
+    },
+    {
+     "text": "Ask them first: \"Which would you actually attend — honestly — after a twelve-hour day?\"",
+     "tr": "先问他们：“说实话——上了十二个小时的课以后，你们真的会来上哪一个？”",
+     "next": "t_ask",
+     "tone": "ask the students",
+     "set": {
+      "med": "ask"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The timetable"
+  },
+  "t_split": {
+   "t": "msg",
+   "next": "ioana",
+   "text": "Thank you! The 7 AM people say they'll be \"emotionally present.\" Physically, we'll see.",
+   "tr": "谢谢您！早上7点那批人说他们会“精神上到场”。至于身体上，再说吧。",
+   "from": "andrei",
+   "mail": {
+    "subject": "Re: Chinese classes",
+    "via": "Email"
+   }
+  },
+  "t_one": {
+   "t": "msg",
+   "next": "ioana",
+   "text": "Perfect. Wednesday nights are when we're most awake anyway. Which says a lot about medical school.",
+   "tr": "完美。反正周三晚上是我们最清醒的时候。这很能说明医学院是什么样子。",
+   "gl": [
+    [
+     "says a lot about",
+     "g.says-a-lot",
+     "很能说明……"
+    ]
+   ],
+   "from": "andrei",
+   "mail": {
+    "subject": "Re: Chinese classes",
+    "via": "Email"
+   }
+  },
+  "t_ask": {
+   "t": "msg",
+   "next": "ioana",
+   "text": "I asked. 29 votes for 8 PM, 4 for 7 AM, and 5 people who replied \"coffee.\"",
+   "tr": "我问了。29票选晚上8点，4票选早上7点，还有5个人回复“咖啡”。",
+   "from": "andrei",
+   "mail": {
+    "subject": "Re: Chinese classes",
+    "via": "Email"
+   },
+   "set": {
+    "med": "evening"
+   }
+  },
+  "ioana": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Reply to Ioana: \"Let's do a fifteen-minute chat and a short reading check this week. Then we'll find the right level together.\"",
+     "tr": "回复 Ioana：“这周我们先聊十五分钟，再做个简短的阅读测试。然后一起找到适合你的级别。”",
+     "next": "i_test",
+     "tone": "placement check",
+     "set": {
+      "ioana": "test"
+     }
+    },
+    {
+     "text": "Reply to Ioana: \"This semester we only have Beginner. Would you like an independent reading plan, with check-ins every two weeks?\"",
+     "tr": "回复 Ioana：“这学期我们只开初级班。你想不想要一个自主阅读计划，每两周和我碰一次面？”",
+     "gl": [
+      [
+       "check-ins",
+       "g.check-in-n",
+       "定期简短碰面、了解进度。"
+      ]
+     ],
+     "next": "i_plan",
+     "tone": "alternative",
+     "set": {
+      "ioana": "plan"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Ioana wants to skip Beginner"
+  },
+  "i_test": {
+   "t": "msg",
+   "next": "vas",
+   "text": "She says thank you and she's \"scared but excited.\" Same, honestly.",
+   "tr": "她说谢谢，她“又害怕又兴奋”。说实话，我也是。",
+   "from": "andrei",
+   "mail": {
+    "subject": "Re: Chinese classes",
+    "via": "Email"
+   }
+  },
+  "i_plan": {
+   "t": "msg",
+   "next": "vas",
+   "text": "She's thrilled. She's already bought three notebooks. That's how you know.",
+   "tr": "她太高兴了。已经买了三个笔记本。看这个就知道了。",
+   "from": "andrei",
+   "mail": {
+    "subject": "Re: Chinese classes",
+    "via": "Email"
+   }
+  },
+  "vas": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Dear Narak, my students are STILL talking about your December workshop! Could you come every Friday afternoon for a Chinese club? Just one hour. Unfortunately we have no budget this year, but the children are so motivated. Warmly, Elena Vasilescu",
+   "tr": "亲爱的 Narak，我的学生们到现在还在谈论你十二月的工作坊！你能每周五下午来做一个中文俱乐部吗？就一个小时。很遗憾今年我们没有预算，但孩子们真的很积极。致以温暖的问候，Elena Vasilescu",
+   "gl": [
+    [
+     "Just one hour",
+     "g.just-one",
+     "“就一个小时”——每周一次，加上路程，其实不止。"
+    ],
+    [
+     "no budget",
+     "g.no-budget",
+     "没有经费。"
+    ]
+   ],
+   "from": "vasilescu",
+   "mail": {
+    "subject": "A small request 🙂",
+    "via": "Email"
+   }
+  },
+  "r1": {
+   "t": "read",
+   "q": "What is Mrs. Vasilescu really asking for?",
+   "opts": [
+    {
+     "text": "A weekly, unpaid commitment for the whole semester.",
+     "fit": "likely",
+     "why": "\"Every Friday\" plus \"no budget\" is a semester of volunteer work — about 16 hours of teaching, plus travel and prep."
+    },
+    {
+     "text": "A one-time visit.",
+     "fit": "unlikely",
+     "why": "She wrote \"every Friday.\""
+    },
+    {
+     "text": "A way to start a real partnership, if someone can find the money later.",
+     "fit": "possible",
+     "why": "Schools often start with enthusiasm and look for funding once something works."
+    }
+   ],
+   "next": "c2",
+   "zh": "“每周五”加上“没有预算”，就是一整个学期的义务工作。不过，热情的开头有时也能发展成真正的合作。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'd love to! See you Friday.\"",
+     "tr": "“我很乐意！周五见。”",
+     "next": "v_yes",
+     "tone": "yes",
+     "set": {
+      "club": "yes"
+     }
+    },
+    {
+     "text": "\"I'd love to make this work. Could we start with a six-week pilot, every other Friday? I'll ask my director about making it official.\"",
+     "tr": "“我很想促成这件事。我们能不能先做一个为期六周的试点，隔周一次？我会问问我的主任，看能不能正式立项。”",
+     "gl": [
+      [
+       "make this work",
+       "g.make-work",
+       "想办法让事情成功。"
+      ],
+      [
+       "a six-week pilot",
+       "g.pilot",
+       "试点项目。"
+      ],
+      [
+       "every other Friday",
+       "g.every-other",
+       "隔一个周五。"
+      ]
+     ],
+     "next": "v_pilot",
+     "tone": "pilot",
+     "set": {
+      "club": "pilot"
+     }
+    },
+    {
+     "text": "\"Thank you for thinking of us! I can't commit to a weekly club this semester, but I can send materials and visit once in March for a culture day.\"",
+     "tr": "“谢谢您想到我们！这学期我没法承诺每周的俱乐部，但我可以发一些教学材料，并在三月去做一次文化日。”",
+     "gl": [
+      [
+       "I can't commit to",
+       "g.cant-commit",
+       "礼貌地表明无法承诺。"
+      ]
+     ],
+     "next": "v_no",
+     "tone": "kind no",
+     "set": {
+      "club": "no"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "A small request"
+  },
+  "v_yes": {
+   "t": "msg",
+   "next": "talk",
+   "text": "Wonderful!!! The children will make a banner. Also, could you bring the materials? We don't have a printer that works.",
+   "tr": "太好了！！！孩子们会做一条横幅。另外，你能带上材料吗？我们没有能用的打印机。",
+   "from": "vasilescu",
+   "mail": {
+    "subject": "Re: A small request 🙂",
+    "via": "Email"
+   }
+  },
+  "v_pilot": {
+   "t": "msg",
+   "next": "talk",
+   "text": "A pilot! How professional. Yes, of course. I'll find a room with a working heater. Probably.",
+   "tr": "试点！真专业。好的，当然。我会找一间暖气能用的教室。大概吧。",
+   "from": "vasilescu",
+   "mail": {
+    "subject": "Re: A small request 🙂",
+    "via": "Email"
+   }
+  },
+  "v_no": {
+   "t": "msg",
+   "next": "talk",
+   "text": "I understand completely. March it is! The children will make a banner anyway.",
+   "tr": "我完全理解。那就三月！孩子们反正还是会做一条横幅的。",
+   "from": "vasilescu",
+   "mail": {
+    "subject": "Re: A small request 🙂",
+    "via": "Email"
+   },
+   "alts": [
+    {
+     "text": "I hear you, and I understand completely. March it is! The children will make a banner anyway.",
+     "tr": "我明白，完全理解。那就三月！孩子们反正还是会做一条横幅的。",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "接受你的拒绝。"
+      ]
+     ]
+    }
+   ]
+  },
+  "talk": {
+   "t": "msg",
+   "next": "r2",
+   "text": "Oh! And could you just do a ten-minute talk at International Week on Thursday? 10 AM. Right before Dr. Ilie. You'll be great!",
+   "tr": "哦！还有，你能不能在周四的国际周上做个十分钟的发言？上午10点。就在见 Ilie 博士之前。你会讲得很好的！",
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "r2": {
+   "t": "read",
+   "q": "Linda has now asked for three things with \"just.\" What's going on?",
+   "opts": [
+    {
+     "text": "She's excited, busy, and doesn't see how the small asks add up.",
+     "fit": "likely",
+     "why": "Linda isn't testing you. From her desk, each request really does look small."
+    },
+    {
+     "text": "She's testing how much you can handle.",
+     "fit": "unlikely",
+     "why": "Nothing she's said suggests a test."
+    },
+    {
+     "text": "She thinks you don't have enough to do.",
+     "fit": "unlikely",
+     "why": "She knows about the 38 new students. She just isn't counting hours."
+    }
+   ],
+   "next": "c3",
+   "zh": "Linda 不是在考验你。在她看来，每个请求都确实很小——只是她没把它们加在一起算。"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Sure! Happy to.\"",
+     "tr": "“当然！乐意之至。”",
+     "next": "l_yes",
+     "tone": "yes",
+     "set": {
+      "lask": "yes"
+     }
+    },
+    {
+     "text": "\"Happy to help with all of it — can we look at priorities together? I can do the timetable and Dr. Ilie really well this week. The talk would have to be short and rough.\"",
+     "tr": "“这些我都乐意帮忙——我们能一起看看优先级吗？这周我能把课表和见 Ilie 博士这两件事做好。发言的话就只能简短粗糙一点。”",
+     "gl": [
+      [
+       "look at priorities together",
+       "g.priorities",
+       "一起排优先级——不说“不”，而是让对方一起做选择。"
+      ]
+     ],
+     "next": "l_prio",
+     "tone": "priorities",
+     "set": {
+      "lask": "priority"
+     }
+    },
+    {
+     "text": "\"Could Sofia give the talk? She knows the program, and it would look great on her CV.\"",
+     "tr": "“能让 Sofia 来发言吗？她了解这个项目，而且这对她的简历很有帮助。”",
+     "gl": [
+      [
+       "look great on her CV",
+       "g.on-cv",
+       "对简历有好处。"
+      ]
+     ],
+     "next": "l_sofia",
+     "tone": "delegate",
+     "set": {
+      "lask": "sofia"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Linda"
+  },
+  "l_yes": {
+   "t": "msg",
+   "next": "greg",
+   "text": "You're a rock star. 🌟",
+   "tr": "你是超级明星。🌟",
+   "gl": [
+    [
+     "rock star",
+     "g.rock-star",
+     "夸人能干、靠谱。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   },
+   "alts": [
+    {
+     "text": "No worries if not — but thank you! You're a rock star. 🌟",
+     "tr": "不行也没关系——不过谢谢你！你是超级明星。🌟",
+     "gl": [
+      [
+       "No worries",
+       "p.no-worries",
+       "上司的客气话。"
+      ],
+      [
+       "rock star",
+       "g.rock-star",
+       "夸人能干。"
+      ]
+     ]
+    }
+   ]
+  },
+  "l_prio": {
+   "t": "msg",
+   "next": "l_prio.2",
+   "text": "Oh gosh. You're right, I just keep adding things. Timetable and Ilie first. I'll do the talk myself — I love a microphone.",
+   "tr": "天哪。你说得对，我一直在往上加事情。课表和 Ilie 优先。发言我自己来——我喜欢拿话筒。",
+   "gl": [
+    [
+     "Oh gosh",
+     "g.oh-gosh",
+     "温和的惊叹，美国中西部风格。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "l_prio.2": {
+   "t": "msg",
+   "next": "greg",
+   "text": "Thank you for telling me instead of just drowning. 🙏",
+   "tr": "谢谢你直接告诉我，而不是自己默默被淹没。🙏",
+   "gl": [
+    [
+     "drowning",
+     "g.drowning",
+     "被工作淹没。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "l_sofia": {
+   "t": "msg",
+   "next": "l_sofia.2",
+   "text": "Me? On a stage? With a microphone? …Yes. Obviously yes.",
+   "tr": "我？上台？拿着话筒？……好。当然好。",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "l_sofia.2": {
+   "t": "msg",
+   "next": "greg",
+   "text": "Love it. Growth opportunity! 🌱",
+   "tr": "太好了。成长机会！🌱",
+   "gl": [
+    [
+     "Growth opportunity",
+     "g.growth-opp",
+     "职场用语：成长机会。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "greg": {
+   "t": "scene",
+   "next": "g1",
+   "text": "In the hallway, Greg is packing books into a box labeled JUNE. He doesn't look up.",
+   "tr": "走廊里，Greg 正在把书装进一个写着“六月”的箱子。他没抬头。"
+  },
+  "g1": {
+   "t": "msg",
+   "next": "g1.2",
+   "text": "I saw the email chain. Advice from someone with fifteen years and a box: in this job, \"can you just\" is the most expensive phrase in English.",
+   "tr": "我看到那串邮件了。给你一个干了十五年、正在装箱的人的建议：这份工作里，“你能不能就……”是英语里最贵的一句话。",
+   "from": "greg"
+  },
+  "g1.2": {
+   "t": "msg",
+   "next": "c4",
+   "text": "Nobody will protect your calendar for you. Not even nice people. Especially not nice people.",
+   "tr": "没有人会替你守护你的日程表。好人也不会。尤其是好人。",
+   "gl": [
+    [
+     "protect your calendar",
+     "g.protect-calendar",
+     "守住自己的时间安排。"
+    ]
+   ],
+   "from": "greg"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Write that on a sticky note. I'll put it next to the other one.",
+     "tr": "把这句写在便利贴上吧。我贴在另一张旁边。",
+     "next": "g_note",
+     "tone": "warm"
+    },
+    {
+     "text": "What do you wish you'd said no to?",
+     "tr": "你希望自己当初拒绝过什么？",
+     "next": "g_ask",
+     "tone": "curious",
+     "set": {
+      "greg_tip": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Greg's advice"
+  },
+  "g_note": {
+   "t": "msg",
+   "next": "meet",
+   "text": "I already did. It's on your chair.",
+   "tr": "已经写了。在你椅子上。",
+   "from": "greg"
+  },
+  "g_ask": {
+   "t": "msg",
+   "next": "g_ask.2",
+   "text": "Committees. Eleven of them. I was \"just\" on all of them. I can't name one thing any of them decided.",
+   "tr": "各种委员会。十一个。我“只是”每个都参加一下。我说不出其中任何一个做过什么决定。",
+   "from": "greg"
+  },
+  "g_ask.2": {
+   "t": "msg",
+   "next": "meet",
+   "text": "Say yes to things you'll still care about in five years. Say \"let me check\" to everything else.",
+   "tr": "对五年后你还会在乎的事说“好”。对其他所有事说“我先确认一下”。",
+   "gl": [
+    [
+     "let me check",
+     "g.let-me-check",
+     "争取时间的万能回答。"
+    ]
+   ],
+   "from": "greg",
+   "alts": [
+    {
+     "text": "Say yes to things you'll still care about in five years. For everything else: can I take a rain check?",
+     "tr": "对五年后你还会在乎的事说“好”。其他所有事：能改天吗？",
+     "gl": [
+      [
+       "can I take a rain check?",
+       "p.rain-check",
+       "工作里也能用的委婉推迟。"
+      ]
+     ]
+    }
+   ]
+  },
+  "meet": {
+   "t": "scene",
+   "next": "m1",
+   "text": "Thursday, 11:00. Dr. Ilie's office has three flags, a coffee machine nobody is allowed to touch, and Irina, who has already printed your timetable.",
+   "tr": "周四11点。Ilie 博士的办公室里有三面旗子、一台谁都不许碰的咖啡机，还有 Irina——她已经把你的课表打印出来了。"
+  },
+  "m1": {
+   "t": "msg",
+   "next": "m1.2",
+   "text": "Thank you for coming. We are very pleased. The rector would like the Chinese program to grow. Perhaps one hundred students next year.",
+   "tr": "谢谢您来。我们非常满意。校长希望中文项目能扩大。也许明年一百个学生。",
+   "from": "ilie"
+  },
+  "m1.2": {
+   "t": "msg",
+   "next": "m1.3",
+   "text": "And a summer camp in China for our students. That would be wonderful for our international profile.",
+   "tr": "还有，为我们的学生办一个去中国的夏令营。这对我们的国际形象会非常好。",
+   "gl": [
+    [
+     "international profile",
+     "g.profile",
+     "国际知名度、形象。"
+    ]
+   ],
+   "from": "ilie"
+  },
+  "m1.3": {
+   "t": "msg",
+   "next": "c5",
+   "text": "Applications would need to open in March. I'll send you the calendar.",
+   "tr": "报名需要在三月开放。我会把日程表发给您。",
+   "from": "irina"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"That's exciting. To grow it well, we'd need three things: a second teacher, a budget line for the camp, and someone to help with admin. Could we put that in writing?\"",
+     "tr": "“这让人很振奋。要把它做好，我们需要三样东西：第二位老师、夏令营的专项预算，以及一个帮忙处理行政的人。我们能把这些写成书面材料吗？”",
+     "gl": [
+      [
+       "a budget line",
+       "g.budget-line",
+       "预算里的专项条目。"
+      ],
+      [
+       "put that in writing",
+       "g.in-writing",
+       "形成书面文件。"
+      ]
+     ],
+     "next": "m_case",
+     "tone": "make the case",
+     "set": {
+      "ilie": "case"
+     }
+    },
+    {
+     "text": "\"Wonderful. We'll make it happen.\"",
+     "tr": "“太好了。我们一定做到。”",
+     "gl": [
+      [
+       "make it happen",
+       "g.make-happen",
+       "让它实现。"
+      ]
+     ],
+     "next": "m_yes",
+     "tone": "enthusiastic yes",
+     "set": {
+      "ilie": "yes"
+     }
+    },
+    {
+     "text": "\"Let's grow in steps: this semester, a strong first group. Next year, more sections. The camp in 2028, when we can do it properly.\"",
+     "tr": "“我们一步一步来：这学期，先带好第一批学生。明年，再多开几个班。夏令营放到2028年，等我们能好好办的时候。”",
+     "gl": [
+      [
+       "in steps",
+       "g.in-steps",
+       "分阶段地。"
+      ]
+     ],
+     "next": "m_phase",
+     "tone": "step by step",
+     "set": {
+      "ilie": "phased"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Dr. Ilie's plans"
+  },
+  "m_case": {
+   "t": "msg",
+   "next": "m_case.2",
+   "text": "You are very… American. I mean this as a compliment. Irina, please make a note.",
+   "tr": "您非常……美国范儿。我这是在夸您。Irina，请记下来。",
+   "from": "ilie"
+  },
+  "m_case.2": {
+   "t": "msg",
+   "next": "end_g",
+   "text": "Already noted. I'll draft a one-page proposal and send it to you by Monday for comments.",
+   "tr": "已经记下了。我会起草一页的提案，周一前发给您征求意见。",
+   "gl": [
+    [
+     "for comments",
+     "g.for-comments",
+     "发给对方征求修改意见。"
+    ]
+   ],
+   "from": "irina"
+  },
+  "m_yes": {
+   "t": "msg",
+   "next": "end_g",
+   "text": "Excellent! Irina will send the camp guidelines. They are only forty pages.",
+   "tr": "太好了！Irina 会把夏令营指南发给您。只有四十页。",
+   "from": "ilie"
+  },
+  "m_phase": {
+   "t": "msg",
+   "next": "m_phase.2",
+   "text": "Hm. The rector likes things quickly. But I like things that work. Let us discuss steps.",
+   "tr": "嗯。校长喜欢快。但我喜欢能做成的事。我们来讨论一下步骤。",
+   "from": "ilie"
+  },
+  "m_phase.2": {
+   "t": "msg",
+   "next": "end_g",
+   "text": "I'll still open camp applications in March. Interest only, no promises.",
+   "tr": "我还是会在三月开放夏令营的意向登记。只是了解意向，不做承诺。",
+   "gl": [
+    [
+     "no promises",
+     "g.no-promises",
+     "不做承诺。"
+    ]
+   ],
+   "from": "irina"
+  },
+  "end_g": {
+   "t": "msg",
+   "next": "eg1",
+   "text": "One more thing: the Chinese New Year gala is February 5th. The rector will attend. We look forward to it.",
+   "tr": "还有一件事：春节晚会在2月5日。校长会出席。我们很期待。",
+   "from": "irina",
+   "mail": {
+    "subject": "Following up — gala",
+    "via": "Email"
+   }
+  },
+  "eg1": {
+   "t": "gate",
+   "if": [
+    "club=pilot",
+    "lask=priority|sofia",
+    "ilie=case"
+   ],
+   "then": "end_plan",
+   "else": "eg2"
+  },
+  "eg2": {
+   "t": "gate",
+   "if": [
+    "club=yes",
+    "lask=yes"
+   ],
+   "then": "end_yes",
+   "else": "eg3"
+  },
+  "eg3": {
+   "t": "gate",
+   "if": [
+    "ilie=yes"
+   ],
+   "then": "end_forty",
+   "else": "end_clear"
+  },
+  "end_plan": {
+   "t": "end",
+   "title": "A plan on one page",
+   "text": "Monday, 9:04 AM: Irina's proposal arrives with your three points in bold. Linda forwards it to the director with one line: \"This is how we grow.\" Greg's new sticky note says: \"Good. — G.\"",
+   "hidden": true,
+   "zh": "周一上午9:04：Irina 的提案到了，你的三点用粗体标了出来。Linda 把它转给主任，只附了一句话：“这就是我们发展的方式。”Greg 的新便利贴上写着：“很好。——G”"
+  },
+  "end_yes": {
+   "t": "end",
+   "title": "Yes, yes, yes",
+   "text": "7 AM Tuesdays. 8 PM Thursdays. Fridays at the high school. A talk on Thursday. You are the face of the program. The face is tired.",
+   "zh": "周二早上7点。周四晚上8点。周五去高中。周四还有发言。你是这个项目的门面。这张脸很累。"
+  },
+  "end_forty": {
+   "t": "end",
+   "title": "Forty pages",
+   "text": "The camp guidelines arrive at 11:52. Forty-three pages, actually. Page 2 says the application must be submitted \"by March 1.\" You have a lot of reading to do.",
+   "zh": "夏令营指南在11:52到了。其实是四十三页。第2页写着申请必须“在3月1日前”提交。你有很多东西要读。"
+  },
+  "end_clear": {
+   "t": "end",
+   "title": "Kind and clear",
+   "text": "You said yes where it mattered and \"let's check\" everywhere else. Nobody was upset. That's the part nobody tells you: clear is kind.",
+   "zh": "重要的事你说了“好”，其他的事都说“我们确认一下”。没有人不高兴。这就是没人告诉你的部分：清楚就是一种善意。"
+  }
+ }
+}

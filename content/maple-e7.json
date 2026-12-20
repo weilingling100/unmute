@@ -1,0 +1,455 @@
+{
+ "id": "maple-e7",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Spring on Maple",
+ "order": 2,
+ "title": "Take a number",
+ "tagline": "A government office, a return without a receipt and a lot of being put on hold.",
+ "when": "Tuesday, March 9, 7:55 AM",
+ "cast": {
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "work"
+   ]
+  },
+  "jess": {
+   "name": "Jess",
+   "bio": "Teaches Spanish down the hall at Westridge High. Brutally honest, terrible at dating apps, your favorite person in Denver.",
+   "color": "#3D7EA6",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "carol": {
+   "name": "Carol",
+   "bio": "Your landlady. 67, retired school nurse, says \"oh, for Pete's sake\" and means it lovingly.",
+   "color": "#B56576",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "j1",
+   "text": "The DMV, 7:55 AM. You need a state ID. There are already thirty people in line, and the office opens at 8:00. A machine gives you a ticket: B147. The screen says NOW SERVING: B089.",
+   "tr": "车管局，早上7:55。你需要办一张州身份证。队伍里已经有三十个人了，而办公室8点才开门。一台机器给了你一张号：B147。屏幕上显示：正在办理：B089。"
+  },
+  "j1": {
+   "t": "msg",
+   "next": "wait1",
+   "text": "pro tip: bring snacks, a book and your will to live. also every document you own. they WILL ask for the one you left at home",
+   "tr": "专业建议：带零食、一本书和你活下去的意志。还有你所有的证件。他们一定会要你落在家里的那一份",
+   "gl": [
+    [
+     "pro tip",
+     "g.pro-tip",
+     "内行小建议。"
+    ],
+    [
+     "will to live",
+     "g.will-to-live",
+     "夸张：活下去的意志。"
+    ]
+   ],
+   "from": "jess",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "wait1": {
+   "t": "wait",
+   "label": "Two hours and forty minutes later",
+   "hours": 0,
+   "next": "dmv"
+  },
+  "dmv": {
+   "t": "msg",
+   "next": "dmv.2",
+   "text": "B147? Hi. Okay. I need proof of address — two documents. A lease and a utility bill, or a bank statement.",
+   "tr": "B147？你好。好的。我需要地址证明——两份文件。租约和一份水电费账单，或者银行对账单。",
+   "gl": [
+    [
+     "proof of address",
+     "g.proof-address",
+     "地址证明。"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "dmv.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "This lease is in Carol Novak's name. Do you have anything in yours?",
+   "tr": "这份租约是 Carol Novak 的名字。你有你自己名字的文件吗？",
+   "from": "clerk"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'm renting a room from her. Is there another document that would work? I have a letter from my school and a bank statement.\"",
+     "tr": "“我是向她租的房间。有没有其他可以用的文件？我有学校开的信和一份银行对账单。”",
+     "gl": [
+      [
+       "would work",
+       "g.would-work",
+       "“可以用吗”——委婉地问是否可行。"
+      ]
+     ],
+     "next": "d_alt",
+     "tone": "calm & prepared",
+     "set": {
+      "dmv": "alt"
+     }
+    },
+    {
+     "text": "\"I waited two hours and forty minutes. Please. Is there any way?\"",
+     "tr": "“我等了两小时四十分钟。拜托。有没有什么办法？”",
+     "gl": [
+      [
+       "Is there any way",
+       "p.is-there-any-way",
+       "恳求时的礼貌说法。"
+      ]
+     ],
+     "next": "d_plead",
+     "tone": "plead",
+     "set": {
+      "dmv": "plead"
+     }
+    },
+    {
+     "text": "\"Can I speak to a supervisor?\"",
+     "tr": "“我能找你们主管谈谈吗？”",
+     "gl": [
+      [
+       "speak to a supervisor",
+       "g.supervisor",
+       "要求找主管——在美国常显得很强硬。"
+      ]
+     ],
+     "next": "d_super",
+     "tone": "escalate",
+     "set": {
+      "dmv": "super"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The wrong document"
+  },
+  "d_alt": {
+   "t": "msg",
+   "next": "photo",
+   "text": "A school letter on letterhead? …That works, actually. You came prepared. You'd be shocked how rare that is.",
+   "tr": "有抬头的学校信函？……其实可以。你准备得很充分。你肯定想不到这有多少见。",
+   "gl": [
+    [
+     "came prepared",
+     "g.came-prepared",
+     "有备而来。"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "d_plead": {
+   "t": "msg",
+   "next": "d_plead2",
+   "text": "I hear you. I really do. If you have anything with your name and this address, even mail, I can try.",
+   "tr": "我理解。真的理解。只要你有任何写着你名字和这个地址的东西，哪怕是信件，我都可以试试。",
+   "gl": [
+    [
+     "I hear you",
+     "p.i-hear-you",
+     "表示同情，但规则不变。"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "d_plead2": {
+   "t": "scene",
+   "next": "photo",
+   "text": "You find, in your bag, a crumpled letter from your bank. With your name. And this address. The clerk smooths it out like a treasure map.",
+   "tr": "你在包里找到一封皱巴巴的银行来信。上面有你的名字。还有这个地址。工作人员把它抚平，像在展开一张藏宝图。"
+  },
+  "d_super": {
+   "t": "msg",
+   "next": "d_super2",
+   "text": "Sure. She'll tell you the same thing I did, but sure. It's about a forty-minute wait.",
+   "tr": "可以。她会跟你说一样的话，但可以。大概要等四十分钟。",
+   "from": "clerk"
+  },
+  "d_super2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Actually — sorry. That was frustration talking. Could we try a bank statement instead?\"",
+     "tr": "“其实——抱歉。刚才是我急了。能不能试试银行对账单？”",
+     "gl": [
+      [
+       "That was frustration talking",
+       "g.talking",
+       "“刚才是情绪在说话”——体面地收回冲动的话。"
+      ]
+     ],
+     "next": "photo",
+     "tone": "walk it back",
+     "set": {
+      "dmv": "alt"
+     }
+    },
+    {
+     "text": "Wait forty minutes for the supervisor.",
+     "tr": "等四十分钟见主管。",
+     "next": "photo",
+     "tone": "wait",
+     "set": {
+      "dmv": "super"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Forty more minutes?"
+  },
+  "photo": {
+   "t": "scene",
+   "next": "ret",
+   "text": "The ID photo is taken by a camera that has, statistically, never made anyone look good. You look like you've seen a ghost. The clerk says, \"That's a great one,\" with a straight face.",
+   "tr": "证件照是用一台从统计学上讲从未把任何人拍好看过的相机拍的。你看起来像见了鬼。工作人员面无表情地说：“这张很棒。”",
+   "gl": [
+    [
+     "with a straight face",
+     "g.straight-face",
+     "一本正经地、忍住不笑地。"
+    ]
+   ]
+  },
+  "ret": {
+   "t": "scene",
+   "next": "ret2",
+   "text": "Afternoon. Target. The space heater you bought in December makes a sound like a dying robot. You don't have the receipt.",
+   "tr": "下午。Target 超市。你十二月买的那台取暖器发出的声音像一个垂死的机器人。你没有小票。"
+  },
+  "ret2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Hi! What are we returning today?",
+   "tr": "你好！今天要退什么呀？",
+   "from": "clerk"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"This heater stopped working. I don't have the receipt, but I paid with this card — could you look it up?\"",
+     "tr": "“这台取暖器坏了。我没有小票，不过我是用这张卡付的——你能查一下吗？”",
+     "gl": [
+      [
+       "look it up",
+       "g.look-up",
+       "查一下。"
+      ]
+     ],
+     "next": "r_card",
+     "tone": "helpful",
+     "set": {
+      "ret": "card"
+     }
+    },
+    {
+     "text": "\"It's broken. I don't have the receipt. I'm so sorry.\"",
+     "tr": "“它坏了。我没有小票。真的很抱歉。”",
+     "next": "r_sorry",
+     "tone": "over-apologize",
+     "set": {
+      "ret": "sorry"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "A return without a receipt"
+  },
+  "r_card": {
+   "t": "msg",
+   "next": "carol",
+   "text": "Oh, easy. Found it. Refund or exchange? Honestly, get the newer one. This model is, um, a known situation.",
+   "tr": "哦，简单。找到了。退款还是换货？说实话，换个新款吧。这个型号嘛，嗯，是个众所周知的问题。",
+   "gl": [
+    [
+     "a known situation",
+     "g.known-situation",
+     "委婉说法：大家都知道它有问题。"
+    ]
+   ],
+   "from": "clerk",
+   "alts": [
+    {
+     "text": "Oh, no worries — found it. Refund or exchange? Honestly, get the newer one. This model is, um, a known situation.",
+     "tr": "哦，没关系——找到了。退款还是换货？说实话，换个新款吧。这个型号嘛，嗯，是个众所周知的问题。",
+     "gl": [
+      [
+       "no worries",
+       "p.no-worries",
+       "店员的“没事”。"
+      ],
+      [
+       "a known situation",
+       "g.known-situation",
+       "委婉地说有问题。"
+      ]
+     ]
+    }
+   ]
+  },
+  "r_sorry": {
+   "t": "msg",
+   "next": "carol",
+   "text": "You don't need to apologize! It broke. That's on the heater. Let me see if I can find it with your card.",
+   "tr": "你不用道歉！是它坏了。那是取暖器的问题。我看看能不能用你的卡查到。",
+   "gl": [
+    [
+     "That's on the heater",
+     "g.on-x",
+     "“那是取暖器的错”——that's on someone = 某人负责。"
+    ],
+    [
+     "You don't need to apologize",
+     "g.no-need-apologize",
+     "你不用道歉"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "carol": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Well? Did they give you a hard time at the DMV? Jim got his license renewed in 1998 and still talks about it.",
+   "tr": "怎么样？车管局为难你了吗？Jim 1998年去续驾照，到现在还在说那件事。",
+   "gl": [
+    [
+     "give you a hard time",
+     "g.hard-time",
+     "为难你、刁难你。"
+    ]
+   ],
+   "from": "carol",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Not really! I came prepared. The photo is a crime, though",
+     "tr": "还好！我有备而来。不过那张照片简直是犯罪",
+     "next": "c_ok",
+     "tone": "funny"
+    },
+    {
+     "text": "Three hours, two documents, one terrible photo. I'm a Coloradan now",
+     "tr": "三个小时、两份文件、一张糟糕的照片。我现在是科罗拉多人了",
+     "next": "c_local",
+     "tone": "proud",
+     "set": {
+      "local": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Carol"
+  },
+  "c_ok": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Every DMV photo is a crime. It's the law. Come up for supper, I made pot roast.",
+   "tr": "每张车管局照片都是犯罪。这是法律规定的。上来吃晚饭吧，我做了炖牛肉。",
+   "from": "carol",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c_local": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Oh, for Pete's sake, you are. Jim says welcome to the club. Supper's at 6.",
+   "tr": "哎哟，你还真是。Jim 说欢迎加入俱乐部。晚饭6点。",
+   "gl": [
+    [
+     "for Pete's sake",
+     "g.petes-sake",
+     "哎哟；天哪"
+    ]
+   ],
+   "from": "carol",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "dmv=alt",
+    "ret=card",
+    "local"
+   ],
+   "then": "end_coloradan",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "dmv=super"
+   ],
+   "then": "end_supervisor",
+   "else": "end_photo"
+  },
+  "end_coloradan": {
+   "t": "end",
+   "title": "Coloradan",
+   "text": "That night, Carol puts your ID photo on the fridge next to Biscuit. \"Family wall,\" she says. You don't argue. You can't — your mouth is full of pot roast.",
+   "hidden": true,
+   "zh": "那天晚上，Carol 把你的证件照贴在冰箱上，Biscuit 的照片旁边。“家庭墙，”她说。你没有反驳。你也没法反驳——你嘴里塞满了炖牛肉。"
+  },
+  "end_supervisor": {
+   "t": "end",
+   "title": "The supervisor",
+   "text": "The supervisor tells you exactly what the clerk said, very kindly, forty minutes later. You get the ID. You also learn something about being right versus being done.",
+   "zh": "四十分钟后，主管非常和气地跟你说了和那位工作人员一模一样的话。你拿到了身份证。你也明白了“有理”和“办成”之间的区别。"
+  },
+  "end_photo": {
+   "t": "end",
+   "title": "The photo",
+   "text": "Your new ID will be valid for five years. So will the photo. Jess asks to see it, screams and makes it her phone wallpaper.",
+   "zh": "你的新身份证有效期五年。照片也是。Jess 要看，看完尖叫，然后把它设成了自己的手机壁纸。"
+  }
+ }
+}

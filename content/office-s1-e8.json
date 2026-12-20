@@ -1,0 +1,471 @@
+{
+ "id": "office-s1-e8",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 1,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 8,
+ "title": "Holiday party",
+ "tagline": "Last day of the semester. Small talk, a toast, and a secret in a red folder.",
+ "when": "Friday, 5:30 PM",
+ "cast": {
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "greg": {
+   "name": "Greg",
+   "bio": "Teaches academic writing. Fifteen years at the center. Writes emails like closing arguments.",
+   "color": "#6D6875",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "polite",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  },
+  "amara": {
+   "name": "Amara",
+   "bio": "Pre-med exchange student from Maryland. Brilliant, anxious, apologizes in every sentence.",
+   "color": "#5E8C61",
+   "rel": "student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "tyler": {
+   "name": "Tyler",
+   "bio": "Exchange student from Texas. Polite to a fault, confident to a fault, looking for an easy A.",
+   "color": "#B5523B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "polite",
+    "neutral",
+    "slang"
+   ]
+  },
+  "mei": {
+   "name": "Mei",
+   "bio": "Sophomore from Chicago. Speaks Mandarin at home with her grandma. Can't read a single character.",
+   "color": "#D1495B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "polite"
+   ]
+  },
+  "daniel": {
+   "name": "Daniel",
+   "bio": "41, works full-time, knows zero Chinese. Wants to sign up for the beginner course.",
+   "color": "#7B6FA6",
+   "rel": "prospective student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "small",
+   "text": "The staff room has been transformed by one string of lights, a bowl of punch nobody trusts and a playlist Sofia describes as \"aggressively festive.\"",
+   "tr": "教师休息室被改造了：一串彩灯、一碗没人敢喝的潘趣酒，还有一个被 Sofia 形容为“节日气氛浓到吓人”的歌单。",
+   "gl": [
+    [
+     "aggressively festive",
+     "g.aggressively-nice",
+     "用 aggressively 夸张一切：热闹得有点“咄咄逼人”。"
+    ]
+   ]
+  },
+  "small": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Narak! So — any fun plans for the break?",
+   "tr": "Narak！那么——假期有什么好玩的计划吗？",
+   "gl": [
+    [
+     "any fun plans for the break",
+     "g.fun-plans",
+     "美式职场派对的标准寒暄。"
+    ]
+   ],
+   "from": "linda",
+   "alts": [
+    {
+     "text": "Narak! Got a sec? Any fun plans for the break?",
+     "tr": "Narak！有空吗？假期有什么好玩的计划吗？",
+     "gl": [
+      [
+       "Got a sec?",
+       "p.got-a-sec",
+       "派对上也这样开口——Linda 的职业病。"
+      ],
+      [
+       "Any fun plans for the break",
+       "g.fun-plans",
+       "放假前的标配寒暄。"
+      ]
+     ]
+    }
+   ]
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm going to Sicily! Mostly to eat. Possibly only to eat.",
+     "tr": "我要去西西里！主要是去吃。可能只是去吃。",
+     "next": "sm_a",
+     "tone": "excited"
+    },
+    {
+     "text": "Honestly? Sleep. Then more sleep. Then a dumpling.",
+     "tr": "说实话？睡觉。然后再睡。然后吃个饺子。",
+     "next": "sm_b",
+     "tone": "honest"
+    },
+    {
+     "text": "Not much yet. You?",
+     "tr": "还没什么计划。你呢？",
+     "gl": [
+      [
+       "You?",
+       "g.and-you",
+       "把问题抛回去，寒暄的基本功。"
+      ]
+     ],
+     "next": "sm_c",
+     "tone": "turn it around"
+    }
+   ],
+   "free": true,
+   "prompt": "Small talk with Linda"
+  },
+  "sm_a": {
+   "t": "msg",
+   "next": "toast",
+   "text": "Stop. I'm so jealous. Bring me back a cannoli. I'm only half joking.",
+   "tr": "别说了。我太羡慕了。给我带个奶油卷回来。我只有一半是开玩笑。",
+   "gl": [
+    [
+     "only half joking",
+     "g.half-joking",
+     "“半开玩笑”——其实是认真的。"
+    ]
+   ],
+   "from": "linda"
+  },
+  "sm_b": {
+   "t": "msg",
+   "next": "toast",
+   "text": "That's the most honest answer I've gotten all night. Respect.",
+   "tr": "这是我今晚听到最诚实的回答。佩服。",
+   "gl": [
+    [
+     "Respect",
+     "g.respect",
+     "简短的赞赏：“佩服”。"
+    ]
+   ],
+   "from": "linda"
+  },
+  "sm_c": {
+   "t": "msg",
+   "next": "toast",
+   "text": "Ohio. My mother's house. Eleven relatives and one bathroom. Pray for me.",
+   "tr": "俄亥俄。我妈家。十一个亲戚，一个卫生间。为我祈祷吧。",
+   "from": "linda"
+  },
+  "toast": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Okay, everyone! Before the punch runs out — Narak, would you say a few words? First semester, first toast.",
+   "tr": "好了，大家！趁潘趣酒还没喝完——Narak，你能说几句吗？第一个学期，第一次祝酒。",
+   "from": "linda"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "To the people who held the projector cable. Literally and figuratively.",
+     "tr": "敬那些帮忙扶着投影仪线的人。字面意义上的，也是比喻意义上的。",
+     "gl": [
+      [
+       "Literally and figuratively",
+       "g.literally-figuratively",
+       "一语双关：既是真的扶线，也是在说互相支持。"
+      ]
+     ],
+     "next": "t_cable",
+     "tone": "warm & funny",
+     "set": {
+      "toast8": "cable"
+     }
+    },
+    {
+     "text": "To a semester of glitter, fire alarms and very long emails. I wouldn't change any of it. Well — maybe the glitter.",
+     "tr": "敬这个充满亮片、火警和超长邮件的学期。我一点都不想改。嗯——也许亮片除外。",
+     "next": "t_jokes",
+     "tone": "roast",
+     "set": {
+      "toast8": "roast"
+     }
+    },
+    {
+     "text": "Short and sweet: thank you. I came here not knowing anyone. Now I do.",
+     "tr": "简短一点：谢谢你们。我来的时候谁都不认识。现在我认识了。",
+     "gl": [
+      [
+       "Short and sweet",
+       "g.short-sweet",
+       "“简短而真诚”。"
+      ]
+     ],
+     "next": "t_short",
+     "tone": "sincere",
+     "set": {
+      "toast8": "sincere"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your toast"
+  },
+  "t_cable": {
+   "t": "msg",
+   "next": "red",
+   "text": "I held that cable for six weeks. I want it on my CV.",
+   "tr": "那根线我扶了六个星期。我要把这写进简历。",
+   "from": "sofia"
+  },
+  "t_jokes": {
+   "t": "msg",
+   "next": "red",
+   "text": "For the record, the emails were the appropriate length.",
+   "tr": "郑重声明，那些邮件的长度是恰当的。",
+   "gl": [
+    [
+     "For the record",
+     "g.for-the-record",
+     "“郑重声明”——Greg 式的自我辩护。"
+    ]
+   ],
+   "from": "greg"
+  },
+  "t_short": {
+   "t": "msg",
+   "next": "red",
+   "text": "Okay, I'm crying. Sorry. Not sorry.",
+   "tr": "好吧，我哭了。抱歉。也不抱歉。",
+   "gl": [
+    [
+     "Sorry. Not sorry.",
+     "g.sorry-not-sorry",
+     "“说抱歉但其实不抱歉”——流行说法。"
+    ]
+   ],
+   "from": "amara"
+  },
+  "red": {
+   "t": "scene",
+   "next": "greg",
+   "text": "Later, by the coat rack, Greg is holding the red folder you saw on his desk in October.",
+   "tr": "后来，在衣帽架旁，Greg 拿着你十月在他桌上见过的那个红色文件夹。"
+  },
+  "greg": {
+   "t": "gate",
+   "if": [
+    "greg=ally"
+   ],
+   "then": "g_ally",
+   "else": "g_other"
+  },
+  "g_ally": {
+   "t": "msg",
+   "next": "g_ally.2",
+   "text": "Your spreadsheet idea worked. They're keeping my 8 AM.",
+   "tr": "你的表格主意奏效了。他们保留了我早上8点的课。",
+   "from": "greg"
+  },
+  "g_ally.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "But that's not the folder. The folder is this: I'm retiring in June. You're the first person I've told. Because you read the data.",
+   "tr": "但这个文件夹不是为那件事。文件夹里是这个：我明年六月退休。你是我告诉的第一个人。因为你看了那些数据。",
+   "from": "greg"
+  },
+  "g_other": {
+   "t": "msg",
+   "next": "g_other.2",
+   "text": "I'm retiring in June. Linda knows. Now you do.",
+   "tr": "我明年六月退休。Linda 知道。现在你也知道了。",
+   "from": "greg"
+  },
+  "g_other.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "I'm telling you because someone needs to take over Room 204. And you're the only one who's ever decorated it.",
+   "tr": "我告诉你，是因为得有人接手204教室。而你是唯一一个装饰过它的人。",
+   "from": "greg"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Greg. Congratulations. Also — who's going to fix my emails?",
+     "tr": "Greg。恭喜你。还有——以后谁来帮我挑邮件的毛病？",
+     "next": "g_a",
+     "tone": "warm joke",
+     "set": {
+      "greg_end": "joke"
+     }
+    },
+    {
+     "text": "I'm really going to miss you. I mean it.",
+     "tr": "我真的会想你的。我是认真的。",
+     "gl": [
+      [
+       "I mean it",
+       "g.i-mean-it",
+       "强调这是真心话。"
+      ]
+     ],
+     "next": "g_b",
+     "tone": "sincere",
+     "set": {
+      "greg_end": "sincere"
+     }
+    },
+    {
+     "text": "Room 204 is in good hands. Glitter-free. Mostly.",
+     "tr": "204教室会被照顾好的。不会有亮片。基本不会。",
+     "gl": [
+      [
+       "in good hands",
+       "g.in-safe-hands",
+       "放心交给我。"
+      ],
+      [
+       "Mostly",
+       "g.mostly",
+       "最后留一个小玩笑。"
+      ]
+     ],
+     "next": "g_c",
+     "tone": "promise",
+     "set": {
+      "greg_end": "room"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Greg's news"
+  },
+  "g_a": {
+   "t": "msg",
+   "next": "cards",
+   "text": "I'll leave you a style guide. Forty pages. You'll hate it.",
+   "tr": "我给你留一本写作风格指南。四十页。你会恨它的。",
+   "from": "greg"
+  },
+  "g_b": {
+   "t": "msg",
+   "next": "cards",
+   "text": "…Don't make me cry at an office party. I have a reputation.",
+   "tr": "……别让我在办公室派对上哭。我是有名声要维护的。",
+   "from": "greg"
+  },
+  "g_c": {
+   "t": "msg",
+   "next": "cards",
+   "text": "\"Mostly\" is doing a lot of work in that sentence.",
+   "tr": "这句话里的“基本”承担了不少工作。",
+   "gl": [
+    [
+     "doing a lot of work",
+     "g.heavy-lifting",
+     "调侃某个词“承担了太多意思”。"
+    ]
+   ],
+   "from": "greg"
+  },
+  "cards": {
+   "t": "scene",
+   "next": "end_gate",
+   "text": "On your way out, Sofia hands you an envelope. Inside: cards from your students. Tyler's says \"Thanks for being tough. Mostly.\" Mei's is written entirely in pinyin. Amara's is four pages long.",
+   "tr": "你离开时，Sofia 递给你一个信封。里面是学生们写的卡片。Tyler 写着“谢谢你够严格。基本上。”Mei 的全用拼音写。Amara 的有四页长。"
+  },
+  "end_gate": {
+   "t": "gate",
+   "if": [
+    "greg=ally",
+    "amara_fb=honest|coach",
+    "mei=partner",
+    "tyler_call"
+   ],
+   "then": "end_all",
+   "else": "end_gate2"
+  },
+  "end_gate2": {
+   "t": "gate",
+   "if": [
+    "greg_end=sincere|room"
+   ],
+   "then": "end_204",
+   "else": "end_break"
+  },
+  "end_all": {
+   "t": "end",
+   "title": "Fall Semester",
+   "text": "You walk home through the first snow with an envelope of cards, a forty-page style guide promised, and the strange, good feeling of belonging somewhere you didn't know in September. Every thread you pulled this semester held.",
+   "hidden": true,
+   "zh": "你踩着初雪走回家，手里有一信封的卡片、一本被许诺的四十页写作指南，还有一种奇怪而美好的感觉：你属于了一个九月时还完全陌生的地方。这个学期你拉起的每一根线，都牢牢地连着。"
+  },
+  "end_204": {
+   "t": "end",
+   "title": "Room 204",
+   "text": "In June, Greg hands you a key on a ring with a tiny ceramic lemon. \"From Sicily,\" he says. \"I asked someone. Don't make it weird.\"",
+   "zh": "六月，Greg 递给你一把钥匙，钥匙圈上挂着一个小小的陶瓷柠檬。“西西里来的，”他说，“我托人带的。别搞得太煽情。”"
+  },
+  "end_break": {
+   "t": "end",
+   "title": "Winter break",
+   "text": "The lights go off one by one. The punch remains untouched, a monument. Next semester will be different — it always is — but you'll know where the cable is.",
+   "zh": "彩灯一盏一盏熄灭。那碗潘趣酒一口没动，像一座纪念碑。下学期会不一样——总是这样——但你会知道那根线在哪儿。"
+  }
+ }
+}

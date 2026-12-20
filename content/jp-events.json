@@ -1,0 +1,260 @@
+{
+ "id": "jp-events",
+ "type": "deck",
+ "version": 1,
+ "title": "Japan · event cards",
+ "world": "passport",
+ "cards": [
+  {
+   "id": "jp-konbini",
+   "title": "Konbini",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c",
+     "text": "A 7-Eleven at 11 PM. The egg sandwich glows like a religious object. The clerk bows when you walk in.",
+     "tr": "晚上11点的7-Eleven。鸡蛋三明治发着光，像一件圣物。你走进去时店员向你鞠躬。",
+     "gl": [
+      [
+       "glows like a religious object",
+       "g.glow",
+       "像圣物一样发光——夸张。"
+      ]
+     ]
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Egg sandwich, onigiri, a can of hot coffee from the shelf that's somehow hot",
+       "tr": "鸡蛋三明治、饭团，还有货架上一罐不知为何是热的咖啡",
+       "next": "a",
+       "tone": "konbini dinner",
+       "fx": {
+        "budget": -800,
+        "energy": 1
+       },
+       "note": "−¥800 · +1 energy"
+      },
+      {
+       "text": "Just look. It's a museum.",
+       "tr": "只是看看。这是个博物馆。",
+       "next": "b",
+       "tone": "browse"
+      }
+     ],
+     "free": true,
+     "prompt": "Konbini"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "The best eight hundred yen you've ever spent. The onigiri wrapper has numbered instructions. You follow them like a surgeon.",
+     "tr": "你花得最值的八百日元。饭团包装上有编号的拆封说明。你像外科医生一样照着做。"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "You spend twenty minutes reading every flavor of Kit Kat. There are more than you thought. There are more than anyone thought.",
+     "tr": "你花二十分钟看了每一种口味的奇巧巧克力。比你想的多。比所有人想的都多。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "jp-tip",
+   "title": "The returned tip",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c",
+     "text": "You leave a ¥500 coin on the table after lunch. As you reach the corner, the waiter comes running after you, holding it out with both hands.",
+     "tr": "午饭后你在桌上留了一枚500日元硬币。你走到街角时，服务员追了出来，双手捧着它递给你。"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "\"Oh — thank you! Sorry, I didn't know.\"",
+       "tr": "“哦——谢谢！抱歉，我不知道。”",
+       "gl": [
+        [
+         "I didn't know",
+         "g.didnt-know",
+         "承认不了解当地习惯。"
+        ]
+       ],
+       "next": "a",
+       "tone": "accept it"
+      },
+      {
+       "text": "Try to insist. Bow. He bows deeper. You bow deeper.",
+       "tr": "坚持要给。鞠躬。他鞠得更深。你也鞠得更深。",
+       "next": "b",
+       "tone": "insist",
+       "fx": {
+        "energy": -1
+       },
+       "note": "−1 energy"
+      }
+     ],
+     "free": true,
+     "prompt": "He's returning your tip"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "He smiles, bows, and jogs back. In Japan, good service is just the job. No tip needed — ever.",
+     "tr": "他笑了，鞠了个躬，又小跑回去了。在日本，好服务就是本分。永远不需要小费。",
+     "gl": [
+      [
+       "good service is just the job",
+       "g.just-the-job",
+       "好服务只是本分。"
+      ]
+     ]
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "The bowing contest lasts forty seconds. You lose. You take the coin. It was always going to end this way.",
+     "tr": "鞠躬比赛持续了四十秒。你输了。你收下了硬币。结局从一开始就注定了。",
+     "gl": [
+      [
+       "It was always going to end this way",
+       "g.always-going",
+       "“结局早就注定了”。"
+      ]
+     ]
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "jp-train",
+   "title": "Wrong train",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c",
+     "text": "You are on a train. It is going very fast, very quietly, and very much in the wrong direction.",
+     "tr": "你在一列火车上。它开得非常快、非常安静，而且方向完全错了。"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Get off at the next stop and ask the station staff",
+       "tr": "下一站下车，问车站工作人员",
+       "next": "a",
+       "tone": "ask",
+       "fx": {
+        "energy": -1
+       },
+       "note": "−1 energy"
+      },
+      {
+       "text": "Stay on. You've always wanted to see… wherever this is",
+       "tr": "不下车。你一直想看看……不管这是哪儿",
+       "next": "b",
+       "tone": "adventure",
+       "fx": {
+        "budget": -1200
+       },
+       "note": "−¥1,200"
+      }
+     ],
+     "free": true,
+     "prompt": "Wrong train"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "The staff member draws you a perfect map on a sticky note, walks you to the right platform and waves until your train leaves.",
+     "tr": "工作人员在便利贴上给你画了一张完美的地图，把你送到正确的站台，一直挥手到你的车开走。"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "Wherever this is has a tiny shrine, a cat on a wall and a noodle shop with four seats. You have no regrets.",
+     "tr": "不管这是哪儿，这里有一座小神社、一只趴在墙上的猫，和一家只有四个座位的面馆。你毫不后悔。",
+     "gl": [
+      [
+       "You have no regrets",
+       "g.no-regrets",
+       "毫不后悔。"
+      ]
+     ]
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "jp-onsen",
+   "title": "Onsen rules",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c",
+     "text": "The guesthouse has a hot spring bath. The sign has nine rules and a diagram. Rule one: you wash first. Thoroughly. While sitting on a small stool.",
+     "tr": "民宿里有温泉浴池。告示牌上有九条规定和一张示意图。第一条：先洗澡。要洗干净。坐在一张小凳子上洗。",
+     "gl": [
+      [
+       "Thoroughly",
+       "g.thoroughly",
+       "彻底地、仔细地。"
+      ]
+     ]
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Follow all nine rules and soak until you forget your name",
+       "tr": "遵守全部九条规定，泡到忘记自己叫什么",
+       "next": "a",
+       "tone": "soak",
+       "fx": {
+        "energy": 2
+       },
+       "note": "+2 energy"
+      },
+      {
+       "text": "Too many rules. Shower in your room.",
+       "tr": "规矩太多了。在房间里冲个澡。",
+       "next": "b",
+       "tone": "skip"
+      }
+     ],
+     "free": true,
+     "prompt": "Onsen"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "The water is 42 degrees. An old woman next to you nods once, approving. You have never been this relaxed in your life.",
+     "tr": "水温42度。旁边一位老奶奶点了一下头，表示认可。你这辈子从没这么放松过。"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "The shower is fine. Later, you hear someone in the hallway say \"best bath of my life.\" You think about it all night.",
+     "tr": "淋浴还行。后来你听到走廊里有人说“这辈子最好的一次泡澡”。你想了一整晚。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  }
+ ]
+}

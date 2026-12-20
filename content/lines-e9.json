@@ -1,0 +1,357 @@
+{
+ "id": "lines-e9",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Picked Up",
+ "order": 4,
+ "title": "It's fine",
+ "tagline": "Ruth says she's fine. Ruth is never fine.",
+ "when": "Tuesday, 11:00 AM",
+ "cast": {
+  "ruth": {
+   "name": "Ruth",
+   "bio": "64. Has written for eleven sitcoms. Roasts everyone. Brings soup when you're sick.",
+   "color": "#9D4EDD",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  },
+  "meilin": {
+   "name": "Mei-Lin",
+   "bio": "71. Plays the grandmother. Forty years in Hollywood. Has opinions about your opinions.",
+   "color": "#B5838D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "r1",
+   "text": "FYI: the network is \"restructuring the room\" for season two. Nobody knows what that means. Everybody knows what that means.",
+   "tr": "供参考：电视网要为第二季“重组编剧室”。没人知道那是什么意思。每个人都知道那是什么意思。",
+   "gl": [
+    [
+     "restructuring",
+     "g.restructuring",
+     "重组——常是裁员的委婉说法。"
+    ]
+   ],
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "r1": {
+   "t": "msg",
+   "next": "r1.2",
+   "text": "Oh, I heard. It's fine. I've been restructured before. 1998, 2004, twice in 2011. It's fine.",
+   "tr": "哦，我听说了。没事。我以前也被重组过。1998年，2004年，2011年两次。没事。",
+   "gl": [
+    [
+     "It's fine",
+     "g.its-fine",
+     "说两遍“没事”，就是有事。"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "r1.2": {
+   "t": "msg",
+   "next": "t1",
+   "text": "Anyway! Who wants to hear about my cat's new medication? Nobody? Great.",
+   "tr": "总之！谁想听听我的猫的新药？没人？很好。",
+   "from": "ruth"
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "She's experienced. She's really fine.",
+     "tr": "她经验丰富。她真的没事。",
+     "next": "rf_fine",
+     "set": {
+      "t1": "fine"
+     }
+    },
+    {
+     "text": "She's scared, and changing the subject with a joke.",
+     "tr": "她害怕了，在用玩笑转移话题。",
+     "next": "rf_scared",
+     "set": {
+      "t1": "scared"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "It's fine. I've been restructured before. It's fine.",
+   "saidTr": "没事。我以前也被重组过。没事。",
+   "meant": "Saying \"it's fine\" twice, listing every time it happened, then changing the subject — that's not fine. Ruth is 64 in an industry that quietly stops calling people her age.",
+   "meantZh": "说了两遍“没事”，列出每一次被重组的年份，然后转移话题——这不是没事。Ruth 64岁了，而这个行业会悄悄地不再联系她这个年纪的人。",
+   "prompt": "How do you take it?"
+  },
+  "rf_fine": {
+   "t": "scene",
+   "next": "lunch",
+   "text": "You laugh at the cat joke. Ruth laughs too, a second too late.",
+   "tr": "你被猫的笑话逗笑了。Ruth 也笑了，晚了一秒钟。"
+  },
+  "rf_scared": {
+   "t": "scene",
+   "next": "lunch",
+   "text": "You notice she's holding her coffee with both hands, the way people do when they're cold. It's 78 degrees.",
+   "tr": "你注意到她用两只手捧着咖啡，就像人觉得冷的时候那样。现在是华氏78度。"
+  },
+  "lunch": {
+   "t": "msg",
+   "next": "lunch.2",
+   "text": "(finding you at lunch) Ruth won't tell you, so I will. If they cut her, it's not about the jokes. It's about her age. They'll call it \"a fresh voice.\"",
+   "tr": "（午饭时找到你）Ruth 不会跟你说，所以我来说。如果他们裁掉她，不是因为她的笑话。是因为她的年龄。他们会管这叫“新鲜的声音”。",
+   "gl": [
+    [
+     "a fresh voice",
+     "g.fresh-voice",
+     "“新鲜的声音”——有时是“我们要更年轻的人”的委婉说法。"
+    ]
+   ],
+   "from": "meilin"
+  },
+  "lunch.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "She wrote Grandma's best scene, you know. The one everyone thinks Theo wrote. She gave it to him because he needed a win.",
+   "tr": "你知道吗，奶奶最好的那场戏是她写的。大家都以为是 Theo 写的那场。她让给了他，因为他需要一场胜利。",
+   "from": "meilin"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Tell Dana, privately, what Ruth has done for the show — with specifics.",
+     "tr": "私下告诉 Dana，Ruth 为这部剧做了什么——要说具体的。",
+     "next": "d_tell",
+     "tone": "advocate",
+     "set": {
+      "act": "dana"
+     }
+    },
+    {
+     "text": "Talk to Ruth first. It's her story to tell.",
+     "tr": "先跟 Ruth 谈。这是她的事，该由她来说。",
+     "gl": [
+      [
+       "her story to tell",
+       "g.story-to-tell",
+       "该由本人讲述的事——尊重边界。"
+      ]
+     ],
+     "next": "d_ruth",
+     "tone": "ask Ruth",
+     "set": {
+      "act": "ruth"
+     }
+    },
+    {
+     "text": "Stay out of it. It's above your pay grade.",
+     "tr": "别插手。这超出了你的职责范围。",
+     "gl": [
+      [
+       "above your pay grade",
+       "g.pay-grade",
+       "超出你的级别和权限。"
+      ]
+     ],
+     "next": "d_out",
+     "tone": "stay out",
+     "set": {
+      "act": "none"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you do?"
+  },
+  "d_tell": {
+   "t": "msg",
+   "next": "d_tell.2",
+   "text": "…The Grandma scene was Ruth's? She never said. She never says.",
+   "tr": "……奶奶那场戏是 Ruth 写的？她从没说过。她从来不说。",
+   "from": "dana"
+  },
+  "d_tell.2": {
+   "t": "msg",
+   "next": "ruth2",
+   "text": "Thank you. I can't promise anything. But I can stop being surprised.",
+   "tr": "谢谢你。我什么都不能保证。但我可以不再被蒙在鼓里了。",
+   "from": "dana"
+  },
+  "d_ruth": {
+   "t": "msg",
+   "next": "d_ruth.2",
+   "text": "Who told you? Mei-Lin. Of course. That woman has never kept a secret in her life.",
+   "tr": "谁告诉你的？Mei-Lin。当然了。那个女人这辈子就没守住过一个秘密。",
+   "from": "ruth",
+   "set": {
+    "act": "ruth",
+    "ruth_ok": true
+   }
+  },
+  "d_ruth.2": {
+   "t": "msg",
+   "next": "ruth2",
+   "text": "…Okay. Yes. I'm scared. Happy? Don't tell anyone. Except Dana. Maybe tell Dana. Ugh.",
+   "tr": "……好吧。是的。我害怕。满意了？别告诉任何人。除了 Dana。也许可以告诉 Dana。唉。",
+   "from": "ruth"
+  },
+  "d_out": {
+   "t": "scene",
+   "next": "ruth2",
+   "text": "You stay out of it. It feels professional. It also feels like watching someone stand in the rain.",
+   "tr": "你没有插手。这感觉很专业。也感觉像在看着一个人站在雨里。"
+  },
+  "ruth2": {
+   "t": "msg",
+   "next": "t2",
+   "text": "(at the end of the day) You know what, kid? You're going to be very good at this. Don't let that go to your head.",
+   "tr": "（下班时）知道吗，孩子？你会非常擅长这一行的。别因此得意忘形。",
+   "gl": [
+    [
+     "let that go to your head",
+     "g.go-to-your-head",
+     "因为被夸而骄傲自满。"
+    ]
+   ],
+   "from": "ruth"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A compliment with a joke on the end, so it doesn't get emotional.",
+     "tr": "一句夸奖，结尾加个玩笑，免得太煽情。",
+     "next": "fin_warm",
+     "set": {
+      "t2": "warm"
+     },
+     "hit": true
+    },
+    {
+     "text": "A warning. She thinks you're getting arrogant.",
+     "tr": "一个警告。她觉得你开始骄傲了。",
+     "next": "fin_warn",
+     "set": {
+      "t2": "warn"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "You're going to be very good at this. Don't let that go to your head.",
+   "saidTr": "你会非常擅长这一行的。别因此得意忘形。",
+   "meant": "Americans often attach a small joke to a sincere compliment — \"don't let it go to your head\" — so neither person has to stay in the emotional moment too long.",
+   "meantZh": "美国人常在真诚的夸奖后面加一个小玩笑——“别得意忘形”——这样谁都不用在煽情的时刻停留太久。",
+   "prompt": "How do you take it?"
+  },
+  "fin_warm": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You say, \"Too late.\" She laughs — the real one, the one that's a little too loud for the room.",
+   "tr": "你说：“晚了。”她笑了——是真的笑，那种对这间屋子来说有点太响的笑。"
+  },
+  "fin_warn": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You spend the evening wondering what you did wrong. Kenji texts: \"She's never said that to anyone. Ever.\"",
+   "tr": "你整晚都在想自己做错了什么。Kenji 发来消息：“她从来没对任何人说过这句话。从来没有。”"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "t1=scared",
+    "act=dana|ruth",
+    "t2=warm"
+   ],
+   "then": "end_voice",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "act=none"
+   ],
+   "then": "end_rain",
+   "else": "end_fine"
+  },
+  "end_voice": {
+   "t": "end",
+   "title": "A fresh voice",
+   "text": "The season two staff list comes out Friday. Ruth's name is on it, with a new title: Co-Executive Producer. Under it, in Dana's handwriting on the printed copy: \"Experienced voice.\" Ruth pretends she didn't see it. She takes the copy home.",
+   "hidden": true,
+   "zh": "周五，第二季的编剧名单公布了。Ruth 的名字在上面，还有一个新职位：联合执行制片人。在打印出来的名单上，Dana 在下面手写了一句：“有经验的声音。”Ruth 假装没看到。她把那份名单带回了家。"
+  },
+  "end_rain": {
+   "t": "end",
+   "title": "Above your pay grade",
+   "text": "Ruth stays — this time. But you wonder, for a long time, what would have happened if somebody had said something.",
+   "zh": "Ruth 留下了——这一次。但很长一段时间里，你都在想，如果当时有人开口说点什么，会发生什么。"
+  },
+  "end_fine": {
+   "t": "end",
+   "title": "It's fine",
+   "text": "\"It's fine,\" Ruth says on Friday, and this time, you think, she might mean it. Maybe forty percent.",
+   "zh": "周五，Ruth 说“没事”，这一次，你觉得她也许是认真的。大概百分之四十。"
+  }
+ }
+}

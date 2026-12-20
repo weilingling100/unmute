@@ -1,0 +1,437 @@
+{
+ "id": "office-s1-e4",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 4,
+ "title": "Feedback sandwich",
+ "tagline": "Linda observed your class. Amara got a B+. Everyone needs honest feedback — including you.",
+ "when": "Wednesday, 4:10 PM",
+ "cast": {
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "amara": {
+   "name": "Amara",
+   "bio": "Pre-med exchange student from Maryland. Brilliant, anxious, apologizes in every sentence.",
+   "color": "#5E8C61",
+   "rel": "student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "l1",
+   "text": "Linda sat in the back of your class this morning, taking notes and smiling at everything. Now you're in her office. There's a bowl of candy between you, like a hostage negotiation.",
+   "tr": "今天上午 Linda 坐在你教室后排，一边记笔记一边对什么都微笑。现在你在她办公室里。你们中间放着一碗糖，像在谈判人质。",
+   "gl": [
+    [
+     "like a hostage negotiation",
+     "p.hold-hostage",
+     "又是“人质”的比喻——这次是在办公室。"
+    ]
+   ]
+  },
+  "l1": {
+   "t": "msg",
+   "next": "l1.2",
+   "text": "So! Overall, really great. The students love you. The energy was great. The tones activity was great.",
+   "tr": "那么！总体来说，真的很棒。学生们很喜欢你。气氛很棒。声调练习很棒。",
+   "gl": [
+    [
+     "Overall",
+     "g.overall",
+     "“总体来说”——后面往往跟着一个“但是”。"
+    ]
+   ],
+   "from": "linda"
+  },
+  "l1.2": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Maybe just… consider the pacing a little? But honestly, great.",
+   "tr": "也许只是……考虑一下节奏？不过说真的，很棒。",
+   "gl": [
+    [
+     "consider the pacing",
+     "g.consider",
+     "“考虑一下……”是委婉地提意见。"
+    ]
+   ],
+   "from": "linda"
+  },
+  "r1": {
+   "t": "read",
+   "q": "What is Linda actually telling you?",
+   "opts": [
+    {
+     "text": "There's one real note — pacing — wrapped in a lot of \"great.\"",
+     "fit": "likely",
+     "why": "This is the feedback sandwich: praise, one soft criticism, more praise. The middle is the part she wrote down."
+    },
+    {
+     "text": "Everything was perfect and she's just being thorough.",
+     "fit": "possible",
+     "why": "Maybe. But people rarely mention pacing for no reason."
+    },
+    {
+     "text": "She's unhappy with your teaching overall.",
+     "fit": "unlikely",
+     "why": "Nothing in her tone or words suggests that."
+    }
+   ],
+   "next": "c1",
+   "zh": "“三明治式反馈”：表扬—一句温和的批评—再表扬。中间那句才是重点。"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Thank you! Can I ask about the pacing? What would you have changed — be as specific as you can.",
+     "tr": "谢谢！我能问问节奏的问题吗？你会怎么改——请尽量具体一点。",
+     "gl": [
+      [
+       "be as specific as you can",
+       "g.be-specific",
+       "主动要求具体反馈，显得专业又自信。"
+      ]
+     ],
+     "next": "l_spec",
+     "tone": "ask for detail",
+     "set": {
+      "linda_fb": "asked"
+     }
+    },
+    {
+     "text": "Real talk — what's the one thing you'd fix if you were me?",
+     "tr": "说实话——如果你是我，你会改的那一件事是什么？",
+     "gl": [
+      [
+       "Real talk",
+       "g.real-talk",
+       "Maya 的口头禅，用在上司面前有点大胆，但很真诚。"
+      ]
+     ],
+     "next": "l_spec",
+     "tone": "direct",
+     "set": {
+      "linda_fb": "asked"
+     }
+    },
+    {
+     "text": "Great, thank you! I'll keep that in mind.",
+     "tr": "太好了，谢谢！我会记住的。",
+     "gl": [
+      [
+       "keep that in mind",
+       "g.keep-in-mind",
+       "礼貌地接受，但也可能就此结束话题。"
+      ]
+     ],
+     "next": "l_soft",
+     "tone": "polite",
+     "set": {
+      "linda_fb": "polite"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Linda"
+  },
+  "l_spec": {
+   "t": "msg",
+   "next": "l_spec.2",
+   "text": "Oh, I love that you asked. Okay. You spent twenty minutes on tones and four on the dialogue. The back row checked out around minute twelve.",
+   "tr": "哦，我很喜欢你问这个。好。你在声调上花了二十分钟，对话只花了四分钟。后排大概在第十二分钟就走神了。",
+   "gl": [
+    [
+     "checked out",
+     "g.checked-out",
+     "走神了、不在状态。"
+    ]
+   ],
+   "from": "linda"
+  },
+  "l_spec.2": {
+   "t": "msg",
+   "next": "amara",
+   "text": "Shorter drills, more talking to each other. That's it. That's the note.",
+   "tr": "练习短一点，让他们多互相说。就这些。这就是我的意见。",
+   "gl": [
+    [
+     "That's the note",
+     "g.the-note",
+     "“就这一条意见”——note 在这里是反馈意见。"
+    ]
+   ],
+   "from": "linda"
+  },
+  "l_soft": {
+   "t": "scene",
+   "next": "amara",
+   "text": "You leave with a handful of candy and a vague feeling that you missed something. Later, you find her notes on the shared drive. Page one, underlined twice: \"back row lost at 12 min.\"",
+   "tr": "你抓了一把糖离开，隐约觉得错过了什么。后来你在共享盘里找到了她的笔记。第一页，划了两道线：“后排第12分钟就跟丢了。”"
+  },
+  "amara": {
+   "t": "msg",
+   "next": "r2",
+   "text": "Hi Professor, I hope you're well! I was wondering if you could take another look at my quiz. I got a B+ and I think question 6 might have been graded incorrectly? I wrote mǎi instead of mài but I meant mài. Sorry!! — Amara",
+   "tr": "老师好，希望您一切都好！我想请您再看一下我的小测。我得了B+，我觉得第6题可能判错了？我写的是 mǎi，不是 mài，但我想写的是 mài。抱歉！！——Amara",
+   "gl": [
+    [
+     "I was wondering if you could",
+     "g.wondering-if",
+     "非常委婉的请求句式。"
+    ],
+    [
+     "take another look",
+     "g.another-look",
+     "再看一下。"
+    ],
+    [
+     "graded incorrectly",
+     "g.graded",
+     "判分判错了。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Quiz regrade (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "r2": {
+   "t": "read",
+   "q": "What is Amara really asking for?",
+   "opts": [
+    {
+     "text": "For you to change the grade because she \"meant\" the right answer.",
+     "fit": "likely",
+     "why": "She admits she wrote mǎi. \"I meant mài\" is a request for credit she didn't earn."
+    },
+    {
+     "text": "For an explanation of why it was wrong.",
+     "fit": "possible",
+     "why": "Maybe — but she already knows why."
+    },
+    {
+     "text": "She thinks you made an adding mistake.",
+     "fit": "unlikely",
+     "why": "Her own email describes the answer she wrote."
+    }
+   ],
+   "next": "c2",
+   "zh": "她承认自己写的是 mǎi。“我本来想写 mài”其实是在请求不该得的分。这时需要温和但诚实的反馈。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Hi Amara, I took another look. The grade stays — mǎi and mài are different words, and that's exactly what the question tests. But a B+ on this quiz is genuinely good.",
+     "tr": "Amara 你好，我又看了一遍。分数不变——mǎi 和 mài 是不同的词，这正是这道题要考的。不过这次小测拿B+真的很不错。",
+     "gl": [
+      [
+       "The grade stays",
+       "g.stays",
+       "清楚地说明决定，不含糊。"
+      ]
+     ],
+     "next": "a_honest",
+     "tone": "honest & kind",
+     "set": {
+      "amara_fb": "honest"
+     }
+    },
+    {
+     "text": "Hi Amara, I hear you. Let's not change the grade — let's make sure it never happens again. Office hours, Thursday at 2?",
+     "tr": "Amara 你好，我明白你的想法。分数我们不改——但我们来确保下次不再错。周四下午2点答疑时间？",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "先接住情绪，再说“不”。"
+      ]
+     ],
+     "next": "a_coach",
+     "tone": "coach",
+     "set": {
+      "amara_fb": "coach"
+     }
+    },
+    {
+     "text": "Hi Amara, fine — I'll give you the point this time.",
+     "tr": "Amara 你好，好吧——这次给你这一分。",
+     "next": "a_give",
+     "tone": "give in",
+     "set": {
+      "amara_fb": "gave"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Amara"
+  },
+  "a_honest": {
+   "t": "msg",
+   "next": "sofia",
+   "text": "That's fair. Honestly, I knew. I just needed someone to say it. Thank you for not making it weird.",
+   "tr": "这很公平。说实话，我知道的。我只是需要有人说出来。谢谢您没让这事变得尴尬。",
+   "gl": [
+    [
+     "making it weird",
+     "g.make-it-weird",
+     "没让场面变尴尬。"
+    ]
+   ],
+   "from": "amara",
+   "mail": {
+    "subject": "Re: Quiz regrade (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "a_coach": {
+   "t": "msg",
+   "next": "sofia",
+   "text": "Thursday at 2. I'm bringing a list. A short list. Medium.",
+   "tr": "周四下午2点。我会带一张清单。一张短清单。中等长度吧。",
+   "from": "amara",
+   "mail": {
+    "subject": "Re: Quiz regrade (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "a_give": {
+   "t": "msg",
+   "next": "sofia_give",
+   "text": "Thank you so much!!! 🙏",
+   "tr": "太谢谢您了！！！🙏",
+   "from": "amara",
+   "mail": {
+    "subject": "Re: Quiz regrade (sorry!!)",
+    "via": "Email"
+   }
+  },
+  "sofia_give": {
+   "t": "msg",
+   "next": "sofia_give.2",
+   "text": "Did you just give Amara a point for mǎi?",
+   "tr": "你刚才是不是因为 mǎi 给了 Amara 一分？",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "sofia_give.2": {
+   "t": "msg",
+   "next": "sofia",
+   "text": "Three other students already asked me if they can \"mean\" their answers too.",
+   "tr": "已经有三个学生问我，他们能不能也“本来想写”对的答案了。",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "sofia": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Okay, your turn. My thesis advisor said my chapter was \"interesting.\" Interesting good or interesting bad?",
+   "tr": "好，轮到你了。我的论文导师说我那一章很“有意思”。是好的有意思，还是坏的有意思？",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Ask him. Exactly like I asked Linda: \"Can you be specific?\"",
+     "tr": "问他。就像我问 Linda 那样：“你能说具体一点吗？”",
+     "next": "end_gate",
+     "tone": "pass it on",
+     "set": {
+      "sofia_fb": true
+     }
+    },
+    {
+     "text": "\"Interesting\" is never good. Sorry. Coffee?",
+     "tr": "“有意思”从来都不是好话。抱歉。喝咖啡吗？",
+     "next": "end_gate",
+     "tone": "blunt"
+    }
+   ],
+   "free": true,
+   "prompt": "Sofia needs a second opinion"
+  },
+  "end_gate": {
+   "t": "gate",
+   "if": [
+    "linda_fb=asked",
+    "amara_fb=honest|coach"
+   ],
+   "then": "end_both",
+   "else": "end_gate2"
+  },
+  "end_gate2": {
+   "t": "gate",
+   "if": [
+    "amara_fb=gave"
+   ],
+   "then": "end_point",
+   "else": "end_note"
+  },
+  "end_both": {
+   "t": "end",
+   "title": "The middle of the sandwich",
+   "text": "You asked for the hard part and gave the hard part, kindly, on the same day. By Friday your class has shorter drills — and Amara is the one explaining mǎi and mài to the back row.",
+   "zh": "同一天里，你主动要了难听的那部分反馈，也温和地给出了难听的那部分反馈。到周五，你的课练习变短了——而在后排给大家讲 mǎi 和 mài 区别的，是 Amara。"
+  },
+  "end_point": {
+   "t": "end",
+   "title": "One point",
+   "text": "It was one point. It became a policy question, three emails and a long talk with Linda about \"consistency.\" Next time, you'll hold the line — gently.",
+   "zh": "只是一分。结果变成了一个政策问题、三封邮件，以及和 Linda 关于“一致性”的长谈。下次，你会坚持原则——温和地。"
+  },
+  "end_note": {
+   "t": "end",
+   "title": "Noted",
+   "text": "Feedback given, feedback taken, candy eaten. Some notes land on the first try. Some you find on a shared drive.",
+   "zh": "反馈给了，反馈收了，糖也吃了。有些意见一次就能听进去。有些要在共享盘里才找得到。"
+  }
+ }
+}

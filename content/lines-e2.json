@@ -1,0 +1,522 @@
+{
+ "id": "lines-e2",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Pilot Season",
+ "order": 2,
+ "title": "No pressure",
+ "tagline": "Gabe needs \"a quick favor.\" It's not quick. It's not a favor.",
+ "when": "Wednesday, 6:40 PM",
+ "cast": {
+  "gabe": {
+   "name": "Gabe",
+   "bio": "26. Staff writer. First TV job. Says \"no worries!\" while visibly worrying.",
+   "color": "#E76F51",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "playful"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  },
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "hey!! random, but could you take a quick look at my draft? just the grandma scenes. no pressure at all. whenever works!",
+   "tr": "嘿！！有点突然，不过你能快速看一下我的草稿吗？就奶奶那几场戏。完全没压力。什么时候方便都行！",
+   "gl": [
+    [
+     "random, but",
+     "g.random-but",
+     "有点突然，不过……"
+    ],
+    [
+     "no pressure",
+     "p.no-pressure",
+     "别有压力，随你"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "t1",
+   "text": "(it's due tomorrow at 9 lol)",
+   "tr": "（明天早上9点要交 哈哈）",
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He means it — whenever works.",
+     "tr": "他是认真的——什么时候都行。",
+     "next": "g_later",
+     "set": {
+      "t1": "later"
+     }
+    },
+    {
+     "text": "There's a lot of pressure. He needs it tonight.",
+     "tr": "压力很大。他今晚就需要。",
+     "next": "g_tonight",
+     "set": {
+      "t1": "tonight"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "no pressure at all. whenever works! (it's due tomorrow at 9 lol)",
+   "saidTr": "完全没压力。什么时候方便都行！（明天早上9点要交 哈哈）",
+   "meant": "\"No pressure\" + a deadline in parentheses + \"lol\" = a lot of pressure. The parentheses are where people put the truth.",
+   "meantZh": "“没压力”加上括号里的截止时间，再加个“哈哈”，等于压力巨大。人们总是把真话放在括号里。",
+   "prompt": "How do you take it?"
+  },
+  "g_later": {
+   "t": "say",
+   "next": "g_later.2",
+   "text": "of course! I'll look this weekend",
+   "tr": "当然！我周末看看",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "g_later.2": {
+   "t": "msg",
+   "next": "t2",
+   "text": "oh. ok. totally. no worries!!",
+   "tr": "哦。好。完全没问题。别担心！！",
+   "gl": [
+    [
+     "no worries",
+     "p.no-worries",
+     "嘴上说别担心，其实很担心。"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "g_tonight": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I can do the grandma scenes tonight — I have about an hour. Send them over.\"",
+     "tr": "“奶奶那几场戏我今晚可以看——我大概有一个小时。发过来吧。”",
+     "gl": [
+      [
+       "Send them over",
+       "g.send-over",
+       "发过来。"
+      ]
+     ],
+     "next": "h_hour",
+     "tone": "help, with a limit",
+     "set": {
+      "help": "hour"
+     }
+    },
+    {
+     "text": "\"I can't tonight, sorry! But I can be in at 8 tomorrow and do a fast pass before 9.\"",
+     "tr": "“今晚不行，抱歉！不过我明天8点能到，9点前快速过一遍。”",
+     "gl": [
+      [
+       "a fast pass",
+       "g.pass",
+       "pass 在这里指“过一遍、改一稿”。"
+      ]
+     ],
+     "next": "h_morning",
+     "tone": "a different offer",
+     "set": {
+      "help": "morning"
+     }
+    },
+    {
+     "text": "\"Sure! I'll read the whole thing tonight.\"",
+     "tr": "“没问题！我今晚把整个剧本都看完。”",
+     "next": "h_all",
+     "tone": "all of it",
+     "set": {
+      "help": "all"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Gabe"
+  },
+  "h_hour": {
+   "t": "msg",
+   "next": "night",
+   "text": "YOU'RE A LEGEND. sending now. ignore page 12. page 12 is a cry for help",
+   "tr": "你是传奇。马上发。别看第12页。第12页是求救信号",
+   "gl": [
+    [
+     "a cry for help",
+     "g.cry-help",
+     "“求救信号”——自嘲写得很糟。"
+    ],
+    [
+     "YOU'RE A LEGEND",
+     "g.youre-a-legend",
+     "你太够意思了"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "h_morning": {
+   "t": "msg",
+   "next": "night",
+   "text": "ok that's actually perfect. I'll bring coffee. what's your order? I'll memorize it. I'm a people pleaser, it's a whole thing",
+   "tr": "好，这其实太完美了。我带咖啡。你喝什么？我会记住的。我是个讨好型人格，这是个老毛病",
+   "gl": [
+    [
+     "people pleaser",
+     "g.people-pleaser",
+     "讨好型人格。"
+    ],
+    [
+     "it's a whole thing",
+     "g.whole-thing",
+     "这事说来话长"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "h_all": {
+   "t": "msg",
+   "next": "t2",
+   "text": "omg thank you. it's 47 pages. no rush!!",
+   "tr": "天哪谢谢你。一共47页。不着急！！",
+   "gl": [
+    [
+     "no rush",
+     "g.no-rush",
+     "不急"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "night": {
+   "t": "wait",
+   "label": "Later that night",
+   "hours": 0,
+   "next": "t2"
+  },
+  "t2": {
+   "t": "msg",
+   "next": "t2t",
+   "text": "Heads-up: Dana read Gabe's draft. She said, quote, \"It's a choice.\"",
+   "tr": "提醒一下：Dana 看了 Gabe 的草稿。她的原话是：“这是一种选择。”",
+   "gl": [
+    [
+     "Heads-up",
+     "p.heads-up",
+     "提前告知。"
+    ],
+    [
+     "It's a choice",
+     "g.its-a-choice",
+     "“这是一种选择”——我可不会这么做。"
+    ],
+    [
+     "quote",
+     "g.per-quote",
+     "“原话是”。"
+    ]
+   ],
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "t2t": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A neutral comment. She's thinking about it.",
+     "tr": "中性的评价。她还在考虑。",
+     "next": "k_neutral",
+     "set": {
+      "t2": "neutral"
+     }
+    },
+    {
+     "text": "Criticism. She thinks it's a bad choice.",
+     "tr": "是批评。她觉得这是个糟糕的选择。",
+     "next": "k_bad",
+     "set": {
+      "t2": "bad"
+     },
+     "hit": true
+    },
+    {
+     "text": "Praise. She likes bold choices.",
+     "tr": "是夸奖。她喜欢大胆的选择。",
+     "next": "k_good",
+     "set": {
+      "t2": "good"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "It's a choice.",
+   "saidTr": "这是一种选择。",
+   "meant": "\"It's a choice\" and \"interesting choice\" almost always mean \"I wouldn't have done that.\" Polite on the surface, clearly negative underneath.",
+   "meantZh": "“这是一种选择”和“有意思的选择”几乎总是意味着“换我不会这么做”。表面客气，底下明显是否定。",
+   "prompt": "How do you take it?"
+  },
+  "k_neutral": {
+   "t": "msg",
+   "next": "gabe2",
+   "text": "…It was not neutral. I've worked with her for four years. That was a three out of ten.",
+   "tr": "……那可不是中性的。我跟她共事四年了。那是十分里的三分。",
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "k_bad": {
+   "t": "msg",
+   "next": "gabe2",
+   "text": "Correct. That was a three out of ten.",
+   "tr": "正确。那是十分里的三分。",
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "k_good": {
+   "t": "msg",
+   "next": "gabe2",
+   "text": "No. Absolutely not. That was a three out of ten.",
+   "tr": "不是。绝对不是。那是十分里的三分。",
+   "gl": [
+    [
+     "Absolutely not",
+     "g.absolutely-not",
+     "绝对不行"
+    ]
+   ],
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "gabe2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "so I heard Dana said \"it's a choice\" 🙃 it's fine!! I'm fine. it's totally fine",
+   "tr": "我听说 Dana 说了“这是一种选择”🙃 没事！！我没事。完全没事",
+   "gl": [
+    [
+     "it's fine",
+     "g.its-fine",
+     "说“没事”的时候，往往有事。"
+    ],
+    [
+     "I'm fine",
+     "p.im-fine",
+     "我没事（可能是反话）"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Gabe. It's not fine, and that's okay. Want to fix the grandma scenes together tomorrow at 8?\"",
+     "tr": "“Gabe。不是没事，但这也没关系。明天8点要不要一起改奶奶那几场？”",
+     "next": "f_help",
+     "tone": "honest & kind",
+     "set": {
+      "g3": "help"
+     }
+    },
+    {
+     "text": "\"It IS fine. Dana says that about everything.\"",
+     "tr": "“确实没事。Dana 对什么都这么说。”",
+     "next": "f_lie",
+     "tone": "reassure",
+     "set": {
+      "g3": "reassure"
+     }
+    },
+    {
+     "text": "\"Hey, at least it's a choice. Some drafts aren't even that.\"",
+     "tr": "“嘿，至少它算是一种选择。有些草稿连选择都算不上。”",
+     "next": "f_joke",
+     "tone": "a joke",
+     "set": {
+      "g3": "joke"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Gabe is \"fine\""
+  },
+  "f_help": {
+   "t": "msg",
+   "next": "endg",
+   "text": "…yeah. ok. thank you for not pretending. 8am. I'll bring two coffees",
+   "tr": "……嗯。好。谢谢你没有装作没事。早上8点。我带两杯咖啡",
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "f_lie": {
+   "t": "msg",
+   "next": "endg",
+   "text": "does she though?? she said \"love that\" to Theo today. Theo got a love that. I got a choice",
+   "tr": "她真的是吗？？她今天对 Theo 说了“love that”。Theo 得到了一个 love that。我得到了一个选择",
+   "gl": [
+    [
+     "love that",
+     "g.love-that",
+     "很喜欢（真喜欢还是客气，看下文）"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "f_joke": {
+   "t": "msg",
+   "next": "endg",
+   "text": "HA. ok. that actually helped. dark, but helped",
+   "tr": "哈。好吧。这真的有帮助。有点黑色幽默，但有帮助",
+   "gl": [
+    [
+     "dark",
+     "g.dark-humor",
+     "dark 指黑色幽默。"
+    ]
+   ],
+   "from": "gabe",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "t1=tonight",
+    "help=hour|morning",
+    "g3=help"
+   ],
+   "then": "end_pass",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "help=all"
+   ],
+   "then": "end_47",
+   "else": "end_fine"
+  },
+  "end_pass": {
+   "t": "end",
+   "title": "A fast pass",
+   "text": "Thursday, 8:52 AM. The grandma scenes are tighter, page 12 is gone, and Gabe hands in the draft with eight minutes to spare. At noon, Dana says one word to him: \"Better.\" He frames the Slack message.",
+   "hidden": true,
+   "zh": "周四上午8:52。奶奶的戏更紧凑了，第12页删掉了，Gabe 提前八分钟交了稿。中午，Dana 只对他说了一个词：“好多了。”他把那条消息截图裱了起来。"
+  },
+  "end_47": {
+   "t": "end",
+   "title": "Forty-seven pages",
+   "text": "You read all forty-seven pages. It's 2 AM. You now know more about Gabe's childhood than Gabe's therapist. You learn the most expensive word in Hollywood: \"sure.\"",
+   "zh": "你把四十七页全读完了。凌晨两点。你现在对 Gabe 童年的了解比他的心理咨询师还多。你学到了好莱坞最昂贵的一个词：“没问题”。"
+  },
+  "end_fine": {
+   "t": "end",
+   "title": "Totally fine",
+   "text": "Everyone is fine. Everyone says so. Nobody is.",
+   "zh": "每个人都没事。每个人都这么说。其实谁都有事。"
+  }
+ }
+}

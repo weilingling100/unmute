@@ -1,0 +1,522 @@
+{
+ "id": "maple-e3",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall on Maple",
+ "order": 3,
+ "title": "Block party",
+ "tagline": "A potluck, forty names and \"we should totally hang out sometime.\"",
+ "when": "Saturday, September 20, 4:00 PM",
+ "cast": {
+  "deb": {
+   "name": "Deb",
+   "bio": "Across the street. Runs the neighborhood group text. Knows everything before it happens.",
+   "color": "#6D597A",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "lupe": {
+   "name": "Lupe",
+   "bio": "Runs the taqueria on the corner. Never sits down. Remembers every order.",
+   "color": "#E9A03B",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "sofi": {
+   "name": "Sofi",
+   "bio": "Lupe's daughter. Ten. Wants to learn Chinese \"for reasons.\"",
+   "color": "#F4845F",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  },
+  "gary": {
+   "name": "Gary",
+   "bio": "Deb's next-door neighbor. Leaf blower enthusiast.",
+   "color": "#7D8491",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  },
+  "carol": {
+   "name": "Carol",
+   "bio": "Your landlady. 67, retired school nurse, says \"oh, for Pete's sake\" and means it lovingly.",
+   "color": "#B56576",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "jim": {
+   "name": "Jim",
+   "bio": "Carol's husband. Grills year-round. Speaks mostly in Broncos statistics.",
+   "color": "#E07A5F",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "REMINDER: Maple Street Block Party is TODAY at 4!! 🎉 Potluck style, so bring a dish to share. Gary, please no leaf blower until 6. You know why.",
+   "tr": "提醒：枫树街街区派对今天4点开始！！🎉 百家宴形式，请带一道菜来分享。Gary，6点前请不要用吹叶机。你知道为什么。",
+   "gl": [
+    [
+     "Potluck style",
+     "g.potluck",
+     "每人带一道菜的聚餐。"
+    ],
+    [
+     "a dish to share",
+     "g.dish-share",
+     "一道分享的菜。"
+    ]
+   ],
+   "from": "deb",
+   "mail": {
+    "subject": "",
+    "via": "Group text · Maple St Neighbors 🍁"
+   }
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "👍",
+   "tr": "👍",
+   "from": "gary",
+   "mail": {
+    "subject": "",
+    "via": "Group text · Maple St Neighbors 🍁"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Make dumplings. Sixty of them. You're a professional.",
+     "tr": "包饺子。六十个。你是专业的。",
+     "next": "dish_dump",
+     "tone": "go big",
+     "set": {
+      "dish": "dumplings"
+     }
+    },
+    {
+     "text": "Bring a store-bought fruit tray, like a true American.",
+     "tr": "带一盘超市买的水果拼盘，像个真正的美国人一样。",
+     "next": "dish_fruit",
+     "tone": "easy",
+     "set": {
+      "dish": "fruit"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you bring?"
+  },
+  "dish_dump": {
+   "t": "scene",
+   "next": "party",
+   "text": "The dumplings are gone in eleven minutes. A man you've never met asks if you do catering. Deb takes a photo for the group text.",
+   "tr": "饺子十一分钟就被抢光了。一个你从没见过的男人问你接不接外卖订单。Deb 拍了张照片发到群里。"
+  },
+  "dish_fruit": {
+   "t": "scene",
+   "next": "party",
+   "text": "Your fruit tray sits between three other fruit trays. Nobody touches the honeydew. Nobody ever touches the honeydew. It's a national tradition.",
+   "tr": "你的水果拼盘夹在另外三盘水果拼盘中间。没人碰哈密瓜。从来没人碰哈密瓜。这是全国性传统。"
+  },
+  "party": {
+   "t": "scene",
+   "next": "names",
+   "text": "The street is closed with orange cones. Kids on bikes, a bounce house, Jim at the grill wearing an apron that says KISS THE COOK (DON'T). You've been introduced to roughly forty people.",
+   "tr": "街道用橙色锥桶封了起来。骑自行车的孩子、一个充气城堡，Jim 在烤架前，围裙上写着“亲吻厨师（别）”。你大概被介绍给了四十个人。"
+  },
+  "names": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Narak, you remember Tom and Patti, right? From the blue house?",
+   "tr": "Narak，你记得 Tom 和 Patti 吧？蓝房子的那家？",
+   "from": "deb"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"Of course! Remind me — which one of you does the Halloween decorations?\"",
+     "tr": "“当然！提醒我一下——你们俩谁负责万圣节装饰？”",
+     "gl": [
+      [
+       "Remind me",
+       "g.remind-me",
+       "不记得细节时的体面说法。"
+      ]
+     ],
+     "next": "n_save",
+     "tone": "smooth save",
+     "set": {
+      "names": "save"
+     }
+    },
+    {
+     "text": "\"I'm so sorry — I've met forty people today. Tell me your names one more time?\"",
+     "tr": "“真抱歉——我今天见了四十个人。能再告诉我一次你们的名字吗？”",
+     "next": "n_honest",
+     "tone": "honest",
+     "set": {
+      "names": "honest"
+     }
+    },
+    {
+     "text": "\"Tom! Patti! Great to see you again!\" (You have no idea.)",
+     "tr": "“Tom！Patti！又见到你们太好了！”（你完全没印象。）",
+     "next": "n_fake",
+     "tone": "fake it",
+     "set": {
+      "names": "fake"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "You don't remember them"
+  },
+  "n_save": {
+   "t": "msg",
+   "next": "lupe",
+   "text": "Patti! Two hundred inflatables. You can see it from space.",
+   "tr": "Patti！两百个充气装饰。从太空都能看到。",
+   "from": "deb"
+  },
+  "n_honest": {
+   "t": "msg",
+   "next": "lupe",
+   "text": "Oh, totally fair. Nobody remembers anybody's name the first time. That's what name tags are for, which I forgot. Again.",
+   "tr": "哦，完全可以理解。没人第一次就记得别人的名字。所以才要有名牌，而我又忘了带。又一次。",
+   "gl": [
+    [
+     "totally fair",
+     "g.totally-fair",
+     "完全合理"
+    ]
+   ],
+   "from": "deb"
+  },
+  "n_fake": {
+   "t": "msg",
+   "next": "lupe",
+   "text": "…Those are the Hendersons, hon. Tom and Patti are over there. It's okay. Happens to everybody.",
+   "tr": "……亲爱的，这两位是 Henderson 夫妇。Tom 和 Patti 在那边。没关系。谁都会这样。",
+   "from": "deb"
+  },
+  "lupe": {
+   "t": "msg",
+   "next": "lupe.2",
+   "text": "You're the Chinese teacher, right? I'm Lupe, I have the taqueria on the corner. This is Sofi. Sofi, say hi.",
+   "tr": "你是那个中文老师吧？我是 Lupe，街角那家墨西哥卷饼店是我的。这是 Sofi。Sofi，打个招呼。",
+   "gl": [
+    [
+     "say hi",
+     "g.say-hi",
+     "打个招呼"
+    ]
+   ],
+   "from": "lupe"
+  },
+  "lupe.2": {
+   "t": "msg",
+   "next": "lupe.3",
+   "text": "Hi. Can you teach me Chinese? For reasons.",
+   "tr": "嗨。你能教我中文吗？出于某些原因。",
+   "from": "sofi"
+  },
+  "lupe.3": {
+   "t": "msg",
+   "next": "c3",
+   "text": "She won't tell me the reasons. It's a whole secret.",
+   "tr": "她不肯告诉我是什么原因。神神秘秘的。",
+   "from": "lupe"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"What if we try one lesson? Saturday mornings at the taqueria, if your mom says it's okay.\"",
+     "tr": "“我们先试一节课怎么样？周六上午在卷饼店，前提是你妈妈同意。”",
+     "next": "s_yes",
+     "tone": "yes, one lesson",
+     "set": {
+      "sofi": "yes"
+     }
+    },
+    {
+     "text": "\"I'd love to. Can I ask what the reasons are? A secret agent thing?\"",
+     "tr": "“我很乐意。我能问问是什么原因吗？特工任务之类的？”",
+     "next": "s_ask",
+     "tone": "curious",
+     "set": {
+      "sofi": "ask"
+     }
+    },
+    {
+     "text": "\"Let me get settled first and we'll figure something out.\"",
+     "tr": "“等我安顿下来，我们再想办法。”",
+     "gl": [
+      [
+       "we'll figure something out",
+       "p.figure-it-out",
+       "暂时不承诺，但留了门。"
+      ]
+     ],
+     "next": "s_later",
+     "tone": "later",
+     "set": {
+      "sofi": "later"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Sofi wants to learn Chinese"
+  },
+  "s_yes": {
+   "t": "msg",
+   "next": "s_yes.2",
+   "text": "YES. Okay. Saturday. I'll bring a notebook. And snacks. Mom's snacks.",
+   "tr": "耶。好。周六。我会带笔记本。还有零食。我妈做的零食。",
+   "from": "sofi"
+  },
+  "s_yes.2": {
+   "t": "msg",
+   "next": "invite",
+   "text": "Then the tacos are on the house. Every Saturday. Don't argue with me.",
+   "tr": "那卷饼店里请。每个周六。别跟我争。",
+   "gl": [
+    [
+     "on the house",
+     "g.on-the-house",
+     "店家请客。"
+    ]
+   ],
+   "from": "lupe"
+  },
+  "s_ask": {
+   "t": "msg",
+   "next": "s_ask.2",
+   "text": "(whispering) There's a new girl in my class. She's from Chengdu. She doesn't talk to anybody. I want to say hi in her language.",
+   "tr": "（小声）我们班来了个新同学。她是成都来的。她不跟任何人说话。我想用她的语言跟她打招呼。",
+   "gl": [
+    [
+     "say hi",
+     "g.say-hi",
+     "打个招呼"
+    ]
+   ],
+   "from": "sofi"
+  },
+  "s_ask.2": {
+   "t": "msg",
+   "next": "s_ask2",
+   "text": "…Mija. You didn't tell me that.",
+   "tr": "……宝贝。你没告诉过我这个。",
+   "from": "lupe"
+  },
+  "s_ask2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"That's the best reason I've ever heard. Saturday. First lesson: 你好.\"",
+     "tr": "“这是我听过最好的理由。周六。第一课：你好。”",
+     "next": "invite",
+     "tone": "yes",
+     "set": {
+      "sofi": "yes",
+      "chengdu": true
+     }
+    },
+    {
+     "text": "\"Let's start right now. Repeat after me: nǐ hǎo.\"",
+     "tr": "“我们现在就开始。跟我念：nǐ hǎo。”",
+     "next": "invite",
+     "tone": "right now",
+     "set": {
+      "sofi": "yes",
+      "chengdu": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Sofi's reason"
+  },
+  "s_later": {
+   "t": "msg",
+   "next": "invite",
+   "text": "Okay. But \"later\" means later, not \"never,\" right? My mom says later and it means never.",
+   "tr": "好吧。但是“以后”是真的以后，不是“永远不”，对吧？我妈说以后，意思就是永远不。",
+   "from": "sofi"
+  },
+  "invite": {
+   "t": "msg",
+   "next": "r1",
+   "text": "Okay, it was SO great meeting you guys! We should totally get together sometime!",
+   "tr": "好啦，认识你们真是太好了！我们一定找时间聚聚！",
+   "from": "deb"
+  },
+  "r1": {
+   "t": "read",
+   "q": "\"We should totally get together sometime!\" Does Deb mean it?",
+   "opts": [
+    {
+     "text": "It's a friendly goodbye, not a real plan — unless someone names a day.",
+     "fit": "likely",
+     "why": "In American English, \"we should hang out sometime\" is often just a warm way to end a conversation. A real plan has a date."
+    },
+    {
+     "text": "She's inviting you to a specific event.",
+     "fit": "unlikely",
+     "why": "No day, no time, no place."
+    },
+    {
+     "text": "She means it and will text you tomorrow.",
+     "fit": "possible",
+     "why": "This is Deb. She might."
+    }
+   ],
+   "next": "c4",
+   "zh": "“我们找时间聚聚吧”常常只是热情的告别语。真正的邀请会有具体的时间。"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I'd love that! How about coffee next Saturday after my lesson with Sofi?\"",
+     "tr": "“好啊！下周六我给 Sofi 上完课以后一起喝咖啡怎么样？”",
+     "gl": [
+      [
+       "How about",
+       "g.how-about",
+       "提出具体建议。"
+      ],
+      [
+       "love that",
+       "g.love-that",
+       "很喜欢（真喜欢还是客气，看下文）"
+      ]
+     ],
+     "next": "i_real",
+     "tone": "make it real",
+     "set": {
+      "deb_plan": true
+     }
+    },
+    {
+     "text": "\"Totally! Thanks for organizing all this.\"",
+     "tr": "“一定！谢谢你组织这一切。”",
+     "next": "i_polite",
+     "tone": "polite"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Deb"
+  },
+  "i_real": {
+   "t": "msg",
+   "next": "gary",
+   "text": "Oh! A real plan! Nobody ever makes it a real plan. Yes! Saturday!",
+   "tr": "哦！一个真的计划！从来没人把它变成真的计划。好！周六！",
+   "from": "deb"
+  },
+  "i_polite": {
+   "t": "msg",
+   "next": "gary",
+   "text": "Of course, hon! It's my favorite day of the year. Don't tell Christmas.",
+   "tr": "当然啦，亲爱的！这是我一年里最喜欢的一天。别告诉圣诞节。",
+   "from": "deb",
+   "alts": [
+    {
+     "text": "No worries, hon! It's my favorite day of the year. Don't tell Christmas.",
+     "tr": "没事的，亲爱的！这是我一年里最喜欢的一天。别告诉圣诞节。",
+     "gl": [
+      [
+       "No worries",
+       "p.no-worries",
+       "邻居之间的客气话。"
+      ],
+      [
+       "hon",
+       "g.hon",
+       "honey 的简称。"
+      ]
+     ]
+    }
+   ]
+  },
+  "gary": {
+   "t": "scene",
+   "next": "endg",
+   "text": "6:00 PM exactly. Somewhere, a leaf blower starts. Everyone laughs. Deb puts her face in her hands.",
+   "tr": "下午6点整。某个地方，一台吹叶机响了起来。所有人都笑了。Deb 捂住了脸。"
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "deb_plan",
+    "sofi=yes",
+    "chengdu"
+   ],
+   "then": "end_nihao",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "dish=dumplings"
+   ],
+   "then": "end_dumpling",
+   "else": "end_honeydew"
+  },
+  "end_nihao": {
+   "t": "end",
+   "title": "你好",
+   "text": "On Monday, Sofi sends Lupe's phone a video: two girls at a school lunch table, one saying \"nǐ hǎo\" very badly, the other laughing so hard she drops her milk. Lupe forwards it to you with nine crying emojis.",
+   "hidden": true,
+   "zh": "周一，Sofi 用 Lupe 的手机发来一段视频：学校午餐桌旁的两个女孩，一个很蹩脚地说着“你好”，另一个笑得把牛奶都打翻了。Lupe 转发给你，配了九个哭泣的表情。"
+  },
+  "end_dumpling": {
+   "t": "end",
+   "title": "Catering inquiries",
+   "text": "You now have three dumpling orders for Thanksgiving, which, you learn, is not a holiday that traditionally includes dumplings. It does now.",
+   "zh": "你现在接到了三份感恩节的饺子订单。你后来才知道，感恩节传统上并不吃饺子。现在吃了。"
+  },
+  "end_honeydew": {
+   "t": "end",
+   "title": "Honeydew",
+   "text": "You take your fruit tray home. The honeydew is untouched. It will outlive you.",
+   "zh": "你把水果拼盘带回了家。哈密瓜一块都没被动过。它会比你活得还久。"
+  }
+ }
+}

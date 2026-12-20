@@ -1,0 +1,409 @@
+{
+ "id": "lines-e4",
+ "type": "episode",
+ "world": "lines",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Pilot Season",
+ "order": 4,
+ "title": "Notes from the network",
+ "tagline": "Brad loves the show. Brad has a few small thoughts.",
+ "when": "Tuesday, 2:00 PM",
+ "cast": {
+  "brad": {
+   "name": "Brad",
+   "bio": "From the network. Loves everything. Wants to change all of it.",
+   "color": "#F4A261",
+   "rel": "work",
+   "reg": [
+    "work",
+    "neutral",
+    "casual"
+   ]
+  },
+  "dana": {
+   "name": "Dana",
+   "bio": "Showrunner. Deadpan. Says \"love that\" in at least four different ways.",
+   "color": "#3D405B",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "work",
+    "casual",
+    "playful"
+   ]
+  },
+  "theo": {
+   "name": "Theo",
+   "bio": "Head writer. Korean-American, from Fresno. Apologizes for his jokes before telling them. They're great.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "kenji": {
+   "name": "Kenji",
+   "bio": "Writers' assistant. Takes every note. Says exactly what he means, which makes him dangerous.",
+   "color": "#457B9D",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "casual"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "Guys! Love it. Huge fans. Seriously, the energy is incredible. Just a few small thoughts, totally take them or leave them.",
+   "tr": "各位！太喜欢了。我们都是超级粉丝。真的，能量太棒了。只是有几个小想法，完全可以采纳也可以不采纳。",
+   "gl": [
+    [
+     "take them or leave them",
+     "g.take-leave",
+     "“采不采纳都行”——听起来很随意。"
+    ]
+   ],
+   "from": "brad"
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "t1",
+   "text": "What if Grandma spoke English? Like, sometimes. Or always. Just so audiences can connect with her.",
+   "tr": "如果奶奶说英语呢？比如，有时候说。或者一直说。只是为了让观众能跟她产生共鸣。",
+   "from": "brad"
+  },
+  "t1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "They're optional suggestions.",
+     "tr": "这些是可选的建议。",
+     "next": "b_opt",
+     "set": {
+      "t1": "optional"
+     }
+    },
+    {
+     "text": "They're not optional. The network wants these changes.",
+     "tr": "并不是可选的。电视网就是要这些改动。",
+     "next": "b_req",
+     "set": {
+      "t1": "required"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Just a few small thoughts, totally take them or leave them.",
+   "saidTr": "只是有几个小想法，完全可以采纳也可以不采纳。",
+   "meant": "\"Take them or leave them\" from the person who pays for the show means \"take them.\" The softer the wrapping, the bigger the note usually is.",
+   "meantZh": "出钱的人说“采不采纳都行”，意思就是“采纳”。包装得越软，意见通常就越大。",
+   "prompt": "How do you take it?"
+  },
+  "b_opt": {
+   "t": "msg",
+   "next": "dana",
+   "text": "(quietly, to you) They're not optional. They never are.",
+   "tr": "（小声对你说）它们不是可选的。从来都不是。",
+   "from": "dana"
+  },
+  "b_req": {
+   "t": "scene",
+   "next": "dana",
+   "text": "Dana's face doesn't move. She picks up a pen she won't use. Theo looks at you.",
+   "tr": "Dana 的表情一动不动。她拿起一支不会用的笔。Theo 看着你。"
+  },
+  "dana": {
+   "t": "msg",
+   "next": "c2",
+   "text": "Narak, you're the expert. What do you think about Grandma speaking English?",
+   "tr": "Narak，你是专家。你觉得让奶奶说英语怎么样？",
+   "from": "dana"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"I hear the concern about connection. What if she understands everything in English but answers in Mandarin? That's very real in immigrant families — and the subtitles become the joke.\"",
+     "tr": "“我理解您对共鸣的顾虑。如果她什么英语都听得懂，但用普通话回答呢？这在移民家庭里非常真实——而字幕本身就能成为笑点。”",
+     "gl": [
+      [
+       "I hear the concern",
+       "g.hear-concern",
+       "先承认对方的顾虑，再提方案——职场反驳的好开场。"
+      ]
+     ],
+     "next": "n_alt",
+     "tone": "yes, and",
+     "set": {
+      "note": "alt"
+     }
+    },
+    {
+     "text": "\"Honestly, that would ruin her. She's the heart of the show because she doesn't speak English.\"",
+     "tr": "“说实话，那会毁了她。她是这部剧的灵魂，正是因为她不说英语。”",
+     "next": "n_no",
+     "tone": "push back hard",
+     "set": {
+      "note": "no"
+     }
+    },
+    {
+     "text": "\"That could work. Maybe some English.\"",
+     "tr": "“那可能行得通。也许说一点英语。”",
+     "next": "n_yes",
+     "tone": "agree",
+     "set": {
+      "note": "yes"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The big note"
+  },
+  "n_alt": {
+   "t": "msg",
+   "next": "t2",
+   "text": "Ooh. Okay. I don't hate that. Subtitles as a character. That's very… prestige.",
+   "tr": "哦。好吧。我不讨厌这个。把字幕当成一个角色。这很……高级。",
+   "gl": [
+    [
+     "I don't hate that",
+     "g.dont-hate",
+     "“我不讨厌”——美式说法，其实是“我挺喜欢”。"
+    ],
+    [
+     "prestige",
+     "g.prestige",
+     "高端、有格调（指高质量电视剧）。"
+    ]
+   ],
+   "from": "brad"
+  },
+  "n_no": {
+   "t": "msg",
+   "next": "t2b",
+   "text": "Love the passion. Love it. Let's take that offline.",
+   "tr": "喜欢你的激情。真喜欢。我们私下再聊。",
+   "gl": [
+    [
+     "take that offline",
+     "g.offline",
+     "职场用语：会后私下再说——常常是想结束话题。"
+    ]
+   ],
+   "from": "brad"
+  },
+  "n_yes": {
+   "t": "msg",
+   "next": "t2c",
+   "text": "Great! See, everyone's aligned.",
+   "tr": "太好了！看，大家意见一致。",
+   "gl": [
+    [
+     "aligned",
+     "g.aligned",
+     "职场用语：意见一致、达成共识。"
+    ]
+   ],
+   "from": "brad"
+  },
+  "t2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He likes it.",
+     "tr": "他挺喜欢的。",
+     "next": "w_like",
+     "set": {
+      "t2": "like"
+     },
+     "hit": true
+    },
+    {
+     "text": "He's barely tolerating it.",
+     "tr": "他只是勉强能接受。",
+     "next": "w_meh",
+     "set": {
+      "t2": "meh"
+     }
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "I don't hate that.",
+   "saidTr": "我不讨厌这个。",
+   "meant": "\"I don't hate that\" is classic American understatement — it usually means \"I like that a lot, and I'm surprised.\"",
+   "meantZh": "“我不讨厌这个”是典型的美式轻描淡写——通常意思是“我挺喜欢的，而且有点意外”。",
+   "prompt": "How do you take it?"
+  },
+  "t2b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's interested and wants to talk more later.",
+     "tr": "他感兴趣，想以后再多聊。",
+     "next": "w_later",
+     "set": {
+      "t2": "later"
+     }
+    },
+    {
+     "text": "He's shutting the topic down.",
+     "tr": "他在结束这个话题。",
+     "next": "w_shut",
+     "set": {
+      "t2": "shut"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Love the passion. Let's take that offline.",
+   "saidTr": "喜欢你的激情。我们私下再聊。",
+   "meant": "\"Love the passion\" + \"let's take that offline\" = \"you're being too intense, let's stop.\" He wasn't planning a follow-up.",
+   "meantZh": "“喜欢你的激情”加上“我们私下再聊”，等于“你有点太激动了，我们到此为止”。他并没打算再聊。",
+   "prompt": "How do you take it?"
+  },
+  "t2c": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Everyone agrees. Good meeting.",
+     "tr": "大家都同意。会开得不错。",
+     "next": "w_good",
+     "set": {
+      "t2": "aligned"
+     }
+    },
+    {
+     "text": "Only Brad thinks everyone agrees.",
+     "tr": "只有 Brad 觉得大家意见一致。",
+     "next": "w_brad",
+     "set": {
+      "t2": "brad"
+     },
+     "hit": true
+    }
+   ],
+   "free": false,
+   "take": true,
+   "said": "Great! See, everyone's aligned.",
+   "saidTr": "太好了！看，大家意见一致。",
+   "meant": "\"Everyone's aligned\" was a statement, not a question — and Dana didn't nod. In meetings, silence from the boss is not agreement.",
+   "meantZh": "“大家意见一致”是一句陈述，不是一个问题——而且 Dana 没有点头。在会上，老板的沉默不等于同意。",
+   "prompt": "How do you take it?"
+  },
+  "w_like": {
+   "t": "scene",
+   "next": "after",
+   "text": "Brad writes \"SUBTITLES = CHARACTER\" in his notebook and underlines it three times. Dana exhales for the first time in twenty minutes.",
+   "tr": "Brad 在笔记本上写下“字幕 = 角色”，划了三道线。Dana 二十分钟以来第一次松了口气。"
+  },
+  "w_meh": {
+   "t": "scene",
+   "next": "after",
+   "text": "You spend the rest of the meeting trying to make the idea more appealing. Theo kicks you gently under the table: stop selling, you already won.",
+   "tr": "接下来的会上你一直在努力把这个点子说得更有吸引力。Theo 在桌子底下轻轻踢了你一下：别推销了，你已经赢了。",
+   "gl": [
+    [
+     "stop selling",
+     "g.stop-selling",
+     "别再推销了（已经成交）。"
+    ]
+   ]
+  },
+  "w_later": {
+   "t": "scene",
+   "next": "after",
+   "text": "You send Brad a long email that evening. He replies with a thumbs-up emoji. That's it.",
+   "tr": "那天晚上你给 Brad 发了一封长邮件。他回了一个点赞表情。就这样。"
+  },
+  "w_shut": {
+   "t": "scene",
+   "next": "after",
+   "text": "You drop it. Later, Dana stops by your desk: \"Good instinct. We'll fight that one smarter.\"",
+   "tr": "你没再坚持。后来 Dana 路过你的桌子：“直觉不错。这一仗我们要打得更聪明点。”"
+  },
+  "w_good": {
+   "t": "scene",
+   "next": "after",
+   "text": "By Friday, the new draft has Grandma saying \"Okay, okay\" in English eleven times. Mei-Lin calls you. You let it go to voicemail.",
+   "tr": "到周五，新稿里的奶奶用英语说了十一次“Okay, okay”。Mei-Lin 给你打电话。你没接，让它转到了语音信箱。"
+  },
+  "w_brad": {
+   "t": "scene",
+   "next": "after",
+   "text": "After Brad leaves, Dana says, \"Okay. Now let's figure out how to say no to him in a way he thinks is yes.\"",
+   "tr": "Brad 走后，Dana 说：“好。现在我们来想想，怎么用一种他以为是同意的方式拒绝他。”"
+  },
+  "after": {
+   "t": "msg",
+   "next": "endg",
+   "text": "Meeting summary for the record: Brad loved it, Brad changed it, Brad left. Same as always.",
+   "tr": "会议纪要备案：Brad 很喜欢，Brad 改了它，Brad 走了。和往常一样。",
+   "gl": [
+    [
+     "for the record",
+     "g.for-the-record",
+     "备案、郑重声明。"
+    ]
+   ],
+   "from": "kenji",
+   "mail": {
+    "subject": "",
+    "via": "Writers' room chat"
+   }
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "note=alt",
+    "t1=required",
+    "t2=like"
+   ],
+   "then": "end_subtitles",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "note=yes"
+   ],
+   "then": "end_okay",
+   "else": "end_offline"
+  },
+  "end_subtitles": {
+   "t": "end",
+   "title": "Subtitles as a character",
+   "text": "Two weeks later, the network's official notes arrive. Item one: \"LOVE the subtitle idea — let's lean into it!\" Brad has forgotten it was yours. Dana hasn't. She forwards it to you with one word: \"Ha.\"",
+   "hidden": true,
+   "zh": "两周后，电视网的正式意见到了。第一条：“超爱字幕的点子——我们就往这个方向发展！”Brad 已经忘了那是你的主意。Dana 没忘。她把邮件转给你，只写了一个字：“哈。”"
+  },
+  "end_okay": {
+   "t": "end",
+   "title": "Okay, okay",
+   "text": "Mei-Lin leaves you a voicemail. It's eleven seconds long. It's just her saying \"okay, okay\" in the most devastating tone you've ever heard.",
+   "zh": "Mei-Lin 给你留了一条语音。十一秒长。只是她用你听过最致命的语气说着“okay, okay”。"
+  },
+  "end_offline": {
+   "t": "end",
+   "title": "Taken offline",
+   "text": "The note isn't dead. It's just resting. In this room, you learn, nothing is ever really decided in the meeting.",
+   "zh": "这条意见没死。它只是在休息。在这间屋子里你学到了：没有什么事是真正在会上决定的。"
+  }
+ }
+}

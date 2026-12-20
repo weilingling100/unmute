@@ -1,0 +1,718 @@
+{
+ "id": "passport-atlantic",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 5,
+ "replayable": true,
+ "title": "Atlantic Edge",
+ "tagline": "Lisbon, Sintra, Porto — hills, fog, and a word with no translation.",
+ "when": "March",
+ "cast": {
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "host": {
+   "name": "Host",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "clerk": {
+   "name": "Counter",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "priya": {
+   "name": "Priya",
+   "bio": "Travel writer from Austin. Always on deadline, always in a café.",
+   "color": "#7A5BA6",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "work"
+   ]
+  },
+  "rui": {
+   "name": "Rui",
+   "bio": "Runs a tiny bar in Alfama. Sings fado on Thursdays, badly, he says. Not badly.",
+   "color": "#2E7D6B",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "edit": {
+   "name": "Priya's editor",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "work",
+   "reg": [
+    "work",
+    "neutral"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "currency": "€",
+ "resources": {
+  "budget": 105,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "lisbon",
+   "name": "Lisbon"
+  },
+  {
+   "id": "sintra",
+   "name": "Sintra"
+  },
+  {
+   "id": "porto",
+   "name": "Porto"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "pg",
+   "text": "March. Lisbon. You've been here for four hours and you've climbed more hills than in your entire life. The trams look like toys. The tiles look like someone painted the whole city by hand. Someone did.",
+   "tr": "三月。里斯本。你才到四个小时，爬的坡比你这辈子加起来都多。有轨电车像玩具。瓷砖看起来像有人手绘了整座城市。确实有人画过。",
+   "stop": "lisbon"
+  },
+  "pg": {
+   "t": "gate",
+   "if": [
+    "priya=friend"
+   ],
+   "then": "p_old",
+   "else": "p_new"
+  },
+  "p_old": {
+   "t": "msg",
+   "next": "p_old.2",
+   "text": "You're here! Okay, I'm on deadline, obviously, but I've saved you a pastel de nata and a hill.",
+   "tr": "你来了！好，我在赶稿，这不用说，不过我给你留了一个葡式蛋挞和一座山坡。",
+   "gl": [
+    [
+     "on deadline",
+     "g.on-deadline",
+     "Priya 永远在赶稿。"
+    ]
+   ],
+   "from": "priya",
+   "alts": [
+    {
+     "text": "You're here! Okay, I'm swamped, obviously, but I've saved you a pastel de nata and a hill.",
+     "tr": "你来了！好，我忙得要死，这不用说，不过我给你留了一个葡式蛋挞和一座山坡。",
+     "gl": [
+      [
+       "I'm swamped",
+       "p.swamped",
+       "Priya 的常态。"
+      ]
+     ]
+    }
+   ]
+  },
+  "p_old.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "New assignment: \"Lisbon Beyond the Postcard.\" Translation: I need to find things that aren't on Instagram.",
+   "tr": "新任务：《明信片之外的里斯本》。翻译一下：我得找到那些不在 Instagram 上的东西。",
+   "from": "priya"
+  },
+  "p_new": {
+   "t": "msg",
+   "next": "p_new.2",
+   "text": "Sorry — is this seat taken? Every café in this city is full of people writing novels. I'm Priya. Travel writer. Permanently on deadline.",
+   "tr": "抱歉——这里有人坐吗？这城里每家咖啡馆都坐满了写小说的人。我是 Priya。旅行作家。永远在赶稿。",
+   "gl": [
+    [
+     "is this seat taken?",
+     "g.is-this-seat-taken",
+     "“这里有人坐吗？”在咖啡馆拼桌的标准问法。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "p_new.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "I need to find things in Lisbon that aren't on Instagram. You look like someone who gets lost on purpose. Want to help?",
+   "tr": "我要在里斯本找到那些不在 Instagram 上的东西。你看起来像是会故意迷路的人。想帮忙吗？",
+   "gl": [
+    [
+     "on purpose",
+     "g.on-purpose",
+     "故意地。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm in. Let's get lost in Alfama.",
+     "tr": "我加入。我们去阿尔法玛迷路吧。",
+     "gl": [
+      [
+       "get lost in",
+       "g.get-lost",
+       "开心地迷路闲逛。"
+      ]
+     ],
+     "next": "alfama",
+     "tone": "adventurous",
+     "set": {
+      "team": true
+     },
+     "fx": {
+      "energy": -1
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "Only if the pastries are tax-deductible.",
+     "tr": "前提是糕点能报销。",
+     "gl": [
+      [
+       "tax-deductible",
+       "g.tax-deductible",
+       "可以抵税的——开玩笑说“能报销吗”。"
+      ]
+     ],
+     "next": "alfama",
+     "tone": "funny",
+     "set": {
+      "team": true
+     },
+     "fx": {
+      "budget": -4
+     },
+     "note": "−€4"
+    },
+    {
+     "text": "Can I just sit here and eat this nata in silence first?",
+     "tr": "我能先坐在这儿安静地吃完这个蛋挞吗？",
+     "next": "nata",
+     "tone": "slow",
+     "fx": {
+      "budget": -2,
+      "energy": 1
+     },
+     "note": "−€2 · +1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Priya's assignment"
+  },
+  "nata": {
+   "t": "scene",
+   "next": "alfama",
+   "text": "Crisp, burnt in the right places, still warm. A tram groans past outside. Priya waits exactly four minutes, then says, \"Okay, you've had your moment. Alfama.\"",
+   "tr": "酥脆，焦得恰到好处，还是温的。窗外一辆电车哼哧哼哧地开过。Priya 刚好等了四分钟，然后说：“好了，你享受完了。去阿尔法玛。”",
+   "gl": [
+    [
+     "you've had your moment",
+     "g.had-moment",
+     "“你的高光时刻结束了”，玩笑地催促。"
+    ]
+   ],
+   "set": {
+    "team": true
+   }
+  },
+  "alfama": {
+   "t": "scene",
+   "next": "r1",
+   "text": "Alfama at night: stairs that become alleys that become someone's living room. Through an open door, a man with a guitar and a voice that sounds like it's been crying since 1974.",
+   "tr": "夜晚的阿尔法玛：台阶变成小巷，小巷又变成别人家的客厅。透过一扇开着的门，有个男人抱着吉他，嗓音听起来像从1974年就一直在哭。"
+  },
+  "r1": {
+   "t": "msg",
+   "next": "r1.2",
+   "text": "Come in, come in. It's fado. You don't have to understand. You have to feel.",
+   "tr": "进来，进来。这是法朵。你不需要听懂。你需要感受。",
+   "from": "rui"
+  },
+  "r1.2": {
+   "t": "msg",
+   "next": "c2",
+   "text": "This song is about saudade. You know saudade? No English word. Is missing something — maybe something you never had.",
+   "tr": "这首歌讲的是 saudade。你知道 saudade 吗？英语里没有这个词。是想念某样东西——也许是你从来没有拥有过的东西。",
+   "from": "rui"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I think Chinese has something close. 思念. Missing someone far away.",
+     "tr": "我觉得中文里有个相近的词。思念。想念远方的人。",
+     "next": "sd_a",
+     "tone": "share",
+     "set": {
+      "saudade": "chinese"
+     }
+    },
+    {
+     "text": "Missing something you never had? That's… a lot. But I get it.",
+     "tr": "想念从来没拥有过的东西？这……挺沉重的。不过我懂。",
+     "gl": [
+      [
+       "That's… a lot",
+       "g.a-lot",
+       "承认一种情绪的分量。"
+      ]
+     ],
+     "next": "sd_b",
+     "tone": "honest",
+     "set": {
+      "saudade": "felt"
+     }
+    },
+    {
+     "text": "So it's a sad song. Can we also have a happy one?",
+     "tr": "所以这是首悲伤的歌。能再来一首开心的吗？",
+     "next": "sd_c",
+     "tone": "light",
+     "set": {
+      "saudade": "light"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Saudade"
+  },
+  "sd_a": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "Sī… niàn. Say it again. — Okay. Next Thursday, I sing it in my song. Saudade, sīniàn. Same thing, different hills.",
+   "tr": "思……念。再说一遍。——好。下周四，我把它唱进我的歌里。Saudade，思念。一样的东西，不一样的山坡。",
+   "from": "rui"
+  },
+  "sd_b": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "You get it. Good. Then you're not a tourist tonight. Sit. One port, on the house.",
+   "tr": "你懂了。好。那你今晚就不是游客了。坐吧。一杯波特酒，店里请。",
+   "gl": [
+    [
+     "on the house",
+     "g.on-the-house",
+     "店家请客、免费。"
+    ]
+   ],
+   "from": "rui",
+   "fx": {
+    "energy": 1
+   }
+  },
+  "sd_c": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "Happy fado? Ha! That's like a dry ocean. But okay. For you, a little happy.",
+   "tr": "开心的法朵？哈！那就像一片干的海。不过好吧。为你，来点开心的。",
+   "from": "rui"
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "sintra"
+  },
+  "sintra": {
+   "t": "scene",
+   "next": "e1",
+   "text": "Sintra. A palace painted yellow and red like it lost a bet. Fog rolls through the forest so fast you can watch it move. Priya's phone buzzes. Her face falls.",
+   "tr": "辛特拉。一座漆成黄红两色的宫殿，像是赌输了。雾气在森林里飞快地翻滚，你能看着它移动。Priya 的手机响了。她的脸沉了下来。",
+   "stop": "sintra"
+  },
+  "e1": {
+   "t": "msg",
+   "next": "e1.2",
+   "text": "Hey Priya — read the draft. It's fine, but it reads like every other Lisbon piece. Can you find a real angle by Friday? Otherwise we'll have to kill it.",
+   "tr": "嗨 Priya——看了初稿。还行，但读起来跟其他写里斯本的文章一样。周五前能找到一个真正的切入点吗？不然我们只能撤稿了。",
+   "gl": [
+    [
+     "a real angle",
+     "g.angle",
+     "文章的独特角度。"
+    ],
+    [
+     "kill it",
+     "g.kill-story",
+     "媒体行话：撤掉稿子。"
+    ]
+   ],
+   "from": "edit",
+   "mail": {
+    "subject": "Lisbon draft",
+    "via": "Email"
+   }
+  },
+  "e1.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "\"It's fine.\" I hate \"it's fine.\" \"It's fine\" means it's not fine.",
+   "tr": "“还行。”我讨厌“还行”。“还行”就是不行。",
+   "gl": [
+    [
+     "I hate \"it's fine.\"",
+     "g.its-fine",
+     "“还行”往往意味着不行。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Then write the fado bar. Rui. Saudade. Nobody has that.",
+     "tr": "那就写那家法朵小酒吧。Rui。Saudade。没人有这个。",
+     "next": "pr_a",
+     "tone": "pitch an angle",
+     "set": {
+      "angle": "fado"
+     }
+    },
+    {
+     "text": "Honestly? Your draft had zero you in it. Write what you actually felt.",
+     "tr": "说实话？你的初稿里一点“你”都没有。写你真正的感受。",
+     "gl": [
+      [
+       "zero you in it",
+       "g.zero-you",
+       "用 zero 表示“完全没有”，这里 you 当名词：你的个人色彩。"
+      ]
+     ],
+     "next": "pr_b",
+     "tone": "honest feedback",
+     "set": {
+      "angle": "you"
+     }
+    },
+    {
+     "text": "Take an hour off. Walk in the fog with me. Ideas come when you stop chasing them.",
+     "tr": "休息一个小时。跟我在雾里走走。不追的时候，灵感才会来。",
+     "next": "pr_c",
+     "tone": "slow down",
+     "set": {
+      "angle": "walk"
+     },
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Priya's editor"
+  },
+  "pr_a": {
+   "t": "msg",
+   "next": "porto",
+   "text": "The fado guy. Oh my god. Okay. I need to go back to Lisbon tonight. You're coming. You're the source.",
+   "tr": "那个唱法朵的。天哪。好。我今晚得回里斯本。你也来。你是消息来源。",
+   "from": "priya"
+  },
+  "pr_b": {
+   "t": "msg",
+   "next": "pr_b.2",
+   "text": "…Ouch. Okay. Fair. That's why it's fine and not good.",
+   "tr": "……扎心了。好吧。说得对。这就是为什么它只是“还行”而不是“好”。",
+   "gl": [
+    [
+     "Ouch",
+     "g.ouch",
+     "被说中时的反应。"
+    ]
+   ],
+   "from": "priya",
+   "alts": [
+    {
+     "text": "…Ouch. Okay. That tracks. That's why it's fine and not good.",
+     "tr": "……扎心了。好吧。说得通。这就是为什么它只是“还行”而不是“好”。",
+     "gl": [
+      [
+       "Ouch",
+       "g.ouch",
+       "被说中时的反应。"
+      ],
+      [
+       "That tracks",
+       "p.that-tracks",
+       "“这就说得通了”。"
+      ]
+     ]
+    }
+   ]
+  },
+  "pr_b.2": {
+   "t": "msg",
+   "next": "porto",
+   "text": "Nobody's said that to me in years. Thank you. I think.",
+   "tr": "好几年没人这样跟我说了。谢谢你。大概吧。",
+   "from": "priya"
+  },
+  "pr_c": {
+   "t": "scene",
+   "next": "porto",
+   "text": "You walk in the fog for an hour without talking. At the top of a hill, Priya stops, opens her laptop on a wall and types for twenty minutes straight.",
+   "tr": "你们在雾里走了一个小时，一句话都没说。到了山顶，Priya 停下来，把笔记本电脑放在一堵墙上，连着打了二十分钟字。"
+  },
+  "porto": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "Porto. Everything is downhill toward the river, which is wonderful until you have to come back up. Bridges made of iron lace. Port cellars that smell like Christmas.",
+   "tr": "波尔图。一切都朝河边往下走，这很美好，直到你得爬回去。铁艺花边一样的桥。闻起来像圣诞节的波特酒窖。",
+   "stop": "porto"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "eu-events",
+   "next": "po1"
+  },
+  "po1": {
+   "t": "msg",
+   "next": "c4",
+   "text": "Port tasting, three glasses, twelve euros. Or the twenty-year tawny, eighteen. Or both. I don't judge.",
+   "tr": "波特酒品鉴，三杯，十二欧。或者二十年陈的茶色波特，十八欧。或者都要。我不评判。",
+   "from": "local"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "The three-glass tasting, please.",
+     "tr": "请给我三杯品鉴。",
+     "next": "po_a",
+     "tone": "sensible",
+     "fx": {
+      "budget": -12
+     },
+     "note": "−€12"
+    },
+    {
+     "text": "Both. I'm on vacation and you don't judge.",
+     "tr": "都要。我在度假，而且你不评判。",
+     "next": "po_b",
+     "tone": "treat yourself",
+     "fx": {
+      "budget": -30,
+      "energy": -1
+     },
+     "set": {
+      "splurge": true
+     },
+     "note": "−€30 · −1 energy"
+    },
+    {
+     "text": "Just water. And the view.",
+     "tr": "就要水。还有风景。",
+     "next": "po_c",
+     "tone": "frugal",
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Port cellar"
+  },
+  "po_a": {
+   "t": "scene",
+   "next": "pq",
+   "text": "Ruby, tawny, white. You can't tell the difference between the second and third. You nod wisely anyway.",
+   "tr": "宝石红、茶色、白波特。你分不出第二杯和第三杯有什么区别。你还是装作很懂地点了点头。"
+  },
+  "po_b": {
+   "t": "scene",
+   "next": "pq",
+   "text": "The twenty-year tawny tastes like caramel and old books. You understand, suddenly, why people get emotional about this.",
+   "tr": "二十年的茶色波特尝起来像焦糖和旧书。你突然明白了为什么人们会为它动情。"
+  },
+  "po_c": {
+   "t": "scene",
+   "next": "pq",
+   "text": "You sit on the river wall with a bottle of water and watch the light go gold on the bridge. Free, and maybe the best thing in Porto.",
+   "tr": "你拿着一瓶水坐在河边的墙上，看着光在桥上变成金色。免费，也许是波尔图最好的东西。"
+  },
+  "pq": {
+   "t": "gate",
+   "if": [
+    "team"
+   ],
+   "then": "pq2",
+   "else": "final"
+  },
+  "pq2": {
+   "t": "msg",
+   "next": "pq2.2",
+   "text": "Okay. Read this. It's the opening of the new draft.",
+   "tr": "好。读一下。这是新稿的开头。",
+   "from": "priya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "pq2.2": {
+   "t": "msg",
+   "next": "c5",
+   "text": "\"In Lisbon, I met a man who sings about missing things he never had, and a friend who told me my writing had no me in it. Both were right.\"",
+   "tr": "“在里斯本，我遇到了一个唱着思念从未拥有之物的男人，还有一个朋友，她说我的文字里没有我。他们都是对的。”",
+   "from": "priya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "That's it. That's the angle. Send it.",
+     "tr": "就是这个。就是这个角度。发吧。",
+     "next": "pq_yes",
+     "tone": "go",
+     "set": {
+      "published": true
+     }
+    },
+    {
+     "text": "I love it — but maybe cut \"both were right.\" Let the reader decide.",
+     "tr": "我很喜欢——不过也许删掉“他们都是对的”。让读者自己判断。",
+     "gl": [
+      [
+       "Let the reader decide",
+       "g.reader-decide",
+       "写作建议：给读者留空间。"
+      ]
+     ],
+     "next": "pq_edit",
+     "tone": "editor",
+     "set": {
+      "published": true,
+      "edited": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Priya's new opening"
+  },
+  "pq_yes": {
+   "t": "msg",
+   "next": "final",
+   "text": "Sending. If it gets killed, I'm blaming you. If it runs, I'm taking full credit.",
+   "tr": "发了。如果被撤稿，我怪你。如果登出来，功劳全归我。",
+   "gl": [
+    [
+     "I'm blaming you",
+     "g.blame",
+     "怪你，开玩笑。"
+    ],
+    [
+     "full credit",
+     "g.credit",
+     "全部功劳。"
+    ]
+   ],
+   "from": "priya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "pq_edit": {
+   "t": "msg",
+   "next": "final",
+   "text": "…You're right. Ugh. Cutting it. You'd be a terrifying editor.",
+   "tr": "……你说得对。唉。删了。你当编辑会很吓人的。",
+   "from": "priya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "final": {
+   "t": "gate",
+   "if": [
+    "edited",
+    "saudade=chinese|felt"
+   ],
+   "then": "end_saudade",
+   "else": "final2"
+  },
+  "final2": {
+   "t": "gate",
+   "if": [
+    "budget<60"
+   ],
+   "then": "end_broke",
+   "else": "final3"
+  },
+  "final3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_smooth"
+  },
+  "end_saudade": {
+   "t": "end",
+   "title": "Saudade",
+   "text": "Three weeks later, Priya's piece runs: \"Sīniàn, Saudade.\" The last line is about a bar in Alfama where, on Thursdays, a man sings a Chinese word he learned from a stranger. You read it on the bus and have to look out the window for a while.",
+   "hidden": true,
+   "zh": "三周后，Priya 的文章刊登了：《思念，Saudade》。最后一句写的是阿尔法玛的一家小酒吧，每周四，有个男人会唱一个从陌生人那里学来的中文词。你在公交车上读完，不得不望着窗外好一会儿。"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Treat yourself",
+   "text": "Pastéis, port, trams, a twenty-year tawny. Your wallet is lighter. Your suitcase smells like caramel and old books.",
+   "zh": "蛋挞、波特酒、电车、二十年的茶色波特。你的钱包轻了。你的行李箱闻起来像焦糖和旧书。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Every hill",
+   "text": "Lisbon has seven hills. Porto has more. Your legs counted every one of them, personally.",
+   "zh": "里斯本有七座山。波尔图更多。你的腿亲自数过每一座。"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "The edge of the map",
+   "text": "You stood where Europe ends and the Atlantic begins, ate the best custard tart of your life and didn't lose anything except your sense of direction. Twice.",
+   "zh": "你站在欧洲的尽头、大西洋的起点，吃到了这辈子最好的蛋挞，什么都没丢，除了方向感。丢了两次。"
+  }
+ }
+}

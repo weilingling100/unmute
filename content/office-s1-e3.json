@@ -1,0 +1,450 @@
+{
+ "id": "office-s1-e3",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 3,
+ "title": "Reply all",
+ "tagline": "Greg hit Reply All. Everyone saw it. Now it's your move.",
+ "when": "Monday, 7:52 AM",
+ "cast": {
+  "greg": {
+   "name": "Greg",
+   "bio": "Teaches academic writing. Fifteen years at the center. Writes emails like closing arguments.",
+   "color": "#6D6875",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "polite",
+    "casual"
+   ]
+  },
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "s1",
+   "text": "Hi all, just a gentle reminder that Room 204 is a shared space. On Friday it was left with glitter on the floor, three extension cords on the desk and a lantern hanging from the projector. Some of us teach at 8 AM. Moving forward, I'd appreciate it if we could all leave the room the way we found it. Thanks, Greg",
+   "tr": "大家好，温馨提醒一下，204教室是公共空间。上周五，地上全是亮片，桌上放着三根插线板，投影仪上还挂着一个灯笼。我们有些人早上8点就有课。今后，希望大家都能让教室保持原样。谢谢，Greg",
+   "gl": [
+    [
+     "just a gentle reminder",
+     "g.gentle-reminder",
+     "听起来很温和，其实是在批评。"
+    ],
+    [
+     "Some of us",
+     "g.some-of-us",
+     "不点名，但大家都知道在说谁。"
+    ],
+    [
+     "Moving forward",
+     "g.moving-forward",
+     "职场用语：“今后”。"
+    ],
+    [
+     "I'd appreciate it if",
+     "g.appreciate-it-if",
+     "礼貌的要求，语气越客气，往往越不满。"
+    ]
+   ],
+   "from": "greg",
+   "mail": {
+    "subject": "Room 204 (again)",
+    "via": "Email · Reply all"
+   }
+  },
+  "s1": {
+   "t": "scene",
+   "next": "sofia1",
+   "text": "The lantern was yours. So was the glitter. Everyone on the staff list knows it, because the email went to everyone on the staff list. Including Linda.",
+   "tr": "灯笼是你的。亮片也是你的。全体员工都知道，因为这封邮件发给了全体员工。包括 Linda。"
+  },
+  "sofia1": {
+   "t": "msg",
+   "next": "sofia1.2",
+   "text": "Translation: \"Narak, I saw the lantern and I have feelings.\"",
+   "tr": "翻译一下：“Narak，我看到那个灯笼了，我很有意见。”",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "sofia1.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "In Romanian we say he has a fly on his hat. Meaning: guilty about something else. Just saying.",
+   "tr": "罗马尼亚语里我们说他“帽子上有只苍蝇”。意思是：他心里另有事。我只是说说。",
+   "gl": [
+    [
+     "Just saying",
+     "g.just-saying",
+     "“我只是说说”——给自己的评论留退路。"
+    ]
+   ],
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Reply all: \"Hi Greg, that was me — sorry about that. I'll make sure 204 is reset after every event. Thanks for flagging it.\"",
+     "tr": "回复全部：“Greg 你好，是我——抱歉。每次活动后我都会把204教室恢复原样。谢谢你指出来。”",
+     "gl": [
+      [
+       "Thanks for flagging it",
+       "g.flag",
+       "flag = 指出问题。道谢能让对方没法继续发火。"
+      ]
+     ],
+     "next": "r_all",
+     "tone": "own it publicly",
+     "set": {
+      "greg_reply": "public"
+     }
+    },
+    {
+     "text": "Reply only to Greg: \"Hi Greg, the lantern was mine — sorry. Next time, could you just tell me directly?\"",
+     "tr": "只回复 Greg：“Greg 你好，灯笼是我的——抱歉。下次你能直接跟我说吗？”",
+     "gl": [
+      [
+       "tell me directly",
+       "g.directly",
+       "请对方直接沟通，而不是群发。"
+      ]
+     ],
+     "next": "r_dm",
+     "tone": "private & direct",
+     "set": {
+      "greg_reply": "private"
+     }
+    },
+    {
+     "text": "Don't email. Walk down to his office.",
+     "tr": "不发邮件。直接走到他办公室去。",
+     "next": "r_walk",
+     "tone": "face to face",
+     "set": {
+      "greg_reply": "walk"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "How do you answer?"
+  },
+  "r_all": {
+   "t": "msg",
+   "next": "r_all.2",
+   "text": "Thanks, both. Let's keep 204 tidy, team! 🙏",
+   "tr": "谢谢你们俩。大家都保持204整洁哦！🙏",
+   "from": "linda",
+   "mail": {
+    "subject": "Re: Room 204 (again)",
+    "via": "Email · Reply all"
+   }
+  },
+  "r_all.2": {
+   "t": "msg",
+   "next": "office",
+   "text": "You killed him with kindness. Beautiful. Brutal.",
+   "tr": "你用善意把他打败了。漂亮。狠。",
+   "gl": [
+    [
+     "killed him with kindness",
+     "g.kill-with-kindness",
+     "用礼貌和善意回应对方的刻薄。"
+    ]
+   ],
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "r_dm": {
+   "t": "msg",
+   "next": "r_dm.2",
+   "text": "Fair enough. In my defense, it was 7:58 and the lantern was on fire. Metaphorically.",
+   "tr": "说得对。为我自己辩护一句，当时是7:58，那个灯笼“着火”了。比喻意义上的。",
+   "gl": [
+    [
+     "Fair enough",
+     "g.fair-enough",
+     "勉强承认对方有理。"
+    ],
+    [
+     "In my defense",
+     "g.in-my-defense",
+     "为自己辩解的开场。"
+    ]
+   ],
+   "from": "greg",
+   "mail": {
+    "subject": "Re: Room 204 (again)",
+    "via": "Email"
+   },
+   "alts": [
+    {
+     "text": "My bad. In my defense, it was 7:58 and the lantern was on fire. Metaphorically.",
+     "tr": "是我不对。我得为自己辩护一下，那是7:58，而且那个灯笼着火了。比喻意义上的。",
+     "gl": [
+      [
+       "My bad",
+       "p.my-bad",
+       "同事之间轻松认错——从 Greg 嘴里说出来有点难得。"
+      ],
+      [
+       "In my defense",
+       "g.in-my-defense",
+       "我得为自己辩护一下。"
+      ]
+     ]
+    }
+   ]
+  },
+  "r_dm.2": {
+   "t": "msg",
+   "next": "office",
+   "text": "Coffee? 2 PM? I'll explain the glitter rage.",
+   "tr": "喝杯咖啡？下午2点？我解释一下我对亮片的怒火。",
+   "from": "greg",
+   "mail": {
+    "subject": "Re: Room 204 (again)",
+    "via": "Email"
+   }
+  },
+  "r_walk": {
+   "t": "scene",
+   "next": "office",
+   "text": "Greg's door is open. His desk is perfectly clean except for a framed photo, face down, and a stack of papers with a red folder on top.",
+   "tr": "Greg 的门开着。他的桌子一尘不染，只有一个扣着放的相框，和一叠最上面放着红色文件夹的纸。"
+  },
+  "office": {
+   "t": "msg",
+   "next": "office.2",
+   "text": "Okay. That email was… more than the glitter deserved.",
+   "tr": "好吧。那封邮件……对那点亮片来说太过分了。",
+   "from": "greg"
+  },
+  "office.2": {
+   "t": "msg",
+   "next": "office.3",
+   "text": "They're cutting my 8 AM section next semester. I found out Friday. By email. Reply all, actually.",
+   "tr": "下学期他们要砍掉我早上8点的班。我周五才知道的。通过邮件。其实也是回复全部。",
+   "from": "greg"
+  },
+  "office.3": {
+   "t": "msg",
+   "next": "r1",
+   "text": "So I took it out on a lantern. Not my finest moment.",
+   "tr": "所以我把气撒在了一个灯笼上。不是我最光彩的时刻。",
+   "gl": [
+    [
+     "took it out on",
+     "g.take-it-out",
+     "把气撒在（无关的人或事上）。"
+    ],
+    [
+     "Not my finest moment",
+     "g.finest-moment",
+     "自嘲地承认自己做得不好。"
+    ]
+   ],
+   "from": "greg"
+  },
+  "r1": {
+   "t": "read",
+   "q": "Why did Greg's email really go to everyone?",
+   "opts": [
+    {
+     "text": "He was upset about losing his class and needed somewhere to put it.",
+     "fit": "likely",
+     "why": "He found out on Friday, by email, in front of everyone. On Monday, he did the same thing to someone else."
+    },
+    {
+     "text": "He genuinely cares about the glitter.",
+     "fit": "possible",
+     "why": "He does teach at 8 AM. Glitter is forever."
+    },
+    {
+     "text": "He wanted Linda to see you making a mess.",
+     "fit": "unlikely",
+     "why": "If that were the plan, he wouldn't be telling you all this now."
+    }
+   ],
+   "next": "c2",
+   "zh": "人在别处受了委屈，常常会把情绪发在不相干的小事上。听懂这一点，比争对错更重要。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm sorry. That's a rough way to find out. Do you want help making the case to keep it?",
+     "tr": "真遗憾。用这种方式知道太难受了。你需要我帮你争取保留这个班吗？",
+     "gl": [
+      [
+       "making the case",
+       "g.make-the-case",
+       "提出理由去争取。"
+      ]
+     ],
+     "next": "help",
+     "tone": "ally",
+     "set": {
+      "greg": "ally"
+     }
+    },
+    {
+     "text": "That sucks. And — for the record — the glitter was a lot. I'll clean up better.",
+     "tr": "这太糟了。还有——说句公道话——那些亮片确实挺多的。我会收拾得更干净。",
+     "gl": [
+      [
+       "That sucks",
+       "g.that-sucks",
+       "口语，“太糟了”，同事之间可以说，正式场合不说。"
+      ],
+      [
+       "for the record",
+       "g.for-the-record",
+       "说句公道话。"
+      ]
+     ],
+     "next": "truce",
+     "tone": "honest",
+     "set": {
+      "greg": "truce"
+     }
+    },
+    {
+     "text": "I get it. But next time, talk to me before you hit Reply All.",
+     "tr": "我理解。但下次，按“回复全部”之前先跟我说。",
+     "next": "boundary",
+     "tone": "boundary",
+     "set": {
+      "greg": "boundary"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Greg, off the record"
+  },
+  "help": {
+   "t": "msg",
+   "next": "help.2",
+   "text": "…You'd do that?",
+   "tr": "……你愿意这么做？",
+   "from": "greg"
+  },
+  "help.2": {
+   "t": "msg",
+   "next": "end_g",
+   "text": "Okay. I have data. I always have data. I just didn't have anyone who wanted to read it.",
+   "tr": "好。我有数据。我一向有数据。只是之前没人愿意看。",
+   "from": "greg"
+  },
+  "truce": {
+   "t": "msg",
+   "next": "end_g",
+   "text": "Deal. And I'll stop writing emails at 7:52 in the morning. Probably.",
+   "tr": "成交。我以后也不在早上7:52写邮件了。大概吧。",
+   "from": "greg",
+   "alts": [
+    {
+     "text": "Deal. No pressure, but I'll also stop writing emails at 7:52 in the morning. Probably.",
+     "tr": "成交。不给你压力，不过我也会停止在早上7:52写邮件。大概吧。",
+     "gl": [
+      [
+       "No pressure",
+       "p.no-pressure",
+       "这里是自嘲：其实是在给自己压力。"
+      ]
+     ]
+    }
+   ]
+  },
+  "boundary": {
+   "t": "msg",
+   "next": "end_g",
+   "text": "That's fair. I'd want the same.",
+   "tr": "这很公平。换作是我也会这么要求。",
+   "gl": [
+    [
+     "That's fair",
+     "p.fair",
+     "Greg 也会说这句——只是很少。"
+    ]
+   ],
+   "from": "greg"
+  },
+  "end_g": {
+   "t": "gate",
+   "if": [
+    "greg=ally"
+   ],
+   "then": "end_ally",
+   "else": "end_g2"
+  },
+  "end_g2": {
+   "t": "gate",
+   "if": [
+    "greg=truce"
+   ],
+   "then": "end_truce",
+   "else": "end_clear"
+  },
+  "end_ally": {
+   "t": "end",
+   "title": "Data and a lantern",
+   "text": "By Thursday, Greg has sent you a twelve-page spreadsheet and the subject line \"Thank you (seriously).\" It's the friendliest email he has ever written.",
+   "zh": "到周四，Greg 发来一份十二页的表格，邮件主题是“谢谢你（真心的）”。这是他写过最友好的一封邮件。"
+  },
+  "end_truce": {
+   "t": "end",
+   "title": "Glitter treaty",
+   "text": "Room 204 now has a shared checklist taped to the door. Item 7, in Greg's handwriting: \"Lanterns: allowed. Glitter: we'll talk.\"",
+   "zh": "204教室门上现在贴着一张共用清单。第7条是 Greg 的笔迹：“灯笼：可以。亮片：再议。”"
+  },
+  "end_clear": {
+   "t": "end",
+   "title": "Direct line",
+   "text": "Greg never hits Reply All on you again. He walks to your door instead, every time — even when it's just to ask if you have a stapler.",
+   "zh": "Greg 再也没有对你用过“回复全部”。他每次都直接走到你门口——哪怕只是来问你有没有订书机。"
+  }
+ }
+}

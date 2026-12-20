@@ -1,0 +1,394 @@
+{
+ "id": "maple-e10",
+ "type": "episode",
+ "world": "maple",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 2,
+ "seasonTitle": "Spring on Maple",
+ "order": 5,
+ "title": "Fourth of July",
+ "tagline": "Fireworks, a farewell and a street that knows your name.",
+ "when": "Saturday, July 4, 5:00 PM",
+ "cast": {
+  "deb": {
+   "name": "Deb",
+   "bio": "Across the street. Runs the neighborhood group text. Knows everything before it happens.",
+   "color": "#6D597A",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite",
+    "playful"
+   ]
+  },
+  "carol": {
+   "name": "Carol",
+   "bio": "Your landlady. 67, retired school nurse, says \"oh, for Pete's sake\" and means it lovingly.",
+   "color": "#B56576",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "jim": {
+   "name": "Jim",
+   "bio": "Carol's husband. Grills year-round. Speaks mostly in Broncos statistics.",
+   "color": "#E07A5F",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  },
+  "jess": {
+   "name": "Jess",
+   "bio": "Teaches Spanish down the hall at Westridge High. Brutally honest, terrible at dating apps, your favorite person in Denver.",
+   "color": "#3D7EA6",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "marcus": {
+   "name": "Marcus",
+   "bio": "History teacher and basketball coach. Dad of twins. Deadpan to a fault.",
+   "color": "#2A9D8F",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "casual",
+    "work",
+    "playful"
+   ]
+  },
+  "lupe": {
+   "name": "Lupe",
+   "bio": "Runs the taqueria on the corner. Never sits down. Remembers every order.",
+   "color": "#E9A03B",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "sofi": {
+   "name": "Sofi",
+   "bio": "Lupe's daughter. Ten. Wants to learn Chinese \"for reasons.\"",
+   "color": "#F4845F",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful"
+   ]
+  },
+  "gary": {
+   "name": "Gary",
+   "bio": "Deb's next-door neighbor. Leaf blower enthusiast.",
+   "color": "#7D8491",
+   "rel": "neighbor",
+   "reg": [
+    "neutral",
+    "casual"
+   ]
+  },
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend. Also lives in Denver now. Has a spreadsheet for everything.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  }
+ },
+ "rel": "neighbor",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "bbq",
+   "text": "HAPPY 4TH MAPLE!! 🇺🇸🎆 BBQ at my place at 5, fireworks at dusk. ALSO it's Narak's last weekend on Maple before she flies home. Bring tissues. I'm not kidding.",
+   "tr": "国庆节快乐枫树街！！🇺🇸🎆 5点我家烧烤，天黑放烟花。另外，这是 Narak 回国前在枫树街的最后一个周末。带上纸巾。我没开玩笑。",
+   "gl": [
+    [
+     "at dusk",
+     "g.dusk",
+     "黄昏、天刚黑时。"
+    ],
+    [
+     "I'm not kidding",
+     "g.not-kidding",
+     "我是认真的。"
+    ]
+   ],
+   "from": "deb",
+   "mail": {
+    "subject": "",
+    "via": "Group text · Maple St Neighbors 🍁"
+   }
+  },
+  "bbq": {
+   "t": "scene",
+   "next": "dg",
+   "text": "Deb's backyard: Jim's grill, Lupe's elote, Gary's cider, three kinds of potato salad and a banner that says WE'LL MISS YOU NARAK spelled correctly, which, Jess points out, is a first for Deb.",
+   "tr": "Deb 家的后院：Jim 的烤架、Lupe 的烤玉米、Gary 的苹果酒、三种土豆沙拉，还有一条写着“我们会想你的 NARAK”的横幅——名字拼对了。Jess 指出，这对 Deb 来说还是头一回。"
+  },
+  "dg": {
+   "t": "gate",
+   "if": [
+    "sofi=yes"
+   ],
+   "then": "sofi",
+   "else": "jess"
+  },
+  "sofi": {
+   "t": "gate",
+   "if": [
+    "end_maple-e3=end_nihao"
+   ],
+   "then": "sofi_mm",
+   "else": "sofi_solo"
+  },
+  "sofi_mm": {
+   "t": "msg",
+   "next": "jess",
+   "text": "老师，谢谢你！— Mei-Mei taught me that one. She says my tones are \"chaotic but brave.\"",
+   "tr": "老师，谢谢你！——这句是美美教我的。她说我的声调“乱七八糟但很勇敢”。",
+   "gl": [
+    [
+     "chaotic but brave",
+     "g.chaotic",
+     "“乱但勇敢”——可爱的评价。"
+    ]
+   ],
+   "from": "sofi"
+  },
+  "sofi_solo": {
+   "t": "msg",
+   "next": "jess",
+   "text": "老师，谢谢你！ I practiced that for a week. My mom cried. She cries a lot. It's fine.",
+   "tr": "老师，谢谢你！我练了一个星期。我妈哭了。她经常哭。没关系。",
+   "gl": [
+    [
+     "It's fine",
+     "g.its-fine",
+     "还行；没事（其实不太行）"
+    ]
+   ],
+   "from": "sofi"
+  },
+  "jess": {
+   "t": "msg",
+   "next": "gg",
+   "text": "Okay. I'm not doing a speech. I refuse. I'm just going to say this: you came here not knowing a single person, and now Deb has a banner. That's it. That's the speech.",
+   "tr": "好。我不讲话。我拒绝。我就说一句：你来的时候一个人都不认识，现在 Deb 给你做了横幅。就这样。这就是我的讲话。",
+   "from": "jess"
+  },
+  "gg": {
+   "t": "gate",
+   "if": [
+    "gary"
+   ],
+   "then": "gary",
+   "else": "jim"
+  },
+  "gary": {
+   "t": "msg",
+   "next": "jim",
+   "text": "I, uh. I made you something. It's a birdhouse. My wife always said I should make birdhouses instead of yelling at leaves.",
+   "tr": "我，呃。我给你做了个东西。是个鸟屋。我妻子以前总说，与其冲着树叶大喊大叫，不如做鸟屋。",
+   "from": "gary"
+  },
+  "jim": {
+   "t": "msg",
+   "next": "c1",
+   "text": "Say something. You have to. It's tradition. I just made it a tradition.",
+   "tr": "说几句。你必须说。这是传统。我刚定的传统。",
+   "from": "jim"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "\"When I got here, I thought small talk was fake. Then this street taught me it's how people say: I see you. So — I see you. All of you. Thank you.\"",
+     "tr": "“我刚来的时候，以为闲聊是虚伪的。后来这条街教会我，那是人们在说：我看见你了。所以——我看见你们了。你们所有人。谢谢你们。”",
+     "gl": [
+      [
+       "I see you",
+       "g.i-see-you",
+       "“我看见你了”——我注意到你、在乎你。"
+      ]
+     ],
+     "next": "sp_true",
+     "tone": "from the heart",
+     "set": {
+      "speech": "true"
+     }
+    },
+    {
+     "text": "\"I came for one year. I learned football, potlucks, garage sales, and that nobody eats the honeydew. I'll miss every single one of you. Except the honeydew.\"",
+     "tr": "“我来了一年。我学会了橄榄球、百家宴、车库甩卖，还有没人吃哈密瓜。我会想念你们每一个人。哈密瓜除外。”",
+     "next": "sp_funny",
+     "tone": "funny",
+     "set": {
+      "speech": "funny"
+     }
+    },
+    {
+     "text": "\"I'm not good at goodbyes. So instead: see you soon.\"",
+     "tr": "“我不擅长告别。所以换一句：回头见。”",
+     "next": "sp_short",
+     "tone": "short",
+     "set": {
+      "speech": "short"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your speech"
+  },
+  "sp_true": {
+   "t": "scene",
+   "next": "maya",
+   "text": "For a moment the backyard is completely quiet. Then Carol starts clapping, then everyone, then Jim, who never claps, claps.",
+   "tr": "后院安静了片刻。然后 Carol 开始鼓掌，接着是所有人，然后是从不鼓掌的 Jim，也鼓起了掌。"
+  },
+  "sp_funny": {
+   "t": "scene",
+   "next": "maya",
+   "text": "Everyone laughs. Deb, sobbing, eats a piece of honeydew out of solidarity.",
+   "tr": "所有人都笑了。Deb 一边抽泣一边吃了一块哈密瓜，以示团结。",
+   "gl": [
+    [
+     "out of solidarity",
+     "g.solidarity",
+     "出于团结、为了表示支持。"
+    ]
+   ]
+  },
+  "sp_short": {
+   "t": "scene",
+   "next": "maya",
+   "text": "\"See you soon\" is the best thing you could have said, Carol tells you later. \"Goodbye is for people you won't see again.\"",
+   "tr": "Carol 后来告诉你，“回头见”是你能说的最好的话。“再见是对那些你不会再见到的人说的。”"
+  },
+  "maya": {
+   "t": "msg",
+   "next": "dusk",
+   "text": "I'm here!! I brought sparklers and an emotional support spreadsheet. column A: people who will cry. it's everyone",
+   "tr": "我来了！！我带了烟花棒，还有一张情绪支持表格。A 列：会哭的人。是所有人",
+   "gl": [
+    [
+     "emotional support",
+     "g.emotional-support",
+     "“情绪支持”——常被拿来开玩笑，如 emotional support snack。"
+    ]
+   ],
+   "from": "maya"
+  },
+  "dusk": {
+   "t": "scene",
+   "next": "c2",
+   "text": "Dusk. The fireworks start: from the park, from the backyards, from Gary's driveway, illegally. Somebody hands you a sparkler. Sofi writes 你好 in the air with hers.",
+   "tr": "黄昏。烟花开始了：从公园、从各家后院、从 Gary 家的车道——不太合法地。有人递给你一根烟花棒。Sofi 用她的那根在空中写了“你好”。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Write \"Maple\" in the air.",
+     "tr": "在空中写“Maple”。",
+     "next": "f_maple",
+     "tone": "Maple",
+     "set": {
+      "spark": "maple"
+     }
+    },
+    {
+     "text": "Write 谢谢 in the air.",
+     "tr": "在空中写“谢谢”。",
+     "next": "f_xie",
+     "tone": "谢谢",
+     "set": {
+      "spark": "xie"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "A sparkler"
+  },
+  "f_maple": {
+   "t": "scene",
+   "next": "endg",
+   "text": "You make it to the second A before the sparkler goes out. Close enough.",
+   "tr": "写到第二个字母时烟花棒灭了。差不多了。"
+  },
+  "f_xie": {
+   "t": "scene",
+   "next": "endg",
+   "text": "Sofi reads it out loud, perfectly. Lupe cries. She cries a lot. It's fine.",
+   "tr": "Sofi 大声读了出来，读得很标准。Lupe 哭了。她经常哭。没关系。",
+   "gl": [
+    [
+     "It's fine",
+     "g.its-fine",
+     "还行；没事（其实不太行）"
+    ]
+   ]
+  },
+  "endg": {
+   "t": "gate",
+   "if": [
+    "end_maple-e1=end_porch|end_famous",
+    "sofi=yes",
+    "gary",
+    "speech=true",
+    "end_maple-e4=end_table|end_pie"
+   ],
+   "then": "end_maple",
+   "else": "endg2"
+  },
+  "endg2": {
+   "t": "gate",
+   "if": [
+    "speech=funny"
+   ],
+   "then": "end_honeydew2",
+   "else": "end_soon"
+  },
+  "end_maple": {
+   "t": "end",
+   "title": "1427 Maple Street",
+   "text": "At the airport, your phone buzzes nonstop: the group text. Deb has renamed it \"Maple Street Neighbors (+ Narak, forever) 🍁\". The last message is a photo of the basement window, and in it, a little sign Carol has put up: RESERVED.",
+   "hidden": true,
+   "zh": "在机场，你的手机响个不停：是街坊群聊。Deb 把群名改成了“枫树街邻居（+ Narak，永远）🍁”。最后一条消息是一张地下室窗户的照片，窗里立着 Carol 放的一块小牌子：已预留。"
+  },
+  "end_honeydew2": {
+   "t": "end",
+   "title": "Except the honeydew",
+   "text": "In your suitcase, you find a Tupperware of honeydew with a note from Deb: \"For the plane. Somebody has to.\"",
+   "zh": "你在行李箱里发现了一盒哈密瓜，附着 Deb 的字条：“飞机上吃。总得有人吃。”"
+  },
+  "end_soon": {
+   "t": "end",
+   "title": "See you soon",
+   "text": "One year on Maple Street. A basement window full of feet, a porch swing, a street that learned your name. Not goodbye. See you soon.",
+   "zh": "枫树街的一年。一扇满是脚步的地下室窗户、一架门廊秋千、一条学会了你名字的街。不是再见。是回头见。"
+  }
+ }
+}

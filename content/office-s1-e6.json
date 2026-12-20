@@ -1,0 +1,491 @@
+{
+ "id": "office-s1-e6",
+ "type": "episode",
+ "world": "office",
+ "ui": "story",
+ "version": 1,
+ "rev": 0,
+ "season": 1,
+ "seasonTitle": "Fall Semester",
+ "order": 6,
+ "title": "Dumpling Night",
+ "tagline": "Sixty sign-ups, forty pounds of flour, one fire alarm and a folder of receipts.",
+ "when": "Thursday, 3:00 PM",
+ "cast": {
+  "sofia": {
+   "name": "Sofia",
+   "bio": "Teaching assistant from Iași, finishing her master's. Dry humor, perfect English, occasionally translates Romanian idioms word for word.",
+   "color": "#C0804A",
+   "rel": "colleague",
+   "reg": [
+    "casual",
+    "neutral",
+    "playful",
+    "work"
+   ]
+  },
+  "linda": {
+   "name": "Linda",
+   "bio": "Program director. American, warm, permanently in back-to-back meetings. Asks for things very politely — and needs them anyway.",
+   "color": "#4F6D7A",
+   "rel": "boss",
+   "reg": [
+    "neutral",
+    "polite",
+    "work",
+    "casual"
+   ]
+  },
+  "greg": {
+   "name": "Greg",
+   "bio": "Teaches academic writing. Fifteen years at the center. Writes emails like closing arguments.",
+   "color": "#6D6875",
+   "rel": "colleague",
+   "reg": [
+    "neutral",
+    "work",
+    "polite",
+    "casual"
+   ]
+  },
+  "tyler": {
+   "name": "Tyler",
+   "bio": "Exchange student from Texas. Polite to a fault, confident to a fault, looking for an easy A.",
+   "color": "#B5523B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "polite",
+    "neutral",
+    "slang"
+   ]
+  },
+  "amara": {
+   "name": "Amara",
+   "bio": "Pre-med exchange student from Maryland. Brilliant, anxious, apologizes in every sentence.",
+   "color": "#5E8C61",
+   "rel": "student",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "mei": {
+   "name": "Mei",
+   "bio": "Sophomore from Chicago. Speaks Mandarin at home with her grandma. Can't read a single character.",
+   "color": "#D1495B",
+   "rel": "student",
+   "reg": [
+    "casual",
+    "neutral",
+    "slang",
+    "polite"
+   ]
+  }
+ },
+ "rel": "work",
+ "start": "start",
+ "nodes": {
+  "start": {
+   "t": "msg",
+   "next": "start.2",
+   "text": "Quick update on Dumpling Night: we're at sixty sign-ups. The room holds forty. Also, finance needs every receipt by Monday or we can't get reimbursed. Thoughts?",
+   "tr": "Dumpling Night 最新情况：报名六十人。教室只能坐四十人。另外，财务要求周一前交齐所有收据，不然没法报销。大家怎么看？",
+   "gl": [
+    [
+     "get reimbursed",
+     "g.reimbursed",
+     "报销。"
+    ],
+    [
+     "Thoughts?",
+     "g.thoughts",
+     "职场里征求意见的简短说法。"
+    ],
+    [
+     "Quick update",
+     "g.quick-update",
+     "职场消息常见开头。"
+    ],
+    [
+     "sign-ups",
+     "g.sign-ups",
+     "报名人数。"
+    ],
+    [
+     "holds forty",
+     "g.holds",
+     "（房间）能容纳四十人。"
+    ]
+   ],
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "start.2": {
+   "t": "msg",
+   "next": "c1",
+   "text": "My thought is that I need a nap and a bigger room.",
+   "tr": "我的想法是：我需要午睡，还需要一间更大的教室。",
+   "from": "sofia",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Two shifts: 5:00 and 6:30. Twenty minutes to fold, ten to eat, everyone goes home happy.",
+     "tr": "分两场：5点和6点半。二十分钟包，十分钟吃，大家开开心心回家。",
+     "gl": [
+      [
+       "goes home happy",
+       "g.home-happy",
+       "皆大欢喜。"
+      ]
+     ],
+     "next": "shifts",
+     "tone": "organizer",
+     "set": {
+      "plan": "shifts"
+     }
+    },
+    {
+     "text": "Ask Greg. Room 101 is huge and he has a key.",
+     "tr": "问 Greg。101教室很大，而且他有钥匙。",
+     "next": "greg",
+     "tone": "ask a favor",
+     "set": {
+      "plan": "greg"
+     }
+    },
+    {
+     "text": "First forty to confirm get a spot. Waitlist for the rest.",
+     "tr": "前四十个确认的人有位置。其余的排候补。",
+     "gl": [
+      [
+       "Waitlist",
+       "g.waitlist",
+       "候补名单。"
+      ]
+     ],
+     "next": "waitlist",
+     "tone": "by the numbers",
+     "set": {
+      "plan": "waitlist"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Sixty people, forty seats"
+  },
+  "shifts": {
+   "t": "msg",
+   "next": "receipts",
+   "text": "Love it. Very efficient. Very \"we have done this before.\"",
+   "tr": "太好了。很高效。很有“我们干过这事”的感觉。",
+   "from": "linda",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "greg": {
+   "t": "gate",
+   "if": [
+    "greg=ally|truce"
+   ],
+   "then": "greg_yes",
+   "else": "greg_maybe"
+  },
+  "greg_yes": {
+   "t": "msg",
+   "next": "receipts",
+   "text": "101 is yours. Bring me two dumplings and we're even.",
+   "tr": "101归你了。给我两个饺子，我们就扯平了。",
+   "gl": [
+    [
+     "we're even",
+     "g.even",
+     "我们扯平了，谁也不欠谁。"
+    ]
+   ],
+   "from": "greg",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   },
+   "alts": [
+    {
+     "text": "No worries — 101 is yours. Bring me two dumplings and we're even.",
+     "tr": "没问题——101归你了。给我带两个饺子，我们就扯平了。",
+     "gl": [
+      [
+       "No worries",
+       "p.no-worries",
+       "Greg 也会说这么轻松的话了。"
+      ],
+      [
+       "we're even",
+       "g.even",
+       "我们扯平了。"
+      ]
+     ]
+    }
+   ]
+  },
+  "greg_maybe": {
+   "t": "msg",
+   "next": "receipts",
+   "text": "101 is available. Please return the chairs to their original… you know what, just return the chairs.",
+   "tr": "101可以用。请把椅子放回原来的……算了，把椅子放回去就行。",
+   "gl": [
+    [
+     "you know what",
+     "g.you-know-what",
+     "说到一半改主意：“算了”。"
+    ]
+   ],
+   "from": "greg",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "waitlist": {
+   "t": "msg",
+   "next": "receipts",
+   "text": "Wait, is there a waitlist? Can I be on it? Can I be first on it?",
+   "tr": "等等，有候补名单？我能排上吗？我能排第一个吗？",
+   "from": "tyler",
+   "mail": {
+    "subject": "",
+    "via": "Team chat"
+   }
+  },
+  "receipts": {
+   "t": "scene",
+   "next": "c2",
+   "text": "You open your purchases folder. Flour, cabbage, pork, three kinds of vinegar, eight rolling pins. Seven receipts. You remember buying from nine places.",
+   "tr": "你打开采购文件夹。面粉、白菜、猪肉、三种醋、八根擀面杖。七张收据。你记得自己去了九个地方买东西。"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Text the two shops and ask for copies. Politely. Today.",
+     "tr": "给那两家店发消息要收据副本。客气地。今天就发。",
+     "next": "rc_a",
+     "tone": "chase it",
+     "set": {
+      "receipts": "chased"
+     }
+    },
+    {
+     "text": "Write a short note to finance explaining the missing two. Honesty first.",
+     "tr": "给财务写个简短说明，解释缺的那两张。诚实第一。",
+     "gl": [
+      [
+       "Honesty first",
+       "g.honesty-first",
+       "诚实优先。"
+      ]
+     ],
+     "next": "rc_b",
+     "tone": "transparent",
+     "set": {
+      "receipts": "note"
+     }
+    },
+    {
+     "text": "Pay for those two yourself. It's thirty-one lei. Life is short.",
+     "tr": "那两张的钱自己付吧。三十一列伊。人生苦短。",
+     "gl": [
+      [
+       "Life is short",
+       "g.life-short",
+       "人生苦短——为小事花点钱也值。"
+      ]
+     ],
+     "next": "rc_c",
+     "tone": "let it go",
+     "set": {
+      "receipts": "paid"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Two missing receipts"
+  },
+  "rc_a": {
+   "t": "say",
+   "next": "night",
+   "text": "Hi! I bought rolling pins from you on Tuesday for a university event. Is there any way you could send me a copy of the receipt? Thank you so much!",
+   "tr": "你好！我周二在你们店为大学活动买了擀面杖。有没有可能发我一份收据副本？非常感谢！",
+   "gl": [
+    [
+     "Is there any way you could",
+     "p.is-there-any-way",
+     "这句话你已经在好几个国家用过了。"
+    ]
+   ]
+  },
+  "rc_b": {
+   "t": "say",
+   "next": "night",
+   "text": "Hi! Two receipts for Dumpling Night went missing — small amounts, 31 lei total. Happy to explain or sign a statement. Sorry for the hassle!",
+   "tr": "你好！Dumpling Night 有两张收据丢了——金额很小，一共31列伊。我很乐意解释或签一份说明。抱歉添麻烦了！",
+   "gl": [
+    [
+     "Sorry for the hassle",
+     "g.hassle",
+     "抱歉给你添麻烦。"
+    ]
+   ]
+  },
+  "rc_c": {
+   "t": "scene",
+   "next": "night",
+   "text": "Thirty-one lei is a fair price for never thinking about this again.",
+   "tr": "花三十一列伊，换来再也不用想这件事，很值。"
+  },
+  "night": {
+   "t": "scene",
+   "next": "night.2",
+   "text": "6:41 PM. Forty-three students, flour on every surface, and a rolling-pin sword fight Sofia pretends not to see.",
+   "tr": "晚上6:41。四十三个学生，每个平面上都是面粉，还有一场 Sofia 假装没看见的擀面杖击剑。",
+   "gl": [
+    [
+     "pretends not to see",
+     "g.pretend-not",
+     "假装没看见。"
+    ]
+   ]
+  },
+  "night.2": {
+   "t": "scene",
+   "next": "alarm",
+   "text": "Then the fire alarm goes off. Someone put the steamer directly under the smoke detector.",
+   "tr": "然后火警响了。有人把蒸锅直接放在了烟雾报警器下面。"
+  },
+  "alarm": {
+   "t": "msg",
+   "next": "alarm.2",
+   "text": "I didn't do it! …I didn't NOT do it.",
+   "tr": "不是我干的！……也不能说不是我干的。",
+   "gl": [
+    [
+     "I didn't NOT do it",
+     "g.didnt-not",
+     "双重否定的玩笑：不能说不是我干的。"
+    ]
+   ],
+   "from": "tyler"
+  },
+  "alarm.2": {
+   "t": "msg",
+   "next": "alarm.3",
+   "text": "Everyone stay calm! Exits are to the left! I read the safety plan!",
+   "tr": "大家保持冷静！出口在左边！我看过安全预案！",
+   "gl": [
+    [
+     "Everyone stay calm",
+     "g.stay-calm",
+     "大家保持冷静。"
+    ]
+   ],
+   "from": "amara"
+  },
+  "alarm.3": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Bro, it's steam.",
+   "tr": "兄弟，那是蒸汽。",
+   "gl": [
+    [
+     "Bro",
+     "g.bro",
+     "年轻人的口头称呼，不分男女都可能用。"
+    ]
+   ],
+   "from": "mei"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Okay — everybody out, calmly, like Amara said. Then we come back and finish.",
+     "tr": "好——大家有序出去，就像 Amara 说的。然后再回来接着包。",
+     "next": "out",
+     "tone": "calm leader",
+     "set": {
+      "alarm": "calm"
+     }
+    },
+    {
+     "text": "(Grab the steamer, open the window, and fan the detector with a dumpling tray.)",
+     "tr": "（抓起蒸锅，打开窗户，用饺子托盘对着报警器扇风。）",
+     "next": "fan",
+     "tone": "fix it",
+     "set": {
+      "alarm": "fan"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "The fire alarm"
+  },
+  "out": {
+   "t": "scene",
+   "next": "end_gate",
+   "text": "Forty-three people stand in the November cold holding raw dumplings. Daniel, who came with his daughter, starts a counting game in Chinese. By the time security waves everyone back in, half the class can count to twenty.",
+   "tr": "四十三个人站在十一月的寒风里，手里捧着生饺子。和女儿一起来的 Daniel 用中文开始了数数游戏。等保安挥手让大家回去时，半个班已经能数到二十了。"
+  },
+  "fan": {
+   "t": "scene",
+   "next": "end_gate",
+   "text": "It works. Somehow. The alarm stops. Everyone cheers. Greg, passing in the hallway, gives you a slow, impressed nod.",
+   "tr": "居然成功了。不知怎么就成了。警报停了。大家欢呼。Greg 正好从走廊经过，慢慢地、赞许地冲你点了点头。"
+  },
+  "end_gate": {
+   "t": "gate",
+   "if": [
+    "receipts=chased|note",
+    "alarm=calm"
+   ],
+   "then": "end_smooth",
+   "else": "end_gate2"
+  },
+  "end_gate2": {
+   "t": "gate",
+   "if": [
+    "alarm=fan"
+   ],
+   "then": "end_hero",
+   "else": "end_flour"
+  },
+  "end_smooth": {
+   "t": "end",
+   "title": "Every receipt",
+   "text": "Monday, 9:02 AM, finance replies: \"All received. Thank you for being so organized!\" You print it out. It's the best email you've ever gotten.",
+   "zh": "周一上午9:02，财务回复：“全部收到。谢谢你这么有条理！”你把它打印了出来。这是你收到过最好的一封邮件。"
+  },
+  "end_hero": {
+   "t": "end",
+   "title": "Dumpling tray hero",
+   "text": "The video of you fanning a smoke detector with a dumpling tray has 4,000 views on the student group chat. It has done more for enrollment than any flyer.",
+   "zh": "你用饺子托盘扇烟雾报警器的视频，在学生群里有了四千次播放。它对招生的帮助比任何传单都大。"
+  },
+  "end_flour": {
+   "t": "end",
+   "title": "Flour everywhere",
+   "text": "Dumplings: delicious. Room 101: never the same. Linda's summary: \"Chaotic, joyful, over budget by thirty-one lei. Ten out of ten.\"",
+   "zh": "饺子：好吃。101教室：再也回不到从前了。Linda 的总结：“混乱、开心、超预算三十一列伊。满分。”"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "world-maple",
+ "type": "world",
+ "world": "maple",
+ "version": 1,
+ "title": "Maple Street",
+ "tagline": "A year in Denver: neighbors, potlucks and small talk.",
+ "blurb": "A parallel life: one school year as a visiting teacher in Denver. A basement apartment, a street full of opinions, and more small talk than you knew existed.",
+ "colors": [
+  "#C8553D",
+  "#6B3E26"
+ ],
+ "order": 2,
+ "ui": "story"
+}

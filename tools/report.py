@@ -35,8 +35,8 @@ def report(stories, phrase_packs, verbose=False):
                     if phrases.get(g[1], {}).get("reg") == "slang":
                         slang += 1
         warn = []
-        if p["type"] == "episode" and not 300 <= words <= 2000:
-            warn.append(f"{words} words across all branches (aim 300–2000)")
+        if p["type"] == "episode" and not 300 <= words <= (4000 if p.get("stops") else 2000):
+            warn.append(f"{words} words across all branches (aim 300–2000; trips up to 4000)")
         if slang > 4:
             warn.append(f"{slang} slang chunks (aim ≤ 4)")
         print(f"  {p['id']:<20} {lines:>4} lines {words:>5} words  {chunks:>3} chunks  {alts:>2} echo alts  {slang} slang" + ("  ⚠ " + "; ".join(warn) if warn else ""))

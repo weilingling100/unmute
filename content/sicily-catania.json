@@ -1,0 +1,341 @@
+{
+ "id": "sicily-catania",
+ "type": "deck",
+ "version": 1,
+ "rev": 0,
+ "title": "Sicily · Catania events",
+ "cast": {
+  "theo": {
+   "name": "Theo",
+   "bio": "33, from Providence, Rhode Island. Runs a sandwich shop. In Sicily to figure out his grandfather's arancini recipe.",
+   "color": "#2E7D6B",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate",
+    "polite"
+   ]
+  },
+  "salvo": {
+   "name": "Salvo",
+   "bio": "Palermo taxi driver. Has a cousin in Brooklyn and an opinion about everything.",
+   "color": "#B8860B",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite"
+   ]
+  },
+  "rosa": {
+   "name": "Rosa",
+   "bio": "Hotel front desk, Palermo. Apologizes with style.",
+   "color": "#B5523B",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "pina": {
+   "name": "Zia Pina",
+   "bio": "Rosa's aunt. Owns a pastry shop. Says very little, gives you a lot.",
+   "color": "#C77D8A",
+   "rel": "host",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "enzo": {
+   "name": "Enzo",
+   "bio": "Arancine stand, Ballarò market. Sings his prices.",
+   "color": "#D2691E",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "concetta": {
+   "name": "Concetta",
+   "bio": "Runs a B&B in Cefalù. Learned English from American TV. Will feed you.",
+   "color": "#8E5BA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite",
+    "playful"
+   ]
+  },
+  "nico": {
+   "name": "Nico",
+   "bio": "Concetta's grandson, 17. Perfect English from video games. Professionally unimpressed.",
+   "color": "#3D7EA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral"
+   ]
+  },
+  "rosaria": {
+   "name": "Zia Rosaria",
+   "bio": "Concetta's sister. Asks the questions everyone else is too polite to ask.",
+   "color": "#A0522D",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "margaret": {
+   "name": "Margaret",
+   "bio": "71, from Minneapolis. Travels alone every Christmas.",
+   "color": "#5E8C61",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "playful"
+   ]
+  },
+  "priya": {
+   "name": "Priya",
+   "bio": "Travel writer from Austin. Always on deadline, always in a café.",
+   "color": "#7A5BA6",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend, texting from Denver.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "clerk": {
+   "name": "Gate agent",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work"
+   ]
+  }
+ },
+ "cards": [
+  {
+   "id": "sk-bag",
+   "title": "Open bag",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "c",
+     "text": "Signorina — your bag. It's open. Careful in the market, okay?",
+     "tr": "小姐——你的包。开着呢。在市场里小心点，好吗？",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Oh shoot — thank you so much!",
+       "tr": "哎呀——太谢谢你了！",
+       "gl": [
+        [
+         "Oh shoot",
+         "g.oh-shoot",
+         "Tyler 在 Office Hours 里也这么说过。"
+        ]
+       ],
+       "next": "a",
+       "tone": "grateful"
+      },
+      {
+       "text": "Good catch. I owe you one.",
+       "tr": "多亏你看到了。我欠你个人情。",
+       "gl": [
+        [
+         "Good catch",
+         "g.good-catch",
+         "“发现得好”，感谢别人提醒。"
+        ],
+        [
+         "I owe you one",
+         "g.owe-you-one",
+         "欠一个人情。"
+        ]
+       ],
+       "next": "a",
+       "tone": "grateful"
+      }
+     ],
+     "free": true,
+     "prompt": "Open bag"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "You zip it. Everything is still there, including the passport you had completely forgotten was in that pocket.",
+     "tr": "你拉上拉链。东西都还在，包括那本你完全忘了放在这个口袋里的护照。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "sk-fish",
+   "title": "Wet shoes",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c0",
+     "text": "La Pescheria. A fishmonger throws a bucket of water across the floor exactly where your shoes are.",
+     "tr": "鱼市。一个鱼贩把一桶水泼到地上，正好泼在你的鞋上。"
+    },
+    "c0": {
+     "t": "msg",
+     "next": "c",
+     "text": "Oh! Sorry, sorry. Is just water. Mostly.",
+     "tr": "哦！抱歉抱歉。只是水。基本上是。",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "\"Mostly\" is doing a lot of work in that sentence.",
+       "tr": "这句话里的“基本上”可承担了不少工作啊。",
+       "gl": [
+        [
+         "doing a lot of work",
+         "g.heavy-lifting",
+         "调侃某个词在句子里“分量太重”。"
+        ]
+       ],
+       "next": "a",
+       "tone": "witty"
+      },
+      {
+       "text": "It's fine — no worries.",
+       "tr": "没事——别在意。",
+       "gl": [
+        [
+         "no worries",
+         "p.no-worries",
+         "随和地化解。"
+        ]
+       ],
+       "next": "a",
+       "tone": "easygoing"
+      }
+     ],
+     "free": true,
+     "prompt": "Wet shoes"
+    },
+    "a": {
+     "t": "msg",
+     "next": "end",
+     "text": "Ha! You're funny. Here — taste. Raw red prawn. Best in Sicily. Free, for your shoes.",
+     "tr": "哈！你真逗。给——尝尝。生红虾。西西里最好的。免费，算赔你的鞋。",
+     "from": "local"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "sk-granita",
+   "title": "Granita in winter",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "c",
+     "text": "Granita? In December? You're American?",
+     "tr": "冰沙？十二月吃？你是美国人？",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "No, but I'm traveling with their attitude.",
+       "tr": "不是，不过我带着美国人的那股劲儿旅行。",
+       "next": "a",
+       "tone": "funny",
+       "fx": {
+        "budget": -4
+       },
+       "note": "−€4"
+      },
+      {
+       "text": "Is it a bad idea?",
+       "tr": "这个主意很糟吗？",
+       "next": "b",
+       "tone": "curious",
+       "fx": {
+        "budget": -4
+       },
+       "note": "−€4"
+      }
+     ],
+     "free": true,
+     "prompt": "Granita in winter"
+    },
+    "a": {
+     "t": "msg",
+     "next": "end",
+     "text": "Ha! Okay. Almond, with brioche. Trust me.",
+     "tr": "哈！好吧。杏仁味，配布里欧修。相信我。",
+     "from": "local"
+    },
+    "b": {
+     "t": "msg",
+     "next": "end",
+     "text": "Bad idea? No. Is a great idea that nobody else has in December. Almond, with brioche.",
+     "tr": "糟？不。这是个好主意，只是十二月没人这么干。杏仁味，配布里欧修。",
+     "from": "local"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  }
+ ]
+}

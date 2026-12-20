@@ -1,0 +1,417 @@
+{
+ "id": "sicily-palermo",
+ "type": "deck",
+ "version": 1,
+ "rev": 0,
+ "title": "Sicily · Palermo events",
+ "cast": {
+  "theo": {
+   "name": "Theo",
+   "bio": "33, from Providence, Rhode Island. Runs a sandwich shop. In Sicily to figure out his grandfather's arancini recipe.",
+   "color": "#2E7D6B",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate",
+    "polite"
+   ]
+  },
+  "salvo": {
+   "name": "Salvo",
+   "bio": "Palermo taxi driver. Has a cousin in Brooklyn and an opinion about everything.",
+   "color": "#B8860B",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite"
+   ]
+  },
+  "rosa": {
+   "name": "Rosa",
+   "bio": "Hotel front desk, Palermo. Apologizes with style.",
+   "color": "#B5523B",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "pina": {
+   "name": "Zia Pina",
+   "bio": "Rosa's aunt. Owns a pastry shop. Says very little, gives you a lot.",
+   "color": "#C77D8A",
+   "rel": "host",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "enzo": {
+   "name": "Enzo",
+   "bio": "Arancine stand, Ballarò market. Sings his prices.",
+   "color": "#D2691E",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "concetta": {
+   "name": "Concetta",
+   "bio": "Runs a B&B in Cefalù. Learned English from American TV. Will feed you.",
+   "color": "#8E5BA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite",
+    "playful"
+   ]
+  },
+  "nico": {
+   "name": "Nico",
+   "bio": "Concetta's grandson, 17. Perfect English from video games. Professionally unimpressed.",
+   "color": "#3D7EA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral"
+   ]
+  },
+  "rosaria": {
+   "name": "Zia Rosaria",
+   "bio": "Concetta's sister. Asks the questions everyone else is too polite to ask.",
+   "color": "#A0522D",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "margaret": {
+   "name": "Margaret",
+   "bio": "71, from Minneapolis. Travels alone every Christmas.",
+   "color": "#5E8C61",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "playful"
+   ]
+  },
+  "priya": {
+   "name": "Priya",
+   "bio": "Travel writer from Austin. Always on deadline, always in a café.",
+   "color": "#7A5BA6",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend, texting from Denver.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "clerk": {
+   "name": "Gate agent",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work"
+   ]
+  }
+ },
+ "cards": [
+  {
+   "id": "sp-change",
+   "title": "Wrong change",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "look",
+     "text": "Okay, two cannoli, a coffee… eight euros. Here's your change.",
+     "tr": "好，两个奶油卷，一杯咖啡……八欧。这是找你的零钱。",
+     "from": "local"
+    },
+    "look": {
+     "t": "scene",
+     "next": "c",
+     "text": "You count it. You gave him a twenty. He gave you two euros.",
+     "tr": "你数了数。你给了他二十欧。他找了你两欧。"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Sorry — I think there might be a mistake. I gave you a twenty.",
+       "tr": "不好意思——我想可能弄错了。我给你的是二十欧。",
+       "gl": [
+        [
+         "there might be a mistake",
+         "p.mix-up",
+         "委婉地指出错误，不说对方是故意的。"
+        ]
+       ],
+       "next": "a",
+       "tone": "polite"
+      },
+      {
+       "text": "Hey, quick question — was that a twenty or a ten I gave you?",
+       "tr": "嘿，问一下——我刚给你的是二十还是十欧？",
+       "gl": [
+        [
+         "quick question",
+         "g.quick-question",
+         "用提问代替指责。"
+        ]
+       ],
+       "next": "a",
+       "tone": "gentle"
+      },
+      {
+       "text": "(let it go — it's Christmas)",
+       "tr": "（算了——圣诞节嘛）",
+       "next": "b",
+       "tone": "let it go",
+       "fx": {
+        "budget": -10
+       },
+       "note": "−€10"
+      }
+     ],
+     "free": true,
+     "prompt": "Wrong change"
+    },
+    "a": {
+     "t": "msg",
+     "next": "end",
+     "text": "Oh! Madonna, you're right. Sorry, sorry. Too many people today. Here — and take a cookie.",
+     "tr": "哦！天哪，你说得对。抱歉抱歉。今天人太多了。给——再拿块饼干。",
+     "from": "local"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "You let it go. The man sings at the next customer. It's a good song, at least.",
+     "tr": "你没计较。那个人对着下一位顾客唱起了歌。至少歌挺好听。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "sp-zampogna",
+   "title": "Bagpipes on Via Maqueda",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c",
+     "text": "Two bagpipers stop right in front of you and start playing a Christmas novena. A crowd forms. A little girl grabs your hand to dance.",
+     "tr": "两个风笛手停在你面前，吹起一首圣诞九日祷的曲子。人群围了过来。一个小女孩拉住你的手要跳舞。"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Dance. You only live once.",
+       "tr": "跳吧。人生只有一次。",
+       "gl": [
+        [
+         "You only live once",
+         "g.yolo",
+         "人生只有一次——说服自己大胆一点。"
+        ]
+       ],
+       "next": "a",
+       "tone": "brave",
+       "fx": {
+        "energy": -1
+       },
+       "set": {
+        "danced": true
+       },
+       "note": "−1 energy"
+      },
+      {
+       "text": "Clap along from a safe distance.",
+       "tr": "在安全距离外跟着拍手。",
+       "next": "b",
+       "tone": "shy"
+      }
+     ],
+     "free": true,
+     "prompt": "Bagpipes"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "You dance badly and joyfully. The girl's mother films the whole thing. You are now, possibly, famous in Palermo.",
+     "tr": "你跳得又难看又开心。小女孩的妈妈全程录了下来。你现在可能在巴勒莫出名了。"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "The girl dances with her grandfather instead. He is excellent. You clap like your life depends on it.",
+     "tr": "小女孩转而跟她爷爷跳了起来。爷爷跳得特别好。你拼命鼓掌。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "sp-bar",
+   "title": "Standing espresso",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c0",
+     "text": "Rain. Real rain. You duck into the first bar you see. Everyone is drinking espresso standing up at the counter.",
+     "tr": "下雨了。真正的大雨。你钻进看到的第一家酒吧。所有人都站在吧台前喝浓缩咖啡。"
+    },
+    "c0": {
+     "t": "msg",
+     "next": "c",
+     "text": "At the bar, one euro twenty. At the table, three euros. Your choice.",
+     "tr": "站在吧台喝，一欧二。坐桌子，三欧。你选。",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "At the bar, like a local.",
+       "tr": "站吧台，像本地人一样。",
+       "next": "a",
+       "tone": "local",
+       "fx": {
+        "budget": -1
+       },
+       "note": "−€1"
+      },
+      {
+       "text": "Table, please. My feet need it.",
+       "tr": "坐桌子吧。我的脚需要。",
+       "next": "b",
+       "tone": "comfort",
+       "fx": {
+        "budget": -3,
+        "energy": 1
+       },
+       "note": "−€3 · +1 energy"
+      }
+     ],
+     "free": true,
+     "prompt": "Espresso"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "You drink it in three sips, like everyone else. The barista nods. You have been accepted.",
+     "tr": "你像其他人一样三口喝完。咖啡师点了点头。你被接纳了。"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "You sit by the window and watch Palermo get soaked. It's the best three euros you'll spend all week.",
+     "tr": "你坐在窗边，看着巴勒莫被雨淋透。这是你这周花得最值的三欧。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "sp-scooter",
+   "title": "Near miss",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c0",
+     "text": "A scooter misses you by about four centimeters. The driver shouts something over his shoulder.",
+     "tr": "一辆小摩托离你大概只有四厘米擦身而过。骑手扭头喊了句什么。"
+    },
+    "c0": {
+     "t": "msg",
+     "next": "c",
+     "text": "Scusa! Sorry! Merry Christmas!",
+     "tr": "抱歉！对不起！圣诞快乐！",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Merry Christmas! Watch where you're going!",
+       "tr": "圣诞快乐！看着点路！",
+       "gl": [
+        [
+         "Watch where you're going",
+         "g.watch-where",
+         "“看路啊”，带点火气但不粗鲁。"
+        ]
+       ],
+       "next": "a",
+       "tone": "sassy"
+      },
+      {
+       "text": "(laugh, because what else can you do)",
+       "tr": "（笑出来，不然还能怎样）",
+       "next": "a",
+       "tone": "laugh"
+      }
+     ],
+     "free": true,
+     "prompt": "Near miss"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "He waves without looking back. An old man next to you shrugs: \"Palermo.\" That's the whole explanation.",
+     "tr": "他头也不回地挥挥手。你旁边一个老人耸耸肩：“巴勒莫。”这就是全部的解释。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  }
+ ]
+}

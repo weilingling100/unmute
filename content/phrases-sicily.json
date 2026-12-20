@@ -1,0 +1,608 @@
+{
+ "id": "phrases-sicily",
+ "type": "phrases",
+ "version": 1,
+ "title": "Story chunks · Sicily in Winter",
+ "items": [
+  {
+   "id": "g.barely",
+   "text": "barely (did)",
+   "en": "Only just; almost didn't.",
+   "zh": "勉强（做到）",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I barely made the train.",
+   "lex": true
+  },
+  {
+   "id": "g.strike",
+   "text": "a strike",
+   "en": "Workers stop working in protest — trains and buses may not run.",
+   "zh": "罢工",
+   "reg": "neutral",
+   "tone": "在意大利旅行时常会遇到交通罢工，出发前查一查。",
+   "ex": "There's a train strike tomorrow, so let's rent a car.",
+   "lex": true
+  },
+  {
+   "id": "g.please-tell-me",
+   "text": "please tell me (that's not…)",
+   "en": "I really hope it isn't what I think.",
+   "zh": "拜托告诉我（不是……）",
+   "reg": "casual",
+   "tone": "带着绝望的幽默，常用于坏消息前。",
+   "ex": "Please tell me you brought the tickets.",
+   "lex": true
+  },
+  {
+   "id": "g.lost-a-fight",
+   "text": "lost a fight with (a vending machine)",
+   "en": "Was defeated by something silly.",
+   "zh": "被（某样东西）打败了",
+   "reg": "playful",
+   "tone": "自嘲式的夸张。",
+   "ex": "I lost a fight with the self-checkout again.",
+   "lex": true
+  },
+  {
+   "id": "g.all-yours",
+   "text": "it's all yours",
+   "en": "You can have it; I'm giving it to you.",
+   "zh": "归你了；你请",
+   "reg": "casual",
+   "tone": "让出东西或位置时的友好说法。",
+   "ex": "I'm done with the bathroom — it's all yours.",
+   "lex": true
+  },
+  {
+   "id": "g.rps",
+   "text": "rock, paper, scissors",
+   "en": "A hand game to decide something by chance.",
+   "zh": "石头剪刀布",
+   "reg": "casual",
+   "tone": "陌生人之间用来开玩笑地化解小争执。",
+   "ex": "Rock, paper, scissors for the last slice?",
+   "lex": true
+  },
+  {
+   "id": "g.christmas-miracle",
+   "text": "it's a Christmas miracle",
+   "en": "Something lucky happened (said dramatically).",
+   "zh": "圣诞奇迹",
+   "reg": "playful",
+   "tone": "夸张地庆祝一件小好事。",
+   "ex": "The printer worked on the first try. It's a Christmas miracle.",
+   "lex": true
+  },
+  {
+   "id": "g.not-a-monster",
+   "text": "I'm not a monster",
+   "en": "Of course I'll be kind — I'm not heartless.",
+   "zh": "我又不是没良心",
+   "reg": "playful",
+   "tone": "开玩笑地表明自己会通情达理。",
+   "ex": "Take the last cookie. I'm not a monster.",
+   "lex": true
+  },
+  {
+   "id": "g.personally",
+   "text": "(look) personally betrayed",
+   "en": "React as if something small was a personal attack.",
+   "zh": "一副被背叛的样子",
+   "reg": "playful",
+   "tone": "夸张的幽默。",
+   "ex": "My cat looked personally betrayed when I moved his bed.",
+   "lex": true
+  },
+  {
+   "id": "g.best-of-three",
+   "text": "best two out of three",
+   "en": "Let's play again — whoever wins two rounds wins.",
+   "zh": "三局两胜",
+   "reg": "casual",
+   "tone": "输了想再来一次时的经典台词。",
+   "ex": "Okay, you won. Best two out of three?",
+   "lex": true
+  },
+  {
+   "id": "g.a-suggestion",
+   "text": "(a red light) is a suggestion",
+   "en": "A rule people don't really follow (joke).",
+   "zh": "（红灯）只是个建议",
+   "reg": "playful",
+   "tone": "调侃规则不被遵守。",
+   "ex": "In my family, bedtime is more of a suggestion.",
+   "lex": true
+  },
+  {
+   "id": "g.what-brings-you",
+   "text": "what brings you to (Sicily)?",
+   "en": "Why are you here? (friendly)",
+   "zh": "什么风把你吹到（西西里）来了？",
+   "reg": "neutral",
+   "tone": "问来意的礼貌说法，比 why are you here 友好得多。",
+   "ex": "So, what brings you to Iași?",
+   "lex": true
+  },
+  {
+   "id": "g.needed-a-break",
+   "text": "I needed a break",
+   "en": "I had to rest or get away for a while.",
+   "zh": "我需要歇一歇",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I needed a break from screens, so I went hiking.",
+   "lex": true
+  },
+  {
+   "id": "g.relatable",
+   "text": "relatable",
+   "en": "Something you understand because you've felt it too.",
+   "zh": "有共鸣的",
+   "reg": "casual",
+   "tone": "年轻人常用，表示“我懂”。",
+   "ex": "Crying at a dog video at 2 AM? Relatable.",
+   "lex": true
+  },
+  {
+   "id": "g.low-stakes",
+   "text": "low stakes / high stakes",
+   "en": "Not much (or a lot) depends on it.",
+   "zh": "风险小 / 事关重大",
+   "reg": "casual",
+   "tone": "反着说常带自嘲：其实事关重大。",
+   "ex": "It's just a practice game. Low stakes.",
+   "lex": true
+  },
+  {
+   "id": "g.double-price",
+   "text": "double price",
+   "en": "Twice the normal price (tourist pricing).",
+   "zh": "双倍价",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Don't eat next to the main square — it's double price.",
+   "lex": true
+  },
+  {
+   "id": "g.end-up",
+   "text": "end up (at / doing)",
+   "en": "Finally be somewhere, often without planning it.",
+   "zh": "最后（到了某处/做了某事）",
+   "reg": "neutral",
+   "tone": "高频短语动词。",
+   "ex": "We ended up at a karaoke bar.",
+   "lex": true
+  },
+  {
+   "id": "g.save-me-one",
+   "text": "save me one",
+   "en": "Keep one for me.",
+   "zh": "给我留一个",
+   "reg": "casual",
+   "tone": "轻松的请求，也暗示期待下次见面。",
+   "ex": "If you order pizza, save me a slice.",
+   "lex": true
+  },
+  {
+   "id": "g.things-happen",
+   "text": "things happen",
+   "en": "Problems are normal; I'm not angry.",
+   "zh": "难免会出意外",
+   "reg": "neutral",
+   "tone": "投诉前先表示理解，更容易谈成。",
+   "ex": "I know things happen, but I need this fixed tonight.",
+   "lex": true
+  },
+  {
+   "id": "g.not-going-to-work",
+   "text": "that's not going to work for me",
+   "en": "I can't accept that (polite but firm).",
+   "zh": "这样我不太能接受",
+   "reg": "neutral",
+   "tone": "礼貌而坚定的拒绝，比 no 更专业。",
+   "ex": "A 6 AM pickup? That's not going to work for me.",
+   "lex": true
+  },
+  {
+   "id": "g.say-no-more",
+   "text": "say no more",
+   "en": "I'm convinced already — yes!",
+   "zh": "不用说了，我同意",
+   "reg": "casual",
+   "tone": "热情地答应。",
+   "ex": "Free pizza? Say no more.",
+   "lex": true
+  },
+  {
+   "id": "g.have-what",
+   "text": "I'll have what she's having",
+   "en": "I'll order the same thing she's eating.",
+   "zh": "她吃什么，我就要什么",
+   "reg": "casual",
+   "tone": "点菜时很实用；也是电影《当哈利遇到莎莉》里的名台词。",
+   "ex": "That looks amazing. I'll have what he's having.",
+   "lex": true
+  },
+  {
+   "id": "g.look-up",
+   "text": "look (something) up",
+   "en": "Search for information about it.",
+   "zh": "查一下",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I don't know that word. Let me look it up.",
+   "lex": true
+  },
+  {
+   "id": "g.worst-case",
+   "text": "worst case",
+   "en": "In the worst possible situation.",
+   "zh": "最坏的情况",
+   "reg": "casual",
+   "tone": "鼓励别人去尝试时很常用。",
+   "ex": "Just ask. Worst case, she says no.",
+   "lex": true
+  },
+  {
+   "id": "g.want-company",
+   "text": "want some company?",
+   "en": "Would you like me to join you?",
+   "zh": "要不要做个伴？",
+   "reg": "casual",
+   "tone": "主动提出陪伴，自然又友好。",
+   "ex": "You're walking home? Want some company?",
+   "lex": true
+  },
+  {
+   "id": "g.options-open",
+   "text": "keep my options open",
+   "en": "Not decide yet.",
+   "zh": "不把话说死；先不决定",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "I haven't booked anything. I'm keeping my options open.",
+   "lex": true
+  },
+  {
+   "id": "g.send-proof",
+   "text": "send proof",
+   "en": "Send a photo to prove it.",
+   "zh": "发证据",
+   "reg": "casual",
+   "tone": "朋友间半开玩笑地要照片。",
+   "ex": "You went to the gym? Send proof.",
+   "lex": true
+  },
+  {
+   "id": "g.regret-nothing",
+   "text": "I regret nothing",
+   "en": "I don't regret it at all (said dramatically).",
+   "zh": "我一点都不后悔",
+   "reg": "playful",
+   "tone": "夸张的玩笑，常用于吃太多或做了冲动的事。",
+   "ex": "I ate the whole cake. I regret nothing.",
+   "lex": true
+  },
+  {
+   "id": "g.passed-a-test",
+   "text": "you passed the test",
+   "en": "You did what was expected and earned approval.",
+   "zh": "你通过了考验",
+   "reg": "casual",
+   "tone": "",
+   "ex": "My grandma liked you. You passed the test.",
+   "lex": true
+  },
+  {
+   "id": "g.rough",
+   "text": "(business is) rough",
+   "en": "Things are difficult.",
+   "zh": "（生意）很难",
+   "reg": "casual",
+   "tone": "",
+   "ex": "It's been a rough week.",
+   "lex": true
+  },
+  {
+   "id": "g.free-spirit",
+   "text": "a free spirit",
+   "en": "Someone who does what they want, without many ties.",
+   "zh": "自由的灵魂",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "She's a free spirit — she'll move to Bali next month.",
+   "lex": true
+  },
+  {
+   "id": "g.hard-mode",
+   "text": "on hard mode",
+   "en": "Doing something the most difficult way.",
+   "zh": "困难模式",
+   "reg": "slang",
+   "tone": "来自游戏用语。",
+   "ex": "Moving abroad with no language? That's life on hard mode.",
+   "lex": true
+  },
+  {
+   "id": "g.impose",
+   "text": "I don't want to impose",
+   "en": "I don't want to be a burden or bother you.",
+   "zh": "我不想打扰／添麻烦",
+   "reg": "polite",
+   "tone": "礼貌地推辞，美国人被邀请时常这样说一次。",
+   "ex": "Are you sure? I don't want to impose.",
+   "lex": true
+  },
+  {
+   "id": "g.make-it-weird",
+   "text": "make it weird",
+   "en": "Make a situation awkward.",
+   "zh": "把气氛搞尴尬",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Just say hi. Don't make it weird.",
+   "lex": true
+  },
+  {
+   "id": "g.dont-mind-me",
+   "text": "don't mind me",
+   "en": "Ignore me; carry on.",
+   "zh": "别管我；你们继续",
+   "reg": "casual",
+   "tone": "礼貌地让对方放松。",
+   "ex": "Don't mind me, I'm just grabbing a coffee.",
+   "lex": true
+  },
+  {
+   "id": "g.passed",
+   "text": "(he) passed (away)",
+   "en": "He died (a gentle way to say it).",
+   "zh": "（他）去世了",
+   "reg": "neutral",
+   "tone": "比 died 更委婉，提到亲人时常用。",
+   "ex": "My grandfather passed last spring.",
+   "lex": true
+  },
+  {
+   "id": "g.bar-low",
+   "text": "the bar was low",
+   "en": "The standard wasn't high.",
+   "zh": "标准不高",
+   "reg": "playful",
+   "tone": "常带着善意的玩笑。",
+   "ex": "He said I was the best cook he knew, but the bar was low.",
+   "lex": true
+  },
+  {
+   "id": "g.personal-question",
+   "text": "that's a very personal question!",
+   "en": "That's private (said with a smile).",
+   "zh": "这个问题很私人哦！",
+   "reg": "neutral",
+   "tone": "笑着划清界限，不扫兴。",
+   "ex": "How much do I earn? That's a very personal question!",
+   "lex": true
+  },
+  {
+   "id": "g.complicated",
+   "text": "it's complicated",
+   "en": "I don't want to explain (or it's hard to explain).",
+   "zh": "有点复杂",
+   "reg": "casual",
+   "tone": "万能的回避——但常常会勾起更多好奇。",
+   "ex": "Are you two together? — It's complicated.",
+   "lex": true
+  },
+  {
+   "id": "g.allora",
+   "text": "allora",
+   "en": "Italian: \"so / well then\" — used to start or move a conversation along.",
+   "zh": "意大利语：那么、好吧",
+   "reg": "casual",
+   "tone": "在意大利旅行会听到无数次。",
+   "ex": "Allora, who wants coffee?",
+   "lex": true
+  },
+  {
+   "id": "g.feel-at-home",
+   "text": "feel at home",
+   "en": "Feel comfortable, like you belong.",
+   "zh": "像在家一样自在",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Thanks for making me feel at home.",
+   "lex": true
+  },
+  {
+   "id": "g.talking",
+   "text": "that's the (wine) talking",
+   "en": "You're saying that because you've been drinking.",
+   "zh": "是（酒）在说话",
+   "reg": "playful",
+   "tone": "用玩笑化解一句太真诚的话，也给对方留余地。",
+   "ex": "You love everyone tonight? That's the wine talking.",
+   "lex": true
+  },
+  {
+   "id": "g.a-little-lonely",
+   "text": "a little lonely",
+   "en": "Somewhat lonely.",
+   "zh": "有点孤单",
+   "reg": "neutral",
+   "tone": "坦白情绪又不夸大，是很成熟的表达。",
+   "ex": "Honestly, the first month here was a little lonely.",
+   "lex": true
+  },
+  {
+   "id": "g.brain-freeze",
+   "text": "brain freeze",
+   "en": "A sudden headache from eating something cold too fast.",
+   "zh": "（吃冰太快）脑袋冻疼",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Slow down or you'll get brain freeze.",
+   "lex": true
+  },
+  {
+   "id": "g.sign-me-up",
+   "text": "sign me up",
+   "en": "I want to join.",
+   "zh": "给我报名",
+   "reg": "casual",
+   "tone": "爽快加入。",
+   "ex": "A cooking class in Rome? Sign me up.",
+   "lex": true
+  },
+  {
+   "id": "g.full-circle",
+   "text": "full circle",
+   "en": "Back where you started.",
+   "zh": "绕了一圈回到原点",
+   "reg": "neutral",
+   "tone": "常用来形容有意义的首尾呼应。",
+   "ex": "I started at this company as an intern. Now I'm training interns. Full circle.",
+   "lex": true
+  },
+  {
+   "id": "g.worth-wait",
+   "text": "worth the wait",
+   "en": "Good enough to justify waiting.",
+   "zh": "值得等",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "The line was long, but it was worth the wait.",
+   "lex": true
+  },
+  {
+   "id": "g.change-fee",
+   "text": "a change fee",
+   "en": "Money you pay to change a ticket.",
+   "zh": "改签费",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Is there a change fee if I move my flight?",
+   "lex": true
+  },
+  {
+   "id": "g.waive",
+   "text": "waive (the fee)",
+   "en": "Not charge it this time.",
+   "zh": "免除（费用）",
+   "reg": "polite",
+   "tone": "向客服礼貌请求时常用。",
+   "ex": "Is there any way you could waive the late fee?",
+   "lex": true
+  },
+  {
+   "id": "g.same-time",
+   "text": "same time next year?",
+   "en": "Let's meet again at this time next year.",
+   "zh": "明年同一时间？",
+   "reg": "casual",
+   "tone": "轻松，但也认真的约定。",
+   "ex": "Great trip, guys. Same time next year?",
+   "lex": true
+  },
+  {
+   "id": "g.turn-out",
+   "text": "turn out",
+   "en": "End up a certain way; the result.",
+   "zh": "结果如何",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "How did the interview turn out?",
+   "lex": true
+  },
+  {
+   "id": "g.yolo",
+   "text": "you only live once",
+   "en": "Do it — life is short.",
+   "zh": "人生只有一次",
+   "reg": "slang",
+   "tone": "缩写 YOLO 有点过时，完整说出来更自然。",
+   "ex": "Skydiving? Sure, you only live once.",
+   "lex": true
+  },
+  {
+   "id": "g.watch-where",
+   "text": "watch where you're going!",
+   "en": "Be careful, look ahead.",
+   "zh": "看着点路！",
+   "reg": "casual",
+   "tone": "带点火气的提醒，不算粗鲁。",
+   "ex": "Hey! Watch where you're going!",
+   "lex": true
+  },
+  {
+   "id": "g.busted",
+   "text": "busted",
+   "en": "Caught (doing something).",
+   "zh": "被抓包了",
+   "reg": "casual",
+   "tone": "",
+   "ex": "Busted — I was eating your fries.",
+   "lex": true
+  },
+  {
+   "id": "g.just-in-case",
+   "text": "just in case",
+   "en": "To be safe, in case something happens.",
+   "zh": "以防万一",
+   "reg": "neutral",
+   "tone": "",
+   "ex": "Take an umbrella, just in case.",
+   "lex": true
+  },
+  {
+   "id": "g.good-catch",
+   "text": "good catch",
+   "en": "Thanks for noticing that.",
+   "zh": "发现得好",
+   "reg": "casual",
+   "tone": "感谢别人提醒或发现错误，职场也很常用。",
+   "ex": "Good catch — I sent the wrong file.",
+   "lex": true
+  },
+  {
+   "id": "g.heavy-lifting",
+   "text": "(that word) is doing a lot of work",
+   "en": "That word is hiding a lot of meaning (joke).",
+   "zh": "（这个词）承担了很多工作",
+   "reg": "playful",
+   "tone": "调侃某个词在句子里“分量太重”。",
+   "ex": "\"Mostly\" finished? \"Mostly\" is doing a lot of work there.",
+   "lex": true
+  },
+  {
+   "id": "g.empty-handed",
+   "text": "arrive empty-handed",
+   "en": "Come to someone's home without a gift.",
+   "zh": "空着手上门",
+   "reg": "neutral",
+   "tone": "在意大利和美国，被邀请去别人家吃饭通常会带点东西。",
+   "ex": "Don't arrive empty-handed — bring wine or dessert.",
+   "lex": true
+  },
+  {
+   "id": "g.just-looking",
+   "text": "just looking, thanks",
+   "en": "I'm only browsing; I don't need help.",
+   "zh": "我只是看看，谢谢",
+   "reg": "polite",
+   "tone": "逛店时礼貌回应店员的标准说法。",
+   "ex": "Can I help you? — Just looking, thanks!",
+   "lex": true
+  },
+  {
+   "id": "g.didnt-have-to",
+   "text": "you didn't have to!",
+   "en": "Polite thanks when receiving a gift.",
+   "zh": "你太客气了！",
+   "reg": "polite",
+   "tone": "收到礼物时的标准客气话，不是在拒绝。",
+   "ex": "Flowers? You didn't have to!",
+   "lex": true
+  }
+ ]
+}

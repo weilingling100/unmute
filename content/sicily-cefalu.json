@@ -1,0 +1,356 @@
+{
+ "id": "sicily-cefalu",
+ "type": "deck",
+ "version": 1,
+ "rev": 0,
+ "title": "Sicily · Cefalù events",
+ "cast": {
+  "theo": {
+   "name": "Theo",
+   "bio": "33, from Providence, Rhode Island. Runs a sandwich shop. In Sicily to figure out his grandfather's arancini recipe.",
+   "color": "#2E7D6B",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate",
+    "polite"
+   ]
+  },
+  "salvo": {
+   "name": "Salvo",
+   "bio": "Palermo taxi driver. Has a cousin in Brooklyn and an opinion about everything.",
+   "color": "#B8860B",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite"
+   ]
+  },
+  "rosa": {
+   "name": "Rosa",
+   "bio": "Hotel front desk, Palermo. Apologizes with style.",
+   "color": "#B5523B",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "pina": {
+   "name": "Zia Pina",
+   "bio": "Rosa's aunt. Owns a pastry shop. Says very little, gives you a lot.",
+   "color": "#C77D8A",
+   "rel": "host",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "enzo": {
+   "name": "Enzo",
+   "bio": "Arancine stand, Ballarò market. Sings his prices.",
+   "color": "#D2691E",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "concetta": {
+   "name": "Concetta",
+   "bio": "Runs a B&B in Cefalù. Learned English from American TV. Will feed you.",
+   "color": "#8E5BA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite",
+    "playful"
+   ]
+  },
+  "nico": {
+   "name": "Nico",
+   "bio": "Concetta's grandson, 17. Perfect English from video games. Professionally unimpressed.",
+   "color": "#3D7EA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral"
+   ]
+  },
+  "rosaria": {
+   "name": "Zia Rosaria",
+   "bio": "Concetta's sister. Asks the questions everyone else is too polite to ask.",
+   "color": "#A0522D",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "margaret": {
+   "name": "Margaret",
+   "bio": "71, from Minneapolis. Travels alone every Christmas.",
+   "color": "#5E8C61",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "playful"
+   ]
+  },
+  "priya": {
+   "name": "Priya",
+   "bio": "Travel writer from Austin. Always on deadline, always in a café.",
+   "color": "#7A5BA6",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend, texting from Denver.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "clerk": {
+   "name": "Gate agent",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work"
+   ]
+  }
+ },
+ "cards": [
+  {
+   "id": "sc-panettone",
+   "title": "The last panettone",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c",
+     "text": "The bakery has one panettone left. You and an elderly man reach for it at the same time.",
+     "tr": "面包店只剩最后一个圣诞面包。你和一位老先生同时伸手去拿。"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Please, go ahead. It's all yours.",
+       "tr": "您请。归您了。",
+       "gl": [
+        [
+         "It's all yours",
+         "g.all-yours",
+         "第一天在机场你也这样让过出租车。"
+        ]
+       ],
+       "next": "a",
+       "tone": "generous",
+       "set": {
+        "panettone": "gave"
+       }
+      },
+      {
+       "text": "How about we split it? I only need half.",
+       "tr": "要不我们分？我只要一半就够了。",
+       "gl": [
+        [
+         "split it",
+         "p.split",
+         "分着来。"
+        ]
+       ],
+       "next": "b",
+       "tone": "creative",
+       "fx": {
+        "budget": -6
+       },
+       "note": "−€6"
+      }
+     ],
+     "free": true,
+     "prompt": "The last panettone"
+    },
+    "a": {
+     "t": "msg",
+     "next": "a2",
+     "text": "Grazie, signorina. For my wife. She says if I come home without it, don't come home.",
+     "tr": "谢谢你，小姐。给我老婆的。她说我要是空手回家，就别回家了。",
+     "from": "local"
+    },
+    "a2": {
+     "t": "scene",
+     "next": "end",
+     "text": "Ten minutes later, he catches up with you on the street and presses a bag of almond cookies into your hands. \"From my wife.\"",
+     "tr": "十分钟后，他在街上追上你，把一袋杏仁饼干塞到你手里。“我老婆给的。”",
+     "fx": {
+      "energy": 1
+     }
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "The baker cuts it in half with great ceremony. Half a panettone is still an enormous amount of panettone.",
+     "tr": "面包师郑重其事地把它切成两半。半个圣诞面包依然是非常大的一块。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "sc-dog",
+   "title": "Biscotto",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "scene",
+     "next": "c0",
+     "text": "A scruffy brown dog decides you are its person and follows you for twenty minutes.",
+     "tr": "一只毛乱糟糟的棕色小狗认定你是它的主人，跟了你二十分钟。"
+    },
+    "c0": {
+     "t": "msg",
+     "next": "c",
+     "text": "Ah, that's Biscotto. He belongs to the whole street. He likes tourists. Especially ones with food.",
+     "tr": "啊，那是 Biscotto。它是整条街的狗。它喜欢游客。尤其是带着吃的游客。",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Busted. I have half a sandwich.",
+       "tr": "被发现了。我有半个三明治。",
+       "gl": [
+        [
+         "Busted",
+         "g.busted",
+         "“被抓包了”。"
+        ]
+       ],
+       "next": "a",
+       "tone": "honest",
+       "fx": {
+        "energy": 1
+       },
+       "note": "+1 energy (dog therapy)"
+      },
+      {
+       "text": "Sorry, buddy. Nothing for you today.",
+       "tr": "抱歉，伙计。今天没有你的份。",
+       "next": "b",
+       "tone": "firm"
+      }
+     ],
+     "free": true,
+     "prompt": "Biscotto"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "Biscotto eats the sandwich, then sits on your feet until the sun goes behind the cliff. It's the best twenty minutes of the day.",
+     "tr": "Biscotto 吃掉了三明治，然后坐在你脚上，直到太阳落到悬崖后面。这是今天最美好的二十分钟。"
+    },
+    "b": {
+     "t": "scene",
+     "next": "end",
+     "text": "Biscotto looks at you like you've broken his heart, then trots off to find a better tourist.",
+     "tr": "Biscotto 看着你，好像你伤透了它的心，然后小跑着去找更好的游客了。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  },
+  {
+   "id": "sc-photo",
+   "title": "Say cannoli",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "t": "msg",
+     "next": "c",
+     "text": "Excuse me — could you take our photo? With the cathedral, please. All of it.",
+     "tr": "打扰一下——能帮我们拍张照吗？要拍到大教堂。整个都要。",
+     "from": "local"
+    },
+    "c": {
+     "t": "choice",
+     "opts": [
+      {
+       "text": "Of course! Okay — everyone say \"cannoli\"!",
+       "tr": "当然！好——大家说“奶油卷”！",
+       "next": "a",
+       "tone": "fun"
+      },
+      {
+       "text": "Happy to! Want me to take a few, just in case?",
+       "tr": "乐意！要我多拍几张以防万一吗？",
+       "gl": [
+        [
+         "Happy to",
+         "g.happy-to",
+         "Office Hours 里你也这样爽快答应过 Linda。"
+        ],
+        [
+         "just in case",
+         "g.just-in-case",
+         "以防万一。"
+        ]
+       ],
+       "next": "a",
+       "tone": "helpful"
+      }
+     ],
+     "free": true,
+     "prompt": "A photo request"
+    },
+    "a": {
+     "t": "scene",
+     "next": "end",
+     "text": "Eleven people, three generations, one cathedral, zero people looking at the camera at the same time. They love it anyway.",
+     "tr": "十一个人，三代人，一座大教堂，没有一次所有人同时看镜头。他们还是很喜欢。"
+    },
+    "end": {
+     "t": "ret"
+    }
+   }
+  }
+ ]
+}

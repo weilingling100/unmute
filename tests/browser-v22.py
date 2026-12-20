@@ -34,7 +34,7 @@ async def main():
         pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(BASE + '#/home'); await pg.wait_for_timeout(900)
-        check('version 2.2.0', await pg.evaluate('window.__unmute.version') == '2.2.0')
+        check('version 2.2.1', await pg.evaluate('window.__unmute.version') == '2.2.1')
         office = pg.locator('a.world[href="#/world/office"]')
         check('Office Hours is a playable world on the home page', await office.count() == 1 and 'Office Hours' in await office.inner_text())
         soon = await pg.locator('.w-soon').all_inner_texts()

@@ -5,6 +5,7 @@
   "phrases-story.json",
   "phrases-textme-s2.json",
   "phrases-office-s1.json",
+  "phrases-sicily.json",
   "world-office.json",
   "textme-s1-e1.json",
   "textme-s1-e2.json",
@@ -18,6 +19,10 @@
   "office-s1-e2.json",
   "passport-run1.json",
   "eu-events.json",
+  "passport-sicily.json",
+  "sicily-palermo.json",
+  "sicily-cefalu.json",
+  "sicily-catania.json",
   "overheard-core.json"
  ]
 }

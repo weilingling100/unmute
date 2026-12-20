@@ -11,7 +11,7 @@ import * as help from './game/help.js';
 import { phrasebookPage } from './game/phrasebook.js';
 import { overheardState, playOverheard } from './game/overheard.js';
 
-export const APP_VERSION = '2.2.0';
+export const APP_VERSION = '2.2.1';
 window.__unmute = { version: APP_VERSION };
 const view = () => $('#view');
 
@@ -83,7 +83,7 @@ async function home() {
         h('div', { class: 'cont-line' }, h('b', {}, nextTm.title + ' '), nextTm.tagline), h('span', { class: 'cont-go' }, icon('play'))),
     h('div', { class: 'worlds' },
       h('a', { class: 'world w-textme', href: '#/textme' }, art('textme'), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, 'Text Me'), h('div', { class: 'w-tag' }, 'Your phone. Their drama. Your replies.'), h('div', { class: 'w-stat' }, `${tm.filter(e => found[e.id]).length}/${tm.length} episodes`))),
-      h('a', { class: 'world w-passport', href: '#/passport' }, art('passport'), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, 'Passport'), h('div', { class: 'w-tag' }, 'Three cities, one backpack, random chaos.'), h('div', { class: 'w-stat' }, found['passport-run1'] ? `${found['passport-run1'].size} ending${found['passport-run1'].size > 1 ? 's' : ''} found` : 'New trip'))),
+      h('a', { class: 'world w-passport', href: '#/passport' }, art('passport'), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, 'Passport'), h('div', { class: 'w-tag' }, 'Three cities, one backpack, random chaos.'), h('div', { class: 'w-stat' }, (() => { const t = episodes('passport'); const n = t.reduce((a, e) => a + (found[e.id] ? found[e.id].size : 0), 0); return t.length > 1 ? `${t.length} trips · ${n} endings found` : n ? `${n} ending${n > 1 ? 's' : ''} found` : 'New trip'; })()))),
       h('a', { class: 'world w-overheard', href: '#/overheard' }, art('overheard'), h('div', { class: 'w-body' }, h('div', { class: 'w-name' }, 'Overheard'), h('div', { class: 'w-tag' }, 'One line. What\'s really going on?'), h('div', { class: 'w-stat' }, oh ? (oh.played.has(oh.today.id) ? 'Today\'s line: done' : 'Today\'s line is waiting') : ''))),
       ...worlds().filter(w => episodes(w.world).length).map(w => {
         const eps = episodes(w.world);
@@ -151,23 +151,32 @@ async function worldPage(worldId) {
 
 async function passport() {
   const { found } = await snapshot();
-  const ep = episode('passport-run1');
-  if (!ep) return mount(view(), h('p', {}, 'No Passport content found.'));
-  const ends = endsOf(ep), f = found[ep.id] || new Set();
-  const run = await loadRun(ep);
+  const trips = episodes('passport');
+  if (!trips.length) return mount(view(), h('p', {}, 'No Passport content found.'));
+  const deckCards = ep => {   // how many different event cards this trip can draw
+    const ids = new Set(Object.values(ep.nodes || {}).filter(n => n.t === 'event').map(n => n.deck));
+    return decks().filter(d => ids.has(d.id)).reduce((n, d) => n + (d.cards || []).length, 0);
+  };
+  const tripCard = async ep => {
+    const ends = endsOf(ep), f = found[ep.id] || new Set();
+    const run = await loadRun(ep);
+    return h('section', { class: 'trip' },
+      h('div', { class: 'trip-card' },
+        ep.special ? h('div', { class: 'trip-badge' }, ep.special) : null,
+        h('div', { class: 'trip-route' }, (ep.stops || []).map(s => s.name).join('  →  ')),
+        h('h2', {}, ep.title), h('p', { class: 'muted' }, ep.tagline),
+        h('div', { class: 'trip-res' }, h('span', {}, 'Start with €' + ep.resources.budget), h('span', {}, 'Energy ' + ep.resources.energy + '/5'), h('span', {}, deckCards(ep) + ' event cards')),
+        h('div', { class: 'row gap wrap' },
+          run ? h('a', { class: 'btn primary', href: '#/play/' + ep.id }, 'Continue trip') : null,
+          h('a', { class: 'btn ' + (run ? 'ghost' : 'primary'), href: '#/play/' + ep.id + '/fresh' }, run ? 'Start a new trip' : 'Start the trip'))),
+      h('h3', { class: 'section-title' }, `Endings · ${f.size}/${ends.length}`),
+      h('div', { class: 'endings' }, ends.map(e => h('div', { class: 'end-item' + (f.has(e.id) ? ' got' : '') },
+        h('b', {}, f.has(e.id) ? e.title : e.hidden ? 'Hidden ending' : '???'), h('span', {}, f.has(e.id) ? e.text : 'Not found yet')))));
+  };
   mount(view(),
     h('a', { class: 'back-link', href: '#/home' }, icon('back'), 'Home'),
     h('header', { class: 'world-hero w-passport' }, art('passport'), h('div', { class: 'kicker light' }, 'World'), h('h1', {}, 'Passport'), h('p', {}, 'Europe on a budget, in American English. Every trip draws different events.')),
-    h('div', { class: 'trip-card' },
-      h('div', { class: 'trip-route' }, (ep.stops || []).map(s => s.name).join('  →  ')),
-      h('h2', {}, ep.title), h('p', { class: 'muted' }, ep.tagline),
-      h('div', { class: 'trip-res' }, h('span', {}, 'Start with €' + ep.resources.budget), h('span', {}, 'Energy ' + ep.resources.energy + '/5'), h('span', {}, '8 event cards')),
-      h('div', { class: 'row gap wrap' },
-        run ? h('a', { class: 'btn primary', href: '#/play/' + ep.id }, 'Continue trip') : null,
-        h('a', { class: 'btn ' + (run ? 'ghost' : 'primary'), href: '#/play/' + ep.id + '/fresh' }, run ? 'Start a new trip' : 'Start the trip'))),
-    h('h2', { class: 'section-title' }, `Endings · ${f.size}/${ends.length}`),
-    h('div', { class: 'endings' }, ends.map(e => h('div', { class: 'end-item' + (f.has(e.id) ? ' got' : '') },
-      h('b', {}, f.has(e.id) ? e.title : e.hidden ? 'Hidden ending' : '???'), h('span', {}, f.has(e.id) ? e.text : 'Not found yet')))));
+    ...(await Promise.all(trips.map(tripCard))));
 }
 
 async function overheard(arg) {

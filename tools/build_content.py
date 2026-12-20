@@ -12,6 +12,8 @@ from content_textme import packs as textme
 from content_textme_s2 import packs as textme_s2
 from content_office import packs as office, world as office_world
 from content_passport import run1, deck
+from content_sicily import packs as sicily
+import json
 from content_overheard import overheard_pack
 from annotate import annotate, glossary_packs
 from report import report
@@ -24,7 +26,7 @@ def out(name, obj):
     files.append(name)
 
 problems, used = [], set()
-stories = [*textme(), *textme_s2(), *office(), run1(), deck()]
+stories = [*textme(), *textme_s2(), *office(), run1(), deck(), *sicily()]
 for p in stories:
     annotate(p, problems, used)
 glosses = glossary_packs(used, problems)
@@ -43,4 +45,12 @@ write(os.path.join(ROOT, "manifest.json"), {
     "packs": files,
 })
 print("wrote", len(files), "packs")
+
+# Standalone expansion bundle: one JSON file that Settings → Data & content can import as is.
+DIST = os.path.join(os.path.dirname(__file__), "..", "dist")
+os.makedirs(DIST, exist_ok=True)
+bundle = [p for p in stories if p["id"].startswith(("passport-sicily", "sicily-"))] + [g for g in glosses if g["id"] == "phrases-sicily"]
+with open(os.path.join(DIST, "unmute-passport-sicily-in-winter.json"), "w", encoding="utf-8") as f:
+    json.dump(bundle, f, ensure_ascii=False)
+print("bundle: dist/unmute-passport-sicily-in-winter.json ·", len(bundle), "packs")
 report(stories, [phrase_pack(), *glosses], verbose="-v" in sys.argv)

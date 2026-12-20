@@ -1,0 +1,3332 @@
+{
+ "id": "passport-sicily",
+ "type": "episode",
+ "world": "passport",
+ "version": 1,
+ "rev": 0,
+ "order": 2,
+ "replayable": true,
+ "title": "Sicily in Winter",
+ "tagline": "Five days, three cities, one very important cannoli.",
+ "when": "December 22",
+ "special": "Passport special",
+ "cast": {
+  "theo": {
+   "name": "Theo",
+   "bio": "33, from Providence, Rhode Island. Runs a sandwich shop. In Sicily to figure out his grandfather's arancini recipe.",
+   "color": "#2E7D6B",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral",
+    "intimate",
+    "polite"
+   ]
+  },
+  "salvo": {
+   "name": "Salvo",
+   "bio": "Palermo taxi driver. Has a cousin in Brooklyn and an opinion about everything.",
+   "color": "#B8860B",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite"
+   ]
+  },
+  "rosa": {
+   "name": "Rosa",
+   "bio": "Hotel front desk, Palermo. Apologizes with style.",
+   "color": "#B5523B",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "pina": {
+   "name": "Zia Pina",
+   "bio": "Rosa's aunt. Owns a pastry shop. Says very little, gives you a lot.",
+   "color": "#C77D8A",
+   "rel": "host",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual"
+   ]
+  },
+  "enzo": {
+   "name": "Enzo",
+   "bio": "Arancine stand, Ballarò market. Sings his prices.",
+   "color": "#D2691E",
+   "rel": "service",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "concetta": {
+   "name": "Concetta",
+   "bio": "Runs a B&B in Cefalù. Learned English from American TV. Will feed you.",
+   "color": "#8E5BA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral",
+    "polite",
+    "playful"
+   ]
+  },
+  "nico": {
+   "name": "Nico",
+   "bio": "Concetta's grandson, 17. Perfect English from video games. Professionally unimpressed.",
+   "color": "#3D7EA6",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral"
+   ]
+  },
+  "rosaria": {
+   "name": "Zia Rosaria",
+   "bio": "Concetta's sister. Asks the questions everyone else is too polite to ask.",
+   "color": "#A0522D",
+   "rel": "host",
+   "reg": [
+    "casual",
+    "neutral"
+   ]
+  },
+  "margaret": {
+   "name": "Margaret",
+   "bio": "71, from Minneapolis. Travels alone every Christmas.",
+   "color": "#5E8C61",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "polite",
+    "casual",
+    "playful"
+   ]
+  },
+  "priya": {
+   "name": "Priya",
+   "bio": "Travel writer from Austin. Always on deadline, always in a café.",
+   "color": "#7A5BA6",
+   "rel": "travel",
+   "reg": [
+    "casual",
+    "playful",
+    "neutral"
+   ]
+  },
+  "maya": {
+   "name": "Maya",
+   "bio": "Your best friend, texting from Denver.",
+   "color": "#E07A5F",
+   "rel": "friend",
+   "reg": [
+    "casual",
+    "playful",
+    "slang",
+    "neutral",
+    "intimate"
+   ]
+  },
+  "local": {
+   "name": "Local",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "stranger",
+   "reg": [
+    "neutral",
+    "casual",
+    "polite"
+   ]
+  },
+  "clerk": {
+   "name": "Gate agent",
+   "bio": "",
+   "color": "#6B7280",
+   "rel": "service",
+   "reg": [
+    "neutral",
+    "polite",
+    "work"
+   ]
+  }
+ },
+ "rel": "travel",
+ "start": "start",
+ "resources": {
+  "budget": 280,
+  "energy": 4
+ },
+ "stops": [
+  {
+   "id": "palermo",
+   "name": "Palermo"
+  },
+  {
+   "id": "cefalu",
+   "name": "Cefalù"
+  },
+  {
+   "id": "catania",
+   "name": "Catania"
+  }
+ ],
+ "nodes": {
+  "start": {
+   "t": "scene",
+   "next": "start.2",
+   "text": "December 22, 6:40 PM. Palermo airport.",
+   "tr": "12月22日，晚上6:40。巴勒莫机场。",
+   "stop": "palermo"
+  },
+  "start.2": {
+   "t": "scene",
+   "next": "start.3",
+   "text": "Your bag made it. Your patience barely did. Outside, the air smells like rain, jet fuel and — somehow — fried dough.",
+   "tr": "你的行李到了。你的耐心勉强撑住了。外面的空气里有雨水、航空燃油的味道——不知怎么的，还有炸面团的香味。",
+   "gl": [
+    [
+     "barely did",
+     "g.barely",
+     "勉强做到；差一点就没撑住。"
+    ]
+   ]
+  },
+  "start.3": {
+   "t": "scene",
+   "next": "meet",
+   "text": "A handwritten sign is taped to the bus stop: SCIOPERO OGGI — STRIKE TODAY. Someone has added a sad face.",
+   "tr": "公交站贴着一张手写告示：SCIOPERO OGGI——今日罢工。有人在下面补画了一个哭脸。",
+   "gl": [
+    [
+     "STRIKE TODAY",
+     "g.strike",
+     "罢工。在意大利，交通罢工并不少见。"
+    ]
+   ]
+  },
+  "meet": {
+   "t": "msg",
+   "next": "meet.2",
+   "text": "Please tell me that sign doesn't mean what I think it means.",
+   "tr": "拜托告诉我，那张告示不是我想的那个意思。",
+   "gl": [
+    [
+     "Please tell me",
+     "g.please-tell-me",
+     "带着绝望的幽默：千万别是……"
+    ]
+   ],
+   "from": "theo"
+  },
+  "meet.2": {
+   "t": "msg",
+   "next": "one_taxi",
+   "text": "Hi. Theo. I've been in Sicily for forty minutes and I already lost a fight with a vending machine.",
+   "tr": "嗨，我是 Theo。我到西西里才四十分钟，已经跟一台自动售货机打输了。",
+   "gl": [
+    [
+     "lost a fight with",
+     "g.lost-a-fight",
+     "自嘲：被一样东西打败了。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "one_taxi": {
+   "t": "scene",
+   "next": "c1",
+   "text": "There is exactly one taxi left at the stand. You both look at it. Then at each other.",
+   "tr": "出租车站只剩一辆车。你们俩看着它，然后看向对方。"
+  },
+  "c1": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Want to split it? I'm going to the old town.",
+     "tr": "要不要拼车？我去老城。",
+     "gl": [
+      [
+       "split it",
+       "p.split",
+       "分摊车费——这次是跟陌生人。"
+      ]
+     ],
+     "next": "share",
+     "tone": "practical",
+     "fx": {
+      "budget": -20
+     },
+     "set": {
+      "theo": "met"
+     },
+     "note": "−€20 (half the fare)"
+    },
+    {
+     "text": "It's all yours. I'll figure something out.",
+     "tr": "让给你吧。我自己想办法。",
+     "gl": [
+      [
+       "It's all yours",
+       "g.all-yours",
+       "大方地让出。"
+      ],
+      [
+       "figure something out",
+       "p.figure-it-out",
+       "自己想办法解决。"
+      ]
+     ],
+     "next": "giveup",
+     "tone": "generous",
+     "set": {
+      "theo": "kind"
+     }
+    },
+    {
+     "text": "Rock, paper, scissors for it?",
+     "tr": "石头剪刀布决定？",
+     "gl": [
+      [
+       "Rock, paper, scissors",
+       "g.rps",
+       "用猜拳决定——陌生人之间开玩笑的方式。"
+      ]
+     ],
+     "next": "rps",
+     "tone": "playful",
+     "set": {
+      "theo": "playful"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "One taxi, two strangers"
+  },
+  "share": {
+   "t": "msg",
+   "next": "share.2",
+   "text": "Two people, one taxi, same direction. Is a Christmas miracle!",
+   "tr": "两个人，一辆车，同一个方向。这是圣诞奇迹！",
+   "gl": [
+    [
+     "Is a Christmas miracle",
+     "g.christmas-miracle",
+     "司机的国际英语省掉了 it——听得懂就好，不必纠正。"
+    ]
+   ],
+   "from": "salvo"
+  },
+  "share.2": {
+   "t": "msg",
+   "next": "ride",
+   "text": "Forty to the center, he says. Twenty each? Deal?",
+   "tr": "他说到市中心四十。一人二十？成交吗？",
+   "gl": [
+    [
+     "Deal?",
+     "g.deal",
+     "成交吗？"
+    ]
+   ],
+   "from": "theo"
+  },
+  "giveup": {
+   "t": "msg",
+   "next": "giveup2",
+   "text": "Seriously? You're a lifesaver.",
+   "tr": "真的吗？你真是救星。",
+   "gl": [
+    [
+     "You're a lifesaver",
+     "g.lifesaver",
+     "Office Hours 里 Linda 也这么说过——这次是陌生人。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "Seriously? I owe you one.",
+     "tr": "真的吗？我欠你个人情。",
+     "gl": [
+      [
+       "I owe you one",
+       "g.owe-you-one",
+       "陌生人之间也会这样道谢。"
+      ]
+     ]
+    }
+   ],
+   "from": "theo"
+  },
+  "giveup2": {
+   "t": "scene",
+   "next": "giveup3",
+   "text": "The taxi pulls away. Then stops. Then reverses, very fast, the way only Palermo taxis reverse.",
+   "tr": "出租车开走了。然后停下。然后飞快地倒了回来——只有巴勒莫的出租车会这样倒车。"
+  },
+  "giveup3": {
+   "t": "msg",
+   "next": "giveup3.2",
+   "text": "Signorina! He says you come too. Same price. I'm not a monster.",
+   "tr": "小姐！他说你也一起来。价钱一样。我又不是坏人。",
+   "gl": [
+    [
+     "I'm not a monster",
+     "g.not-a-monster",
+     "玩笑话：我又不是没良心。"
+    ]
+   ],
+   "from": "salvo"
+  },
+  "giveup3.2": {
+   "t": "msg",
+   "next": "ride",
+   "text": "I can't let you stand in the rain. I'm from Rhode Island. We have rules.",
+   "tr": "我不能让你站在雨里。我是罗德岛来的。我们有规矩的。",
+   "from": "theo",
+   "fx": {
+    "budget": -20
+   }
+  },
+  "rps": {
+   "t": "scene",
+   "next": "rps2",
+   "text": "You throw rock. He throws scissors. He looks personally betrayed.",
+   "tr": "你出石头。他出剪刀。他一脸被背叛的表情。",
+   "gl": [
+    [
+     "personally betrayed",
+     "g.personally",
+     "夸张地说“好像是冲我来的”。"
+    ]
+   ]
+  },
+  "rps2": {
+   "t": "msg",
+   "next": "ride",
+   "text": "Best two out of three? …No? Okay. Can I at least share it with you?",
+   "tr": "三局两胜？……不行？好吧。那我至少能跟你拼个车吧？",
+   "gl": [
+    [
+     "Best two out of three",
+     "g.best-of-three",
+     "输了想再来——三局两胜。"
+    ]
+   ],
+   "from": "theo",
+   "fx": {
+    "budget": -20
+   }
+  },
+  "ride": {
+   "t": "msg",
+   "next": "ride.2",
+   "text": "First time in Palermo? Okay. Rule number one: in Palermo, red light is a suggestion.",
+   "tr": "第一次来巴勒莫？好。第一条规矩：在巴勒莫，红灯只是个建议。",
+   "gl": [
+    [
+     "is a suggestion",
+     "g.a-suggestion",
+     "玩笑：规则只是“建议”，大家不太遵守。"
+    ]
+   ],
+   "from": "salvo"
+  },
+  "ride.2": {
+   "t": "msg",
+   "next": "ride.3",
+   "text": "My cousin lives in Brooklyn thirty years. He says New York is like Palermo, but with more rules.",
+   "tr": "我表哥在布鲁克林住了三十年。他说纽约跟巴勒莫一样，就是规矩多一点。",
+   "from": "salvo"
+  },
+  "ride.3": {
+   "t": "msg",
+   "next": "ride.4",
+   "text": "What's the first thing I should eat here?",
+   "tr": "我在这儿第一个该吃什么？",
+   "from": "theo"
+  },
+  "ride.4": {
+   "t": "msg",
+   "next": "ride.5",
+   "text": "Arancina. With an A. If somebody says arancino with an O, they are from Catania and you cannot trust them.",
+   "tr": "Arancina（炸饭团）。结尾是 A。要是有人说 arancino，结尾是 O，那他是卡塔尼亚人，你可不能相信他。",
+   "from": "salvo"
+  },
+  "ride.5": {
+   "t": "msg",
+   "next": "c2",
+   "text": "And you, signorina? What brings you to Sicily at Christmas?",
+   "tr": "你呢，小姐？圣诞节怎么来西西里了？",
+   "gl": [
+    [
+     "What brings you to",
+     "g.what-brings-you",
+     "问来意的礼貌说法，比 why are you here 友好得多。"
+    ]
+   ],
+   "from": "salvo"
+  },
+  "c2": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Honestly? I needed a break, and I've never seen Christmas by the sea.",
+     "tr": "说实话？我需要休息一下，而且我从没在海边过过圣诞。",
+     "gl": [
+      [
+       "Honestly?",
+       "g.honestly",
+       "先铺垫，再说真心话。"
+      ],
+      [
+       "I needed a break",
+       "g.needed-a-break",
+       "需要歇一歇、换个环境。"
+      ]
+     ],
+     "next": "why_a",
+     "tone": "honest",
+     "set": {
+      "why": "break"
+     }
+    },
+    {
+     "text": "Food. Mostly food. Not gonna lie.",
+     "tr": "吃。主要是为了吃。不骗你。",
+     "gl": [
+      [
+       "Not gonna lie",
+       "p.ngl",
+       "ngl 的完整说法。"
+      ]
+     ],
+     "next": "why_b",
+     "tone": "funny",
+     "set": {
+      "why": "food"
+     }
+    },
+    {
+     "text": "I wanted to be somewhere nobody knows me for a week.",
+     "tr": "我想去一个没人认识我的地方待一周。",
+     "next": "why_c",
+     "tone": "open",
+     "set": {
+      "why": "away"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Salvo wants to know"
+  },
+  "why_a": {
+   "t": "msg",
+   "next": "theo_why",
+   "text": "By the sea at Christmas! Bellissimo. Bring a jacket. The sea doesn't care that it's Christmas.",
+   "tr": "海边过圣诞！太美了。带件外套。大海可不管今天是不是圣诞节。",
+   "from": "salvo"
+  },
+  "why_b": {
+   "t": "msg",
+   "next": "theo_why",
+   "text": "Ah, an honest person! Finally. In Sicily, food is not a hobby. Is a religion.",
+   "tr": "啊，一个诚实的人！终于来了一个。在西西里，吃不是爱好，是信仰。",
+   "alts": [
+    {
+     "text": "Ah, an honest person! For real. In Sicily, food is not a hobby. Is a religion.",
+     "tr": "啊，一个诚实的人！真的。在西西里，吃不是爱好，是信仰。",
+     "gl": [
+      [
+       "For real",
+       "g.for-real",
+       "司机也会说——表示“真的”。"
+      ]
+     ]
+    }
+   ],
+   "from": "salvo"
+  },
+  "why_c": {
+   "t": "msg",
+   "next": "why_c.2",
+   "text": "Ha! In Palermo, after one day everybody knows you. After two days, they know your mother.",
+   "tr": "哈！在巴勒莫，一天后大家就都认识你了。两天后，他们连你妈妈都认识了。",
+   "from": "salvo"
+  },
+  "why_c.2": {
+   "t": "msg",
+   "next": "theo_why",
+   "text": "That's… actually really relatable.",
+   "tr": "这个……其实挺能理解的。",
+   "gl": [
+    [
+     "relatable",
+     "g.relatable",
+     "让人有共鸣的。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "theo_why": {
+   "t": "msg",
+   "next": "theo_why.2",
+   "text": "I'm here to figure out my grandfather's arancini recipe. He never wrote it down, and my sandwich shop kind of depends on it.",
+   "tr": "我是来弄清楚我爷爷的炸饭团配方的。他从来没写下来，而我的三明治店有点全靠它了。",
+   "gl": [
+    [
+     "figure out",
+     "p.figure-it-out",
+     "弄明白、想出办法。"
+    ],
+    [
+     "kind of",
+     "g.kind-of",
+     "轻描淡写——其实压力挺大。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "theo_why.2": {
+   "t": "msg",
+   "next": "drop",
+   "text": "So, no pressure.",
+   "tr": "所以，没什么压力。",
+   "gl": [
+    [
+     "no pressure",
+     "p.no-pressure",
+     "反话：压力很大。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "So, you know. Low stakes.",
+     "tr": "所以你懂的。风险不大。",
+     "gl": [
+      [
+       "Low stakes",
+       "g.low-stakes",
+       "反话：其实事关重大。"
+      ]
+     ]
+    }
+   ],
+   "from": "theo"
+  },
+  "drop": {
+   "t": "msg",
+   "next": "drop.2",
+   "text": "Here. Old town. Merry Christmas. And don't buy anything next to the cathedral — is double price.",
+   "tr": "到了。老城。圣诞快乐。还有，别在大教堂旁边买东西——价格翻倍。",
+   "gl": [
+    [
+     "double price",
+     "g.double-price",
+     "游客区的“双倍价”。"
+    ]
+   ],
+   "from": "salvo"
+  },
+  "drop.2": {
+   "t": "msg",
+   "next": "c3",
+   "text": "Hey — if you end up at Ballarò market tomorrow, look for the guy failing at arancini. That'll be me.",
+   "tr": "嘿——如果你明天去了 Ballarò 市场，找那个在炸饭团上屡战屡败的人。那就是我。",
+   "gl": [
+    [
+     "end up at",
+     "g.end-up",
+     "最后（不一定是计划好的）去了某处。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "c3": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I might. Save me one.",
+     "tr": "说不定。给我留一个。",
+     "gl": [
+      [
+       "Save me one",
+       "g.save-me-one",
+       "给我留一个——轻松友好，也带点期待。"
+      ]
+     ],
+     "next": "hotel",
+     "tone": "warm",
+     "set": {
+      "theo_warm": 1
+     }
+    },
+    {
+     "text": "Good luck with the recipe. Really.",
+     "tr": "祝你配方顺利。真心的。",
+     "next": "hotel",
+     "tone": "polite",
+     "set": {
+      "theo_warm": 0
+     }
+    },
+    {
+     "text": "Only if you're buying.",
+     "tr": "前提是你请客。",
+     "gl": [
+      [
+       "Only if you're buying",
+       "g.only-if",
+       "开玩笑地提条件——有点调情的味道。"
+      ]
+     ],
+     "next": "hotel",
+     "tone": "teasing",
+     "set": {
+      "theo_warm": 2
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Goodbye for now?"
+  },
+  "hotel": {
+   "t": "scene",
+   "next": "hotel.2",
+   "text": "Hotel Ballarò Suites. The photos online showed a balcony and a lemon tree.",
+   "tr": "Ballarò 套房酒店。网上的照片里有阳台，还有一棵柠檬树。"
+  },
+  "hotel.2": {
+   "t": "scene",
+   "next": "rosa1",
+   "text": "The woman at the desk is already apologizing before you reach her.",
+   "tr": "你还没走到前台，前台的女士就已经在道歉了。"
+  },
+  "rosa1": {
+   "t": "msg",
+   "next": "rosa1.2",
+   "text": "Buonasera! You are Narak? Okay. So. There is a small problem with your room.",
+   "tr": "晚上好！你是 Narak？好。那个。你的房间有个小问题。",
+   "from": "rosa"
+  },
+  "rosa1.2": {
+   "t": "msg",
+   "next": "rosa1.3",
+   "text": "A pipe decided to explode this afternoon. Very dramatic. The room is now, how do you say… a swimming pool.",
+   "tr": "今天下午一根水管决定爆炸。非常戏剧化。那间房现在成了，怎么说来着……一个游泳池。",
+   "from": "rosa"
+  },
+  "rosa1.3": {
+   "t": "msg",
+   "next": "c4",
+   "text": "I have another room for you. In the back. Very quiet. Also very small. And no window.",
+   "tr": "我给你另一间房。在后面。很安静。也很小。而且没有窗户。",
+   "from": "rosa"
+  },
+  "c4": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I understand things happen. But I booked a balcony — is there any way you could give me a discount?",
+     "tr": "我理解意外难免。但我订的是带阳台的房间——有没有可能给我打个折？",
+     "gl": [
+      [
+       "things happen",
+       "g.things-happen",
+       "表示理解，不发脾气。"
+      ],
+      [
+       "is there any way you could",
+       "p.is-there-any-way",
+       "Passport 第一趟旅行里你也这样问过售票员。"
+      ]
+     ],
+     "next": "rosa_disc",
+     "tone": "polite & firm",
+     "fx": {
+      "budget": 30
+     },
+     "note": "+€30 back"
+    },
+    {
+     "text": "No window? I'm sorry, that's not going to work for me. What else do you have?",
+     "tr": "没窗户？抱歉，这样我不太能接受。还有别的吗？",
+     "gl": [
+      [
+       "that's not going to work for me",
+       "g.not-going-to-work",
+       "礼貌但坚定地拒绝，不带火气。"
+      ]
+     ],
+     "next": "rosa_more",
+     "tone": "firm"
+    },
+    {
+     "text": "Honestly, after today, I'd sleep in a closet. It's fine.",
+     "tr": "说实话，折腾了一天，让我睡壁橱都行。没关系。",
+     "next": "rosa_fine",
+     "tone": "easygoing",
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Not the room you booked"
+  },
+  "rosa_disc": {
+   "t": "msg",
+   "next": "rosa_disc.2",
+   "text": "Of course. Thirty euros back, and breakfast is on us.",
+   "tr": "当然。退你三十欧，早餐我们请。",
+   "gl": [
+    [
+     "is on us",
+     "g.on-us",
+     "我们请客。"
+    ]
+   ],
+   "from": "rosa"
+  },
+  "rosa_disc.2": {
+   "t": "msg",
+   "next": "pina_offer",
+   "text": "And… wait. There is one more option. But it's a little strange.",
+   "tr": "还有……等等。还有一个选择。不过有点奇怪。",
+   "from": "rosa"
+  },
+  "rosa_more": {
+   "t": "msg",
+   "next": "pina_offer",
+   "text": "You're right. Okay. There is one more option. But it's a little strange.",
+   "tr": "你说得对。好。还有一个选择。不过有点奇怪。",
+   "alts": [
+    {
+     "text": "That's fair. Okay. There is one more option. But it's a little strange.",
+     "tr": "这很合理。好。还有一个选择。不过有点奇怪。",
+     "gl": [
+      [
+       "That's fair",
+       "p.fair",
+       "前台也会用这句承认你说得有道理。"
+      ]
+     ]
+    }
+   ],
+   "from": "rosa"
+  },
+  "rosa_fine": {
+   "t": "scene",
+   "next": "ev1",
+   "text": "The room is the size of an elevator. You fall asleep before you finish deciding whether that bothers you.",
+   "tr": "房间只有电梯那么大。你还没想好介不介意，就已经睡着了。"
+  },
+  "pina_offer": {
+   "t": "msg",
+   "next": "pina_offer.2",
+   "text": "My aunt Pina has a room above her pastry shop, two streets from here. Old. Beautiful. At six in the morning it smells like sugar.",
+   "tr": "我姑姑 Pina 在她的糕点店楼上有个房间，离这儿两条街。老房子。很美。早上六点满屋子都是糖的香味。",
+   "gl": [
+    [
+     "two streets from here",
+     "g.two-streets-over",
+     "第一趟旅行里也有人这样给你指路。"
+    ]
+   ],
+   "from": "rosa"
+  },
+  "pina_offer.2": {
+   "t": "msg",
+   "next": "c4b",
+   "text": "Same price. She doesn't speak much English. She doesn't speak much at all, actually.",
+   "tr": "价格一样。她英语说得不多。其实她什么都说得不多。",
+   "from": "rosa"
+  },
+  "c4b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A room that smells like sugar? Say no more.",
+     "tr": "一个满是糖香味的房间？不用再说了。",
+     "gl": [
+      [
+       "Say no more",
+       "g.say-no-more",
+       "“不用说了，我同意”，热情地答应。"
+      ]
+     ],
+     "next": "pina",
+     "tone": "yes",
+     "set": {
+      "pina": true
+     }
+    },
+    {
+     "text": "Thanks, but I'll stay here. I just want to sleep.",
+     "tr": "谢谢，不过我就住这儿吧。我只想睡觉。",
+     "next": "rosa_fine",
+     "tone": "tired",
+     "fx": {
+      "energy": 1
+     },
+     "note": "+1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Zia Pina's room?"
+  },
+  "pina": {
+   "t": "scene",
+   "next": "pina2",
+   "text": "Zia Pina is small, silver-haired and covered in powdered sugar. She looks at your suitcase, then at you, then hands you a key and a cannolo.",
+   "tr": "Pina 姑姑个子小小的，一头银发，满身糖粉。她看看你的行李箱，又看看你，然后递给你一把钥匙和一个奶油卷。"
+  },
+  "pina2": {
+   "t": "msg",
+   "next": "pina2.2",
+   "text": "Eat. Then sleep.",
+   "tr": "吃。然后睡。",
+   "from": "pina"
+  },
+  "pina2.2": {
+   "t": "say",
+   "next": "pina2.3",
+   "text": "Thank you so much. Grazie.",
+   "tr": "非常感谢。谢谢。"
+  },
+  "pina2.3": {
+   "t": "msg",
+   "next": "ev1",
+   "text": "Mm.",
+   "tr": "嗯。",
+   "from": "pina"
+  },
+  "ev1": {
+   "t": "event",
+   "deck": "sicily-palermo",
+   "next": "day2"
+  },
+  "day2": {
+   "t": "scene",
+   "next": "day2.2",
+   "text": "December 23. Ballarò market. Vendors don't say their prices — they sing them.",
+   "tr": "12月23日。Ballarò 市场。摊贩们不是在报价——是在唱价钱。"
+  },
+  "day2.2": {
+   "t": "scene",
+   "next": "day2.3",
+   "text": "Lemons the size of your fist. Fried chickpea fritters in paper cones. A man frying something in a pot older than both of you.",
+   "tr": "拳头那么大的柠檬。纸筒里装着炸鹰嘴豆饼。一个男人在一口比你们俩年纪加起来还老的锅里炸着什么。"
+  },
+  "day2.3": {
+   "t": "scene",
+   "next": "market",
+   "text": "At the arancine stand, someone familiar is arguing with a vendor and losing.",
+   "tr": "炸饭团摊前，一个眼熟的人正在跟摊主争论，而且正在输。"
+  },
+  "market": {
+   "t": "msg",
+   "next": "market.2",
+   "text": "Taxi friend! Okay. Okay. I've eaten six. For research. I can't feel my legs.",
+   "tr": "拼车朋友！好。好。我已经吃了六个了。为了研究。我腿都没知觉了。",
+   "from": "theo"
+  },
+  "market.2": {
+   "t": "msg",
+   "next": "c5",
+   "text": "You want ham and cheese, or meat ragù? Or both. Is Christmas.",
+   "tr": "你要火腿奶酪的，还是肉酱的？还是两个都要。圣诞节嘛。",
+   "from": "enzo"
+  },
+  "c5": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'll have what she's having.",
+     "tr": "她吃什么，我就要什么。",
+     "gl": [
+      [
+       "I'll have what she's having",
+       "g.have-what",
+       "点别人正在吃的东西——还是一句有名的电影台词。"
+      ]
+     ],
+     "next": "spleen",
+     "tone": "adventurous",
+     "fx": {
+      "budget": -4,
+      "energy": 1
+     },
+     "set": {
+      "brave": true
+     },
+     "note": "−€4 · +1 energy"
+    },
+    {
+     "text": "One arancina with ragù, please. With an A.",
+     "tr": "一个肉酱炸饭团，谢谢。结尾是 A 的那种。",
+     "next": "arancina",
+     "tone": "local",
+     "fx": {
+      "budget": -3
+     },
+     "set": {
+      "with_a": true
+     },
+     "note": "−€3"
+    },
+    {
+     "text": "Can I try a little of everything? I'm on a budget, but I'm very hungry.",
+     "tr": "我能每样都尝一点吗？我预算有限，但我真的很饿。",
+     "gl": [
+      [
+       "on a budget",
+       "g.on-a-budget",
+       "预算有限。"
+      ]
+     ],
+     "next": "tasting",
+     "tone": "honest",
+     "fx": {
+      "budget": -8,
+      "energy": 1
+     },
+     "note": "−€8 · +1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Lunch at Ballarò"
+  },
+  "spleen": {
+   "t": "msg",
+   "next": "spleen.2",
+   "text": "Pani câ meusa! Spleen sandwich. Very Palermo. Very brave.",
+   "tr": "脾脏包！猪脾三明治。很巴勒莫。很勇敢。",
+   "from": "enzo"
+  },
+  "spleen.2": {
+   "t": "msg",
+   "next": "spleen2",
+   "text": "Wait. Did he just say spleen?",
+   "tr": "等等。他刚才说的是脾脏吗？",
+   "from": "theo"
+  },
+  "spleen2": {
+   "t": "scene",
+   "next": "theo_talk",
+   "text": "It is, honestly, delicious. You decide not to look up what a spleen does.",
+   "tr": "说实话，真的很好吃。你决定不去查脾脏是干什么的。",
+   "gl": [
+    [
+     "look up",
+     "g.look-up",
+     "查一下。"
+    ]
+   ]
+  },
+  "arancina": {
+   "t": "msg",
+   "next": "theo_talk",
+   "text": "She knows! She knows! Bravissima. This one is on me.",
+   "tr": "她懂！她懂！太棒了。这个算我的。",
+   "gl": [
+    [
+     "on me",
+     "g.thats-on-me",
+     "我请客。"
+    ]
+   ],
+   "from": "enzo",
+   "fx": {
+    "budget": 3
+   }
+  },
+  "tasting": {
+   "t": "msg",
+   "next": "theo_talk",
+   "text": "A little of everything! Okay. Sit. Don't move. I bring.",
+   "tr": "每样一点！好。坐。别动。我来端。",
+   "from": "enzo"
+  },
+  "theo_talk": {
+   "t": "msg",
+   "next": "theo_talk.2",
+   "text": "These are good. But my grandfather's were better. I just can't figure out why.",
+   "tr": "这些不错。但我爷爷做的更好。我就是想不出为什么。",
+   "from": "theo"
+  },
+  "theo_talk.2": {
+   "t": "msg",
+   "next": "c6",
+   "text": "He'd make them every Christmas Eve. The whole building would show up.",
+   "tr": "他每年平安夜都做。整栋楼的人都会来。",
+   "from": "theo"
+  },
+  "c6": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Why don't you just ask Enzo? Worst case, he says no.",
+     "tr": "你干嘛不直接问 Enzo？最坏也就是他拒绝你。",
+     "gl": [
+      [
+       "Worst case",
+       "g.worst-case",
+       "最坏的情况。"
+      ]
+     ],
+     "next": "ask_enzo",
+     "tone": "practical",
+     "set": {
+      "clue_enzo": true
+     }
+    },
+    {
+     "text": "Maybe it's not the recipe. Maybe it's that he made them.",
+     "tr": "也许不是配方的问题。也许是因为那是他做的。",
+     "next": "deep",
+     "tone": "thoughtful",
+     "set": {
+      "theo_deep": true
+     }
+    },
+    {
+     "text": "You've eaten six. I think you need a nap, not a recipe.",
+     "tr": "你已经吃了六个了。我觉得你需要的是午觉，不是配方。",
+     "next": "nap",
+     "tone": "funny"
+    }
+   ],
+   "free": true,
+   "prompt": "Theo's recipe problem"
+  },
+  "ask_enzo": {
+   "t": "msg",
+   "next": "ask_enzo.2",
+   "text": "…okay. Enzo? Quick question. What makes yours different?",
+   "tr": "……好吧。Enzo？问个问题。你的为什么不一样？",
+   "gl": [
+    [
+     "Quick question",
+     "g.quick-question",
+     "Office Hours 里 Amara 也总这么开头。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "ask_enzo.2": {
+   "t": "msg",
+   "next": "ask_enzo.3",
+   "text": "Saffron, of course. And my mother put a little cinnamon in the ragù. Don't tell anybody. Is a secret.",
+   "tr": "当然是藏红花。还有我妈妈会在肉酱里放一点肉桂。别告诉别人。这是秘密。",
+   "from": "enzo"
+  },
+  "ask_enzo.3": {
+   "t": "msg",
+   "next": "train_q",
+   "text": "Cinnamon. CINNAMON. I owe you one.",
+   "tr": "肉桂。肉桂！我欠你一个人情。",
+   "gl": [
+    [
+     "I owe you one",
+     "g.owe-you-one",
+     "Ethan 在 Text Me 里也这么说过。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "deep": {
+   "t": "msg",
+   "next": "deep.2",
+   "text": "…okay, that one got to me.",
+   "tr": "……好吧，这句话戳中我了。",
+   "gl": [
+    [
+     "got to me",
+     "g.get-to-someone",
+     "Maya 在宜家那集也用过这个说法。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "deep.2": {
+   "t": "msg",
+   "next": "train_q",
+   "text": "You're right. I'm not trying to make arancini. I'm trying to make Christmas at his place.",
+   "tr": "你说得对。我不是想做炸饭团。我是想重新做出他家的圣诞节。",
+   "from": "theo"
+  },
+  "nap": {
+   "t": "msg",
+   "next": "train_q",
+   "text": "That's the most reasonable thing anyone has said to me in Sicily.",
+   "tr": "这是我在西西里听到最合理的一句话了。",
+   "alts": [
+    {
+     "text": "Okay, fair. That's the most reasonable thing anyone has said to me in Sicily.",
+     "tr": "好吧，有道理。这是我在西西里听到最合理的一句话了。",
+     "gl": [
+      [
+       "fair",
+       "p.fair",
+       "他接受了你的玩笑。"
+      ]
+     ]
+    }
+   ],
+   "from": "theo"
+  },
+  "train_q": {
+   "t": "msg",
+   "next": "c7",
+   "text": "I'm taking the train to Cefalù tomorrow morning. My grandfather's from a village up in the hills there. You?",
+   "tr": "我明天早上坐火车去切法卢。我爷爷是那边山里一个村子的人。你呢？",
+   "from": "theo"
+  },
+  "c7": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Me too. But I like trains alone. See you there, maybe?",
+     "tr": "我也去。不过我喜欢一个人坐火车。到时候见，说不定？",
+     "next": "eve2",
+     "tone": "independent",
+     "set": {
+      "theo_train": "maybe"
+     }
+    },
+    {
+     "text": "Same, actually. Want some company on the train?",
+     "tr": "其实我也去。火车上要不要做个伴？",
+     "gl": [
+      [
+       "Want some company",
+       "g.want-company",
+       "主动提出陪伴，自然又友好。"
+      ]
+     ],
+     "next": "eve2",
+     "tone": "warm",
+     "set": {
+      "theo_train": "yes"
+     }
+    },
+    {
+     "text": "Cefalù, yes. But I'm keeping my options open.",
+     "tr": "是去切法卢。不过我还没定下来。",
+     "gl": [
+      [
+       "keeping my options open",
+       "g.options-open",
+       "不把话说死。"
+      ]
+     ],
+     "next": "eve2",
+     "tone": "mysterious",
+     "set": {
+      "theo_train": "no"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Tomorrow"
+  },
+  "eve2": {
+   "t": "scene",
+   "next": "ev2",
+   "text": "Evening. Via Maqueda is a river of people under Christmas lights. A band of bagpipers in sheepskin vests walks past, playing a song older than the street.",
+   "tr": "傍晚。马奎达大街在圣诞灯下像一条人流的河。一支穿羊皮背心的风笛手乐队走过，吹着一首比这条街还古老的曲子。"
+  },
+  "ev2": {
+   "t": "event",
+   "deck": "sicily-palermo",
+   "next": "maya_gate"
+  },
+  "maya_gate": {
+   "t": "gate",
+   "if": [
+    "pina"
+   ],
+   "then": "pina_night",
+   "else": "maya"
+  },
+  "pina_night": {
+   "t": "scene",
+   "next": "maya",
+   "text": "Back at Zia Pina's, there's a plate on your bed: two cassatelle and a note in careful English. TOMORROW TRAIN. YOU TAKE.",
+   "tr": "回到 Pina 姑姑家，你床上放着一个盘子：两个乳清奶酪小点心，还有一张用工整英文写的字条：明天火车。你带着。",
+   "set": {
+    "pina_box": true
+   }
+  },
+  "maya": {
+   "t": "msg",
+   "next": "maya.2",
+   "text": "ok where are you. send proof",
+   "tr": "好，你在哪。发证据",
+   "gl": [
+    [
+     "send proof",
+     "g.send-proof",
+     "朋友之间“发照片证明”。"
+    ]
+   ],
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "maya.2": {
+   "t": "msg",
+   "next": "c_maya",
+   "text": "pics or it didn't happen",
+   "tr": "没图没真相",
+   "gl": [
+    [
+     "pics or it didn't happen",
+     "g.pics-or",
+     "Maya 在灯笼之夜那集也这么说过。"
+    ]
+   ],
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c_maya": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "(send a photo: bagpipers under Christmas lights)",
+     "tr": "（发一张照片：圣诞灯下的风笛手）",
+     "next": "maya_a",
+     "tone": "photo"
+    },
+    {
+     "text": "I ate a spleen sandwich. I regret nothing.",
+     "tr": "我吃了个猪脾三明治。毫不后悔。",
+     "gl": [
+      [
+       "I regret nothing",
+       "g.regret-nothing",
+       "夸张地表示“我一点都不后悔”。"
+      ]
+     ],
+     "next": "maya_b",
+     "tone": "funny"
+    },
+    {
+     "text": "I shared a taxi with a guy from Rhode Island. that's the update",
+     "tr": "我跟一个罗德岛来的男生拼了车。最新进展就这些",
+     "gl": [
+      [
+       "that's the update",
+       "g.update",
+       "最新进展。"
+      ]
+     ],
+     "next": "maya_c",
+     "tone": "spill",
+     "set": {
+      "told_maya_theo": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Maya"
+  },
+  "maya_a": {
+   "t": "msg",
+   "next": "day3",
+   "text": "BAGPIPES?? in ITALY?? I need to see this with my own eyes",
+   "tr": "风笛？？在意大利？？我得亲眼看看",
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "maya_b": {
+   "t": "msg",
+   "next": "day3",
+   "text": "I have so many questions and I want none of the answers",
+   "tr": "我有一大堆问题，但一个答案都不想听",
+   "alts": [
+    {
+     "text": "I need a debrief. later. full details. actually no details",
+     "tr": "我要听完整汇报。晚点。所有细节。算了，别给细节",
+     "gl": [
+      [
+       "I need a debrief",
+       "g.debrief",
+       "Maya 想听八卦时的老词。"
+      ]
+     ]
+    }
+   ],
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "maya_c": {
+   "t": "msg",
+   "next": "maya_c.2",
+   "text": "excuse me?? that is NOT \"the update\". that is a whole new season",
+   "tr": "你说什么？？这不叫“最新进展”。这是新的一季",
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "maya_c.2": {
+   "t": "msg",
+   "next": "day3",
+   "text": "keep me posted or I riot",
+   "tr": "有进展随时告诉我，不然我就闹",
+   "gl": [
+    [
+     "keep me posted",
+     "g.keep-me-posted",
+     "Maya 第一季就说过——她一点没变。"
+    ]
+   ],
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "day3": {
+   "t": "scene",
+   "next": "tgate",
+   "text": "December 24, 9:10 AM. The train to Cefalù hugs the coast so closely you could touch the sea if the window opened. It doesn't.",
+   "tr": "12月24日，上午9:10。开往切法卢的火车紧贴着海岸线，要是窗户能打开，你伸手就能摸到海。可惜打不开。",
+   "stop": "cefalu"
+  },
+  "tgate": {
+   "t": "gate",
+   "if": [
+    "theo_train=yes"
+   ],
+   "then": "train_theo",
+   "else": "train_solo"
+  },
+  "train_solo": {
+   "t": "gate",
+   "if": [
+    "pina_box"
+   ],
+   "then": "box",
+   "else": "ev3"
+  },
+  "box": {
+   "t": "scene",
+   "next": "ev3",
+   "text": "You open Zia Pina's box somewhere around Termini Imerese. Ricotta, sugar, a hint of orange. The lady across from you nods, approvingly, like you passed a test.",
+   "tr": "火车开到泰尔米尼伊梅雷塞附近时，你打开了 Pina 姑姑的盒子。乳清奶酪、糖，还有一点橙子的香味。对面的老太太赞许地点点头，好像你通过了某种考试。",
+   "gl": [
+    [
+     "passed a test",
+     "g.passed-a-test",
+     "通过了考验——别人认可了你。"
+    ]
+   ],
+   "fx": {
+    "energy": 1
+   }
+  },
+  "train_theo": {
+   "t": "msg",
+   "next": "c8",
+   "text": "Okay. Train game. You ask me anything, I answer honestly. Then it's my turn.",
+   "tr": "好。火车游戏。你随便问我，我老实回答。然后轮到我。",
+   "from": "theo"
+  },
+  "c8": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "What's the most embarrassing thing that's ever happened at your shop?",
+     "tr": "你店里发生过最尴尬的事是什么？",
+     "next": "tq_a",
+     "tone": "fun"
+    },
+    {
+     "text": "Why does this recipe matter so much to you?",
+     "tr": "这个配方为什么对你这么重要？",
+     "next": "tq_b",
+     "tone": "deep",
+     "set": {
+      "theo_deep": true
+     }
+    },
+    {
+     "text": "Do you always share taxis with strangers?",
+     "tr": "你总是跟陌生人拼车吗？",
+     "next": "tq_c",
+     "tone": "flirty",
+     "set": {
+      "theo_flirt": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Ask Theo anything"
+  },
+  "tq_a": {
+   "t": "msg",
+   "next": "tq_a.2",
+   "text": "A food critic came in, and my cousin Danny told him our meatballs were \"mostly beef.\" Mostly.",
+   "tr": "有个美食评论家来店里，我表弟 Danny 跟他说我们的肉丸“主要是牛肉”。主要。",
+   "from": "theo"
+  },
+  "tq_a.2": {
+   "t": "msg",
+   "next": "tturn",
+   "text": "The review was titled \"Mostly Beef.\" It's framed above the register.",
+   "tr": "那篇评论的标题就叫《主要是牛肉》。现在裱起来挂在收银台上方。",
+   "from": "theo"
+  },
+  "tq_b": {
+   "t": "msg",
+   "next": "tq_b.2",
+   "text": "He raised me after my parents split up. The shop was his before it was mine.",
+   "tr": "我爸妈分开后是他把我带大的。那家店先是他的，后来才是我的。",
+   "from": "theo"
+  },
+  "tq_b.2": {
+   "t": "msg",
+   "next": "tturn",
+   "text": "Business is rough. If I can make his arancini right, maybe people come back. Maybe I feel less like I'm losing his place.",
+   "tr": "生意不好做。如果我能把他的炸饭团做对，也许客人会回来。也许我就不会觉得自己在一点点失去他的地方。",
+   "gl": [
+    [
+     "Business is rough",
+     "g.rough",
+     "生意很难。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "tq_c": {
+   "t": "msg",
+   "next": "tq_c.2",
+   "text": "Honestly? Never. You're the first.",
+   "tr": "说实话？从来没有。你是第一个。",
+   "from": "theo"
+  },
+  "tq_c.2": {
+   "t": "msg",
+   "next": "tturn",
+   "text": "For the record, I would've given you the taxi.",
+   "tr": "郑重声明，我本来会把车让给你的。",
+   "gl": [
+    [
+     "For the record",
+     "g.for-the-record",
+     "Ethan 也爱用这句为自己辩护。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "tturn": {
+   "t": "msg",
+   "next": "c9",
+   "text": "My turn. What do you miss most when you're far from home?",
+   "tr": "轮到我了。你离家很远的时候，最想念什么？",
+   "from": "theo"
+  },
+  "c9": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "My mom's dumplings. Every New Year, the whole family folds them together.",
+     "tr": "我妈包的饺子。每年过年，全家一起包。",
+     "next": "ta_a",
+     "tone": "warm",
+     "set": {
+      "theo_close": true
+     }
+    },
+    {
+     "text": "Honestly? Speaking my own language without thinking about it.",
+     "tr": "说实话？不用想就能说自己的母语。",
+     "next": "ta_b",
+     "tone": "honest",
+     "set": {
+      "theo_close": true
+     }
+    },
+    {
+     "text": "Nothing. I'm a free spirit.",
+     "tr": "什么都不想。我是自由的灵魂。",
+     "gl": [
+      [
+       "free spirit",
+       "g.free-spirit",
+       "无拘无束的人——这里是在开玩笑。"
+      ]
+     ],
+     "next": "ta_c",
+     "tone": "joking"
+    }
+   ],
+   "free": true,
+   "prompt": "Theo's question"
+  },
+  "ta_a": {
+   "t": "msg",
+   "next": "ev3",
+   "text": "Okay, now I want dumplings. And I'm full of arancini. That's how good you made that sound.",
+   "tr": "好了，现在我想吃饺子了。我肚子里还全是炸饭团呢。你说得就是这么香。",
+   "from": "theo"
+  },
+  "ta_b": {
+   "t": "msg",
+   "next": "ev3",
+   "text": "I never thought about that. Every conversation, you're doing it on hard mode.",
+   "tr": "我从没想过这个。每一次对话，你都是在用困难模式。",
+   "gl": [
+    [
+     "on hard mode",
+     "g.hard-mode",
+     "游戏用语：用高难度模式进行。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "ta_c": {
+   "t": "msg",
+   "next": "ev3",
+   "text": "That was a lie. I could see it. Your left eyebrow did something.",
+   "tr": "你在撒谎。我看出来了。你的左眉毛动了一下。",
+   "from": "theo"
+  },
+  "ev3": {
+   "t": "event",
+   "deck": "sicily-cefalu",
+   "next": "concetta"
+  },
+  "concetta": {
+   "t": "scene",
+   "next": "con1",
+   "text": "B&B La Rocca sits under a cliff the size of a cathedral. The door opens before you knock.",
+   "tr": "La Rocca 民宿坐落在一座教堂那么大的悬崖下面。你还没敲门，门就开了。"
+  },
+  "con1": {
+   "t": "msg",
+   "next": "con1.2",
+   "text": "Narak! Welcome, welcome. You are hungry. Don't say no — I can see it.",
+   "tr": "Narak！欢迎欢迎。你饿了。别说不饿——我看得出来。",
+   "from": "concetta"
+  },
+  "con1.2": {
+   "t": "msg",
+   "next": "con1.3",
+   "text": "She says that to everyone. She said it to the plumber.",
+   "tr": "她对谁都这么说。她对水管工也这么说过。",
+   "from": "nico"
+  },
+  "con1.3": {
+   "t": "msg",
+   "next": "c10",
+   "text": "And the plumber ate! Tonight is la Vigilia, Christmas Eve. You have plans?",
+   "tr": "水管工也吃了！今晚是平安夜。你有安排吗？",
+   "from": "concetta"
+  },
+  "c10": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "No plans, honestly. I was going to find a restaurant.",
+     "tr": "说实话没安排。我本来打算找家餐馆。",
+     "next": "inv_yes",
+     "tone": "honest",
+     "set": {
+      "vigilia": true
+     }
+    },
+    {
+     "text": "I don't want to impose — it's a family night.",
+     "tr": "我不想打扰——这是家人团聚的夜晚。",
+     "gl": [
+      [
+       "I don't want to impose",
+       "g.impose",
+       "礼貌的推辞：不想给人添麻烦。"
+      ]
+     ],
+     "next": "inv_impose",
+     "tone": "polite",
+     "set": {
+      "vigilia": true
+     }
+    },
+    {
+     "text": "That's so kind, but I think I need a quiet night.",
+     "tr": "你真好，不过我想今晚安静地过。",
+     "next": "inv_no",
+     "tone": "self-care",
+     "set": {
+      "vigilia": false
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Christmas Eve plans?"
+  },
+  "inv_yes": {
+   "t": "msg",
+   "next": "gift",
+   "text": "Restaurant? On Christmas Eve? No, no, no. You eat here. Eight o'clock.",
+   "tr": "餐馆？平安夜？不不不。你在这儿吃。八点。",
+   "alts": [
+    {
+     "text": "Restaurant? On Christmas Eve? No, no, no. You come over to my table. Eight o'clock.",
+     "tr": "餐馆？平安夜？不不不。你来我家桌上吃。八点。",
+     "gl": [
+      [
+       "come over",
+       "g.come-over",
+       "Ethan 的新年计划那集也用过——这次是房东邀请你。"
+      ]
+     ]
+    }
+   ],
+   "from": "concetta"
+  },
+  "inv_impose": {
+   "t": "msg",
+   "next": "inv_impose.2",
+   "text": "Impose? In this house, a guest at Christmas is good luck. You come. Eight o'clock.",
+   "tr": "打扰？在这个家里，圣诞节有客人是好运。你来。八点。",
+   "from": "concetta"
+  },
+  "inv_impose.2": {
+   "t": "msg",
+   "next": "gift",
+   "text": "You can't win. Nobody wins. Just say yes.",
+   "tr": "你赢不了的。没人赢得了。答应就行。",
+   "alts": [
+    {
+     "text": "You can't win. Nobody wins. Just say yes. No pressure.",
+     "tr": "你赢不了的。没人赢得了。答应就行。没压力哦。",
+     "gl": [
+      [
+       "No pressure",
+       "p.no-pressure",
+       "反话——Nico 很会用。"
+      ]
+     ]
+    }
+   ],
+   "from": "nico"
+  },
+  "gift": {
+   "t": "scene",
+   "next": "c10b",
+   "text": "You have four hours and a Christmas Eve invitation. In Sicily, nobody arrives with empty hands.",
+   "tr": "你还有四个小时，和一个平安夜的邀请。在西西里，没人空着手上门。",
+   "gl": [
+    [
+     "arrives with empty hands",
+     "g.empty-handed",
+     "空着手去别人家做客。"
+    ]
+   ]
+  },
+  "c10b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "A whole cassata from the best pastry shop in town.",
+     "tr": "从镇上最好的糕点店买一整个卡萨塔蛋糕。",
+     "next": "theo_inv",
+     "tone": "go big",
+     "fx": {
+      "budget": -35
+     },
+     "set": {
+      "gift": "cassata"
+     },
+     "note": "−€35"
+    },
+    {
+     "text": "Flowers. Simple, but nice.",
+     "tr": "一束花。简单，但体面。",
+     "next": "theo_inv",
+     "tone": "simple",
+     "fx": {
+      "budget": -12
+     },
+     "set": {
+      "gift": "flowers"
+     },
+     "note": "−€12"
+    },
+    {
+     "text": "The tin of jasmine tea you brought from home.",
+     "tr": "你从家里带来的那罐茉莉花茶。",
+     "next": "theo_inv",
+     "tone": "personal",
+     "set": {
+      "gift": "tea"
+     },
+     "note": "free"
+    }
+   ],
+   "free": true,
+   "prompt": "Something to bring"
+  },
+  "inv_no": {
+   "t": "msg",
+   "next": "beach",
+   "text": "Okay. But I leave a plate outside your door. You don't have to eat it. You will eat it.",
+   "tr": "好吧。但我会在你门外放一盘吃的。你不用非得吃。你会吃的。",
+   "from": "concetta"
+  },
+  "theo_inv": {
+   "t": "gate",
+   "if": [
+    "theo_train=yes|maybe"
+   ],
+   "then": "theo_inv2",
+   "else": "beach"
+  },
+  "theo_inv2": {
+   "t": "msg",
+   "next": "theo_inv2.2",
+   "text": "And your friend? The tall one from the train station. Nico saw you.",
+   "tr": "还有你的朋友呢？火车站那个高个子。Nico 看见你们了。",
+   "from": "concetta"
+  },
+  "theo_inv2.2": {
+   "t": "msg",
+   "next": "c11",
+   "text": "I see everything. It's a small town.",
+   "tr": "我什么都看得见。这是个小镇。",
+   "from": "nico"
+  },
+  "c11": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "He's just someone I met on a taxi. I don't want to make it weird.",
+     "tr": "他只是我拼车认识的人。我不想搞得太奇怪。",
+     "gl": [
+      [
+       "make it weird",
+       "g.make-it-weird",
+       "让场面变尴尬。"
+      ]
+     ],
+     "next": "beach",
+     "tone": "careful"
+    },
+    {
+     "text": "He's looking for his grandfather's village. I'll ask him.",
+     "tr": "他在找他爷爷的村子。我去问问他。",
+     "next": "beach",
+     "tone": "yes",
+     "set": {
+      "theo_vigilia": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Invite Theo?"
+  },
+  "beach": {
+   "t": "scene",
+   "next": "beach.2",
+   "text": "3:30 PM. Cefalù beach in winter: chairs stacked and chained, the cathedral glowing behind you, the sea the color of slate.",
+   "tr": "下午3:30。冬天的切法卢海滩：沙滩椅叠起来用铁链锁着，身后的大教堂在发光，大海是石板一样的灰色。"
+  },
+  "beach.2": {
+   "t": "scene",
+   "next": "sgate",
+   "text": "One other person is sitting on the sand, writing in a notebook.",
+   "tr": "沙滩上还坐着另一个人，正在一个笔记本上写东西。"
+  },
+  "sgate": {
+   "t": "gate",
+   "if": [
+    "priya=friend"
+   ],
+   "then": "priya_beach",
+   "else": "margaret"
+  },
+  "priya_beach": {
+   "t": "msg",
+   "next": "priya_beach.2",
+   "text": "Narak?? No way. The Vienna opera crew!",
+   "tr": "Narak？？不会吧。维也纳歌剧小分队！",
+   "gl": [
+    [
+     "No way",
+     "p.no-way",
+     "惊喜的“不会吧”。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "priya_beach.2": {
+   "t": "msg",
+   "next": "priya_beach.3",
+   "text": "Small continent. Smaller island.",
+   "tr": "大陆真小。岛更小。",
+   "gl": [
+    [
+     "Small continent",
+     "g.small-continent",
+     "Ljubljana 那顿晚饭上她也这么说过。"
+    ]
+   ],
+   "from": "priya"
+  },
+  "priya_beach.3": {
+   "t": "msg",
+   "next": "c12",
+   "text": "I'm writing \"Sicily in Winter on a Budget.\" I'm in Catania on the 26th. Be my taste tester? I pay in granita.",
+   "tr": "我在写《冬天穷游西西里》。26号我在卡塔尼亚。来当我的试吃员吧？报酬是冰沙。",
+   "from": "priya"
+  },
+  "c12": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "I'm down. Granita in December sounds illegal, which is why I'm in.",
+     "tr": "我去。十二月吃冰沙听起来像违法的，所以我更要去。",
+     "gl": [
+      [
+       "I'm down",
+       "p.im-down",
+       "爽快答应。"
+      ]
+     ],
+     "next": "beach_end",
+     "tone": "yes",
+     "set": {
+      "priya_catania": true
+     }
+    },
+    {
+     "text": "Let me see how I feel after tonight. Can I text you?",
+     "tr": "看我今晚之后状态怎么样吧。我给你发消息？",
+     "next": "beach_end",
+     "tone": "maybe"
+    }
+   ],
+   "free": true,
+   "prompt": "Priya's offer"
+  },
+  "margaret": {
+   "t": "msg",
+   "next": "margaret.2",
+   "text": "Don't mind me. I'm writing a letter to my husband.",
+   "tr": "别管我。我在给我丈夫写信。",
+   "gl": [
+    [
+     "Don't mind me",
+     "g.dont-mind-me",
+     "“别在意我”，礼貌地让对方放松。"
+    ]
+   ],
+   "from": "margaret"
+  },
+  "margaret.2": {
+   "t": "msg",
+   "next": "margaret.3",
+   "text": "He passed six years ago. He loved this beach. So every Christmas, I come and tell him what's new.",
+   "tr": "他六年前走了。他很喜欢这片海滩。所以每年圣诞节，我都来告诉他最近发生的事。",
+   "gl": [
+    [
+     "He passed",
+     "g.passed",
+     "passed (away) 是“去世”的委婉说法。"
+    ]
+   ],
+   "from": "margaret"
+  },
+  "margaret.3": {
+   "t": "msg",
+   "next": "c13",
+   "text": "Margaret. Minneapolis. Seventy-one. Don't look so worried — I'm having a lovely time.",
+   "tr": "Margaret。明尼阿波利斯。七十一岁。别这么担心的样子——我过得很开心。",
+   "from": "margaret"
+  },
+  "c13": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "That's beautiful. Thank you for telling me.",
+     "tr": "这很美。谢谢你告诉我。",
+     "next": "mg_a",
+     "tone": "warm",
+     "set": {
+      "margaret": true
+     }
+    },
+    {
+     "text": "I'm sorry. What was he like?",
+     "tr": "节哀。他是个什么样的人？",
+     "gl": [
+      [
+       "What was he like?",
+       "g.whats-he-like",
+       "问性格，不是问外表。"
+      ]
+     ],
+     "next": "mg_b",
+     "tone": "curious",
+     "set": {
+      "margaret": true
+     }
+    },
+    {
+     "text": "Is it hard? Being alone at Christmas?",
+     "tr": "难受吗？一个人过圣诞？",
+     "next": "mg_c",
+     "tone": "direct",
+     "set": {
+      "margaret": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Margaret"
+  },
+  "mg_a": {
+   "t": "msg",
+   "next": "mg_adv",
+   "text": "You're sweet. He'd have liked you. He liked anyone who listened to his stories, so the bar was low.",
+   "tr": "你真贴心。他会喜欢你的。谁听他讲故事他就喜欢谁，所以标准挺低的。",
+   "gl": [
+    [
+     "the bar was low",
+     "g.bar-low",
+     "标准不高——带着爱意的玩笑。"
+    ]
+   ],
+   "from": "margaret"
+  },
+  "mg_b": {
+   "t": "msg",
+   "next": "mg_b.2",
+   "text": "Loud. Terrible at directions. Refused to ask anyone. We once spent three hours lost in Palermo looking for a restaurant that had closed in 1987.",
+   "tr": "嗓门大。不认路。死活不肯问人。有一次我们在巴勒莫迷路了三个小时，找一家1987年就关门的餐馆。",
+   "from": "margaret"
+  },
+  "mg_b.2": {
+   "t": "msg",
+   "next": "mg_adv",
+   "text": "Best night of the trip.",
+   "tr": "那是整趟旅行最开心的一晚。",
+   "from": "margaret"
+  },
+  "mg_c": {
+   "t": "msg",
+   "next": "mg_adv",
+   "text": "Some years. Not this one. I'm talking to you.",
+   "tr": "有些年会。今年不会。我正在跟你聊天呢。",
+   "from": "margaret"
+  },
+  "mg_adv": {
+   "t": "msg",
+   "next": "beach_end",
+   "text": "Can I give you some unsolicited advice? Say yes to things this week. Even if they're weird.",
+   "tr": "我能给你一个不请自来的建议吗？这周多答应一些事。哪怕很奇怪。",
+   "gl": [
+    [
+     "unsolicited advice",
+     "g.unsolicited",
+     "“没人问我，但我想说”——Ethan 的奶酪观点也是这样开头的。"
+    ],
+    [
+     "Even if they're weird",
+     "g.even-if",
+     "你曾经对 Maya 说过几乎一模一样的话。"
+    ]
+   ],
+   "from": "margaret"
+  },
+  "beach_end": {
+   "t": "scene",
+   "next": "vgate",
+   "text": "The sun drops behind the headland. Somewhere above you, a church bell starts, and then another, and then the whole town is ringing.",
+   "tr": "太阳沉到海岬后面。你头顶的某处，一座教堂的钟响了，接着又一座，然后整个小镇都响起了钟声。"
+  },
+  "vgate": {
+   "t": "gate",
+   "if": [
+    "vigilia"
+   ],
+   "then": "vigilia",
+   "else": "quiet"
+  },
+  "vigilia": {
+   "t": "scene",
+   "next": "gift_r",
+   "text": "8:00 PM. Fourteen people, one table, no meat. Fried cardoons, baccalà, sfincione, oranges with fennel, and a lasagna that Concetta insists \"doesn't count.\"",
+   "tr": "晚上8点。十四个人，一张桌子，没有肉。炸刺菜蓟、腌鳕鱼、西西里厚披萨、茴香拌橙子，还有一盘 Concetta 坚持说“不算数”的千层面。",
+   "fx": {
+    "energy": -1
+   }
+  },
+  "gift_r": {
+   "t": "gate",
+   "if": [
+    "gift=cassata"
+   ],
+   "then": "gr_cassata",
+   "else": "gift_r2"
+  },
+  "gift_r2": {
+   "t": "gate",
+   "if": [
+    "gift=tea"
+   ],
+   "then": "gr_tea",
+   "else": "gr_flowers"
+  },
+  "gr_cassata": {
+   "t": "msg",
+   "next": "vg_theo",
+   "text": "A whole cassata! From Serio's! Okay. Now I like you.",
+   "tr": "一整个卡萨塔！还是 Serio 家的！好。现在我喜欢你了。",
+   "from": "rosaria"
+  },
+  "gr_tea": {
+   "t": "msg",
+   "next": "vg_theo",
+   "text": "Tea from China! Jasmine. I make it tomorrow for breakfast, and I think of you.",
+   "tr": "中国来的茶！茉莉花。我明天早餐就泡，然后想着你。",
+   "from": "concetta"
+  },
+  "gr_flowers": {
+   "t": "msg",
+   "next": "vg_theo",
+   "text": "Flowers! You didn't have to. Nico, a vase. The good one.",
+   "tr": "花！你太客气了。Nico，拿花瓶来。要好的那个。",
+   "gl": [
+    [
+     "You didn't have to",
+     "g.didnt-have-to",
+     "收礼时的客气话：“你太客气了”。"
+    ]
+   ],
+   "from": "concetta"
+  },
+  "vg_theo": {
+   "t": "gate",
+   "if": [
+    "theo_vigilia"
+   ],
+   "then": "vg_theo2",
+   "else": "rosaria"
+  },
+  "vg_theo2": {
+   "t": "msg",
+   "next": "vg_theo2.2",
+   "text": "Your friend Theo! He eats like a Sicilian. I approve.",
+   "tr": "你的朋友 Theo！他吃起来像西西里人。我认可了。",
+   "from": "concetta"
+  },
+  "vg_theo2.2": {
+   "t": "msg",
+   "next": "vg_theo2.3",
+   "text": "I've been adopted. I think. Nobody's explained anything to me.",
+   "tr": "我好像被收养了。应该是吧。没人跟我解释过任何事。",
+   "from": "theo"
+  },
+  "vg_theo2.3": {
+   "t": "msg",
+   "next": "vg_theo2.4",
+   "text": "Your grandfather's village — Gratteri? My husband's mother was from Gratteri. Everybody there fries the rice twice. First small, then again.",
+   "tr": "你爷爷的村子——是 Gratteri 吗？我丈夫的妈妈就是 Gratteri 人。那里的人炸饭团都炸两次。先小火，再炸一次。",
+   "from": "concetta"
+  },
+  "vg_theo2.4": {
+   "t": "msg",
+   "next": "rosaria",
+   "text": "Twice. He fried them TWICE. I've been doing this for eleven years.",
+   "tr": "两次。他是炸两次的。我做了十一年了。",
+   "from": "theo",
+   "set": {
+    "clue_twice": true
+   }
+  },
+  "rosaria": {
+   "t": "msg",
+   "next": "rosaria.2",
+   "text": "So. You have a boyfriend? A husband? No? Why not? You are so beautiful!",
+   "tr": "那么。你有男朋友吗？丈夫呢？没有？为什么？你这么漂亮！",
+   "from": "rosaria"
+  },
+  "rosaria.2": {
+   "t": "msg",
+   "next": "c14",
+   "text": "And this is why we don't bring friends home.",
+   "tr": "这就是为什么我们从不带朋友回家。",
+   "from": "nico"
+  },
+  "c14": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Not right now. I'm too busy eating your amazing food.",
+     "tr": "目前没有。我忙着吃你们这些好吃的呢。",
+     "next": "ro_a",
+     "tone": "funny"
+    },
+    {
+     "text": "Ha — that's a very personal question! But no.",
+     "tr": "哈——这个问题很私人哦！不过没有。",
+     "gl": [
+      [
+       "that's a very personal question",
+       "g.personal-question",
+       "笑着划清界限，不扫兴。"
+      ]
+     ],
+     "next": "ro_b",
+     "tone": "boundary"
+    },
+    {
+     "text": "It's… complicated.",
+     "tr": "这个……有点复杂。",
+     "gl": [
+      [
+       "complicated",
+       "g.complicated",
+       "不想细说时的万能回答——但会勾起好奇。"
+      ]
+     ],
+     "next": "ro_c",
+     "tone": "mysterious"
+    }
+   ],
+   "free": true,
+   "prompt": "Zia Rosaria wants to know"
+  },
+  "ro_a": {
+   "t": "msg",
+   "next": "toast",
+   "text": "Good answer! Eat. We find you a husband after dessert.",
+   "tr": "回答得好！吃吧。吃完甜点我们给你找丈夫。",
+   "from": "rosaria"
+  },
+  "ro_b": {
+   "t": "msg",
+   "next": "toast",
+   "text": "Personal! In Sicily, nothing is personal. But okay. Okay.",
+   "tr": "私人！在西西里，没有什么是私人的。不过好吧。好吧。",
+   "from": "rosaria"
+  },
+  "ro_c": {
+   "t": "msg",
+   "next": "toast",
+   "text": "Oh no. Now she'll ask questions for an hour.",
+   "tr": "完了。现在她要问一个小时了。",
+   "from": "nico"
+  },
+  "toast": {
+   "t": "msg",
+   "next": "c15",
+   "text": "In this house, the guest makes the toast. Allora — speak!",
+   "tr": "在这个家里，客人要祝酒。那么——请说吧！",
+   "gl": [
+    [
+     "Allora",
+     "g.allora",
+     "意大利语口头禅：“那么、好吧”。"
+    ]
+   ],
+   "from": "concetta"
+  },
+  "c15": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "To Concetta, who adopted a total stranger in under ten minutes.",
+     "tr": "敬 Concetta，她不到十分钟就收养了一个完全的陌生人。",
+     "next": "toast_a",
+     "tone": "funny",
+     "set": {
+      "toast": "funny"
+     }
+    },
+    {
+     "text": "To family — the one you're born into, and the one you find at Christmas.",
+     "tr": "敬家人——你出生的那个家，还有你在圣诞节找到的那个家。",
+     "next": "toast_b",
+     "tone": "warm",
+     "set": {
+      "toast": "warm"
+     }
+    },
+    {
+     "text": "First in Chinese, then English: 圣诞快乐 — Merry Christmas, and thank you for letting me feel at home tonight.",
+     "tr": "先说中文，再说英文：圣诞快乐——谢谢你们让我今晚有家的感觉。",
+     "gl": [
+      [
+       "feel at home",
+       "g.feel-at-home",
+       "感觉像在家里一样自在。"
+      ]
+     ],
+     "next": "toast_c",
+     "tone": "personal",
+     "set": {
+      "toast": "chinese"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your toast"
+  },
+  "toast_a": {
+   "t": "msg",
+   "next": "tombola",
+   "text": "Nine minutes! I counted.",
+   "tr": "九分钟！我算过。",
+   "from": "concetta"
+  },
+  "toast_b": {
+   "t": "msg",
+   "next": "tombola",
+   "text": "Ma che bella! Now I cry. Pass the cannoli.",
+   "tr": "说得太好了！我要哭了。把奶油卷递过来。",
+   "from": "rosaria"
+  },
+  "toast_c": {
+   "t": "msg",
+   "next": "toast_c.2",
+   "text": "Shèng… dàn… kuài lè? Did I say it right?",
+   "tr": "圣……诞……快乐？我说对了吗？",
+   "from": "nico"
+  },
+  "toast_c.2": {
+   "t": "say",
+   "next": "toast_c.3",
+   "text": "Honestly? Not bad at all.",
+   "tr": "说实话？一点都不差。",
+   "gl": [
+    [
+     "Not bad at all",
+     "g.not-at-all",
+     "真心的称赞。"
+    ]
+   ]
+  },
+  "toast_c.3": {
+   "t": "msg",
+   "next": "tombola",
+   "text": "Adding Chinese to my list. Right after Japanese and \"talking to girls.\"",
+   "tr": "把中文加进我的清单。排在日语和“跟女生说话”后面。",
+   "from": "nico"
+  },
+  "tombola": {
+   "t": "scene",
+   "next": "tombola.2",
+   "text": "After dinner comes tombola, a Sicilian bingo where every number has a nickname. 90 is \"fear.\" 47 is \"the dead man who talks.\" Zia Rosaria wins three times and accuses everyone of cheating.",
+   "tr": "晚饭后是 tombola，一种西西里宾果游戏，每个数字都有外号。90是“害怕”。47是“会说话的死人”。Rosaria 姑姑赢了三次，还指责所有人作弊。",
+   "set": {
+    "family": true
+   }
+  },
+  "tombola.2": {
+   "t": "scene",
+   "next": "terrace_gate",
+   "text": "At midnight, the bells start again. Concetta kisses you on both cheeks and calls you figlia mia — my daughter. Nobody translates. Nobody needs to.",
+   "tr": "午夜，钟声再次响起。Concetta 亲了亲你的两边脸颊，叫你 figlia mia——我的女儿。没人翻译。也不需要。"
+  },
+  "terrace_gate": {
+   "t": "gate",
+   "if": [
+    "theo_vigilia",
+    "theo_close"
+   ],
+   "then": "terrace",
+   "else": "catania"
+  },
+  "terrace": {
+   "t": "scene",
+   "next": "terrace1",
+   "text": "12:20 AM. The terrace. The sea is invisible but loud. Theo hands you a coffee nobody asked for.",
+   "tr": "凌晨12:20。露台。看不见大海，却听得见它的声音。Theo 递给你一杯没人要的咖啡。"
+  },
+  "terrace1": {
+   "t": "msg",
+   "next": "c16",
+   "text": "Can I say something without making it weird?",
+   "tr": "我能说句话但不把气氛搞尴尬吗？",
+   "gl": [
+    [
+     "making it weird",
+     "g.make-it-weird",
+     "把气氛搞尴尬。"
+    ]
+   ],
+   "from": "theo"
+  },
+  "c16": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "If it's about arancini, yes.",
+     "tr": "如果是关于炸饭团的，可以。",
+     "next": "ter_b",
+     "tone": "deflect"
+    },
+    {
+     "text": "You can try.",
+     "tr": "你可以试试。",
+     "next": "ter_a",
+     "tone": "open"
+    }
+   ],
+   "free": true,
+   "prompt": "Theo, on the terrace"
+  },
+  "ter_a": {
+   "t": "msg",
+   "next": "c17",
+   "text": "This is the best Christmas I've had in years. And I'm pretty sure it's because of you.",
+   "tr": "这是我这么多年来过得最好的一个圣诞节。而且我很确定，是因为你。",
+   "from": "theo"
+  },
+  "ter_b": {
+   "t": "msg",
+   "next": "ter_b.2",
+   "text": "It's… partly about arancini.",
+   "tr": "这个……部分是关于炸饭团的。",
+   "from": "theo"
+  },
+  "ter_b.2": {
+   "t": "msg",
+   "next": "c17",
+   "text": "Okay, it's not. I'm really glad that taxi was the last one.",
+   "tr": "好吧，不是。我真的很庆幸那是最后一辆出租车。",
+   "from": "theo"
+  },
+  "c17": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Theo… I'm only here for five days.",
+     "tr": "Theo……我只在这儿待五天。",
+     "next": "ter_slow",
+     "tone": "careful",
+     "set": {
+      "romance": "careful"
+     }
+    },
+    {
+     "text": "That's the limoncello talking.",
+     "tr": "那是柠檬酒在说话。",
+     "gl": [
+      [
+       "That's the limoncello talking",
+       "g.talking",
+       "“是酒在说话”——用玩笑化解，也留了余地。"
+      ]
+     ],
+     "next": "ter_joke",
+     "tone": "playful",
+     "set": {
+      "romance": "joke"
+     }
+    },
+    {
+     "text": "Me too. More than I expected.",
+     "tr": "我也是。比我预想的还要庆幸。",
+     "next": "ter_yes",
+     "tone": "honest",
+     "set": {
+      "romance": "yes"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "What do you say?"
+  },
+  "ter_yes": {
+   "t": "msg",
+   "next": "catania",
+   "text": "Okay. Good. Great. I'm going to stop talking now before I ruin it.",
+   "tr": "好。很好。太好了。我现在闭嘴，免得把气氛毁了。",
+   "from": "theo"
+  },
+  "ter_slow": {
+   "t": "msg",
+   "next": "catania",
+   "text": "I know. Me too. I'm not asking for anything. I just didn't want to not say it.",
+   "tr": "我知道。我也是。我不是要你答应什么。我只是不想憋着不说。",
+   "alts": [
+    {
+     "text": "I hear you. Me too. I'm not asking for anything. I just didn't want to not say it.",
+     "tr": "我明白。我也是。我不是要你答应什么。我只是不想憋着不说。",
+     "gl": [
+      [
+       "I hear you",
+       "p.i-hear-you",
+       "先接住你的顾虑。"
+      ]
+     ]
+    }
+   ],
+   "from": "theo"
+  },
+  "ter_joke": {
+   "t": "msg",
+   "next": "catania",
+   "text": "Some of it. Not all of it.",
+   "tr": "一部分是。不全是。",
+   "from": "theo"
+  },
+  "quiet": {
+   "t": "scene",
+   "next": "quiet.2",
+   "text": "You walk the seawall alone. Every window in Cefalù is lit and loud. Yours is the quiet one, and that turns out to be fine.",
+   "tr": "你一个人沿着防波堤散步。切法卢的每一扇窗都亮着、热闹着。你的那扇是安静的，而这样其实也挺好。",
+   "fx": {
+    "energy": 2
+   }
+  },
+  "quiet.2": {
+   "t": "scene",
+   "next": "quiet2",
+   "text": "Outside your door: a plate of fried cardoons, two oranges and a note that says MANGIA.",
+   "tr": "你门外放着：一盘炸刺菜蓟、两个橙子，还有一张写着 MANGIA（吃吧）的字条。"
+  },
+  "quiet2": {
+   "t": "msg",
+   "next": "quiet2.2",
+   "text": "merry christmas from denver 🎄 jordan made me wear a sweater with a light-up reindeer",
+   "tr": "来自丹佛的圣诞快乐 🎄 Jordan 逼我穿了一件会发光的驯鹿毛衣",
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "quiet2.2": {
+   "t": "msg",
+   "next": "c_q",
+   "text": "are you ok over there? like, really?",
+   "tr": "你在那边还好吗？我是说，真的好吗？",
+   "gl": [
+    [
+     "like, really?",
+     "g.like-really",
+     "第一季你也这样问过她。"
+    ]
+   ],
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "c_q": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "honestly? yes. quiet, but good",
+     "tr": "说实话？好。很安静，但挺好",
+     "next": "catania",
+     "tone": "honest"
+    },
+    {
+     "text": "a little lonely. but the sea is helping",
+     "tr": "有点孤单。不过大海在陪我",
+     "gl": [
+      [
+       "a little lonely",
+       "g.a-little-lonely",
+       "坦白但不夸大自己的情绪。"
+      ]
+     ],
+     "next": "q_b",
+     "tone": "open"
+    }
+   ],
+   "free": true,
+   "prompt": "Reply to Maya"
+  },
+  "q_b": {
+   "t": "msg",
+   "next": "catania",
+   "text": "both can be true. call me tomorrow. I mean it",
+   "tr": "两样可以同时成立。明天给我打电话。我是认真的",
+   "gl": [
+    [
+     "both can be true",
+     "g.both-true",
+     "灯笼之夜那集她也说过。"
+    ],
+    [
+     "I mean it",
+     "g.i-mean-it",
+     "她是认真的。"
+    ]
+   ],
+   "from": "maya",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "catania": {
+   "t": "scene",
+   "next": "arancino",
+   "text": "December 26. Catania. Black lava stone, baroque churches, and Mount Etna wearing snow like a hat.",
+   "tr": "12月26日。卡塔尼亚。黑色的熔岩石、巴洛克教堂，还有戴着雪帽的埃特纳火山。",
+   "stop": "catania"
+  },
+  "arancino": {
+   "t": "msg",
+   "next": "c18",
+   "text": "Arancino! Hot arancino! With an O!",
+   "tr": "炸饭团！热乎的炸饭团！结尾是 O 的！",
+   "from": "local"
+  },
+  "c18": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "In Palermo they told me it's arancina. With an A.",
+     "tr": "在巴勒莫他们告诉我是 arancina。结尾是 A。",
+     "next": "ar_a",
+     "tone": "trouble"
+    },
+    {
+     "text": "One arancino, please. With an O. I'm neutral.",
+     "tr": "一个 arancino，谢谢。结尾是 O。我保持中立。",
+     "next": "ar_b",
+     "tone": "diplomatic",
+     "fx": {
+      "budget": -3
+     },
+     "note": "−€3"
+    }
+   ],
+   "free": true,
+   "prompt": "The great debate"
+  },
+  "ar_a": {
+   "t": "msg",
+   "next": "ar_a.2",
+   "text": "Palermo! Of course Palermo told you that. In Palermo they also think they invented the sun.",
+   "tr": "巴勒莫！巴勒莫当然会这么说。巴勒莫人还以为太阳是他们发明的呢。",
+   "from": "local"
+  },
+  "ar_a.2": {
+   "t": "msg",
+   "next": "ev4",
+   "text": "Here. Try. Free. Then you tell me who is right.",
+   "tr": "给。尝尝。免费。然后你告诉我谁对。",
+   "from": "local"
+  },
+  "ar_b": {
+   "t": "msg",
+   "next": "ev4",
+   "text": "Neutral! Like Switzerland. Okay, Switzerland, enjoy.",
+   "tr": "中立！像瑞士一样。好吧，瑞士，慢用。",
+   "from": "local"
+  },
+  "ev4": {
+   "t": "event",
+   "deck": "sicily-catania",
+   "next": "day5"
+  },
+  "day5": {
+   "t": "gate",
+   "if": [
+    "priya_catania"
+   ],
+   "then": "priya_cat",
+   "else": "plan"
+  },
+  "priya_cat": {
+   "t": "msg",
+   "next": "priya_cat.2",
+   "text": "Taste tester! Okay. Granita and brioche at 10 AM. In December. Thoughts?",
+   "tr": "试吃员！好。上午十点吃冰沙配布里欧修面包。十二月。说说感想？",
+   "from": "priya"
+  },
+  "priya_cat.2": {
+   "t": "msg",
+   "next": "c19",
+   "text": "I need one honest sentence for the article. No pressure.",
+   "tr": "我需要一句真心话放进文章里。没压力哦。",
+   "gl": [
+    [
+     "No pressure",
+     "p.no-pressure",
+     "Priya 也爱说这句——这次是真的不急。"
+    ]
+   ],
+   "alts": [
+    {
+     "text": "I need one honest sentence for the article. Take your time.",
+     "tr": "我需要一句真心话放进文章里。慢慢想。",
+     "gl": [
+      [
+       "Take your time",
+       "g.take-your-time",
+       "Ethan 第一季也对你说过这句。"
+      ]
+     ]
+    }
+   ],
+   "from": "priya"
+  },
+  "c19": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "It's like eating a cold cloud with a warm pillow.",
+     "tr": "就像拿一个温暖的枕头配着一朵冰凉的云吃。",
+     "next": "pq",
+     "tone": "poetic",
+     "set": {
+      "quote": "cloud"
+     }
+    },
+    {
+     "text": "Ten out of ten. Would get brain freeze again.",
+     "tr": "满分。愿意再被冻一次脑袋。",
+     "gl": [
+      [
+       "brain freeze",
+       "g.brain-freeze",
+       "吃冰太快导致的头痛。"
+      ]
+     ],
+     "next": "pq",
+     "tone": "funny",
+     "set": {
+      "quote": "freeze"
+     }
+    },
+    {
+     "text": "It tastes like someone's grandmother was right about everything.",
+     "tr": "吃起来就像谁家的奶奶说的每一句话都是对的。",
+     "next": "pq",
+     "tone": "warm",
+     "set": {
+      "quote": "grandma"
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Your quote"
+  },
+  "pq": {
+   "t": "msg",
+   "next": "plan",
+   "text": "Stealing that. You're getting credited. Narak, traveler, professional taste tester.",
+   "tr": "这句我拿走了。会署你的名。Narak，旅行者，专业试吃员。",
+   "gl": [
+    [
+     "Stealing that",
+     "g.stealing-that",
+     "Maya 也这么夸过你。"
+    ]
+   ],
+   "from": "priya",
+   "set": {
+    "quoted": true
+   }
+  },
+  "plan": {
+   "t": "msg",
+   "next": "c20",
+   "text": "Etna trip! Snow, lava, volcano. Sixty-five euros, lunch included. Last spots for today!",
+   "tr": "埃特纳火山一日游！雪、熔岩、火山。六十五欧，含午餐。今天最后几个名额！",
+   "from": "local"
+  },
+  "c20": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Sign me up. When am I ever going to stand on a volcano in the snow again?",
+     "tr": "给我报名。我这辈子什么时候还能再站在雪里的火山上？",
+     "gl": [
+      [
+       "Sign me up",
+       "g.sign-me-up",
+       "爽快报名。"
+      ]
+     ],
+     "next": "etna",
+     "tone": "adventure",
+     "fx": {
+      "budget": -65,
+      "energy": -2
+     },
+     "set": {
+      "etna": true
+     },
+     "note": "−€65 · −2 energy"
+    },
+    {
+     "text": "I'll pass. I'd rather spend the day at the fish market and a long lunch.",
+     "tr": "我就不去了。我宁愿在鱼市逛一天，再慢慢吃个午饭。",
+     "gl": [
+      [
+       "I'll pass",
+       "p.ill-pass",
+       "礼貌地拒绝。"
+      ]
+     ],
+     "next": "slow",
+     "tone": "slow travel",
+     "fx": {
+      "budget": -25,
+      "energy": 1
+     },
+     "note": "−€25 · +1 energy"
+    },
+    {
+     "text": "Honestly? I'm wiped. Nap, then a walk.",
+     "tr": "说实话？我累瘫了。先睡个午觉，再散散步。",
+     "gl": [
+      [
+       "I'm wiped",
+       "g.wiped",
+       "Maya 搬家后也这么说。"
+      ]
+     ],
+     "next": "rest",
+     "tone": "rest",
+     "fx": {
+      "energy": 2
+     },
+     "note": "+2 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Last full day"
+  },
+  "etna": {
+   "t": "scene",
+   "next": "etna.2",
+   "text": "At 1,900 meters, the snow is black on top and white underneath. The guide makes you hold your hand above a crack in the ground. It's warm. The mountain is breathing.",
+   "tr": "海拔1900米，雪的表面是黑的，下面是白的。导游让你把手放在地上一道裂缝上方。是温热的。这座山在呼吸。"
+  },
+  "etna.2": {
+   "t": "scene",
+   "next": "lastnight",
+   "text": "You stand on a volcano in the snow. You'll never be able to explain this properly to anyone.",
+   "tr": "你站在雪中的火山上。你永远没法跟任何人好好解释这种感觉。"
+  },
+  "slow": {
+   "t": "scene",
+   "next": "lastnight",
+   "text": "The fish market is chaos: swordfish heads, men shouting, a bucket of water thrown exactly where you were standing one second ago. Lunch lasts three hours. Nobody rushes you.",
+   "tr": "鱼市一片混乱：剑鱼头、吆喝的男人们，一桶水正好泼在你一秒钟前站的地方。午饭吃了三个小时。没人催你。"
+  },
+  "rest": {
+   "t": "scene",
+   "next": "lastnight",
+   "text": "You sleep until the light turns gold, then walk Via Etnea with no destination. It's the most relaxed you've felt all year.",
+   "tr": "你一觉睡到阳光变成金色，然后漫无目的地走在埃特纳大街上。这是你一整年里最放松的时刻。"
+  },
+  "lastnight": {
+   "t": "scene",
+   "next": "c20b",
+   "text": "Your last evening. On Via Etnea, a ceramics shop is still open. Hand-painted plates, lemon-yellow tiles, and ceramic heads crowned with fruit, staring at you.",
+   "tr": "最后一个晚上。埃特纳大街上，一家陶瓷店还开着。手绘盘子、柠檬黄的瓷砖，还有戴着水果王冠的陶瓷人头像，正盯着你看。"
+  },
+  "c20b": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "The big ceramic head. It's ridiculous. I need it.",
+     "tr": "那个大陶瓷头像。很离谱。我需要它。",
+     "next": "shop_big",
+     "tone": "splurge",
+     "fx": {
+      "budget": -85
+     },
+     "set": {
+      "vase": true
+     },
+     "note": "−€85"
+    },
+    {
+     "text": "One small painted tile. For my desk.",
+     "tr": "一块小小的手绘瓷砖。放在我桌上。",
+     "next": "shop_small",
+     "tone": "sensible",
+     "fx": {
+      "budget": -15
+     },
+     "note": "−€15"
+    },
+    {
+     "text": "Just looking, thank you!",
+     "tr": "我只是看看，谢谢！",
+     "gl": [
+      [
+       "Just looking",
+       "g.just-looking",
+       "逛店时礼貌地告诉店员“只看看”。"
+      ]
+     ],
+     "next": "shop_none",
+     "tone": "window shopping"
+    }
+   ],
+   "free": true,
+   "prompt": "One last souvenir?"
+  },
+  "shop_big": {
+   "t": "msg",
+   "next": "tcgate",
+   "text": "Good choice. I wrap it like a baby. It will survive the plane. Probably.",
+   "tr": "好眼光。我把它包得像个婴儿一样。它能撑过飞机的。大概吧。",
+   "from": "local"
+  },
+  "shop_small": {
+   "t": "msg",
+   "next": "tcgate",
+   "text": "Lemons! Good luck, good life. Is what we say.",
+   "tr": "柠檬！好运，好生活。我们这儿都这么说。",
+   "from": "local"
+  },
+  "shop_none": {
+   "t": "msg",
+   "next": "tcgate",
+   "text": "Of course. Looking is free. Looking is how it starts.",
+   "tr": "当然。看看不要钱。看着看着就开始了。",
+   "from": "local"
+  },
+  "tcgate": {
+   "t": "gate",
+   "if": [
+    "romance=yes|careful|joke"
+   ],
+   "then": "theo_cat",
+   "else": "day6"
+  },
+  "theo_cat": {
+   "t": "msg",
+   "next": "theo_cat.2",
+   "text": "I'm flying out of Catania too. Tomorrow at 3. You?",
+   "tr": "我也从卡塔尼亚飞。明天下午三点。你呢？",
+   "from": "theo",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "theo_cat.2": {
+   "t": "say",
+   "next": "theo_cat.3",
+   "text": "1:40.",
+   "tr": "1点40。"
+  },
+  "theo_cat.3": {
+   "t": "msg",
+   "next": "day6",
+   "text": "So we're both at the airport tomorrow. Like we started. Full circle.",
+   "tr": "那我们明天都在机场。就像开始时一样。绕了一圈。",
+   "gl": [
+    [
+     "Full circle",
+     "g.full-circle",
+     "回到起点，首尾呼应。"
+    ]
+   ],
+   "from": "theo",
+   "mail": {
+    "subject": "",
+    "via": "Text"
+   }
+  },
+  "day6": {
+   "t": "scene",
+   "next": "day6.2",
+   "text": "December 27, 10:30 AM. Your flight leaves at 1:40. You have one thing left on your list.",
+   "tr": "12月27日，上午10:30。你的航班1:40起飞。你的清单上只剩最后一件事。"
+  },
+  "day6.2": {
+   "t": "scene",
+   "next": "c21",
+   "text": "The most famous pastry shop in Catania has a line of twenty-five people, all of whom look like they've done this before.",
+   "tr": "卡塔尼亚最有名的糕点店门口排着二十五个人的队，每个人看起来都是老手。"
+  },
+  "c21": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Get in line. Some things are worth it.",
+     "tr": "排队。有些东西值得等。",
+     "next": "line",
+     "tone": "committed",
+     "fx": {
+      "energy": -1
+     },
+     "set": {
+      "line": true
+     },
+     "note": "−1 energy"
+    },
+    {
+     "text": "Ask the woman at the end of the line: is it worth the wait?",
+     "tr": "问问队尾的女士：值得排吗？",
+     "gl": [
+      [
+       "worth the wait",
+       "g.worth-wait",
+       "值得等吗？"
+      ]
+     ],
+     "next": "askline",
+     "tone": "social"
+    },
+    {
+     "text": "Skip it. Airport now. Be a responsible adult.",
+     "tr": "算了。现在就去机场。做个靠谱的大人。",
+     "next": "skip",
+     "tone": "responsible"
+    }
+   ],
+   "free": true,
+   "prompt": "One last cannoli"
+  },
+  "askline": {
+   "t": "msg",
+   "next": "askline.2",
+   "text": "Worth it? Signorina, I come every Saturday for forty years. My doctor says stop. I say, doctor, you have tasted this?",
+   "tr": "值不值得？小姐，我四十年来每个星期六都来。医生让我别来了。我说，医生，你尝过这个吗？",
+   "from": "local"
+  },
+  "askline.2": {
+   "t": "msg",
+   "next": "c22",
+   "text": "But today the line is slow. If you have a plane… the shop around the corner is almost as good. Don't tell anyone I said that.",
+   "tr": "不过今天队排得慢。如果你要赶飞机……拐角那家几乎一样好。别告诉别人是我说的。",
+   "from": "local"
+  },
+  "c22": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Around the corner it is. Thank you!",
+     "tr": "那就去拐角那家。谢谢你！",
+     "gl": [
+      [
+       "it is",
+       "g.it-is",
+       "那就这么定了。"
+      ]
+     ],
+     "next": "corner",
+     "tone": "trust a local",
+     "fx": {
+      "budget": -6
+     },
+     "note": "−€6"
+    },
+    {
+     "text": "I'll risk it. I came all this way.",
+     "tr": "我赌一把。我大老远来的。",
+     "next": "line",
+     "tone": "stubborn",
+     "fx": {
+      "energy": -1
+     },
+     "set": {
+      "line": true
+     },
+     "note": "−1 energy"
+    }
+   ],
+   "free": true,
+   "prompt": "Take the tip?"
+  },
+  "corner": {
+   "t": "scene",
+   "next": "pgate",
+   "text": "Around the corner: no line, one cranky man, and a cannolo so good you have to sit down on the curb for a minute.",
+   "tr": "拐角那家：不用排队，一个脾气不太好的老头，还有一个好吃到你得在路边坐一会儿的奶油卷。"
+  },
+  "pgate": {
+   "t": "gate",
+   "if": [
+    "pina"
+   ],
+   "then": "pina_call",
+   "else": "airport"
+  },
+  "pina_call": {
+   "t": "scene",
+   "next": "airport",
+   "text": "Your phone buzzes. A photo from Zia Pina: a tray of cannoli and two words. BUON VIAGGIO.",
+   "tr": "手机响了。Pina 姑姑发来一张照片：一托盘奶油卷，配了两个词：BUON VIAGGIO（一路顺风）。"
+  },
+  "skip": {
+   "t": "scene",
+   "next": "airport",
+   "text": "You walk past the line with the dignity of someone making a mature choice. It hurts a little.",
+   "tr": "你带着一个成熟大人的尊严从队伍旁走过。心里有点痛。"
+  },
+  "line": {
+   "t": "scene",
+   "next": "c23",
+   "text": "11:58. You finally reach the counter. Ricotta, chocolate chips, candied orange. It is, without exaggeration, worth it.",
+   "tr": "11:58。你终于排到了柜台。乳清奶酪、巧克力碎、糖渍橙皮。毫不夸张地说，值了。"
+  },
+  "c23": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Taxi to the airport, please. Fast.",
+     "tr": "去机场，打车。快。",
+     "next": "taxi_air",
+     "tone": "pay to be safe",
+     "fx": {
+      "budget": -25
+     },
+     "note": "−€25"
+    },
+    {
+     "text": "Take the bus. It's cheaper and there's still time. Probably.",
+     "tr": "坐公交。便宜，而且还来得及。大概吧。",
+     "next": "bus_air",
+     "tone": "gamble",
+     "fx": {
+      "budget": -5
+     },
+     "note": "−€5"
+    }
+   ],
+   "free": true,
+   "prompt": "12:00. Flight at 1:40."
+  },
+  "taxi_air": {
+   "t": "scene",
+   "next": "airport",
+   "text": "The driver treats every roundabout as a personal challenge. You arrive at 12:31 with powdered sugar on your sleeve.",
+   "tr": "司机把每个环岛都当成个人挑战。你12:31到了机场，袖子上还沾着糖粉。"
+  },
+  "bus_air": {
+   "t": "scene",
+   "next": "missed",
+   "text": "The bus stops at every stop in Catania, and also some places that aren't stops. At 1:12 you run into the terminal.",
+   "tr": "公交车在卡塔尼亚每一站都停，还在一些根本不是车站的地方停。1:12，你冲进航站楼。"
+  },
+  "missed": {
+   "t": "msg",
+   "next": "missed.2",
+   "text": "I'm sorry. Boarding for that flight is closed.",
+   "tr": "很抱歉。那趟航班已经停止登机了。",
+   "from": "clerk"
+  },
+  "missed.2": {
+   "t": "msg",
+   "next": "c24",
+   "text": "I can put you on tomorrow's 9:20. There's a change fee of eighty euros.",
+   "tr": "我可以帮你改到明天9:20的航班。改签费八十欧。",
+   "gl": [
+    [
+     "change fee",
+     "g.change-fee",
+     "改签费。"
+    ]
+   ],
+   "from": "clerk"
+  },
+  "c24": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Okay. Okay. Breathe. Yes, please — put me on that flight.",
+     "tr": "好。好。深呼吸。好的，请帮我改到那班。",
+     "next": "end_onemore",
+     "tone": "calm",
+     "fx": {
+      "budget": -80
+     },
+     "note": "−€80"
+    },
+    {
+     "text": "Is there any way you could waive the fee? It's my first time missing a flight… ever.",
+     "tr": "有没有可能免掉改签费？这是我……人生第一次误机。",
+     "gl": [
+      [
+       "waive the fee",
+       "g.waive",
+       "免除费用。"
+      ],
+      [
+       "Is there any way you could",
+       "p.is-there-any-way",
+       "这句话这趟旅行你用得越来越熟了。"
+      ]
+     ],
+     "next": "waive",
+     "tone": "ask nicely"
+    }
+   ],
+   "free": true,
+   "prompt": "Missed it"
+  },
+  "waive": {
+   "t": "msg",
+   "next": "end_onemore",
+   "text": "…It's Christmas. I'll make it forty. Don't tell my manager.",
+   "tr": "……圣诞节嘛。给你算四十。别告诉我经理。",
+   "from": "clerk",
+   "fx": {
+    "budget": -40
+   }
+  },
+  "airport": {
+   "t": "gate",
+   "if": [
+    "romance=yes|careful|joke"
+   ],
+   "then": "gate_theo",
+   "else": "finale"
+  },
+  "gate_theo": {
+   "t": "msg",
+   "next": "c25",
+   "text": "Gate 4. I brought you something. Twice-fried. Or once-fried. I've lost track.",
+   "tr": "4号登机口。我给你带了点东西。炸两次的。或者炸一次的。我已经搞不清了。",
+   "from": "theo"
+  },
+  "c25": {
+   "t": "choice",
+   "opts": [
+    {
+     "text": "Text me when you land. I want to know how the arancini turn out.",
+     "tr": "落地给我发消息。我想知道炸饭团最后做得怎么样。",
+     "gl": [
+      [
+       "turn out",
+       "g.turn-out",
+       "最后结果如何。"
+      ]
+     ],
+     "next": "final_theo",
+     "tone": "warm",
+     "set": {
+      "next_year": false
+     }
+    },
+    {
+     "text": "Same time next year?",
+     "tr": "明年同一时间？",
+     "gl": [
+      [
+       "Same time next year",
+       "g.same-time",
+       "约定明年再见——轻松，但认真。"
+      ]
+     ],
+     "next": "final_theo",
+     "tone": "hopeful",
+     "set": {
+      "next_year": true
+     }
+    }
+   ],
+   "free": true,
+   "prompt": "Gate 4"
+  },
+  "final_theo": {
+   "t": "gate",
+   "if": [
+    "romance=yes",
+    "next_year"
+   ],
+   "then": "end_theo",
+   "else": "finale"
+  },
+  "finale": {
+   "t": "gate",
+   "if": [
+    "family",
+    "toast=warm|chinese"
+   ],
+   "then": "end_family",
+   "else": "finale2"
+  },
+  "finale2": {
+   "t": "gate",
+   "if": [
+    "budget<60"
+   ],
+   "then": "end_broke",
+   "else": "finale3"
+  },
+  "finale3": {
+   "t": "gate",
+   "if": [
+    "energy<=1"
+   ],
+   "then": "end_tired",
+   "else": "end_buon"
+  },
+  "end_onemore": {
+   "t": "end",
+   "title": "One more night",
+   "text": "You missed the flight and gained a night. You spend it eating the cannoli you nearly missed it for, at a window seat in Catania, completely unbothered. Some mistakes are an upgrade.",
+   "zh": "你误了飞机，却多了一个晚上。你坐在卡塔尼亚一家店的窗边，吃着差点让你误机的那个奶油卷，一点都不在乎。有些错误其实是升级。"
+  },
+  "end_theo": {
+   "t": "end",
+   "title": "Same time next year",
+   "text": "Somewhere over the Mediterranean you open the paper bag. One arancina, still warm, and a napkin: \"Twice. Thank you. —T\" You both know it isn't only about the recipe.",
+   "hidden": true,
+   "zh": "飞机飞过地中海上空时，你打开了那个纸袋。一个炸饭团，还是温的，还有一张餐巾纸：“炸两次。谢谢你。——T”你们都知道，这不只是关于配方。"
+  },
+  "end_family": {
+   "t": "end",
+   "title": "A seat at the table",
+   "text": "Two days later, a WhatsApp from Concetta: a photo of fourteen people around a table, and an empty chair with your name on a napkin. \"For next Christmas. Is reserved.\"",
+   "hidden": true,
+   "zh": "两天后，Concetta 发来一条 WhatsApp：一张十四个人围着桌子的照片，有一把空椅子，餐巾上写着你的名字。“明年圣诞用的。已经预留了。”"
+  },
+  "end_broke": {
+   "t": "end",
+   "title": "Worth every euro",
+   "text": "Your bank app is concerned. You are not. You have a spleen sandwich story, a volcano, and a very strong opinion about arancina.",
+   "zh": "你的银行软件很担心。你并不。你有一个猪脾三明治的故事、一座火山，还有对炸饭团该叫什么的坚定立场。"
+  },
+  "end_tired": {
+   "t": "end",
+   "title": "Sleep through January",
+   "text": "You did all of Sicily and none of the resting. The flight attendant has to wake you for the snack. You'd do it all again.",
+   "zh": "你玩遍了西西里，一点也没休息。空姐不得不叫醒你发零食。你愿意再来一遍。"
+  },
+  "end_buon": {
+   "t": "end",
+   "title": "Buon viaggio",
+   "text": "Three cities, no missed flights, and powdered sugar in your suitcase that will never, ever come out. Sicily got you. Mostly beef, mostly sugar, mostly perfect.",
+   "zh": "三座城市，没有误机，行李箱里的糖粉这辈子都清不干净了。西西里俘获了你。主要是牛肉，主要是糖，主要是完美。"
+  }
+ }
+}

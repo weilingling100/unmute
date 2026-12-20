@@ -40,7 +40,9 @@ for (const ep of eps) for (const n of Object.values(ep.nodes)) for (const o of n
 // ---------- exhaustive play: every choice path ends, every ending is reachable ----------
 const PRESETS = [{}, { ethan_vibe: 'reserved', coffee: 'later' }, { coffee: 'yes', told_maya: 'all', maya_close: true, promise_visit: true, promised_call: true }, { coffee: 'handoff', told_maya: 'none' },
   // Season 2 starts from each Season 1 ending
-  { rel: 'yes', promise_visit: true, maya_denver: 'out' }, { rel: 'slow', maya_denver: 'plan' }, { rel: 'friends', maya_denver: 'in' }, { rel: 'friends', 'end_textme-s1-e5': 'end_space' }];
+  { rel: 'yes', promise_visit: true, maya_denver: 'out' }, { rel: 'slow', maya_denver: 'plan' }, { rel: 'friends', maya_denver: 'in' }, { rel: 'friends', 'end_textme-s1-e5': 'end_space' },
+  // Passport specials remember earlier trips
+  { priya: 'friend', jake: 'friend', opera: true }];
 let resBad = 0, loops = 0;
 const rand = E.rng(42);
 function explore(ep) {
@@ -264,6 +266,29 @@ assert(S.migrateBackup(structuredClone(v1)).gameState && S.SCHEMA_VERSION === 2,
   // office episodes use story mode, Text Me Season 2 reads Season 1
   assert(eps.filter(e => e.world === 'office').every(e => e.ui === 'story' && Object.values(e.cast).every(c => c.rel && Array.isArray(c.reg))), 'Office Hours: story mode, every character has a relation and registers');
   assert(Object.values(eps.find(e => e.id === 'textme-s2-e1').nodes).some(n => n.t === 'gate' && n.if.some(c => c.startsWith('end_textme-s1-e5'))), 'Season 2 reads how Season 1 ended');
+}
+
+// ---------- Passport special: Sicily in Winter ----------
+{
+  const sic = eps.find(e => e.id === 'passport-sicily');
+  assert(sic && sic.world === 'passport' && sic.stops.length === 3 && sic.resources.budget > 0, 'Sicily in Winter: a Passport trip with three stops and resources');
+  const evDecks = new Set(Object.values(sic.nodes).filter(n => n.t === 'event').map(n => n.deck));
+  assert([...evDecks].every(id => decks.some(d => d.id === id)) && evDecks.size === 3, 'each region draws from its own event deck');
+  const bundle = JSON.parse(fs.readFileSync(ROOT + 'dist/unmute-passport-sicily-in-winter.json'));
+  assert(Array.isArray(bundle) && bundle.length === 5 && bundle.every(p => validatePack(p).length === 0), 'the standalone bundle is 5 valid packs (trip, 3 decks, phrases)');
+  const bundlePhrases = Object.fromEntries(packs.filter(p => p.type === 'phrases' && p.id !== 'phrases-sicily').flatMap(p => p.items).map(i => [i.id, i]));
+  for (const it of bundle.find(p => p.id === 'phrases-sicily').items) bundlePhrases[it.id] = it;
+  let miss = 0; const walkB = o => { for (const g of o.gl || []) if (!bundlePhrases[g[1]]) miss++; for (const a of o.alts || []) walkB(a); };
+  for (const p of bundle) for (const n of Object.values(p.nodes || {}).concat((p.cards || []).flatMap(c => Object.values(c.nodes)))) { walkB(n); for (const o of n.opts || []) walkB(o); }
+  assert(miss === 0, 'every chunk in the bundle resolves with the phrase packs already in v2.2 + its own');
+  // Echo into Sicily from the other worlds
+  const sicIds = new Set(); for (const n of Object.values(sic.nodes)) for (const o of [n, ...(n.opts || []), ...(n.alts || []), ...(n.opts || []).flatMap(x => x.alts || [])]) for (const g of o.gl || []) sicIds.add(g[1]);
+  const fromOthers = [...sicIds].filter(id => eps.some(e => e.id !== 'passport-sicily' && e.world !== 'passport' && Object.values(e.nodes).some(n => [n, ...(n.opts || [])].some(o => (o.gl || []).some(g => g[1] === id)))));
+  assert(fromOthers.length >= 25, `${fromOthers.length} phrases from Text Me / Office Hours come back in Sicily`);
+  // same seed → same trip; different seeds → different event cards
+  const draw = seed => { const st = E.newRun(sic, { seed }); const titles = []; for (let i = 0; i < 400; i++) { const n = E.settle(sic, decks, st); if (!n || n.t === 'end') break; if (n.t === 'choice') { E.choose(sic, decks, st, 0); continue; } E.advance(sic, decks, st, n.t === 'read' ? { pick: 0 } : {}); } return st.log.filter(e => e.k === 'event').map(e => e.title).join('|'); };
+  assert(draw(7) === draw(7), 'a saved trip replays the same events');
+  assert(new Set([1, 2, 3, 4, 5, 6, 7, 8].map(draw)).size >= 4, 'different trips draw different events');
 }
 
 console.log(`${pass} passed, ${fail} failed`);

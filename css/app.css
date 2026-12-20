@@ -397,3 +397,7 @@ details.zh summary { cursor: pointer; font-weight: 600; font-size: 13px; padding
 .gl-ctx { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
 .gl-ctx .k { display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
 .world:not(.w-soon) { color: #fff; }
+
+/* 2.2.1 · several Passport trips */
+.trip + .trip { margin-top: 28px; }
+.trip-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
